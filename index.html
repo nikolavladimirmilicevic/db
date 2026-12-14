@@ -38,6 +38,8 @@
   --purple-2:#8686de;
   --steel:#6f7bc4;
   --shadow:0 24px 60px -30px rgba(0,0,0,.6);
+  --pitch-a:#35602a;
+  --pitch-b:#2d561c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -453,23 +455,31 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .club-fins,.club-fins-h{text-align:left!important}
 .club-fins{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);white-space:normal;line-height:1.4}
 .tots-form{text-align:center;font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.xi-pitch{border:1px solid var(--line);border-radius:16px;background:linear-gradient(to top,rgba(0,150,90,.10),rgba(40,40,110,.05)),var(--surface);padding:24px 12px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.xi-pitch::before{content:"";position:absolute;left:6%;right:6%;top:0;bottom:0;border:1px solid rgba(255,255,255,.05);border-radius:10px;pointer-events:none}
-.xi-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%;max-width:600px;margin:0 auto;box-sizing:border-box;position:relative;z-index:1}
+.xi-pitch{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:80/100;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:repeating-linear-gradient(to bottom,var(--pitch-b) 0 9.0909%,var(--pitch-a) 9.0909% 18.1818%)}
+.xi-mk{position:absolute;inset:0;pointer-events:none;z-index:0}
+.xi-mk i{position:absolute;border:1px solid rgba(255,255,255,.22);box-sizing:border-box;display:block}
+.xi-mk .xi-out{left:3%;right:3%;top:1.6%;bottom:1.6%}
+.xi-mk .xi-half{left:3%;right:3%;top:50%;border-width:1px 0 0 0}
+.xi-mk .xi-circ{left:50%;top:50%;width:20%;height:15.2%;border-radius:50%;transform:translate(-50%,-50%)}
+.xi-mk .xi-boxT{left:25%;right:25%;top:1.6%;height:15.5%;border-top:0}
+.xi-mk .xi-boxB{left:25%;right:25%;bottom:1.6%;height:15.5%;border-bottom:0}
+.xi-mk .xi-sixT{left:38%;right:38%;top:1.6%;height:5.6%;border-top:0}
+.xi-mk .xi-sixB{left:38%;right:38%;bottom:1.6%;height:5.6%;border-bottom:0}
+.xi-line{position:absolute;left:0;right:0;padding:0 10px;box-sizing:border-box;transform:translateY(-50%);z-index:1}
+.xi-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%;max-width:500px;margin:0 auto;box-sizing:border-box;position:relative;z-index:1}
 .xi-row-solo{justify-content:center}
-.xi-pitch-tall{gap:14px;padding:18px 12px}
-.xi-player{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto;width:92px;cursor:default;text-align:center}
+.xi-player{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 1 auto;min-width:0;width:88px;cursor:default;text-align:center}
 .xi-dot{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px;box-shadow:0 3px 12px rgba(6,4,20,.45)}
 .xi-by{display:flex;align-items:center;justify-content:center;gap:4px;font-family:'Nunito',sans-serif;font-size:9.5px;color:var(--muted);margin-top:3px}
 .xi-by-kit{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .xi-cap{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#f5c518;color:#1a1533;font-family:'Fredoka',sans-serif;font-weight:600;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.xi-nm{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-align:center;width:100%;white-space:normal;line-height:1.2;color:var(--white)}
+.xi-nm{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-align:center;width:100%;white-space:normal;line-height:1.2;color:var(--white);text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .xi-dot.has-rt{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;letter-spacing:.2px}
 .xi-GK .xi-dot{background:var(--silver);color:var(--ink)}
 .xi-DF .xi-dot{background:#2f66d6;color:#fff}
 .xi-MF .xi-dot{background:var(--cyan);color:var(--ink)}
 .xi-FW .xi-dot{background:#f23e50;color:#fff}
-@media(max-width:620px){.xi-row{max-width:none}.xi-player{width:66px}.xi-dot{width:34px;height:34px;font-size:10px}.xi-dot.has-rt{font-size:12px}.xi-nm{font-size:10px}}
+@media(max-width:620px){.xi-pitch{aspect-ratio:70/100}.xi-row{max-width:none;gap:4px}.xi-player{width:58px}.xi-dot{width:34px;height:34px;font-size:10px}.xi-dot.has-rt{font-size:12px}.xi-nm{font-size:10px}}
 .up-tourn{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
 .up-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .up-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px}
@@ -1060,7 +1070,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <details class="tc-ranges">
     <summary>Position ranges used by the check</summary>
     <ul>
-      <li>CB, LB, RB: up to and including the middle of stripe 4.</li>
+      <li>GK: fixed. The badge cannot be moved; it sits centred at the end of stripe 1.</li>
+      <li>CB, LB, RB: from the end of stripe 2 up to and including the middle of stripe 4.</li>
       <li>DMF: from the middle of stripe 4 up to the halfway line. AMF: from the halfway line up to the middle of stripe 8. CMF, LMF, RMF: anywhere between the middle of stripe 4 and the middle of stripe 8.</li>
       <li>SS, LWF, RWF: anywhere from the middle of stripe 8 up. CF: from the middle of stripe 9 up.</li>
       <li>Wide players (LB, RB, LMF, RMF, LWF, RWF): the position badge at least 3/4 outside the penalty box line on their side.</li>
@@ -1536,9 +1547,21 @@ function xiRows(xi, cmp){
   else if(C.length && D.length)        mfBands=[C, D];
   else                                 mfBands=[A.concat(C, D)];
   mfBands = mfBands.filter(r=>r.length).map(r=>band(r,"MF"));
-  const rows = [fw].concat(mfBands, [df, gk]).filter(r=>r.length);
+  const mfD = mfBands.length>1 ? [62,38] : [50];
+  const parts = [{r:fw,d:83}].concat(mfBands.map((r,i)=>({r,d:mfD[i]})), [{r:df,d:24},{r:gk,d:XI_GK}]).filter(o=>o.r.length);
+  const rows = parts.map(o=>o.r), depths = parts.map(o=>o.d);
   const formation = [df.length].concat(mfBands.map(r=>r.length).reverse(), [fw.length]).filter(n=>n>0).join("-");
-  return { rows, formation };
+  return { rows, depths, formation };
+}
+/* The PES Game Plan pitch: 11 grass stripes counted from your own goal line.
+   The keeper badge cannot be moved and sits at the end of stripe 1; the
+   defence starts at the end of stripe 2. Depths below are % up the pitch. */
+const XI_SH=100/11, XI_GK=Math.round(XI_SH*10)/10, XI_DF_MIN=2*XI_SH;
+const XI_MARKS='<div class="xi-mk"><i class="xi-out"></i><i class="xi-half"></i><i class="xi-circ"></i><i class="xi-boxT"></i><i class="xi-boxB"></i><i class="xi-sixT"></i><i class="xi-sixB"></i></div>';
+function xiPitchHtml(XR, dot){
+  return `<div class="xi-pitch">${XI_MARKS}` + XR.rows.map((r,i)=>
+    `<div class="xi-line" style="top:${(100-XR.depths[i]).toFixed(1)}%"><div class="xi-row ${r.length===1?"xi-row-solo":""}" style="max-width:min(${r.length*132}px,100%)">${r.map(dot).join("")}</div></div>`
+  ).join("") + `</div>`;
 }
 function xiArrange(list, line, cmp, centerOut){
   const L=[], C=[], R=[];
@@ -1650,7 +1673,7 @@ function buildTOTS(TOURS, SCORERS, elId){
     p.club=bestClubOf(p.cl);
     const tip=`${isCap?"(C) ":""}${p.pes||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
-  el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div><div class="xi-pitch${XR.rows.length>4?" xi-pitch-tall":""}">` + XR.rows.map(r=>`<div class="xi-row ${r.length===1?"xi-row-solo":""}" style="max-width:${r.length*132}px">${r.map(dot).join("")}</div>`).join("") + `</div>`) : "";
+  el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
 }
 function computeTOTS(){ buildTOTS(typeof CUR_TOURNAMENTS!=="undefined"?CUR_TOURNAMENTS:[], typeof SCORERS_LIST!=="undefined"?SCORERS_LIST:[], "tots-pitch"); }
 function ratNum(v){ const n=parseFloat(String(v||"").replace(",",".")); return isNaN(n)?null:n; }
@@ -2544,7 +2567,7 @@ function renderPlayer(nick){
     return xiDotHtml(p, isCap, tip); };
   let seasonHtml="";
   if(xi.length) seasonHtml += `<div class="perf-head">Winning Eleven <span>best XI by points won, finishes and performances \u00b7 ${formation}</span></div>`
-    + `<div class="xi-pitch${XR.rows.length>4?" xi-pitch-tall":""}">` + XR.rows.map(r=>`<div class="xi-row ${r.length===1?"xi-row-solo":""}" style="max-width:${r.length*132}px">${r.map(dot).join("")}</div>`).join("") + `</div>`;
+    + xiPitchHtml(XR, dot);
   const clubOrd=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
   if(clubArr.length) seasonHtml += `<div class="perf-head">Clubs this season <span>points won, finishes and appearances</span></div>`
     + `<div class="table-card"><table><thead><tr><th class="name">Club</th><th>Pts</th><th>Used</th><th class="club-fins-h">Finishes</th></tr></thead><tbody>`
@@ -2646,8 +2669,8 @@ var initTactics = (function(){
 /* Coordinates: x 0-100 left touchline to right touchline, y 0-100 own goal line to opponent goal line,
    measured on the PES 21 Game Plan pitch (11 stripes, box lines at 24.8/75.2% wide and 17.1% deep). */
 const NS=11, SH=100/NS;
-const stripe=y=>Math.min(NS,Math.floor(y/SH)+1);
-const third=y=>{const f=(y%SH)/SH;return f<.25?'bottom':f<.5?'just below middle':f<.75?'just above middle':'top'};
+const stripe=y=>Math.min(NS,Math.max(1,Math.ceil(y/SH)));
+const third=y=>{let f=(y%SH)/SH;if(f===0&&y>0)f=1;return f<.25?'bottom':f<.5?'just below middle':f<.75?'just above middle':'top'};
 const side=x=>{const d=Math.abs(x-50),L=x<50?'left':'right';
  if(d<3)return 'centre';if(d<8)return 'centre-'+L;if(d<14)return 'on the '+L+' six-yard line';if(d<21)return L+' half-space (between six-yard and box lines)';if(d<29)return 'on the '+L+' box line';if(d<44)return L+' wing (outside the box line)';return 'on the '+L+' touchline'};
 const code=(x,y)=>`Stripe ${stripe(y)} ${third(y)}`;
@@ -2657,12 +2680,16 @@ const ROLE=l=>l==='GK'?'var(--tc-gk)':/^(CB|LB|RB|LWB|RWB)$/.test(l)?'var(--tc-d
 const P=(n,s,b,a,d)=>({n,s,b,a,d});
 /* PES 21 position ranges (y %, own goal line = 0; one stripe = 100/11). */
 const MID4=3.5*SH, MID8=7.5*SH, MID9=8.5*SH, BW=15.6, BOX=[24.8,75.2];
-const RANGE={GK:[0,10],CB:[0,MID4],LB:[0,MID4],RB:[0,MID4],DMF:[MID4,50],CMF:[MID4,MID8],AMF:[50,MID8],LMF:[MID4,MID8],RMF:[MID4,MID8],LWF:[MID8,100],RWF:[MID8,100],SS:[MID8,100],CF:[MID9,100]};
-const BAND={def:[0,MID4,'var(--tc-df)'],mid:[MID4,MID8,'var(--tc-mf)'],att:[MID8,100,'var(--tc-fw)']};
+/* The keeper badge cannot be moved: it sits at the end of stripe 1, centred.
+   The defence starts at the end of stripe 2, not on the goal line. */
+const GKX=50, GKY=SH, DFMIN=2*SH;
+const RANGE={CB:[DFMIN,MID4],LB:[DFMIN,MID4],RB:[DFMIN,MID4],DMF:[MID4,50],CMF:[MID4,MID8],AMF:[50,MID8],LMF:[MID4,MID8],RMF:[MID4,MID8],LWF:[MID8,100],RWF:[MID8,100],SS:[MID8,100],CF:[MID9,100]};
+const BAND={def:[DFMIN,MID4,'var(--tc-df)'],mid:[MID4,MID8,'var(--tc-mf)'],att:[MID8,100,'var(--tc-fw)']};
 const XMAX_L=BOX[0]-BW/4, XMIN_R=BOX[1]+BW/4;
 const f1=v=>Math.round(v*10)/10;
 function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'base',a:'attacking',d:'defending'};
  t.players.forEach(p=>ks.forEach(k=>{const [l,x,y]=p[k],r=RANGE[l],who=`${p.n} (${N[k]}, ${l})`;
+  if(l==='GK'){if(x!==GKX||y!==GKY)out.push(`${who}: the keeper badge cannot be moved, it stays centred at the end of stripe 1`);return}
   if(r&&(y<r[0]||y>r[1]))out.push(`${who}: depth ${y} is outside ${f1(r[0])} to ${f1(r[1])}`);
   if(/^L(B|MF|WF)$/.test(l)&&x>XMAX_L)out.push(`${who}: badge must be at least 3/4 outside the left box line`);
   if(/^R(B|MF|WF)$/.test(l)&&x<XMIN_R)out.push(`${who}: badge must be at least 3/4 outside the right box line`);
@@ -2758,9 +2785,9 @@ window:'Last 10 matches, 28 Oct to 10 Dec 2026 (Sofascore). Rolling window: a ne
 summary:'A back three with Krunić as the hub. With the ball the team fills five lanes (wingers on the box-line edges, two 10s in the half-spaces, CF central); within PES position ranges that is a 3-2-2-3. Without it the front three press and the wing-backs drop as deep as a midfielder may. Back three in 9 of the last 10 matches, double pivot in 7.',
 stats:[['W9 D1 L0','results, goals 25 to 7'],['66%','possession'],['20.1 vs 6.9','shots per match'],['2.43 vs 0.76','xG per match'],['605','passes per match'],['9 of 25','goals from 75 min on']],
 players:[
-P('Matheus','Offensive Goalkeeper',['GK',50,3],['GK',50,6],['GK',50,3]),
+P('Matheus','Offensive Goalkeeper',['GK',GKX,GKY],['GK',GKX,GKY],['GK',GKX,GKY]),
 P('Nakayama','Build Up',['CB',28,20],['CB',24,29],['CB',30,22]),
-P('Gudelj','Build Up',['CB',50,18],['CB',50,27],['CB',50,20]),
+P('Gudelj','Build Up',['CB',50,20],['CB',50,27],['CB',50,20]),
 P('Gaštarov','Extra Frontman',['CB',72,20],['CB',76,29],['CB',70,22]),
 P('Krunić','Orchestrator',['DMF',45,36],['DMF',46,48],['DMF',46,34]),
 P('Händel','Box-to-Box',['CMF',58,44],['CMF',60,55],['CMF',57,42]),
@@ -2780,7 +2807,7 @@ source:'Settings and positions are read from the screenshot. Playing styles and 
 summary:'A fast counter-attacking 4-2-1-3: four centre-backs in a flat line, one anchor, a box-to-box midfielder to the right, a No. 10 to the left and three strikers across the top. Frontline Pressure with an aggressive press and a very compact block wins the ball high and goes straight at goal.',
 stats:[],
 players:[
-P('De Gea','Offensive Goalkeeper',['GK',50,6]),
+P('De Gea','Offensive Goalkeeper',['GK',GKX,GKY]),
 P('Jones','Destroyer',['CB',21,21]),
 P('Bailly','Destroyer',['CB',39,21]),
 P('Maguire','Build Up',['CB',61,21]),
