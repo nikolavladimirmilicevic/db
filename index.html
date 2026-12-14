@@ -1044,11 +1044,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 
   <div class="tc-top">
     <div class="tc-pick">
-      <label for="tc-plan">Coach and game plan</label>
+      <label for="tc-plan">Game plan</label>
       <select id="tc-plan"></select>
     </div>
   </div>
-  <p class="tc-empty" id="tc-empty">Pick a coach above to see the game plan: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <p class="tc-empty" id="tc-empty">Pick a game plan above to see: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
   <p class="tc-summary" id="tc-summary" hidden></p>
   <div class="tc-stats" id="tc-stats" hidden></div>
 
@@ -2793,7 +2793,7 @@ const MATCH_LOGS={
 };
 
 const PLANS=[
-{id:'riera-a',coach:'Albert Riera',label:'Albert Riera (3-2-4-1, fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
+{id:'riera-a',coach:'Albert Riera',label:'Albert Riera · 3-2-4-1 possession (fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
 window:'The coach\u2019s last 10 matches, 28 Oct to 10 Dec 2026 (Sofascore). Rolling window: a new match pushes out the oldest. The plan follows the coach, so it carries over if he changes club.',
 summary:'A back three with Krunić as the hub. With the ball the team fills five lanes (wingers on the box-line edges, two 10s in the half-spaces, CF central); within PES position ranges that is a 3-2-2-3. Without it the front three press and the wing-backs drop to the top of stripe 4, a shade above the deepest PES allows a winger. Back three in 9 of the last 10 matches, a central pair in front of it in 8.',
 stats:[['W9 D1 L0','results, goals 25 to 7'],['66%','possession'],['20.1 vs 6.9','shots per match'],['2.43 vs 0.76','xG per match'],['605','passes per match'],['9 of 25','goals from 75 min on']],
@@ -2836,7 +2836,7 @@ def:[['Defensive Style','Frontline Pressure','As in the source'],['Containment A
 adv:[],
 subs:[],
 play:['Win it high: the three strikers and Bruno press the back line straight away.','After a win, play it forward fast into a striker; Counter Attack wants few passes.','Keep the shape: Maintain Formation and four CBs mean nobody overlaps on the flanks.','Use Pogba to carry the ball into the right channel; Matić never leaves the space in front of the CBs.','Wide containment pushes their attacks to the touchline, where the four CBs can defend crosses.']},
-{id:'diamond-4312',coach:'Preset tactics',label:'Preset \u00b7 4-3-1-2 diamond counter (no fluid)',preset:'4-3-1-2',fluid:false,updated:'14 Dec 2026, 21:30 CET',
+{id:'diamond-4312',coach:'Klompa',label:'Klompa · 4-3-1-2 counter (no fluid)',preset:'4-3-1-2',fluid:false,updated:'14 Dec 2026, 21:30 CET',
 window:'the Game Plan screen of this preset, photographed from the console on 14 Dec 2026.',
 source:'Formation, positions and all three instruction blocks are read from the photo. The names used here are roles, not a squad, and the playing styles, play tips and the note on each setting are suggestions that follow from those settings, not part of the source.',
 summary:'A 4-3-1-2 diamond that defends deep and attacks in straight lines. A flat back four on a line of 4 with Conservative pressing, an anchor in front of it, two 8s either side and a No. 10 at the tip, with two strikers above: one holding, one running. Nothing is fluid here. Maintain Formation and a compactness of 8 hold the diamond in one block, Containment Area Centre funnels play into it, and every counter is meant to leave through the 10.',
