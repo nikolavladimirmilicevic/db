@@ -1070,7 +1070,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <ul>
       <li>A badge is a block, not a point. It may sit flush against a line of its zone but never across it, so the zones below are the room the whole badge has to fit into.</li>
       <li>GK: fixed. The badge cannot be moved at all; its top edge rests on the end of stripe 1 and never crosses into stripe 2.</li>
-      <li>CB, LB, RB: the badge fits between the end of stripe 2, where the blue band starts, and the middle of stripe 4. Flush at the bottom is the deepest a defender goes.</li>
+      <li>CB, LB, RB: the badge fits between the end of stripe 2, where the blue band starts, and the middle of stripe 4. Flush at the bottom is the deepest a defender goes, because below that his badge would run into the keeper's photo, which fills the stripe above the keeper's own badge.</li>
       <li>DMF: from the middle of stripe 4 up to the halfway line. AMF: from the halfway line up to the middle of stripe 8. CMF, LMF, RMF: anywhere between the middle of stripe 4 and the middle of stripe 8.</li>
       <li>SS, LWF, RWF: anywhere from the middle of stripe 8 up. CF: from the middle of stripe 9 up.</li>
       <li>Wide players (LB, RB, LMF, RMF, LWF, RWF): the position badge at least 3/4 outside the penalty box line on their side.</li>
@@ -2685,7 +2685,12 @@ const MID4=3.5*SH, MID8=7.5*SH, MID9=8.5*SH, BW=15.6, BH=3.8, BOX=[24.8,75.2];
    The keeper badge cannot be moved at all: its top edge is flush with the
    end of stripe 1 and it never crosses into stripe 2.
    The defence starts where a defender's bottom edge is flush with the end of
-   stripe 2, which is the start of stripe 3 and of the blue band. */
+   stripe 2, which is the start of stripe 3 and of the blue band.
+   The two use opposite edges on purpose, and it is not an inconsistency: a
+   player is drawn as a photo with the name plate under it, and the keeper's
+   photo takes up the stripe above his plate. A defender dragged down stops
+   when his plate meets that photo, one stripe higher than the keeper's own
+   plate ends, so the deepest defender has his plate in stripe 3. */
 const GKX=50, GKY=SH-BH/2, DFMIN=2*SH;
 const fits=(y,r)=>y-BH/2>=r[0]-1e-9 && y+BH/2<=r[1]+1e-9;
 const RANGE={CB:[DFMIN,MID4],LB:[DFMIN,MID4],RB:[DFMIN,MID4],DMF:[MID4,50],CMF:[MID4,MID8],AMF:[50,MID8],LMF:[MID4,MID8],RMF:[MID4,MID8],LWF:[MID8,100],RWF:[MID8,100],SS:[MID8,100],CF:[MID9,100]};
