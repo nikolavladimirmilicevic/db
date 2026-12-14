@@ -2676,12 +2676,14 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'base',a:'att
    window (drop the oldest match, add the newest) and rebuild the plan from
    the same input instead of from the finished text.
    Source: Sofascore match pages, pasted by hand.
-   Coverage: 6 matches, 21 Nov to 10 Dec 2026. The published plan was built
-   from 10 (28 Oct to 10 Dec); the four before 21 Nov are not stored yet.
+   Coverage: all 10 matches of the published window, 28 Oct to 10 Dec 2026.
+   Two cup ties (Sloven Ruma, Jedinstvo Ub) have only a thin Sofascore
+   statistics tab and are marked partial; the plan's averages are over the
+   other eight, and every figure in the plan reproduces from them.
    xi: lines from the back to the front; inside a line, left to right from
    the attacking team's point of view. Numbers are shirt numbers.
    st: Crvena zvezda first, opponent in the keys ending in "a".            */
-const RIERA_SQUAD={1:'Matheus',3:'Nakayama',4:'Ivanić',6:'Bajo',7:'Arnautović',8:'Balov',9:'Dieng',13:'Veljković',14:'Bukari',15:'Abu Fani',19:'Kim',20:'Händel',22:'Kostov',23:'Ristić',33:'Krunić',37:'Lučić',45:'Gudelj',60:'Gaštarov',70:'Cham-Saračević',75:'Loizou',77:'Guteša'};
+const RIERA_SQUAD={1:'Matheus',3:'Nakayama',4:'Ivanić',6:'Bajo',7:'Arnautović',8:'Balov',9:'Dieng',10:'Katai',13:'Veljković',14:'Bukari',15:'Abu Fani',19:'Kim',20:'Händel',21:'Elšnik',22:'Kostov',23:'Ristić',27:'Strika',30:'Tebo',32:'Luckassen',33:'Krunić',37:'Lučić',45:'Gudelj',60:'Gaštarov',70:'Cham-Saračević',75:'Loizou',77:'Guteša'};
 const RIERA_LOG=[
 {d:'2026-12-10',opp:'FC Iberia 1999',ha:'A',comp:'UECL, Round 5',res:'1-0 W',form:'3-3-1-3',
  xi:[[1],[3,45,60],[22,33,20],[4],[37,7,14]],
@@ -2718,7 +2720,31 @@ const RIERA_LOG=[
  goals:['58 Bukari','90+3 Ivanić'],
  subs:['46 Abu Fani for Kostov','46 Bukari for Loizou','71 Kim for Lučić','90+3 Bajo for Krunić'],
  st:{pos:66,xg:2.90,xga:1.26,sh:19,sha:7,sot:7,sota:2,bc:4,bca:2,pas:633,pasa:323,acc:572,f3:98,f3a:36,f3p:83,lb:'24/41',crs:'5/21',tck:9,itc:13,rec:57,clr:11,box:37,cor:4,cora:5,dist:103.1,spr:107},
- note:'The formation graphic was not in the paste, so the lines here are read off the average positions: Veljković deepest of the three, Gaštarov and Lučić wide, Loizou and Kostov either side of Ivanić. 98 final-third entries, the highest of the six, but goalless until 58. Both half-time changes were attacking.'}];
+ note:'The formation graphic was not in the paste, so the lines here are read off the average positions: Veljković deepest of the three, Gaštarov and Lučić wide, Loizou and Kostov either side of Ivanić. 98 final-third entries, the highest of the six, but goalless until 58. Both half-time changes were attacking.'},
+{d:'2026-11-08',opp:'FK Vojvodina',ha:'A',comp:'Superliga, Round 15',res:'1-0 W',form:'4-2-3-1',
+ xi:[[1],[3,45,33,32],[60,20],[4,22,37],[7]],
+ goals:['87 Bajo (Händel)'],
+ subs:['59 Bajo for Krunić','70 Bukari for Lučić','84 Kim for Arnautović'],
+ st:{pos:68,xg:1.79,xga:0.82,sh:14,sha:9,sot:4,sota:6,bc:3,bca:1,pas:534,pasa:252,acc:450,f3:60,f3a:41,f3p:72,lb:'34/55',crs:'7/20',tck:9,itc:4,rec:36,clr:16,box:29,cor:6,cora:3,dist:95.0,spr:100},
+ note:'The only back four of the ten, with Krunić in it and Gaštarov alongside Händel in the pivot. Fewest passes of the eight full-data matches and the only match with three changes instead of five. Bajo came on for Krunić on 59 and scored the winner on 87.'},
+{d:'2026-11-05',opp:"Inter Club d'Escaldes",ha:'H',comp:'UECL, Round 3',res:'2-1 W',form:'3-2-4-1',
+ xi:[[1],[60,13,3],[33,21],[19,22,20,75],[10]],
+ goals:['80 Lučić (Krunić)','90+2 Díaz own goal'],
+ subs:['46 Dieng for Kim','46 Bukari for Loizou','46 Luckassen for Händel','68 Ivanić for Kostov','79 Lučić for Dieng'],
+ st:{pos:55,xg:3.23,xga:1.59,sh:29,sha:6,sot:8,sota:3,bc:6,bca:2,pas:464,pasa:377,acc:412,f3:56,f3a:38,f3p:85,lb:'20/33',crs:'6/22',tck:14,itc:14,rec:56,clr:15,box:60,cor:6,cora:3,dist:97.1,spr:114},
+ note:'The 3-2-4-1 the PES preset is taken from, and the only match in which it was used. Katai sent off on 35 for violent conduct, so 55 minutes with ten men, which is why possession is the lowest of the ten. Six big chances missed from 29 shots, three off the woodwork, and the winner an own goal in stoppage time. Three changes at half-time.'},
+{d:'2026-10-31',opp:'FK Mačva Šabac',ha:'A',comp:'Superliga, Round 14',res:'4-2 W',form:'3-4-2-1',
+ xi:[[1],[23,45,3],[37,33,60,21],[22,75],[9]],
+ goals:['16 Dieng','29 Dieng (Elšnik)','84 Dieng (Kim)','86 Elšnik (Kostov)'],
+ subs:['64 Kim for Loizou','90 Sibinović for Ristić','90 Abu Fani for Elšnik','90 Händel for Nakayama'],
+ st:{pos:65,xg:2.68,xga:1.15,sh:19,sha:9,sot:10,sota:3,bc:2,bca:1,pas:630,pasa:328,acc:569,f3:60,f3a:40,f3p:84,lb:'23/36',crs:'5/17',tck:12,itc:9,rec:42,clr:15,box:40,cor:6,cora:2,dist:97.3,spr:80},
+ note:'The only hat-trick of the ten, by Dieng, and the only league match in which two were conceded, both while leading. Elšnik, Ristić and Loizou started; ten shots on target, the most of the ten.'},
+{d:'2026-10-28',opp:'FK Jedinstvo Ub',ha:'A',comp:'Cup, Round of 32',res:'5-1 W',form:'3-4-3',
+ xi:[[77],[27,30,45],[8,15,6,19],[4,7,60]],
+ goals:['1 Ivanić','36 Bajo','49 Arnautović','67 Arnautović','83 Katai'],
+ subs:['48 Veljković for Gudelj','62 Cham-Saračević for Gaštarov','62 Elšnik for Ivanić','73 Katai for Arnautović','73 Sibinović for Strika'],
+ st:{pos:61,cor:4,cora:2,partial:true},
+ note:'The oldest match in the window and the other heavily rotated cup side: Guteša in goal, Tebo and Strika in the back three, Balov and Bajo in midfield, Gaštarov as a forward. Sofascore published only a thin statistics tab, so possession and corners are all that is stored. Ivanić scored inside the first minute, Katai eleven minutes after coming on.'}];
 
 const PLANS=[
 {id:'riera-a',coach:'Albert Riera',team:'Crvena zvezda',label:'Albert Riera · Crvena zvezda (3-2-4-1, fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
