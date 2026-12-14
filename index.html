@@ -549,7 +549,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page select:focus-visible{outline:2px solid var(--cyan-2);outline-offset:2px}
 #tactics-page .tc-upd{font-size:12px;color:var(--muted);padding-bottom:4px}
 #tactics-page .tc-empty{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:62ch;margin:22px 0 0}
-#tactics-page .tc-summary{color:var(--silver);max-width:74ch;font-size:14.5px;line-height:1.65;margin:0 0 22px}
+#tactics-page .tc-by{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  #tactics-page .tc-by b{color:var(--white);font-weight:800}
+  #tactics-page .tc-summary{color:var(--silver);max-width:74ch;font-size:14.5px;line-height:1.65;margin:0 0 22px}
 #tactics-page .tc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:0 0 10px}
 #tactics-page .tc-stat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 #tactics-page .tc-stat b{display:block;font-weight:800;font-size:21px;color:var(--gold);line-height:1.15}
@@ -1039,7 +1041,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <div class="eyebrow"><span class="dot"></span> <span>PES 21 game plans</span></div>
 
   <div class="sec-head">
-    <div class="sec-title"><h2>Tactics</h2><p>A coach's full game plan, ready to copy into PES 21.</p></div>
+    <div class="sec-title"><h2>Tactics</h2><p>A full game plan, ready to copy into PES 21.</p></div>
   </div>
 
   <div class="tc-top">
@@ -1049,6 +1051,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     </div>
   </div>
   <p class="tc-empty" id="tc-empty">Pick a game plan above to see: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <p class="tc-by" id="tc-by" hidden></p>
   <p class="tc-summary" id="tc-summary" hidden></p>
   <div class="tc-stats" id="tc-stats" hidden></div>
 
@@ -2793,7 +2796,7 @@ const MATCH_LOGS={
 };
 
 const PLANS=[
-{id:'riera-a',coach:'Albert Riera',label:'Albert Riera · 3-2-4-1 possession (fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
+{id:'riera-a',author:'Mili',coach:'Albert Riera',label:'Albert Riera · 3-2-4-1 possession (fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 23:45 CET',
 window:'The coach\u2019s last 10 matches, 28 Oct to 10 Dec 2026 (Sofascore). Rolling window: a new match pushes out the oldest. The plan follows the coach, so it carries over if he changes club.',
 summary:'A back three with Krunić as the hub. With the ball the team fills five lanes (wingers on the box-line edges, two 10s in the half-spaces, CF central); within PES position ranges that is a 3-2-2-3. Without it the front three press and the wing-backs drop to the top of stripe 4, a shade above the deepest PES allows a winger. Back three in 9 of the last 10 matches, a central pair in front of it in 8.',
 stats:[['W9 D1 L0','results, goals 25 to 7'],['66%','possession'],['20.1 vs 6.9','shots per match'],['2.43 vs 0.76','xG per match'],['605','passes per match'],['9 of 25','goals from 75 min on']],
@@ -2814,7 +2817,7 @@ def:[['Defensive Style','Frontline Pressure','Opponents average 315 passes and 3
 adv:[['Attacking 1','Tiki-Taka','Players move into space around the ball carrier: fits 605 passes a game and a Possession Game style'],['Attacking 2','Anchoring','Target: RMF Bukari. Anchoring stops a player drifting sideways, so he holds the right lane (about 80% of the width in every match) while Tiki-Taka pulls others to the ball. He is the main goal threat (4 goals)'],['Defensive 1','Gegenpress','Win it back straight after losing it (about 50 recoveries a game). It drains stamina: keep it on only with fresh legs, which the early changes provide'],['Defensive 2','Tight Marking','Target: the opponent’s playmaker. It marks one chosen player closely, not the whole team']],
 subs:['First change between 46 and 67 min (56 on average); 3 of 10 at the break and a fourth on 48.','Level at 55 to 60 min: fresh RMF and AMF. Bajo is the like-for-like pivot (on at 59 min at Vojvodina, scored the winner at 87).','Not winning at 60 min: put a second striker next to Arnautović (as at Gent and vs Inter, where goals came at 80, 85 and 90+2).','Substitutes scored 5 of 25 (Bukari, Bajo, Lučić, Abu Fani, Katai).','Ahead: like-for-like around 65 min, but keep attacking.','Watch out: 5 of the 7 goals conceded came while leading.','All four Advanced Instructions start ON. Toggle them with L2/LT + Up/Down (Tiki-Taka, Anchoring) and L2/LT + Left/Right (Gegenpress, Tight Marking). If legs go before your changes, switch Gegenpress off first.','Set the Tight Marking target before every match: their main playmaker.'],
 play:['Every build-up goes through Krunić; never skip him with a long ball.','Keep five lanes filled: Lučić and Bukari on the box-line edges, Kostov and Ivanić in the half-spaces, Arnautović central. Bukari 1v1 on the right is the main goal threat (4 goals).','Shoot from the edge of the box: 36% of the shots come from outside.','Cross only as a last resort: 29% of crosses arrive.','After losing the ball, press at once with the nearest three; Gudelj never leaves his zone.','Keep shot volume high: big chances get wasted (6 missed vs Inter, 5 vs Iberia).']},
-{id:'meta-4213',coach:'Online meta',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
+{id:'meta-4213',author:'Mili',coach:'Online meta',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
 window:'screenshot "Online meta 4-3-3 formation & tactic that the pros use" (Manchester United squad). The title says 4-3-3; the screen shows 4-2-1-3, which is what is used here.',
 source:'Settings and positions are read from the screenshot. Playing styles and play tips are suggestions that fit these settings, not part of the source.',
 summary:'A fast counter-attacking 4-2-1-3: four centre-backs in a flat line, one anchor, a box-to-box midfielder to the right, a No. 10 to the left and three strikers across the top. Frontline Pressure with an aggressive press and a very compact block wins the ball high and goes straight at goal.',
@@ -2836,7 +2839,7 @@ def:[['Defensive Style','Frontline Pressure','As in the source'],['Containment A
 adv:[],
 subs:[],
 play:['Win it high: the three strikers and Bruno press the back line straight away.','After a win, play it forward fast into a striker; Counter Attack wants few passes.','Keep the shape: Maintain Formation and four CBs mean nobody overlaps on the flanks.','Use Pogba to carry the ball into the right channel; Matić never leaves the space in front of the CBs.','Wide containment pushes their attacks to the touchline, where the four CBs can defend crosses.']},
-{id:'diamond-4312',coach:'Klompa',label:'Klompa · 4-3-1-2 counter (no fluid)',preset:'4-3-1-2',fluid:false,updated:'14 Dec 2026, 21:30 CET',
+{id:'diamond-4312',author:'Golrance',coach:'Klompa',label:'Klompa · 4-3-1-2 counter (no fluid)',preset:'4-3-1-2',fluid:false,updated:'14 Dec 2026, 21:30 CET',
 window:'the Game Plan screen of this preset, photographed from the console on 14 Dec 2026.',
 source:'Formation, positions and all three instruction blocks are read from the photo. The names used here are roles, not a squad, and the playing styles, play tips and the note on each setting are suggestions that follow from those settings, not part of the source.',
 summary:'A 4-3-1-2 diamond that defends deep and attacks in straight lines. A flat back four on a line of 4 with Conservative pressing, an anchor in front of it, two 8s either side and a No. 10 at the tip, with two strikers above: one holding, one running. Nothing is fluid here. Maintain Formation and a compactness of 8 hold the diamond in one block, Containment Area Centre funnels play into it, and every counter is meant to leave through the 10.',
@@ -2921,6 +2924,7 @@ function steps(){
 }
 
 function render(){
+ $('#tc-by').innerHTML=`<span>Game plan by <b>${esc(T.author||'unknown')}</b></span>`+(T.updated?`<span>Last updated ${esc(T.updated)}</span>`:'');
  $('#tc-summary').textContent=T.summary;
  $('#tc-stats').style.display=T.stats.length?'':'none';
  $('#tc-stats').innerHTML=T.stats.map(([b,s])=>`<div class="tc-stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
@@ -2931,7 +2935,7 @@ function render(){
  draw(); steps();
 }
 
-const BODY=['#tc-summary','#tc-stats','#tc-body'];
+const BODY=['#tc-by','#tc-summary','#tc-stats','#tc-body'];
 const pick=id=>{
   T=PLANS.find(t=>t.id===id)||null;
   $('#tc-plan').value=T?T.id:'';
