@@ -537,6 +537,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page select{width:100%;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px}
 #tactics-page select:focus-visible{outline:2px solid var(--cyan-2);outline-offset:2px}
 #tactics-page .tc-upd{font-size:12px;color:var(--muted);padding-bottom:4px}
+#tactics-page .tc-empty{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:62ch;padding:18px 0 6px}
 #tactics-page .tc-summary{color:var(--silver);max-width:74ch;font-size:14.5px;line-height:1.65;margin-bottom:20px}
 #tactics-page .tc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-bottom:8px}
 #tactics-page .tc-stat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -582,7 +583,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-progtxt{font-size:12.5px;color:var(--muted);font-weight:700}
 #tactics-page .tc-btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--silver);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer}
 #tactics-page .tc-btn:hover{color:var(--white);border-color:rgba(170,160,220,.34)}
-#tactics-page .tc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+#tactics-page .tc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 #tactics-page .tc-step{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 #tactics-page .tc-step h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
 #tactics-page .tc-step h4 span{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-transform:none;color:var(--muted);text-align:right}
@@ -597,6 +598,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-two ul{margin:0 0 0 18px}
 #tactics-page .tc-two li{margin:7px 0;color:var(--silver);font-size:14px;line-height:1.6}
 #tactics-page .tc-src{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65}
+@media(max-width:1000px){#tactics-page .tc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#tactics-page .tc-steps{grid-template-columns:1fr}}
 @media(max-width:860px){
   #tactics-page .tc-pitches{grid-template-columns:1fr}
   #tactics-page .tc-head{display:none}
@@ -1035,11 +1038,12 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
       <label for="tc-plan">Coach and game plan</label>
       <select id="tc-plan"></select>
     </div>
-    <div class="tc-upd" id="tc-upd"></div>
   </div>
-  <p class="tc-summary" id="tc-summary"></p>
-  <div class="tc-stats" id="tc-stats"></div>
+  <p class="tc-empty" id="tc-empty">Pick a coach above to see the game plan: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <p class="tc-summary" id="tc-summary" hidden></p>
+  <div class="tc-stats" id="tc-stats" hidden></div>
 
+  <div id="tc-body" hidden>
   <h3 class="tc-h" id="tc-fhead">Formations</h3>
   <p class="tc-sub">Drawn like the PES Game Plan pitch: own goal at the bottom, 11 grass stripes numbered from your goal, halfway line through the middle of stripe 6. Tap a player to see where he goes in every formation.</p>
   <div class="tc-pitches" id="tc-pitches"></div>
@@ -1085,6 +1089,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
 
   <p class="tc-src" id="tc-src"></p>
+  </div>
   </section>
 </div>
 <footer id="site-footer">
@@ -1093,6 +1098,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <div>
       <div>Deaf Boys &copy; 2017 to 2027</div>
       <div class="note">Friends, rivals and one league, since 2017.</div>
+      <div class="note" id="app-updated"></div>
     </div>
     <div class="src">EST. 2017</div>
   </div>
@@ -2772,21 +2778,30 @@ function steps(){
 }
 
 function render(){
- $('#tc-upd').textContent=T.updated?'Updated '+T.updated:'';
  $('#tc-summary').textContent=T.summary;
  $('#tc-stats').style.display=T.stats.length?'':'none';
  $('#tc-stats').innerHTML=T.stats.map(([b,s])=>`<div class="tc-stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
  $('#tc-subs-box').style.display=T.subs.length?'':'none';
  $('#tc-subs').innerHTML=T.subs.map(s=>`<li>${esc(s)}</li>`).join('');
  $('#tc-play').innerHTML=T.play.map(s=>`<li>${esc(s)}</li>`).join('');
- $('#tc-src').textContent=T.source?'Source: '+T.window+' '+T.source:'Data: '+T.window+' Positions come from Sofascore average positions and line-ups; the shape without the ball is inferred from the pressing numbers.';
+ $('#tc-src').textContent=(T.source?'Source: '+T.window+' '+T.source:'Data: '+T.window+' Positions come from Sofascore average positions and line-ups; the shape without the ball is inferred from the pressing numbers.')+(T.updated?' Game plan last worked out '+T.updated+'.':'');
  draw(); steps();
 }
 
-const pick=id=>{T=PLANS.find(t=>t.id===id)||PLANS[0];$('#tc-plan').value=T.id;sel=Math.min(sel,T.players.length-1);try{localStorage.setItem('pes21-cheat:last',T.id)}catch(e){}render()};
+const BODY=['#tc-summary','#tc-stats','#tc-body'];
+const pick=id=>{
+  T=PLANS.find(t=>t.id===id)||null;
+  $('#tc-plan').value=T?T.id:'';
+  $('#tc-empty').hidden=!!T;
+  BODY.forEach(s=>{const el=$(s);if(el)el.hidden=!T;});
+  if(!T) return;
+  sel=Math.min(sel,T.players.length-1);
+  render();
+};
 
 return function initTactics(){
-  $('#tc-plan').innerHTML=PLANS.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('');
+  const sorted=PLANS.slice().sort((a,b)=>a.label.localeCompare(b.label,'en'));
+  $('#tc-plan').innerHTML='<option value="">Pick a game plan\u2026</option>'+sorted.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('');
   $('#tc-plan').addEventListener('change',e=>pick(e.target.value));
   const choose=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;draw()};
   $('#tc-pitches').addEventListener('click',choose);
@@ -2794,8 +2809,7 @@ return function initTactics(){
   $('#tc-rows').addEventListener('click',choose);
   $('#tc-steps').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const st=load(T.id);st[id]=e.target.checked;save(T.id,st);steps()});
   $('#tc-reset').addEventListener('click',()=>{save(T.id,{});steps()});
-  let last;try{last=localStorage.getItem('pes21-cheat:last')}catch(e){}
-  pick(last||PLANS[0].id);
+  pick('');
 };
 })();
 
@@ -3073,6 +3087,16 @@ window.drawsDataChanged=function(){ if(typeof DRAWS_READY!=="undefined" && DRAWS
 drawsSyncData();
 }
 </script>
-<script>document.addEventListener("DOMContentLoaded",function(){ if(typeof routeSeason==="function") routeSeason(); });</script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(typeof routeSeason==="function") routeSeason();
+  var el=document.getElementById("app-updated"); if(!el) return;
+  var d=new Date(document.lastModified);
+  if(isNaN(d)||!d.getTime()) return;
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p2=function(n){ return (n<10?"0":"")+n; };
+  el.textContent="Updated "+d.getDate()+" "+M[d.getMonth()]+" "+d.getFullYear()+", "+p2(d.getHours())+":"+p2(d.getMinutes());
+});
+</script>
 </body>
 </html>
