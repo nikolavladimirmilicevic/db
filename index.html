@@ -2702,16 +2702,19 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'base',a:'att
    the same input instead of from the finished text.
    One entry per plan id, each holding ten matches, newest first. A plan
    built from a screenshot rather than from matches has no entry here.
+   A plan belongs to the coach, never to a club: `club` only records where
+   he was during this window, and a move to another club just starts a new
+   window of his matches there.
    Source: Sofascore match pages, pasted by hand.
    squad: shirt number to surname, for the xi lines.
    xi:    lines from the back to the front; inside a line, left to right
           from the attacking team's point of view.
-   st:    the plan's own team first, the opponent in the keys ending in "a".
+   st:    the coach's side first, the opponent in the keys ending in "a".
    partial: a thin Sofascore statistics tab, so the match is left out of the
           averages. Both cup ties in the Riera window are marked this way.  */
 const MATCH_LOGS={
 'riera-a':{
- team:'Crvena zvezda',
+ club:'Crvena zvezda',
  window:'28 Oct to 10 Dec 2026',
  squad:{1:'Matheus',3:'Nakayama',4:'Ivanić',6:'Bajo',7:'Arnautović',8:'Balov',9:'Dieng',10:'Katai',13:'Veljković',14:'Bukari',15:'Abu Fani',19:'Kim',20:'Händel',21:'Elšnik',22:'Kostov',23:'Ristić',27:'Strika',30:'Tebo',32:'Luckassen',33:'Krunić',37:'Lučić',45:'Gudelj',60:'Gaštarov',70:'Cham-Saračević',75:'Loizou',77:'Guteša'},
  matches:[
@@ -2778,8 +2781,8 @@ const MATCH_LOGS={
 };
 
 const PLANS=[
-{id:'riera-a',coach:'Albert Riera',team:'Crvena zvezda',label:'Albert Riera · Crvena zvezda (3-2-4-1, fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
-window:'Last 10 matches, 28 Oct to 10 Dec 2026 (Sofascore). Rolling window: a new match pushes out the oldest.',
+{id:'riera-a',coach:'Albert Riera',label:'Albert Riera (3-2-4-1, fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
+window:'The coach\u2019s last 10 matches, 28 Oct to 10 Dec 2026 (Sofascore). Rolling window: a new match pushes out the oldest. The plan follows the coach, so it carries over if he changes club.',
 summary:'A back three with Krunić as the hub. With the ball the team fills five lanes (wingers on the box-line edges, two 10s in the half-spaces, CF central); within PES position ranges that is a 3-2-2-3. Without it the front three press and the wing-backs drop to the top of stripe 4, a shade above the deepest PES allows a winger. Back three in 9 of the last 10 matches, a central pair in front of it in 8.',
 stats:[['W9 D1 L0','results, goals 25 to 7'],['66%','possession'],['20.1 vs 6.9','shots per match'],['2.43 vs 0.76','xG per match'],['605','passes per match'],['9 of 25','goals from 75 min on']],
 players:[
@@ -2799,7 +2802,7 @@ def:[['Defensive Style','Frontline Pressure','Opponents average 315 passes and 3
 adv:[['Attacking 1','Tiki-Taka','Players move into space around the ball carrier: fits 605 passes a game and a Possession Game style'],['Attacking 2','Anchoring','Target: RMF Bukari. Anchoring stops a player drifting sideways, so he holds the right lane (about 80% of the width in every match) while Tiki-Taka pulls others to the ball. He is the main goal threat (4 goals)'],['Defensive 1','Gegenpress','Win it back straight after losing it (about 50 recoveries a game). It drains stamina: keep it on only with fresh legs, which the early changes provide'],['Defensive 2','Tight Marking','Target: the opponent’s playmaker. It marks one chosen player closely, not the whole team']],
 subs:['First change between 46 and 67 min (56 on average); 3 of 10 at the break and a fourth on 48.','Level at 55 to 60 min: fresh RMF and AMF. Bajo is the like-for-like pivot (on at 59 min at Vojvodina, scored the winner at 87).','Not winning at 60 min: put a second striker next to Arnautović (as at Gent and vs Inter, where goals came at 80, 85 and 90+2).','Substitutes scored 5 of 25 (Bukari, Bajo, Lučić, Abu Fani, Katai).','Ahead: like-for-like around 65 min, but keep attacking.','Watch out: 5 of the 7 goals conceded came while leading.','All four Advanced Instructions start ON. Toggle them with L2/LT + Up/Down (Tiki-Taka, Anchoring) and L2/LT + Left/Right (Gegenpress, Tight Marking). If legs go before your changes, switch Gegenpress off first.','Set the Tight Marking target before every match: their main playmaker.'],
 play:['Every build-up goes through Krunić; never skip him with a long ball.','Keep five lanes filled: Lučić and Bukari on the box-line edges, Kostov and Ivanić in the half-spaces, Arnautović central. Bukari 1v1 on the right is the main goal threat (4 goals).','Shoot from the edge of the box: 36% of the shots come from outside.','Cross only as a last resort: 29% of crosses arrive.','After losing the ball, press at once with the nearest three; Gudelj never leaves his zone.','Keep shot volume high: big chances get wasted (6 missed vs Inter, 5 vs Iberia).']},
-{id:'meta-4213',coach:'Online meta',team:'pro players’ counter tactic',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
+{id:'meta-4213',coach:'Online meta',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
 window:'screenshot "Online meta 4-3-3 formation & tactic that the pros use" (Manchester United squad). The title says 4-3-3; the screen shows 4-2-1-3, which is what is used here.',
 source:'Settings and positions are read from the screenshot. Playing styles and play tips are suggestions that fit these settings, not part of the source.',
 summary:'A fast counter-attacking 4-2-1-3: four centre-backs in a flat line, one anchor, a box-to-box midfielder to the right, a No. 10 to the left and three strikers across the top. Frontline Pressure with an aggressive press and a very compact block wins the ball high and goes straight at goal.',
