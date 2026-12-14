@@ -529,6 +529,82 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .sec-head h2,.year .yr{font-weight:600}
 .nick,.ovr .n,.tourn-name,.perf .pn{font-family:'Nunito',sans-serif;font-weight:800}
 
+/* ---- tactics page ---- */
+#tactics-page{--tc-a:#35602a;--tc-b:#2d561c;--tc-df:#43cdf3;--tc-mf:#3fbf6a;--tc-fw:#f2607f;--tc-gk:#f5c518}
+#tactics-page .tc-top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+#tactics-page .tc-pick{min-width:min(100%,340px)}
+#tactics-page .tc-pick label{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+#tactics-page select{width:100%;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px}
+#tactics-page select:focus-visible{outline:2px solid var(--cyan-2);outline-offset:2px}
+#tactics-page .tc-upd{font-size:12px;color:var(--muted);padding-bottom:4px}
+#tactics-page .tc-summary{color:var(--silver);max-width:74ch;font-size:14.5px;line-height:1.65;margin-bottom:20px}
+#tactics-page .tc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-bottom:8px}
+#tactics-page .tc-stat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#tactics-page .tc-stat b{display:block;font-weight:800;font-size:21px;color:var(--gold);line-height:1.15}
+#tactics-page .tc-stat span{font-size:12px;color:var(--muted)}
+#tactics-page .tc-h{font-family:'Fredoka',sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;color:var(--white);margin:34px 0 6px}
+#tactics-page .tc-sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:16px;max-width:82ch}
+#tactics-page .tc-pitches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#tactics-page .tc-pitches.tc-one{grid-template-columns:minmax(0,420px)}
+#tactics-page .tc-fig{margin:0;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:12px 10px 10px}
+#tactics-page .tc-cap{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px;padding:0 4px}
+#tactics-page .tc-cap b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+#tactics-page .tc-cap span{font-size:11px;color:var(--muted);text-align:right}
+#tactics-page .tc-fig svg{display:block;width:100%;height:auto}
+#tactics-page .tc-pl{cursor:pointer}
+#tactics-page .tc-pl:focus-visible{outline:2px solid var(--cyan-2)}
+#tactics-page .tc-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+#tactics-page .tc-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:7px}
+#tactics-page .tc-check{margin-top:12px;font-size:13px;line-height:1.7;color:var(--silver)}
+#tactics-page .tc-check b.ok{color:var(--ok)}
+#tactics-page .tc-check b.bad{color:#f2607f}
+#tactics-page .tc-ranges{margin-top:10px;font-size:13px;color:var(--muted)}
+#tactics-page .tc-ranges summary{cursor:pointer;color:var(--silver);font-weight:700}
+#tactics-page .tc-ranges ul{margin:8px 0 0 18px;line-height:1.65}
+#tactics-page .tc-detail{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:14px 16px}
+#tactics-page .tc-detail h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;margin-bottom:2px}
+#tactics-page .tc-detail .tc-style{font-size:13px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;text-transform:none}
+#tactics-page .tc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+#tactics-page .tc-cols div{background:var(--ink-2);border-radius:12px;padding:10px 12px}
+#tactics-page .tc-cols small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+#tactics-page .tc-code{display:block;font-weight:800;font-size:15px;color:var(--cyan-2);margin:3px 0 2px}
+#tactics-page .tc-where{color:var(--muted);font-size:12.5px;line-height:1.5}
+#tactics-page .tc-rows{display:flex;flex-direction:column;gap:8px}
+#tactics-page .tc-row{display:grid;gap:10px;align-items:start;background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+#tactics-page .tc-row:hover{border-color:rgba(170,160,220,.34)}
+#tactics-page .tc-row.sel{border-color:var(--gold);background:var(--surface)}
+#tactics-page .tc-row .tc-nm{font-weight:800;font-size:14.5px;color:var(--white);align-self:center}
+#tactics-page .tc-row .tc-lbl{display:none;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:2px}
+#tactics-page .tc-head{display:grid;gap:10px;padding:0 14px 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+#tactics-page .tc-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+#tactics-page .tc-prog{height:8px;background:var(--ink-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:1;min-width:150px;max-width:380px}
+#tactics-page .tc-prog div{height:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold));width:0;transition:width .3s}
+#tactics-page .tc-progtxt{font-size:12.5px;color:var(--muted);font-weight:700}
+#tactics-page .tc-btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--silver);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer}
+#tactics-page .tc-btn:hover{color:var(--white);border-color:rgba(170,160,220,.34)}
+#tactics-page .tc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+#tactics-page .tc-step{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+#tactics-page .tc-step h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+#tactics-page .tc-step h4 span{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-transform:none;color:var(--muted);text-align:right}
+#tactics-page .tc-chk{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+#tactics-page .tc-chk:first-of-type{border-top:0}
+#tactics-page .tc-chk input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--gold);flex:none;cursor:pointer}
+#tactics-page .tc-chk b{font-weight:800;color:var(--white)}
+#tactics-page .tc-chk .v{color:var(--cyan-2);font-weight:800}
+#tactics-page .tc-chk small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px}
+#tactics-page .tc-chk.done>span{opacity:.5}
+#tactics-page .tc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+#tactics-page .tc-two ul{margin:0 0 0 18px}
+#tactics-page .tc-two li{margin:7px 0;color:var(--silver);font-size:14px;line-height:1.6}
+#tactics-page .tc-src{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65}
+@media(max-width:860px){
+  #tactics-page .tc-pitches{grid-template-columns:1fr}
+  #tactics-page .tc-head{display:none}
+  #tactics-page .tc-row{grid-template-columns:1fr!important;gap:8px}
+  #tactics-page .tc-row .tc-lbl{display:block}
+  #tactics-page .tc-h{font-size:19px;margin-top:28px}
+}
+
 /* ---- draws page ---- */
 :root{--gold:#f5c518;--gold-2:#e0a80a;--esp:#e11d48;--eng:#2f66d6;--ita:#16a34a;--fra:#6d5ef0;--ned:#f08a24;--ok:#3fbf6a}
 #draw-page .ord-pot{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;flex:0 0 auto}
@@ -651,6 +727,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
       <a href="#history">History</a>
       <a href="#gallery">Gallery</a>
       <a href="#draw">Draw</a>
+      <a href="#tactics">Tactics</a>
     </nav>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="refresh-btn" id="refresh-btn" aria-label="Refresh data" title="Refresh data" onclick="hardRefresh(this)"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><polyline points="20 5 20 11 14 11"/></svg></button>
@@ -942,6 +1019,72 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <div class="mono" id="seed">—</div>
   </div>
   </div>
+  </section>
+</div>
+<div id="tactics-page" hidden>
+  <section class="wrap reveal">
+    <a class="back-link" href="#top">&larr; Home</a>
+    <div class="eyebrow"><span class="dot"></span> <span>PES 21 game plans</span></div>
+
+  <div class="sec-head">
+    <div class="sec-title"><h2>Tactics</h2><p>A coach's full game plan, ready to copy into PES 21.</p></div>
+  </div>
+
+  <div class="tc-top">
+    <div class="tc-pick">
+      <label for="tc-plan">Coach and game plan</label>
+      <select id="tc-plan"></select>
+    </div>
+    <div class="tc-upd" id="tc-upd"></div>
+  </div>
+  <p class="tc-summary" id="tc-summary"></p>
+  <div class="tc-stats" id="tc-stats"></div>
+
+  <h3 class="tc-h" id="tc-fhead">Formations</h3>
+  <p class="tc-sub">Drawn like the PES Game Plan pitch: own goal at the bottom, 11 grass stripes numbered from your goal, halfway line through the middle of stripe 6. Tap a player to see where he goes in every formation.</p>
+  <div class="tc-pitches" id="tc-pitches"></div>
+  <p class="tc-legend">
+    <span><i style="background:var(--tc-df)"></i>Defender</span>
+    <span><i style="background:var(--tc-mf)"></i>Midfielder</span>
+    <span><i style="background:var(--tc-fw)"></i>Forward</span>
+    <span><i style="background:var(--tc-gk)"></i>Goalkeeper</span>
+    <span><i style="background:var(--gold)"></i>Selected player</span>
+    <span><i style="border:1.5px dashed var(--silver);background:none"></i>Base position, the line shows the move</span>
+    <span>Strip right of each pitch: defence, midfield and attack bands. White ticks mark halfway and the middle of stripe 9.</span>
+  </p>
+  <p class="tc-check" id="tc-check"></p>
+  <details class="tc-ranges">
+    <summary>Position ranges used by the check</summary>
+    <ul>
+      <li>CB, LB, RB: up to and including the middle of stripe 4.</li>
+      <li>DMF: from the middle of stripe 4 up to the halfway line. AMF: from the halfway line up to the middle of stripe 8. CMF, LMF, RMF: anywhere between the middle of stripe 4 and the middle of stripe 8.</li>
+      <li>SS, LWF, RWF: anywhere from the middle of stripe 8 up. CF: from the middle of stripe 9 up.</li>
+      <li>Wide players (LB, RB, LMF, RMF, LWF, RWF): the position badge at least 3/4 outside the penalty box line on their side.</li>
+      <li>Central players can go out wide, except CF: his badge must be at least half inside the box lines.</li>
+    </ul>
+  </details>
+  <div class="tc-detail" id="tc-detail"></div>
+
+  <h3 class="tc-h">Exact placement for every player</h3>
+  <p class="tc-sub">Read each spot as stripe plus side line. Stripe: count the grass bands up from your own goal line (1 to 11), then use the bottom, just below middle, just above middle or top quarter of that band. Zone edges sit exactly on the middles of stripes 4, 6, 8 and 9, so below and above middle matter there. Side: the touchline, the penalty box lines and the six-yard box lines are the vertical guides.</p>
+  <div class="tc-head" id="tc-phead"></div>
+  <div class="tc-rows" id="tc-rows"></div>
+
+  <h3 class="tc-h">Everything to set in PES 21</h3>
+  <div class="tc-bar">
+    <div class="tc-prog"><div id="tc-progbar"></div></div>
+    <span class="tc-progtxt" id="tc-progtxt"></span>
+    <button class="tc-btn" id="tc-reset">Clear ticks</button>
+  </div>
+  <p class="tc-sub">Work top to bottom. Ticks are remembered on this device, per game plan.</p>
+  <div class="tc-steps" id="tc-steps"></div>
+
+  <div class="tc-two" style="margin-top:34px">
+    <div id="tc-subs-box"><h3 class="tc-h" style="margin-top:0">In the match</h3><ul id="tc-subs"></ul></div>
+    <div><h3 class="tc-h" style="margin-top:0">How to play it on the pad</h3><ul id="tc-play"></ul></div>
+  </div>
+
+  <p class="tc-src" id="tc-src"></p>
   </section>
 </div>
 <footer id="site-footer">
@@ -2418,6 +2561,7 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLightbox(); 
 function showPlayer(nick){
   { const dp=document.getElementById("draw-page"); if(dp) dp.hidden=true; }
   document.getElementById("home").hidden = true;
+  { const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true; }
   document.getElementById("season-page").hidden = true;
   document.getElementById("player-page").hidden = false;
   window.scrollTo(0,0);
@@ -2427,6 +2571,7 @@ function showSeason(year){
   { const dp=document.getElementById("draw-page"); if(dp) dp.hidden=true; }
   const legacy = !!LEGACY_GID[year];
   document.getElementById("home").hidden = true;
+  { const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true; }
   document.getElementById("player-page").hidden = true;
   document.getElementById("season-page").hidden = false;
   document.getElementById("sp-year").textContent = "Season " + year;
@@ -2446,11 +2591,13 @@ function routeSeason(){
   const sm = hash.match(/season-(\d{4})/);
   if(pm){ showPlayer(decodeURIComponent(pm[1])); }
   else if(sm && (SEASON_GIDS[sm[1]] || LEGACY_GID[sm[1]])){ showSeason(parseInt(sm[1],10)); }
-  else if(/^#draw$/.test(hash)){ showDraws(); }
+  else if(/^#draw$/.test(hash) && typeof showDraws==="function"){ showDraws(); }
+  else if(/^#tactics$/.test(hash) && typeof showTactics==="function"){ showTactics(); }
   else {
     const home=document.getElementById("home"); const wasHidden=home.hidden;
     home.hidden=false; document.getElementById("season-page").hidden=true; document.getElementById("player-page").hidden=true;
     const dp=document.getElementById("draw-page"); if(dp) dp.hidden=true;
+    const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true;
     if(wasHidden){
       const id=hash.replace(/^#/,""); const el=(id && id!=="top") ? document.getElementById(id) : null;
       requestAnimationFrame(()=>{ if(el) el.scrollIntoView({block:"start"}); else window.scrollTo(0,0); });
@@ -2488,10 +2635,188 @@ function hardRefresh(btn){
 }
 </script>
 <script>
+/* ---- tactics: PES 21 game plans ---- */
+var initTactics = (function(){
+/* Coordinates: x 0-100 left touchline to right touchline, y 0-100 own goal line to opponent goal line,
+   measured on the PES 21 Game Plan pitch (11 stripes, box lines at 24.8/75.2% wide and 17.1% deep). */
+const NS=11, SH=100/NS;
+const stripe=y=>Math.min(NS,Math.floor(y/SH)+1);
+const third=y=>{const f=(y%SH)/SH;return f<.25?'bottom':f<.5?'just below middle':f<.75?'just above middle':'top'};
+const side=x=>{const d=Math.abs(x-50),L=x<50?'left':'right';
+ if(d<3)return 'centre';if(d<8)return 'centre-'+L;if(d<14)return 'on the '+L+' six-yard line';if(d<21)return L+' half-space (between six-yard and box lines)';if(d<29)return 'on the '+L+' box line';if(d<44)return L+' wing (outside the box line)';return 'on the '+L+' touchline'};
+const code=(x,y)=>`Stripe ${stripe(y)} ${third(y)}`;
+const where=(x,y)=>`${stripe(y)%2?'dark':'light'} stripe, ${side(x)}`;
+const ROLE=l=>l==='GK'?'var(--tc-gk)':/^(CB|LB|RB|LWB|RWB)$/.test(l)?'var(--tc-df)':/^(DMF|CMF|AMF|LMF|RMF)$/.test(l)?'var(--tc-mf)':'var(--tc-fw)';
+
+const P=(n,s,b,a,d)=>({n,s,b,a,d});
+/* PES 21 position ranges (y %, own goal line = 0; one stripe = 100/11). */
+const MID4=3.5*SH, MID8=7.5*SH, MID9=8.5*SH, BW=15.6, BOX=[24.8,75.2];
+const RANGE={GK:[0,10],CB:[0,MID4],LB:[0,MID4],RB:[0,MID4],DMF:[MID4,50],CMF:[MID4,MID8],AMF:[50,MID8],LMF:[MID4,MID8],RMF:[MID4,MID8],LWF:[MID8,100],RWF:[MID8,100],SS:[MID8,100],CF:[MID9,100]};
+const BAND={def:[0,MID4,'var(--tc-df)'],mid:[MID4,MID8,'var(--tc-mf)'],att:[MID8,100,'var(--tc-fw)']};
+const XMAX_L=BOX[0]-BW/4, XMIN_R=BOX[1]+BW/4;
+const f1=v=>Math.round(v*10)/10;
+function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'base',a:'attacking',d:'defending'};
+ t.players.forEach(p=>ks.forEach(k=>{const [l,x,y]=p[k],r=RANGE[l],who=`${p.n} (${N[k]}, ${l})`;
+  if(r&&(y<r[0]||y>r[1]))out.push(`${who}: depth ${y} is outside ${f1(r[0])} to ${f1(r[1])}`);
+  if(/^L(B|MF|WF)$/.test(l)&&x>XMAX_L)out.push(`${who}: badge must be at least 3/4 outside the left box line`);
+  if(/^R(B|MF|WF)$/.test(l)&&x<XMIN_R)out.push(`${who}: badge must be at least 3/4 outside the right box line`);
+  if(l==='CF'&&(x<BOX[0]||x>BOX[1]))out.push(`${who}: badge must be at least half inside the box lines`);
+  if(r&&y>=r[0]&&y<=r[1]&&((r[0]>0&&y-r[0]<1)||(r[1]<100&&r[1]-y<1)))out.push(`${who}: within 1% of the zone edge, too easy to drag across it`);
+ }));
+ return out}
+
+const PLANS=[
+{id:'riera-a',coach:'Albert Riera',team:'Crvena zvezda',label:'Albert Riera · Crvena zvezda (3-2-4-1, fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
+window:'Last 10 matches, 28 Oct to 10 Dec 2026 (Sofascore). Rolling window: a new match pushes out the oldest.',
+summary:'A back three with Krunić as the hub. With the ball the team fills five lanes (wingers on the box-line edges, two 10s in the half-spaces, CF central); within PES position ranges that is a 3-2-2-3. Without it the front three press and the wing-backs drop as deep as a midfielder may. Back three in 9 of the last 10 matches, double pivot in 7.',
+stats:[['W9 D1 L0','results, goals 25 to 7'],['66%','possession'],['20.1 vs 6.9','shots per match'],['2.43 vs 0.76','xG per match'],['605','passes per match'],['9 of 25','goals from 75 min on']],
+players:[
+P('Matheus','Offensive Goalkeeper',['GK',50,3],['GK',50,6],['GK',50,3]),
+P('Nakayama','Build Up',['CB',28,20],['CB',24,29],['CB',30,22]),
+P('Gudelj','Build Up',['CB',50,18],['CB',50,27],['CB',50,20]),
+P('Gaštarov','Extra Frontman',['CB',72,20],['CB',76,29],['CB',70,22]),
+P('Krunić','Orchestrator',['DMF',45,36],['DMF',46,48],['DMF',46,34]),
+P('Händel','Box-to-Box',['CMF',58,44],['CMF',60,55],['CMF',57,42]),
+P('Lučić','Roaming Flank',['LMF',12,48],['LWF',20,76],['LMF',12,36]),
+P('Bukari','Prolific Winger',['RMF',88,48],['RWF',81,76],['RMF',88,36]),
+P('Kostov','Creative Playmaker',['AMF',33,60],['AMF',33,66],['AMF',34,66]),
+P('Ivanić','Hole Player',['AMF',64,60],['AMF',63,66],['AMF',66,66]),
+P('Arnautović','Deep-Lying Forward',['CF',50,80],['CF',50,85],['CF',50,79])],
+att:[['Attacking Style','Possession Game','55% to 71% possession in every league and European match'],['Build Up','Short Pass','About 43 long balls out of 605 passes'],['Attacking Area','Centre','Crosses 29% accurate; most shots from inside the box through the middle'],['Positioning','Flexible','Gaštarov plays CB, CM and forward; Krunić drops into the back line'],['Support Range','3','Short distances between passers']],
+def:[['Defensive Style','Frontline Pressure','Opponents average 315 passes and 34% of the ball'],['Containment Area','Middle','Opponents get 1 to 6 shots inside the box per match'],['Pressuring','Aggressive','About 50 recoveries per match; opponent pass accuracy 69% to 83%'],['Defensive Line','8','Back three averages on or just behind halfway; in PES the CBs cannot follow it past the middle of stripe 4, so the high line does that job'],['Compactness','7','Narrow blocks in the average positions']],
+adv:[['Attacking 1','Tiki-Taka','Players move into space around the ball carrier: fits 605 passes a game and a Possession Game style'],['Attacking 2','Anchoring','Target: RMF Bukari. Anchoring stops a player drifting sideways, so he holds the right lane (about 80% of the width in every match) while Tiki-Taka pulls others to the ball. He is the main goal threat (4 goals)'],['Defensive 1','Gegenpress','Win it back straight after losing it (about 50 recoveries a game). It drains stamina: keep it on only with fresh legs, which the early changes provide'],['Defensive 2','Tight Marking','Target: the opponent’s playmaker. It marks one chosen player closely, not the whole team']],
+subs:['First change between 46 and 67 min (56 on average); 4 of 10 at half-time.','Level at 55 to 60 min: fresh RMF and AMF. Bajo is the like-for-like pivot (on at 59 min at Vojvodina, scored the winner at 87).','Not winning at 60 min: put a second striker next to Arnautović (as at Gent and vs Inter, where goals came at 80, 85 and 90+2).','Substitutes scored 5 of 25 (Bukari, Bajo, Lučić, Abu Fani, Katai).','Ahead: like-for-like around 65 min, but keep attacking.','Watch out: 5 of the 7 goals conceded came while leading.','All four Advanced Instructions start ON. Toggle them with L2/LT + Up/Down (Tiki-Taka, Anchoring) and L2/LT + Left/Right (Gegenpress, Tight Marking). If legs go before your changes, switch Gegenpress off first.','Set the Tight Marking target before every match: their main playmaker.'],
+play:['Every build-up goes through Krunić; never skip him with a long ball.','Keep five lanes filled: Lučić and Bukari on the box-line edges, Kostov and Ivanić in the half-spaces, Arnautović central. Bukari 1v1 on the right is the main goal threat (4 goals).','Shoot from the edge of the box: 36% of the shots come from outside.','Cross only as a last resort: 29% of crosses arrive.','After losing the ball, press at once with the nearest three; Gudelj never leaves his zone.','Keep shot volume high: big chances get wasted (6 missed vs Inter, 5 vs Iberia).']},
+{id:'meta-4213',coach:'Online meta',team:'pro players’ counter tactic',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
+window:'screenshot "Online meta 4-3-3 formation & tactic that the pros use" (Manchester United squad). The title says 4-3-3; the screen shows 4-2-1-3, which is what is used here.',
+source:'Settings and positions are read from the screenshot. Playing styles and play tips are suggestions that fit these settings, not part of the source.',
+summary:'A fast counter-attacking 4-2-1-3: four centre-backs in a flat line, one anchor, a box-to-box midfielder to the right, a No. 10 to the left and three strikers across the top. Frontline Pressure with an aggressive press and a very compact block wins the ball high and goes straight at goal.',
+stats:[],
+players:[
+P('De Gea','Offensive Goalkeeper',['GK',50,6]),
+P('Jones','Destroyer',['CB',21,21]),
+P('Bailly','Destroyer',['CB',39,21]),
+P('Maguire','Build Up',['CB',61,21]),
+P('Lindelöf','Build Up',['CB',79,21]),
+P('Matić','Anchor Man',['DMF',50,35]),
+P('Pogba','Box-to-Box',['CMF',64,51]),
+P('Bruno','Hole Player',['AMF',41,64]),
+P('Martial','Goal Poacher',['CF',31,85]),
+P('Ighalo','Target Man',['CF',50,85]),
+P('Rashford','Goal Poacher',['CF',68,85])],
+att:[['Attacking Style','Counter Attack','As in the source'],['Build Up','Short Pass','As in the source'],['Attacking Area','Centre','As in the source'],['Positioning','Maintain Formation','As in the source'],['Support Range','3','3 of 10 bars in the source']],
+def:[['Defensive Style','Frontline Pressure','As in the source'],['Containment Area','Wide','As in the source'],['Pressuring','Aggressive','As in the source'],['Defensive Line','7','7 of 10 bars in the source'],['Compactness','9','9 of 10 bars in the source']],
+adv:[],
+subs:[],
+play:['Win it high: the three strikers and Bruno press the back line straight away.','After a win, play it forward fast into a striker; Counter Attack wants few passes.','Keep the shape: Maintain Formation and four CBs mean nobody overlaps on the flanks.','Use Pogba to carry the ball into the right channel; Matić never leaves the space in front of the CBs.','Wide containment pushes their attacks to the touchline, where the four CBs can defend crosses.']},
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let T, sel=4;
+const KEY=id=>'pes21-cheat:'+id;
+const load=id=>{try{return JSON.parse(localStorage.getItem(KEY(id))||'{}')}catch(e){return{}}};
+const save=(id,v)=>{try{localStorage.setItem(KEY(id),JSON.stringify(v))}catch(e){}};
+const VIEWS=()=>T.fluid?[['b','Kick-off',T.preset],['a','In possession','fluid formation'],['d','Out of possession','fluid formation']]:[['b','Formation',T.preset]];
+
+function pitch(key,name,sub){
+ const W=83, X=x=>x*.83, Y=y=>100-y, ln='#ffffff80';
+ let s='';
+ for(let i=0;i<NS;i++)s+=`<rect x="0" y="${100-(i+1)*SH}" width="${W}" height="${SH+.05}" fill="${i%2?'var(--tc-a)':'var(--tc-b)'}"/><text x="-1.6" y="${100-(i+.5)*SH+1}" text-anchor="end" font-size="2.8" fill="var(--muted)">${i+1}</text>`;
+ for(const [lo,hi,c] of Object.values(BAND))s+=`<rect x="${W+1}" y="${100-hi}" width="1.6" height="${hi-lo}" fill="${c}" opacity=".85"/>`;
+ s+=`<line x1="${W+.6}" y1="50" x2="${W+3}" y2="50" stroke="#fff" stroke-width=".35"/><line x1="${W+.6}" y1="${100-MID9}" x2="${W+3}" y2="${100-MID9}" stroke="#fff" stroke-width=".35"/>`;
+ s+=`<g fill="none" stroke="${ln}" stroke-width=".45"><rect x="0" y="0" width="${W}" height="100"/><line x1="0" y1="50" x2="${W}" y2="50"/><circle cx="${W/2}" cy="50" r="9.4"/><rect x="${X(24.8)}" y="0" width="${X(50.4)}" height="17.1"/><rect x="${X(24.8)}" y="82.9" width="${X(50.4)}" height="17.1"/><rect x="${X(38.4)}" y="0" width="${X(23.2)}" height="5.6"/><rect x="${X(38.4)}" y="94.4" width="${X(23.2)}" height="5.6"/></g>`;
+ if(key!=='b')T.players.forEach((p,i)=>{const [,x,y]=p[key],[,bx,by]=p.b,on=i===sel;if(bx!==x||by!==y)s+=`<g opacity="${on?1:.5}"><line x1="${X(bx)}" y1="${Y(by)}" x2="${X(x)}" y2="${Y(y)}" stroke="${on?'var(--gold)':'#fff'}" stroke-width=".4" stroke-dasharray="1.2 .9"/><circle cx="${X(bx)}" cy="${Y(by)}" r="1.4" fill="none" stroke="${on?'var(--gold)':'#fff'}" stroke-width=".35" stroke-dasharray=".8 .6"/></g>`});
+ T.players.forEach((p,i)=>{const [l,x,y]=p[key],on=i===sel,cx=X(x),cy=Y(y),c=ROLE(l);
+  s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(x,y)}, ${where(x,y)}">${on?`<rect x="${cx-7.5}" y="${cy-2.9}" width="15" height="10.4" rx="1.2" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${cx-6.48}" y="${cy-1.9}" width="12.95" height="3.8" rx=".5" fill="#17132e"/><text x="${cx}" y="${cy+1}" text-anchor="middle" font-size="2.7" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${l}</text><text x="${cx}" y="${cy+5.6}" text-anchor="middle" font-size="2.8" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".55" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
+ return `<figure class="tc-fig"><figcaption class="tc-cap"><b>${esc(name)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="-5 -3 92 108" role="img" aria-label="${esc(name)} formation">${s}</svg></figure>`;
+}
+
+function draw(){
+ const V=VIEWS(), cols=`grid-template-columns:120px repeat(${V.length},minmax(0,1fr))`;
+ const iss=check(T);
+ $('#tc-check').innerHTML=iss.length
+   ? `<b class="bad">Zone check: ${iss.length} problem${iss.length>1?'s':''}</b><br>${iss.map(esc).join('<br>')}`
+   : '<b class="ok">Zone check passed:</b> every player sits inside the PES range of his position, in depth and in width, at least 1% clear of every zone edge.';
+ $('#tc-fhead').textContent=V.length>1?'Three formations, side by side':'Formation';
+ $('#tc-pitches').className='tc-pitches'+(V.length>1?'':' tc-one');
+ $('#tc-pitches').innerHTML=V.map(v=>pitch(...v)).join('');
+ const p=T.players[sel];
+ const box=(k,n)=>{const [l,x,y]=p[k];return `<div><small>${esc(n)}</small><span class="tc-code">${l} · ${code(x,y)}</span><span class="tc-where">${where(x,y)}</span></div>`};
+ $('#tc-detail').innerHTML=`<h4>${esc(p.n)} <span class="tc-style">· ideal playing style: ${esc(p.s)}</span></h4><div class="tc-cols">${V.map(v=>box(v[0],v[1])).join('')}</div>`;
+ $('#tc-phead').style=cols;
+ $('#tc-phead').innerHTML=`<div>Player</div>${V.map(v=>`<div>${esc(v[1])}</div>`).join('')}`;
+ $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}</div>${V.map(([k,n])=>{const [l,x,y]=p[k];return `<div><span class="tc-lbl">${esc(n)}</span><span class="tc-code">${l} · ${code(x,y)}</span><span class="tc-where">${where(x,y)}</span></div>`}).join('')}</div>`).join('');
+}
+
+function steps(){
+ const st=load(T.id), spot=v=>`${v[0]} ${code(v[1],v[2])}, ${side(v[1])}`;
+ const moves=k=>T.players.filter(p=>p.b.join()!==p[k].join()).map(p=>`${p.n}: ${spot(p[k])}`).join('; ');
+ const G=[['Formation','Preset Tactics › Change Formation',[
+   ['f1','Formation preset',T.preset,'One of the 14 PES 21 presets; start from it, then drag players to their spots.'],
+   ['f2','Line-up',T.players.map(p=>p.n).join(', '),'Put each player in his slot.'],
+   ['f3','Positions','Drag each player to his spot',T.players.map(p=>`${p.n}: ${spot(p.b)}`).join('; ')]]]];
+ if(T.fluid)G.push(['Fluid formation','Preset Tactics › Fluid Formation',[
+   ['l0','Fluid Formation','ON','Kick-off uses the formation above; the other two switch in automatically.'],
+   ['l1','When in Possession','Move these players',moves('a')||'No moves'],
+   ['l2','When out of Possession','Move these players',moves('d')||'No moves'],
+   ['l3','Check the limits','PES caps each move','If PES stops a drag, leave the player as close to the target spot as it allows.']]]);
+ G.push(['Attacking','Preset Tactics › Attacking Instructions',T.att.map((r,i)=>['a'+i,...r])],
+  ['Defending','Preset Tactics › Defensive Instructions',T.def.map((r,i)=>['d'+i,...r])],
+  ['Advanced instructions','Preset Tactics › Advanced Instructions (max 2 + 2)',T.adv.length?T.adv.map((r,i)=>['x'+i,...r]):[['x0','Advanced instructions','None set','The source shows none; leave them all off.']]],
+  ['Squad','Who fits each slot',T.players.map((p,i)=>['s'+i,p.b[0]+' '+p.n,p.s,i?'':'The ideal playing style for each slot, if you ever field someone else there.'])]);
+ let all=0,done=0;
+ $('#tc-steps').innerHTML=G.map(([h,sub,items])=>`<div class="tc-step"><h4>${esc(h)}<span>${esc(sub)}</span></h4>${items.map(([id,k,v,why])=>{all++;const c=!!st[id];if(c)done++;return `<label class="tc-chk${c?' done':''}"><input type="checkbox" data-id="${id}"${c?' checked':''}><span><b>${esc(k)}:</b> <span class="v">${esc(v)}</span><small>${esc(why)}</small></span></label>`}).join('')}</div>`).join('');
+ $('#tc-progbar').style.width=(all?done/all*100:0)+'%';
+ $('#tc-progtxt').textContent=`${done} of ${all} set`;
+}
+
+function render(){
+ $('#tc-upd').textContent=T.updated?'Updated '+T.updated:'';
+ $('#tc-summary').textContent=T.summary;
+ $('#tc-stats').style.display=T.stats.length?'':'none';
+ $('#tc-stats').innerHTML=T.stats.map(([b,s])=>`<div class="tc-stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('#tc-subs-box').style.display=T.subs.length?'':'none';
+ $('#tc-subs').innerHTML=T.subs.map(s=>`<li>${esc(s)}</li>`).join('');
+ $('#tc-play').innerHTML=T.play.map(s=>`<li>${esc(s)}</li>`).join('');
+ $('#tc-src').textContent=T.source?'Source: '+T.window+' '+T.source:'Data: '+T.window+' Positions come from Sofascore average positions and line-ups; the shape without the ball is inferred from the pressing numbers.';
+ draw(); steps();
+}
+
+const pick=id=>{T=PLANS.find(t=>t.id===id)||PLANS[0];$('#tc-plan').value=T.id;sel=Math.min(sel,T.players.length-1);try{localStorage.setItem('pes21-cheat:last',T.id)}catch(e){}render()};
+
+return function initTactics(){
+  $('#tc-plan').innerHTML=PLANS.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('');
+  $('#tc-plan').addEventListener('change',e=>pick(e.target.value));
+  const choose=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;draw()};
+  $('#tc-pitches').addEventListener('click',choose);
+  $('#tc-pitches').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e)}});
+  $('#tc-rows').addEventListener('click',choose);
+  $('#tc-steps').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const st=load(T.id);st[id]=e.target.checked;save(T.id,st);steps()});
+  $('#tc-reset').addEventListener('click',()=>{save(T.id,{});steps()});
+  let last;try{last=localStorage.getItem('pes21-cheat:last')}catch(e){}
+  pick(last||PLANS[0].id);
+};
+})();
+
+let TACTICS_READY=false;
+function showTactics(){
+  document.getElementById("home").hidden=true;
+  document.getElementById("season-page").hidden=true;
+  document.getElementById("player-page").hidden=true;
+  const d=document.getElementById("draw-page"); if(d) d.hidden=true;
+  const p=document.getElementById("tactics-page"); p.hidden=false;
+  p.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+  window.scrollTo(0,0);
+  if(!TACTICS_READY){ TACTICS_READY=true; initTactics(); }
+}
+</script>
+<script>
 /* ---- draws ---- */
 let DRAWS_READY=false;
 function showDraws(){
   document.getElementById("home").hidden=true;
+  { const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true; }
   document.getElementById("season-page").hidden=true;
   document.getElementById("player-page").hidden=true;
   const p=document.getElementById("draw-page"); p.hidden=false;
@@ -2748,5 +3073,6 @@ window.drawsDataChanged=function(){ if(typeof DRAWS_READY!=="undefined" && DRAWS
 drawsSyncData();
 }
 </script>
+<script>document.addEventListener("DOMContentLoaded",function(){ if(typeof routeSeason==="function") routeSeason(); });</script>
 </body>
 </html>
