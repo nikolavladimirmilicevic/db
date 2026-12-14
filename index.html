@@ -2671,20 +2671,25 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'base',a:'att
  }));
  return out}
 
-/* ---- Riera rolling window: the source matches behind the plan below ----
-   Nothing here is rendered. It is stored so a later session can roll the
-   window (drop the oldest match, add the newest) and rebuild the plan from
+/* ---- Rolling windows: the source matches behind the game plans below ----
+   Nothing here is rendered. It is stored so a later session can roll a
+   window (drop the oldest match, add the newest) and rebuild that plan from
    the same input instead of from the finished text.
+   One entry per plan id, each holding ten matches, newest first. A plan
+   built from a screenshot rather than from matches has no entry here.
    Source: Sofascore match pages, pasted by hand.
-   Coverage: all 10 matches of the published window, 28 Oct to 10 Dec 2026.
-   Two cup ties (Sloven Ruma, Jedinstvo Ub) have only a thin Sofascore
-   statistics tab and are marked partial; the plan's averages are over the
-   other eight, and every figure in the plan reproduces from them.
-   xi: lines from the back to the front; inside a line, left to right from
-   the attacking team's point of view. Numbers are shirt numbers.
-   st: Crvena zvezda first, opponent in the keys ending in "a".            */
-const RIERA_SQUAD={1:'Matheus',3:'Nakayama',4:'Ivanić',6:'Bajo',7:'Arnautović',8:'Balov',9:'Dieng',10:'Katai',13:'Veljković',14:'Bukari',15:'Abu Fani',19:'Kim',20:'Händel',21:'Elšnik',22:'Kostov',23:'Ristić',27:'Strika',30:'Tebo',32:'Luckassen',33:'Krunić',37:'Lučić',45:'Gudelj',60:'Gaštarov',70:'Cham-Saračević',75:'Loizou',77:'Guteša'};
-const RIERA_LOG=[
+   squad: shirt number to surname, for the xi lines.
+   xi:    lines from the back to the front; inside a line, left to right
+          from the attacking team's point of view.
+   st:    the plan's own team first, the opponent in the keys ending in "a".
+   partial: a thin Sofascore statistics tab, so the match is left out of the
+          averages. Both cup ties in the Riera window are marked this way.  */
+const MATCH_LOGS={
+'riera-a':{
+ team:'Crvena zvezda',
+ window:'28 Oct to 10 Dec 2026',
+ squad:{1:'Matheus',3:'Nakayama',4:'Ivanić',6:'Bajo',7:'Arnautović',8:'Balov',9:'Dieng',10:'Katai',13:'Veljković',14:'Bukari',15:'Abu Fani',19:'Kim',20:'Händel',21:'Elšnik',22:'Kostov',23:'Ristić',27:'Strika',30:'Tebo',32:'Luckassen',33:'Krunić',37:'Lučić',45:'Gudelj',60:'Gaštarov',70:'Cham-Saračević',75:'Loizou',77:'Guteša'},
+ matches:[
 {d:'2026-12-10',opp:'FC Iberia 1999',ha:'A',comp:'UECL, Round 5',res:'1-0 W',form:'3-3-1-3',
  xi:[[1],[3,45,60],[22,33,20],[4],[37,7,14]],
  goals:['60 Abu Fani (Lučić)'],
@@ -2744,7 +2749,8 @@ const RIERA_LOG=[
  goals:['1 Ivanić','36 Bajo','49 Arnautović','67 Arnautović','83 Katai'],
  subs:['48 Veljković for Gudelj','62 Cham-Saračević for Gaštarov','62 Elšnik for Ivanić','73 Katai for Arnautović','73 Sibinović for Strika'],
  st:{pos:61,cor:4,cora:2,partial:true},
- note:'The oldest match in the window and the other heavily rotated cup side: Guteša in goal, Tebo and Strika in the back three, Balov and Bajo in midfield, Gaštarov as a forward. Sofascore published only a thin statistics tab, so possession and corners are all that is stored. Ivanić scored inside the first minute, Katai eleven minutes after coming on.'}];
+ note:'The oldest match in the window and the other heavily rotated cup side: Guteša in goal, Tebo and Strika in the back three, Balov and Bajo in midfield, Gaštarov as a forward. Sofascore published only a thin statistics tab, so possession and corners are all that is stored. Ivanić scored inside the first minute, Katai eleven minutes after coming on.'}]}
+};
 
 const PLANS=[
 {id:'riera-a',coach:'Albert Riera',team:'Crvena zvezda',label:'Albert Riera · Crvena zvezda (3-2-4-1, fluid)',preset:'3-2-4-1',fluid:true,updated:'14 Dec 2026, 10:55 CET',
