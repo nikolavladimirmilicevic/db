@@ -576,7 +576,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-ranges summary{cursor:pointer;color:var(--silver);font-weight:700}
 #tactics-page .tc-ranges ul{margin:8px 0 0 18px;line-height:1.65}
 #tactics-page .tc-detail{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:14px 16px}
-#tactics-page .tc-detail h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;margin-bottom:2px}
+#tactics-page .tc-detail-empty{border-left-color:var(--line);color:var(--muted);font-size:13.5px;line-height:1.6}
+  #tactics-page .tc-detail h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;margin-bottom:2px}
 #tactics-page .tc-detail .tc-style{font-size:13px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;text-transform:none}
 #tactics-page .tc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
 #tactics-page .tc-cols div{background:var(--ink-2);border-radius:12px;padding:10px 12px}
@@ -2865,7 +2866,7 @@ play:['Let them come. All-out Defence on a line of 4 with Conservative pressing 
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-let T, sel=4;
+let T, sel=-1;
 const KEY=id=>'pes21-cheat:'+id;
 const load=id=>{try{return JSON.parse(localStorage.getItem(KEY(id))||'{}')}catch(e){return{}}};
 const save=(id,v)=>{try{localStorage.setItem(KEY(id),JSON.stringify(v))}catch(e){}};
@@ -2893,9 +2894,12 @@ function draw(){
  $('#tc-fhead').textContent=V.length>1?'Three formations, side by side':'Formation';
  $('#tc-pitches').className='tc-pitches'+(V.length>1?'':' tc-one');
  $('#tc-pitches').innerHTML=V.map(v=>pitch(...v)).join('');
- const p=T.players[sel];
+ const p=sel>=0?T.players[sel]:null;
  const box=(k,n)=>{const [l,x,y]=p[k];return `<div><small>${esc(n)}</small><span class="tc-code">${l} · ${code(x,y)}</span><span class="tc-where">${where(x,y)}</span></div>`};
- $('#tc-detail').innerHTML=`<h4>${esc(p.n)} <span class="tc-style">· ideal playing style: ${esc(p.s)}</span></h4><div class="tc-cols">${V.map(v=>box(v[0],v[1])).join('')}</div>`;
+ $('#tc-detail').classList.toggle('tc-detail-empty',!p);
+ $('#tc-detail').innerHTML=p
+   ?`<h4>${esc(p.n)} <span class="tc-style">· ideal playing style: ${esc(p.s)}</span></h4><div class="tc-cols">${V.map(v=>box(v[0],v[1])).join('')}</div>`
+   :'Pick a player, on a pitch above or in the table below, to read exactly where his badge goes.';
  $('#tc-phead').style=cols;
  $('#tc-phead').innerHTML=`<div>Player</div>${V.map(v=>`<div>${esc(v[1])}</div>`).join('')}`;
  $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}</div>${V.map(([k,n])=>{const [l,x,y]=p[k];return `<div><span class="tc-lbl">${esc(n)}</span><span class="tc-code">${l} · ${code(x,y)}</span><span class="tc-where">${where(x,y)}</span></div>`}).join('')}</div>`).join('');
@@ -2942,7 +2946,7 @@ const pick=id=>{
   $('#tc-empty').hidden=!!T;
   BODY.forEach(s=>{const el=$(s);if(el)el.hidden=!T;});
   if(!T) return;
-  sel=Math.min(sel,T.players.length-1);
+  sel=-1;
   render();
 };
 
