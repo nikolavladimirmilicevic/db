@@ -631,9 +631,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #draw-page .pair-amp{color:var(--cyan-2);font-weight:800;font-size:16px}
 #draw-page .pair-vs{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 #draw-page .tourn-pick{font-family:'Nunito',sans-serif;font-weight:800;font-size:clamp(24px,4.5vw,38px);color:var(--cyan-2);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 30px;text-align:center;box-shadow:var(--shadow);max-width:640px}
-#draw-page .share-out{margin:18px auto 0;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:12px}
-#draw-page .share-out img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
-#draw-page .share-out .share-hint{color:var(--muted);font-size:12px;text-align:center;margin:0}
 #draw-page .share-btn{background:transparent;border:1px solid var(--line);color:var(--silver);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;padding:9px 18px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s;margin-top:20px}
 #draw-page .share-btn:hover:not([disabled]){border-color:var(--cyan);color:var(--cyan-2)}
 #draw-page .share-btn[disabled]{opacity:.6;cursor:progress}
@@ -1032,7 +1029,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   <div class="grid" id="grid"></div>
   <button class="share-btn" id="shareGroups">Share as image</button>
-  <div class="share-out" id="shareOut" hidden></div>
   <div class="foot">
     <div>Pool: <b>12</b> English · <b>9</b> Spanish · <b>9</b> Italian · <b>1</b> French · <b>1</b> Dutch. Two groups draw four different countries, the other six draw one country twice plus two others.</div>
     <div class="mono" id="seed">—</div>
@@ -3108,12 +3104,15 @@ function emptyState(){
 let busy=false;
 function draw(){
   if(busy)return; busy=true;
+  /* drop the old picture at once, so a tap during the redraw cannot share it */
+  if(typeof invalidateShareImage==="function") invalidateShareImage();
   btn.disabled=true; btn.classList.add('spinning'); btnLabel.textContent='Drawing...';
   const delay=reduce?0:420;
   setTimeout(()=>{
     render(solve());
     btn.disabled=false; btn.classList.remove('spinning'); btnLabel.textContent='Redraw';
     busy=false;
+    if(typeof buildShareImage==="function") setTimeout(buildShareImage,reduce?0:1200);
   },delay);
 }
 btn.addEventListener('click',()=>{ if(typeof loadH2C==="function") loadH2C(); draw(); });
@@ -3190,7 +3189,7 @@ function drawTourn(){
   const pick=TOURN_POOL[rndInt(TOURN_POOL.length)];
   res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">We play</div><div class="tourn-pick">${pick}</div>`;
 }
-let H2C_PROMISE=null, SHARE_URL=null;
+let H2C_PROMISE=null, SHARE_FILE=null, SHARE_URL=null, SHARE_BUSY=false;
 function loadH2C(){
   if(typeof html2canvas!=="undefined") return Promise.resolve(true);
   if(H2C_PROMISE) return H2C_PROMISE;
@@ -3204,51 +3203,57 @@ function loadH2C(){
   });
   return H2C_PROMISE;
 }
-async function shareGroups(){
-  const grid=document.getElementById("grid"), btn=document.getElementById("shareGroups"), out=document.getElementById("shareOut");
+/* The picture is made in the background as soon as the groups are drawn, so
+   the Share tap has nothing left to wait for. That matters on iOS: Safari
+   only opens a share sheet inside the tap that asked for it, and anything
+   awaited in between, a script, a render, an encode, loses the tap. */
+function invalidateShareImage(){ SHARE_FILE=null; if(SHARE_URL){ URL.revokeObjectURL(SHARE_URL); SHARE_URL=null; } }
+function buildShareImage(){
+  const grid=document.getElementById("grid");
+  if(!grid || !grid.querySelector(".group") || SHARE_BUSY) return Promise.resolve(false);
+  SHARE_BUSY=true; SHARE_FILE=null;
+  if(SHARE_URL){ URL.revokeObjectURL(SHARE_URL); SHARE_URL=null; }
+  return (async()=>{
+    try{
+      if(!await loadH2C()) return false;
+      grid.classList.add("capture-ready");
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      /* keep the canvas inside what mobile Safari will allocate: no side over
+         4000px and no more than about 16 megapixels, or it comes back blank */
+      const w=grid.scrollWidth, h=grid.scrollHeight;
+      const scale=Math.max(1,Math.min(2, 4000/Math.max(w,h), Math.sqrt(16000000/(w*h))));
+      const canvas=await html2canvas(grid,{
+        backgroundColor:getComputedStyle(document.body).backgroundColor||"#201b45",
+        scale, useCORS:true, scrollX:0, scrollY:-window.scrollY, width:w, height:h
+      });
+      const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+      if(!blob) return false;
+      SHARE_FILE=new File([blob],"deaf-boys-group-draw.png",{type:"image/png"});
+      SHARE_URL=URL.createObjectURL(blob);
+      return true;
+    }catch(e){ return false; }
+    finally{ grid.classList.remove("capture-ready"); SHARE_BUSY=false; }
+  })();
+}
+/* Nothing is awaited before navigator.share, on purpose. */
+function shareGroups(){
+  const grid=document.getElementById("grid"), btn=document.getElementById("shareGroups");
   const LBL="Share as image";
   const say=(t,ms)=>{ if(!btn) return; btn.textContent=t; if(ms) setTimeout(()=>{ if(btn.textContent===t) btn.textContent=LBL; },ms); };
   if(!grid || !grid.querySelector(".group")){ say("Draw the groups first",1600); return; }
-  if(btn) btn.disabled=true;
-  say("Rendering\u2026");
-  if(out){ out.hidden=true; out.innerHTML=""; }
-  if(SHARE_URL){ URL.revokeObjectURL(SHARE_URL); SHARE_URL=null; }
-  try{
-    if(!await loadH2C()){ say("Could not load the renderer",2600); return; }
-    grid.classList.add("capture-ready");
-    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-    /* keep the canvas inside what mobile Safari will allocate: no side over
-       4000px and no more than about 16 megapixels, or it comes back blank */
-    const w=grid.scrollWidth, h=grid.scrollHeight;
-    const scale=Math.max(1,Math.min(2, 4000/Math.max(w,h), Math.sqrt(16000000/(w*h))));
-    const canvas=await html2canvas(grid,{
-      backgroundColor:getComputedStyle(document.body).backgroundColor||"#201b45",
-      scale, useCORS:true, scrollX:0, scrollY:-window.scrollY, width:w, height:h
-    });
-    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
-    if(!blob) throw new Error("empty canvas");
-    const file=new File([blob],"deaf-boys-group-draw.png",{type:"image/png"});
-    SHARE_URL=URL.createObjectURL(blob);
-    const canShare=!!(navigator.canShare && navigator.canShare({files:[file]}));
-    /* The image is shown first and shared on a second tap. iOS only allows a
-       share sheet inside a fresh tap, and rendering takes long enough that
-       sharing straight from this one is refused without a word. */
-    if(out){
-      out.hidden=false;
-      out.innerHTML='<img src="'+SHARE_URL+'" alt="Group draw">'
-        +(canShare?'<button class="share-btn" id="shareNow">Share this image</button>'
-                  :'<a class="share-btn" id="shareNow" href="'+SHARE_URL+'" download="deaf-boys-group-draw.png">Download this image</a>')
-        +'<p class="share-hint">On a phone you can also press and hold the image to save it.</p>';
-      const now=document.getElementById("shareNow");
-      if(canShare && now) now.addEventListener("click",()=>{
-        navigator.share({files:[file],title:"Group Draw",text:"Deaf Boys group draw"})
-          .catch(()=>{ now.textContent="Sharing was cancelled"; setTimeout(()=>{ now.textContent="Share this image"; },2000); });
-      });
-      out.scrollIntoView({behavior:"smooth",block:"nearest"});
-    }
-    say("Image ready below",2600);
-  }catch(e){ say("Could not make the image",2600); }
-  finally{ grid.classList.remove("capture-ready"); if(btn){ btn.disabled=false; if(btn.textContent==="Rendering\u2026") btn.textContent=LBL; } }
+  if(!SHARE_FILE){
+    say(SHARE_BUSY?"Preparing the image\u2026":"Preparing the image\u2026");
+    buildShareImage().then(ok=>say(ok?"Ready, tap again":"Could not make the image",3000));
+    return;
+  }
+  if(navigator.canShare && navigator.canShare({files:[SHARE_FILE]})){
+    navigator.share({files:[SHARE_FILE],title:"Group Draw",text:"Deaf Boys group draw"}).catch(()=>{});
+    return;
+  }
+  const a=document.createElement("a");
+  a.href=SHARE_URL; a.download="deaf-boys-group-draw.png";
+  document.body.appendChild(a); a.click(); a.remove();
+  say("Saved",1600);
 }
 refreshOrder(); refreshPairs(); renderTournPool();
 { const d=document.getElementById("ordDraw"); if(d) d.addEventListener("click",drawOrder);
