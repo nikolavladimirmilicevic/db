@@ -3136,8 +3136,26 @@ const pick=id=>{
 };
 
 return function initTactics(){
-  const sorted=PLANS.slice().sort((a,b)=>a.label.localeCompare(b.label,'en'));
-  $('#tc-plan').innerHTML='<option value="">Pick a game plan\u2026</option>'+sorted.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('');
+  /* The dropdown shows, next to the coach, the year of the newest match the
+     plan is built from, and sorts on that date, newest first. A plan with no
+     match window behind it (one copied straight off a Game Plan screen) shows
+     no year and comes after all of them, most recently edited first. Both the
+     year and the order are read from the data, so a plan whose window rolls
+     forward re-labels and re-sorts itself with no edit here. */
+  const lastMatch=id=>{const L=MATCH_LOGS[id];
+    return L&&L.matches.length ? L.matches.map(m=>m.d).sort().pop() : null};
+  const editedAt=t=>{const d=Date.parse(String(t.updated||'').replace(',','').replace(/\s+[A-Z]{2,4}$/,''));
+    return isNaN(d)?0:d};
+  const optLabel=t=>{const d=lastMatch(t.id);
+    return d ? t.label.replace(t.coach,t.coach+' '+d.slice(0,4)) : t.label};
+  const sorted=PLANS.slice().sort((a,b)=>{
+    const da=lastMatch(a.id), db=lastMatch(b.id);
+    if(da&&db) return da<db?1:da>db?-1:0;
+    if(da) return -1;
+    if(db) return 1;
+    return editedAt(b)-editedAt(a);
+  });
+  $('#tc-plan').innerHTML='<option value="">Pick a game plan\u2026</option>'+sorted.map(t=>`<option value="${t.id}">${esc(optLabel(t))}</option>`).join('');
   $('#tc-plan').addEventListener('change',e=>pick(e.target.value));
   const choose=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;draw()};
   $('#tc-pitches').addEventListener('click',choose);
