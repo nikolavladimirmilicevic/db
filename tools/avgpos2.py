@@ -31,10 +31,15 @@ def pitches(img):
             y0,y1=max(a0,b0),min(a1,b1)
             if y1-y0<250: continue
             out.append((x0,y0,x1,y1))
-    out.sort(key=lambda r:-(r[2]-r[0])*(r[3]-r[1]))
+    # A football pitch drawn to scale is 68 by 105, so width over height is
+    # about 0.648. Several pairs of bright verticals can bracket a region of
+    # the right height, including one that spans from one pitch to the next,
+    # so the shape is what tells the real pitch from the accident. Rank by how
+    # close the aspect is and only then drop overlapping duplicates.
+    out.sort(key=lambda r: abs((r[2]-r[0])/float(r[3]-r[1]) - 0.648))
     keep=[]
     for r in out:
-        if all(abs(r[0]-k[0])>40 for k in keep): keep.append(r)
+        if all(abs(r[0]-k[0])>40 and abs(r[2]-k[2])>40 for k in keep): keep.append(r)
     return keep
 
 def _circles(g):
