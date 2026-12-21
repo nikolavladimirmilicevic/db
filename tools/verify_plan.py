@@ -64,21 +64,20 @@ for li in range(nl):
     w=[sum(x['lines'][li+1][i][1] for x in R)/len(R) for i in range(n)]
     W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
 # the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
-MID={0:[],1:[21],2:[24,15],3:[26,19,14]}
-krow=[33]+MID[nl-2]+[5]
-assert len(krow)==nl
+to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
+krow=[to_row(D[li]) for li in range(nl)]
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
 # 4 measurement and phases
-to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
 to_col=lambda w: min(101,max(1,round(1+w)))
-meas={}
+meas={}; mdep={}
 for li,i in OUT:
     num=asg[(li+1,i)]
     mine=[(d,num) for d in dates if by[d]['xi'][li+1][i]==num]
     src=mine if mine else [(d,by[d]['xi'][li+1][i]) for d in dates]
     a=[x for x in AVG for d,nn in src if x['d']==d and x['n']==nn]
+    mdep[(li,i)]=sum(x['dep'] for x in a)/len(a)
     meas[(li,i)]=(to_row(sum(x['dep'] for x in a)/len(a)),
                   to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
 att={}; dfn={}
@@ -117,6 +116,23 @@ def label(k):
     return out
 L={k:label(k) for k in OUT}
 P={k:{'b':list(kick[k]),'a':list(att[k]),'d':list(dfn[k])} for k in OUT}
+
+# the front line of the kick-off is named by how many stand in it: one is a
+# centre-forward, two are central with the deeper of the pair the second
+# striker, three are a centre-forward between two wingers
+front=sorted([k for k in OUT if k[0]==nl-1], key=lambda k: kick[k][1])
+nf=len(front)
+if nf in (1,2,3):
+    if nf==1: fl={front[0]:'CF'}
+    elif nf==2:
+        dp=min(front,key=lambda k: mdep[k])
+        fl={k:('SS' if k==dp else 'CF') for k in front}
+    else: fl={front[0]:'LWF',front[1]:'CF',front[2]:'RWF'}
+    for k,name in fl.items():
+        if not ok(name,*kick[k]): continue
+        old=L[k]['b']; L[k]['b']=name
+        for key in 'ad':
+            if P[k][key]==list(kick[k]) and L[k][key]==old: L[k][key]=name
 
 # 7 PES minimums
 DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}

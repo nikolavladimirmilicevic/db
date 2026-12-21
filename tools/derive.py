@@ -28,19 +28,13 @@ TOP=1; TOPDEP=89.0; STEP=2.0
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 
-# The kick-off shape comes off the Sofascore formation graphic, which draws
-# the eleven on the team's own half. Across the width the drawing maps
-# straight onto the 101 columns. Up the pitch it does not: the graphic spreads
-# its lines over half a pitch while the grid covers a whole one, so the rows
-# are the game's own defaults instead, which depend only on how many lines
-# the middle holds. The attack stands at 5 and the defence at 33 whatever the
-# shape; a middle of three lines takes 26, 19 and 14, of two 24 and 15, and a
-# single line 21.
-MIDROWS={0:[],1:[21],2:[24,15],3:[26,19,14]}
-def kick_rows(dep):
-    mid=MIDROWS.get(len(dep)-2)
-    if mid is None: raise RuntimeError('no default ladder for %d lines'%len(dep))
-    return [33]+mid+[5]
+# The kick-off shape is taken off the Sofascore formation graphic as closely as
+# the drawing allows. That graphic lays the eleven out on the team's own half,
+# so a player drawn a given fraction of the way up that half stands the same
+# fraction of the way up the whole pitch here, and the reading maps straight
+# across: depth within the half becomes depth up the pitch, and width becomes
+# the column. Nothing is defaulted, spread or anchored.
+def kick_rows(dep): return [to_row(d) for d in dep]
 def kick_cols(wid): return [to_col(w) for w in wid]
 
 def build(pid, LOGS, AVG, KICK=None):

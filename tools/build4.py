@@ -39,6 +39,7 @@ def build(pid, LOGS, AVG, KICK):
             a = [x for x in AVG[pid] for d, num in who if x['d'] == d and x['n'] == num]
             s['proxy'] = True
         s['n'] = len(a)
+        s['mdep'] = sum(x['dep'] for x in a) / len(a) if a else None
         s['meas'] = (derive.to_row(sum(x['dep'] for x in a) / len(a)),
                      derive.to_col(sum(x['wid'] for x in a) / len(a))) if a else (None, None)
         Kk, M = s['kick'], s['meas']
@@ -59,7 +60,38 @@ def build(pid, LOGS, AVG, KICK):
                     'kick': [m[s['kick']], s['kick'][0], s['kick'][1]],
                     'att': [m[s['att']], s['att'][0], s['att'][1]],
                     'def': [m[s['dfn']], s['dfn'][0], s['dfn'][1]]})
+    forwards(S, res, len(sizes))
     return {'shape': shape, 'dates': dates, 'players': res}
+
+
+def forwards(S, res, nlines):
+    """The front line of the kick-off is named by how many stand in it.
+
+       One forward is a centre-forward. Two are both central, and the one who
+       really plays deeper of the pair is the second striker. Three put a
+       centre-forward in the middle and a winger on either side."""
+    idx = [i for i, s in enumerate(S) if s['line'] == nlines - 1]
+    if not idx:
+        return
+    idx.sort(key=lambda i: S[i]['kick'][1])
+    n = len(idx)
+    if n == 1:
+        lab = {idx[0]: 'CF'}
+    elif n == 2:
+        deep = min(idx, key=lambda i: S[i]['mdep'] if S[i]['mdep'] is not None else 1e9)
+        lab = {i: ('SS' if i == deep else 'CF') for i in idx}
+    elif n == 3:
+        lab = {idx[0]: 'LWF', idx[1]: 'CF', idx[2]: 'RWF'}
+    else:
+        return
+    for i, name in lab.items():
+        if not derive.legal(name, *S[i]['kick']):
+            continue
+        old = res[i]['kick'][0]
+        res[i]['kick'][0] = name
+        for key in ('att', 'def'):
+            if tuple(res[i][key][1:]) == tuple(S[i]['kick']) and res[i][key][0] == old:
+                res[i][key][0] = name
 
 
 def legalise(r, rep, pid):
