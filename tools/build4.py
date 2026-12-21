@@ -43,10 +43,8 @@ def build(pid, LOGS, AVG, KICK):
         s['mwid'] = sum(x['wid'] for x in a) / len(a) if a else None
     # the average positions are slid as one set, so every gap the graphic drew
     # between the eleven survives the move
-    raw = [derive.to_row(s['mdep']) for s in S]
-    slid, step = derive.meas_rows(raw)
     for g, s in enumerate(S):
-        s['meas'] = (slid[g], derive.to_col(s['mwid']))
+        s['meas'] = (derive.to_row(s['mdep']), derive.to_col(s['mwid']))
         Kk, M = s['kick'], s['meas']
         if M[0] is None or M[0] == Kk[0]:
             s['att'] = s['dfn'] = Kk
@@ -55,6 +53,19 @@ def build(pid, LOGS, AVG, KICK):
         else:
             s['att'], s['dfn'] = Kk, M
         s['pts'] = [Kk] if s['att'] == s['dfn'] == Kk else [Kk, s['att'] if s['att'] != Kk else s['dfn']]
+    # each of the three formations is anchored on its own: the man furthest
+    # forward on 5, the second deepest on 33, the rest in proportion
+    for key in ('kick', 'att', 'dfn'):
+        rows = derive.anchor([s[key][0] for s in S])
+        for g, s in enumerate(S):
+            s[key] = (rows[g], s[key][1])
+    for s in S:
+        # anchoring each formation on its own can leave a man on three
+        # different spots, so the label has to suit all of them
+        s['pts'] = []
+        for q in (s['kick'], s['att'], s['dfn']):
+            if q not in s['pts']:
+                s['pts'].append(q)
     res = []
     for s in S:
         lab, _ = derive.pick_label(s['role'], s['side'], s['pts'])

@@ -38,52 +38,23 @@ def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 # pitch. At kick-off the line at the back belongs in the blue, the line in
 # front in the red and everything between in the green. Among the average
 # positions the two deepest men belong in the blue and the highest in the red.
-FW=(1,12); MF=(13,29); DF=(30,40)
-def fit(rows, want):
-    """Move a reading onto the grid without disturbing what it says.
+# Each of the three formations is laid on the grid the same way. The man
+# furthest forward in it stands on 5 and the second deepest on 33, which is
+# where the game's own formations put their front man and their back line, and
+# everyone else falls between the two in the proportions the graphic drew. A
+# single man deeper than that second one keeps his proportion as well and so
+# lands below 33. The map is one straight line through those two anchors, so
+# no gap is squeezed or opened relative to any other.
+TOPAT, BACKAT = 5, 33
+def anchor(rows):
+    hi = min(rows)
+    second = sorted(rows)[-2]
+    if second <= hi:
+        return [TOPAT for _ in rows]
+    k = float(BACKAT - TOPAT) / (second - hi)
+    return [min(40, max(1, int(round(TOPAT + (r - hi) * k)))) for r in rows]
 
-       The whole set is slid up or down by one amount, which leaves every gap
-       between the eleven exactly as the drawing had it. Where no slide can
-       reach the zones, because the drawing is packed into a shorter span than
-       they allow, the set is also stretched about itself by the smallest
-       factor that will do, which keeps every gap in proportion."""
-    step = 0.0
-    while step < 1.0:
-        for a in ((1.0,) if step == 0 else (1.0 + step, 1.0 - step)):
-            lo = max(l - a * rows[i] for i, (l, h) in want)
-            hi = min(h - a * rows[i] for i, (l, h) in want)
-            if lo > hi:
-                continue
-            # the least movement that works: the shift nearest to none at all
-            cands = sorted({int(lo + 0.999), int(hi), 0, round(lo), round(hi)},
-                           key=abs)
-            for b in cands:
-                if not lo - 1e-9 <= b <= hi + 1e-9:
-                    continue
-                out = [int(round(a * r + b)) for r in rows]
-                if all(l <= out[i] <= h for i, (l, h) in want):
-                    return [min(40, max(1, r)) for r in out], a, b
-        step += 0.005
-    return None, None, None
-
-def kick_rows(dep):
-    rows = [to_row(d) for d in dep]
-    n = len(rows)
-    want = [(0, DF), (n - 1, FW)] + [(i, MF) for i in range(1, n - 1)]
-    out, a, b = fit(rows, want)
-    if out is None:
-        raise RuntimeError('nothing puts %s in its zones' % rows)
-    return out
-
-def meas_rows(rows):
-    """The average positions: the two deepest belong in the blue zone and the
-       highest in the red."""
-    order = sorted(range(len(rows)), key=lambda i: rows[i])
-    want = [(order[-1], DF), (order[-2], DF), (order[0], FW)]
-    out, a, b = fit(rows, want)
-    if out is None:
-        raise RuntimeError('nothing puts %s in its zones' % rows)
-    return out, (a, b)
+def kick_rows(dep): return [to_row(d) for d in dep]
 def kick_cols(wid): return [to_col(w) for w in wid]
 
 def build(pid, LOGS, AVG, KICK=None):

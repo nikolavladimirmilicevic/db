@@ -65,21 +65,7 @@ for li in range(nl):
     W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
 # the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
 to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
-FWZ=(1,12); MFZ=(13,29); DFZ=(30,40)
-def fitz(rows,want):
-    st=0.0
-    while st<1.0:
-        for A in ((1.0,) if st==0 else (1.0+st,1.0-st)):
-            lo=max(l-A*rows[i] for i,(l,h) in want); hi=min(h-A*rows[i] for i,(l,h) in want)
-            if lo>hi: continue
-            for B in sorted({int(lo+0.999),int(hi),0,round(lo),round(hi)},key=abs):
-                if not lo-1e-9<=B<=hi+1e-9: continue
-                o=[int(round(A*r+B)) for r in rows]
-                if all(l<=o[i]<=h for i,(l,h) in want): return [min(40,max(1,r)) for r in o]
-        st+=0.005
-    raise AssertionError('no fit for %s'%rows)
-_kr=[to_row(D[li]) for li in range(nl)]
-krow=fitz(_kr,[(0,DFZ),(nl-1,FWZ)]+[(i,MFZ) for i in range(1,nl-1)])
+krow=[to_row(D[li]) for li in range(nl)]
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
@@ -93,16 +79,20 @@ for li,i in OUT:
     a=[x for x in AVG for d,nn in src if x['d']==d and x['n']==nn]
     mdep[(li,i)]=sum(x['dep'] for x in a)/len(a)
     meas[(li,i)]=(None, to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
-_mr=[to_row(mdep[k]) for k in OUT]
-_o=sorted(range(len(OUT)),key=lambda i:_mr[i])
-_ms=fitz(_mr,[(_o[-1],DFZ),(_o[-2],DFZ),(_o[0],FWZ)])
-for _j,k in enumerate(OUT): meas[k]=(_ms[_j],)+meas[k][1:]
+for k in OUT: meas[k]=(to_row(mdep[k]),)+meas[k][1:]
 att={}; dfn={}
 for k in OUT:
     K=kick[k]; M=meas[k][:2]
     if M[0]==K[0]: att[k]=dfn[k]=K   # no gap up the pitch means no phase
     elif M[0]<K[0]: att[k],dfn[k]=M,K
     else: att[k],dfn[k]=K,M
+# every formation on its own: furthest forward on 5, second deepest on 33
+def anch(d):
+    rs=[d[k][0] for k in OUT]; hi=min(rs); sec=sorted(rs)[-2]
+    if sec<=hi: return {k:(5,d[k][1]) for k in OUT}
+    g=28.0/(sec-hi)
+    return {k:(min(40,max(1,int(round(5+(d[k][0]-hi)*g)))),d[k][1]) for k in OUT}
+kick=anch(kick); att=anch(att); dfn=anch(dfn)
 
 # 5 wide or central, by lanes
 role=lambda li:'def' if li==0 else ('att' if li==nl-1 else 'mid')
