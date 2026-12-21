@@ -48,11 +48,18 @@ def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 # ball than off it is drawn that way and nothing he does is turned around.
 TOPAT, BACKAT = 5, 33
 def anchor_on(rows):
-    """The straight line that the kick-off formation fixes."""
+    """The straight line that the kick-off formation fixes.
+
+       It hands back both the position a reading lands on and the exact place
+       it fell before rounding. Two men can round to the same position while
+       one of them is really the deeper, and where the game's minimums have to
+       choose between them it is the deeper one that must give way, not
+       whichever happens to come first in the list."""
     hi = min(rows)
     second = sorted(rows)[-2]
     k = 0.0 if second <= hi else float(BACKAT - TOPAT) / (second - hi)
-    return lambda r: min(40, max(1, int(round(TOPAT + (r - hi) * k))))
+    exact = lambda r: TOPAT + (r - hi) * k
+    return (lambda r: min(40, max(1, int(round(exact(r)))))), exact
 
 def kick_rows(dep): return [to_row(d) for d in dep]
 def kick_cols(wid): return [to_col(w) for w in wid]

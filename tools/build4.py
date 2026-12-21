@@ -55,9 +55,12 @@ def build(pid, LOGS, AVG, KICK):
         s['pts'] = [Kk] if s['att'] == s['dfn'] == Kk else [Kk, s['att'] if s['att'] != Kk else s['dfn']]
     # the grid is laid out once, on the kick-off formation, and the same line
     # serves all three, so nothing a man does between phases is turned around
-    lay = derive.anchor_on([s['kick'][0] for s in S])
+    lay, exact = derive.anchor_on([s['kick'][0] for s in S])
+    for s in S:
+        s['exact'] = {}
     for key in ('kick', 'att', 'dfn'):
         for s in S:
+            s['exact'][key] = exact(s[key][0])
             s[key] = (lay(s[key][0]), s[key][1])
     for s in S:
         # anchoring each formation on its own can leave a man on three
@@ -75,7 +78,9 @@ def build(pid, LOGS, AVG, KICK):
                     'proxy': s['proxy'], 'meas': list(s['meas']),
                     'kick': [m[s['kick']], s['kick'][0], s['kick'][1]],
                     'att': [m[s['att']], s['att'][0], s['att'][1]],
-                    'def': [m[s['dfn']], s['dfn'][0], s['dfn'][1]]})
+                    'def': [m[s['dfn']], s['dfn'][0], s['dfn'][1]],
+                    'exact': {'kick': s['exact']['kick'], 'att': s['exact']['att'],
+                              'def': s['exact']['dfn']}})
     forwards(S, res, len(sizes))
     return {'shape': shape, 'dates': dates, 'players': res}
 
@@ -115,7 +120,7 @@ def legalise(r, rep, pid):
        keeps every pair of badges apart."""
     pl = r['players']
     for key, lab in (('kick', 'kick-off'), ('att', 'in possession'), ('def', 'out of possession')):
-        for i in sorted(range(len(pl)), key=lambda i: -pl[i][key][1]):
+        for i in sorted(range(len(pl)), key=lambda i: -pl[i]['exact'][key]):
             if sum(1 for p in pl if p[key][0] in DEFP) >= 2:
                 break
             p = pl[i]
@@ -127,7 +132,7 @@ def legalise(r, rep, pid):
             rep.append('%-14s %-16s %s %s %d -> %s %d  (two defenders needed)'
                        % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
         if not any(p[key][0] in FWD for p in pl):
-            i = min(range(len(pl)), key=lambda i: pl[i][key][1]); p = pl[i]
+            i = min(range(len(pl)), key=lambda i: pl[i]['exact'][key]); p = pl[i]
             old = tuple(p[key]); nr = min(derive.BAND['SS'][1], max(1, p[key][1])); s = lane_of(p[key][2])
             p[key] = ['LWF' if s == 'L' else 'RWF' if s == 'R' else ('CF' if nr <= 7 else 'SS'),
                       nr, p[key][2]]

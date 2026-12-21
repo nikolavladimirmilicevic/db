@@ -90,7 +90,11 @@ for k in OUT:
 # deepest on 33, and the same line serves all three formations
 _rs=[kick[k][0] for k in OUT]; _hi=min(_rs); _sec=sorted(_rs)[-2]
 _g=0.0 if _sec<=_hi else 28.0/(_sec-_hi)
-lay=lambda r: min(40,max(1,int(round(5+(r-_hi)*_g))))
+exct=lambda r: 5+(r-_hi)*_g
+lay=lambda r: min(40,max(1,int(round(exct(r)))))
+EX={}
+for _nm,_d in (('b',kick),('a',att),('d',dfn)):
+    for k in OUT: EX[(_nm,k)]=exct(_d[k][0])
 anch=lambda d:{k:(lay(d[k][0]),d[k][1]) for k in OUT}
 kick=anch(kick); att=anch(att); dfn=anch(dfn)
 
@@ -145,7 +149,7 @@ if nf in (1,2,3):
 DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}
 ln=lambda c:'L' if c<=17 else ('R' if c>=85 else 'C')
 for key in 'bad':
-    for k in sorted(OUT,key=lambda k:-P[k][key][0]):
+    for k in sorted(OUT,key=lambda k:-EX[(key,k)]):
         if sum(1 for q in OUT if L[q][key] in DEF)>=2: break
         if L[k][key] in DEF: continue
         s=ln(P[k][key][1]); L[k][key]='LB' if s=='L' else 'RB' if s=='R' else 'CB'
@@ -153,7 +157,7 @@ for key in 'bad':
     if not any(L[k][key] in FWD for k in OUT):
         # the game wants at least one forward: the highest man becomes one,
         # pulled up into the band a forward is allowed to stand in
-        k=min(OUT,key=lambda k:P[k][key][0]); s=ln(P[k][key][1])
+        k=min(OUT,key=lambda k:EX[(key,k)]); s=ln(P[k][key][1])
         nr=min(BAND['SS'][1],max(1,P[k][key][0])); P[k][key][0]=nr
         L[k][key]='LWF' if s=='L' else 'RWF' if s=='R' else ('CF' if nr<=7 else 'SS')
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
