@@ -64,7 +64,9 @@ for li in range(nl):
     w=[sum(x['lines'][li+1][i][1] for x in R)/len(R) for i in range(n)]
     W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
 # the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
-krow=[round(38-(38-1)*(D[li]-D[0])/(D[-1]-D[0])) for li in range(nl)]
+MID={0:[],1:[21],2:[24,15],3:[26,19,14]}
+krow=[33]+MID[nl-2]+[5]
+assert len(krow)==nl
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
