@@ -147,15 +147,21 @@ if __name__=='__main__':
             print('   line%d.%d  %-13s kick-off %s   measured %s'%(s['line'],s['idx'],s['name'],k,m))
         print()
 
-PREF={('att','L'):['LWF','SS','AMF','CMF','LMF'],
-      ('att','C'):['CF','SS','AMF','CMF'],
-      ('att','R'):['RWF','SS','AMF','CMF','RMF'],
-      ('mid','L'):['LMF','CMF','AMF','DMF','SS'],
-      ('mid','C'):['AMF','DMF','CMF','SS'],
-      ('mid','R'):['RMF','CMF','AMF','DMF','SS'],
-      ('def','L'):['LB','CB','LMF','CMF'],
-      ('def','C'):['CB','DMF','CMF'],
-      ('def','R'):['RB','CB','RMF','CMF']}
+# A man who stands wide stays wide and a man who stands central stays
+# central. Where the position his line calls for is not legal where he has
+# moved to, the next one tried is the other position on his own side, and only
+# once his side is exhausted does he cross into the middle. The same holds the
+# other way: a central man works down the central positions and never takes a
+# flank.
+PREF={('att','L'):['LWF','LMF','SS','AMF','CMF'],
+      ('att','C'):['CF','SS','AMF','CMF','DMF','CB'],
+      ('att','R'):['RWF','RMF','SS','AMF','CMF'],
+      ('mid','L'):['LMF','LWF','LB','CMF','AMF','DMF','SS'],
+      ('mid','C'):['AMF','DMF','CMF','SS','CF','CB'],
+      ('mid','R'):['RMF','RWF','RB','CMF','AMF','DMF','SS'],
+      ('def','L'):['LB','LMF','LWF','CB','CMF'],
+      ('def','C'):['CB','DMF','CMF','AMF','SS','CF'],
+      ('def','R'):['RB','RMF','RWF','CB','CMF']}
 def role_of(li,nlines): return 'def' if li==0 else ('att' if li==nlines-1 else 'mid')
 def sides(sizes, cols):
     """Who takes a wide position, decided by lanes across the width rather
@@ -191,13 +197,13 @@ def pick_label(role,side,pts):
     # then takes the nearest position that is legal where he stands.
     if role=='mid' and side=='C':
         rows=[r for r,_ in pts]
-        if all(r<=20 for r in rows): order=['AMF','CMF','SS','DMF']
-        elif all(r>=21 for r in rows): order=['DMF','CMF','SS','AMF']
-        else: order=['CMF','AMF','DMF','SS']
+        if all(r<=20 for r in rows): order=['AMF','CMF','SS','CF','DMF','CB']
+        elif all(r>=21 for r in rows): order=['DMF','CMF','CB','SS','AMF']
+        else: order=['CMF','AMF','DMF','SS','CF','CB']
     # A centre-forward is a CF only where every formation leaves him inside
     # the 1 to 7 the game allows one; anywhere lower and he is an SS.
     if role=='att' and side=='C' and not all(r<=BAND['CF'][1] for r,_ in pts):
-        order=['SS','CF','AMF','CMF']
+        order=['SS','CF','AMF','CMF','DMF','CB']
     order+= [p for p in ALL if p not in order]
     kick=pts[0]
     lab_k=next((p for p in order if legal(p,*kick)), None)

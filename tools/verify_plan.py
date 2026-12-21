@@ -118,15 +118,15 @@ for r,need in (('def',4),('mid',4),('att',3)):
 # 6 labels
 def label(k):
     r=role(k[0]); s=side[k]; pts=[kick[k],att[k],dfn[k]]; rows=[p[0] for p in pts]
-    if r=='def': order=['CB','DMF','CMF'] if s=='C' else ([ 'LB','CB','LMF','CMF'] if s=='L' else ['RB','CB','RMF','CMF'])
+    if r=='def': order=['CB','DMF','CMF','AMF','SS','CF'] if s=='C' else (['LB','LMF','LWF','CB','CMF'] if s=='L' else ['RB','RMF','RWF','CB','CMF'])
     elif r=='mid':
         if s=='C':
-            order=['AMF','CMF','SS','DMF'] if all(x<=20 for x in rows) else (
-                   ['DMF','CMF','SS','AMF'] if all(x>=21 for x in rows) else ['CMF','AMF','DMF','SS'])
-        else: order=(['LMF','CMF','AMF','DMF','SS'] if s=='L' else ['RMF','CMF','AMF','DMF','SS'])
+            order=['AMF','CMF','SS','CF','DMF','CB'] if all(x<=20 for x in rows) else (
+                   ['DMF','CMF','CB','SS','AMF'] if all(x>=21 for x in rows) else ['CMF','AMF','DMF','SS','CF','CB'])
+        else: order=(['LMF','LWF','LB','CMF','AMF','DMF','SS'] if s=='L' else ['RMF','RWF','RB','CMF','AMF','DMF','SS'])
     else:
-        if s=='C': order=['CF','SS','AMF','CMF'] if all(x<=7 for x in rows) else ['SS','CF','AMF','CMF']
-        else: order=(['LWF','SS','AMF','CMF','LMF'] if s=='L' else ['RWF','SS','AMF','CMF','RMF'])
+        if s=='C': order=['CF','SS','AMF','CMF','DMF','CB'] if all(x<=3 for x in rows) else ['SS','CF','AMF','CMF','DMF','CB']
+        else: order=(['LWF','LMF','SS','AMF','CMF'] if s=='L' else ['RWF','RMF','SS','AMF','CMF'])
     order=order+[p for p in BAND if p not in order]
     lk=next(p for p in order if ok(p,*kick[k]))
     out={}
