@@ -53,12 +53,12 @@ def build(pid, LOGS, AVG, KICK):
         else:
             s['att'], s['dfn'] = Kk, M
         s['pts'] = [Kk] if s['att'] == s['dfn'] == Kk else [Kk, s['att'] if s['att'] != Kk else s['dfn']]
-    # each of the three formations is anchored on its own: the man furthest
-    # forward on 5, the second deepest on 33, the rest in proportion
+    # the grid is laid out once, on the kick-off formation, and the same line
+    # serves all three, so nothing a man does between phases is turned around
+    lay = derive.anchor_on([s['kick'][0] for s in S])
     for key in ('kick', 'att', 'dfn'):
-        rows = derive.anchor([s[key][0] for s in S])
-        for g, s in enumerate(S):
-            s[key] = (rows[g], s[key][1])
+        for s in S:
+            s[key] = (lay(s[key][0]), s[key][1])
     for s in S:
         # anchoring each formation on its own can leave a man on three
         # different spots, so the label has to suit all of them

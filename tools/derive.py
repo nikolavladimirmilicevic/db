@@ -38,21 +38,21 @@ def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 # pitch. At kick-off the line at the back belongs in the blue, the line in
 # front in the red and everything between in the green. Among the average
 # positions the two deepest men belong in the blue and the highest in the red.
-# Each of the three formations is laid on the grid the same way. The man
-# furthest forward in it stands on 5 and the second deepest on 33, which is
-# where the game's own formations put their front man and their back line, and
-# everyone else falls between the two in the proportions the graphic drew. A
-# single man deeper than that second one keeps his proportion as well and so
-# lands below 33. The map is one straight line through those two anchors, so
-# no gap is squeezed or opened relative to any other.
+# The grid is laid out once, on the kick-off formation: the man furthest
+# forward in it stands on 5 and the second deepest on 33, which is where the
+# game's own formations put their front man and their back line, and everyone
+# else falls between the two in the proportions the graphic drew. A single man
+# deeper than that second one keeps his proportion as well and so lands below
+# 33. The map is one straight line through those two anchors, and the same
+# line serves all three formations, so a man who really stands higher on the
+# ball than off it is drawn that way and nothing he does is turned around.
 TOPAT, BACKAT = 5, 33
-def anchor(rows):
+def anchor_on(rows):
+    """The straight line that the kick-off formation fixes."""
     hi = min(rows)
     second = sorted(rows)[-2]
-    if second <= hi:
-        return [TOPAT for _ in rows]
-    k = float(BACKAT - TOPAT) / (second - hi)
-    return [min(40, max(1, int(round(TOPAT + (r - hi) * k)))) for r in rows]
+    k = 0.0 if second <= hi else float(BACKAT - TOPAT) / (second - hi)
+    return lambda r: min(40, max(1, int(round(TOPAT + (r - hi) * k))))
 
 def kick_rows(dep): return [to_row(d) for d in dep]
 def kick_cols(wid): return [to_col(w) for w in wid]

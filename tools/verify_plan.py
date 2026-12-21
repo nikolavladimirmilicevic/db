@@ -86,12 +86,12 @@ for k in OUT:
     if M[0]==K[0]: att[k]=dfn[k]=K   # no gap up the pitch means no phase
     elif M[0]<K[0]: att[k],dfn[k]=M,K
     else: att[k],dfn[k]=K,M
-# every formation on its own: furthest forward on 5, second deepest on 33
-def anch(d):
-    rs=[d[k][0] for k in OUT]; hi=min(rs); sec=sorted(rs)[-2]
-    if sec<=hi: return {k:(5,d[k][1]) for k in OUT}
-    g=28.0/(sec-hi)
-    return {k:(min(40,max(1,int(round(5+(d[k][0]-hi)*g)))),d[k][1]) for k in OUT}
+# the grid is laid out once, on the kick-off: furthest forward on 5, second
+# deepest on 33, and the same line serves all three formations
+_rs=[kick[k][0] for k in OUT]; _hi=min(_rs); _sec=sorted(_rs)[-2]
+_g=0.0 if _sec<=_hi else 28.0/(_sec-_hi)
+lay=lambda r: min(40,max(1,int(round(5+(r-_hi)*_g))))
+anch=lambda d:{k:(lay(d[k][0]),d[k][1]) for k in OUT}
 kick=anch(kick); att=anch(att); dfn=anch(dfn)
 
 # 5 wide or central, by lanes
