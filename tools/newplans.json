@@ -1,0 +1,1214 @@
+{
+ "flick-433": {
+  "shape": "4-3-3",
+  "dates": [
+   "2026-03-15",
+   "2026-03-07",
+   "2026-02-28",
+   "2026-02-16",
+   "2026-02-12",
+   "2026-02-07"
+  ],
+  "fluid": true,
+  "players": [
+   {
+    "name": "Balde",
+    "num": 3,
+    "role": "def",
+    "side": "L",
+    "n": 3,
+    "kick": [
+     "LB",
+     35,
+     13
+    ],
+    "att": [
+     "LMF",
+     24,
+     8
+    ],
+    "def": [
+     "LB",
+     35,
+     13
+    ],
+    "moves": true
+   },
+   {
+    "name": "E. Garcia",
+    "num": 24,
+    "role": "def",
+    "side": "C",
+    "n": 4,
+    "kick": [
+     "CB",
+     35,
+     38
+    ],
+    "att": [
+     "DMF",
+     25,
+     40
+    ],
+    "def": [
+     "CB",
+     35,
+     38
+    ],
+    "moves": true
+   },
+   {
+    "name": "Cubarsi",
+    "num": 5,
+    "role": "def",
+    "side": "C",
+    "n": 6,
+    "kick": [
+     "CB",
+     35,
+     64
+    ],
+    "att": [
+     "CB",
+     30,
+     58
+    ],
+    "def": [
+     "CB",
+     35,
+     64
+    ],
+    "moves": true
+   },
+   {
+    "name": "Kounde",
+    "num": 23,
+    "role": "def",
+    "side": "R",
+    "n": 4,
+    "kick": [
+     "RB",
+     35,
+     89
+    ],
+    "att": [
+     "CMF",
+     25,
+     82
+    ],
+    "def": [
+     "RB",
+     35,
+     89
+    ],
+    "moves": true
+   },
+   {
+    "name": "Olmo",
+    "num": 20,
+    "role": "mid",
+    "side": "C",
+    "n": 4,
+    "kick": [
+     "CMF",
+     21,
+     17
+    ],
+    "att": [
+     "CMF",
+     21,
+     24
+    ],
+    "def": [
+     "CMF",
+     22,
+     44
+    ],
+    "moves": true
+   },
+   {
+    "name": "Bernal",
+    "num": 22,
+    "role": "mid",
+    "side": "C",
+    "n": 3,
+    "kick": [
+     "DMF",
+     21,
+     51
+    ],
+    "att": [
+     "DMF",
+     21,
+     56
+    ],
+    "def": [
+     "DMF",
+     26,
+     62
+    ],
+    "moves": true
+   },
+   {
+    "name": "F. Lopez",
+    "num": 16,
+    "role": "mid",
+    "side": "C",
+    "n": 4,
+    "kick": [
+     "CMF",
+     21,
+     85
+    ],
+    "att": [
+     "CMF",
+     19,
+     72
+    ],
+    "def": [
+     "CMF",
+     21,
+     93
+    ],
+    "moves": true
+   },
+   {
+    "name": "Raphinha",
+    "num": 11,
+    "role": "att",
+    "side": "L",
+    "n": 3,
+    "kick": [
+     "LWF",
+     7,
+     17
+    ],
+    "att": [
+     "LWF",
+     7,
+     17
+    ],
+    "def": [
+     "AMF",
+     16,
+     29
+    ],
+    "moves": true
+   },
+   {
+    "name": "F. Torres",
+    "num": 7,
+    "role": "att",
+    "side": "C",
+    "n": 4,
+    "kick": [
+     "CF",
+     7,
+     51
+    ],
+    "att": [
+     "CF",
+     7,
+     51
+    ],
+    "def": [
+     "AMF",
+     17,
+     46
+    ],
+    "moves": true
+   },
+   {
+    "name": "Yamal",
+    "num": 10,
+    "role": "att",
+    "side": "R",
+    "n": 5,
+    "kick": [
+     "RWF",
+     7,
+     85
+    ],
+    "att": [
+     "RWF",
+     7,
+     85
+    ],
+    "def": [
+     "AMF",
+     17,
+     77
+    ],
+    "moves": true
+   }
+  ]
+ },
+ "riera-a": {
+  "shape": "3-4-2-1",
+  "dates": [
+   "2026-12-02",
+   "2026-11-29",
+   "2026-11-26",
+   "2026-10-31"
+  ],
+  "fluid": true,
+  "players": [
+   {
+    "name": "Nakayama",
+    "num": 3,
+    "role": "def",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CB",
+     35,
+     17
+    ],
+    "att": [
+     "DMF",
+     26,
+     30
+    ],
+    "def": [
+     "CB",
+     35,
+     17
+    ],
+    "moves": true
+   },
+   {
+    "name": "Veljkovi\u0107",
+    "num": 13,
+    "role": "def",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CB",
+     35,
+     51
+    ],
+    "att": [
+     "CB",
+     35,
+     51
+    ],
+    "def": [
+     "CB",
+     35,
+     51
+    ],
+    "moves": false
+   },
+   {
+    "name": "Gudelj",
+    "num": 45,
+    "role": "def",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CB",
+     35,
+     85
+    ],
+    "att": [
+     "CB",
+     35,
+     85
+    ],
+    "def": [
+     "CB",
+     35,
+     85
+    ],
+    "moves": false
+   },
+   {
+    "name": "Lu\u010di\u0107",
+    "num": 37,
+    "role": "mid",
+    "side": "L",
+    "n": 1,
+    "kick": [
+     "LMF",
+     26,
+     13
+    ],
+    "att": [
+     "CMF",
+     19,
+     17
+    ],
+    "def": [
+     "LMF",
+     26,
+     13
+    ],
+    "moves": true
+   },
+   {
+    "name": "Kruni\u0107",
+    "num": 33,
+    "role": "mid",
+    "side": "C",
+    "n": 2,
+    "kick": [
+     "DMF",
+     26,
+     38
+    ],
+    "att": [
+     "DMF",
+     26,
+     46
+    ],
+    "def": [
+     "DMF",
+     26,
+     49
+    ],
+    "moves": true
+   },
+   {
+    "name": "Bajo",
+    "num": 6,
+    "role": "mid",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "DMF",
+     26,
+     64
+    ],
+    "att": [
+     "DMF",
+     23,
+     62
+    ],
+    "def": [
+     "DMF",
+     26,
+     65
+    ],
+    "moves": true
+   },
+   {
+    "name": "Cham-Sara\u010devi\u0107",
+    "num": 70,
+    "role": "mid",
+    "side": "R",
+    "n": 0,
+    "kick": [
+     "RMF",
+     26,
+     89
+    ],
+    "att": [
+     "RMF",
+     26,
+     89
+    ],
+    "def": [
+     "RMF",
+     26,
+     89
+    ],
+    "moves": false
+   },
+   {
+    "name": "Kim",
+    "num": 19,
+    "role": "mid",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "AMF",
+     16,
+     26
+    ],
+    "att": [
+     "AMF",
+     16,
+     33
+    ],
+    "def": [
+     "AMF",
+     16,
+     26
+    ],
+    "moves": false
+   },
+   {
+    "name": "Kostov",
+    "num": 22,
+    "role": "mid",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "AMF",
+     16,
+     76
+    ],
+    "att": [
+     "AMF",
+     16,
+     76
+    ],
+    "def": [
+     "AMF",
+     16,
+     76
+    ],
+    "moves": false
+   },
+   {
+    "name": "Loizou",
+    "num": 75,
+    "role": "att",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CF",
+     7,
+     51
+    ],
+    "att": [
+     "CF",
+     7,
+     51
+    ],
+    "def": [
+     "CF",
+     7,
+     51
+    ],
+    "moves": false
+   }
+  ]
+ },
+ "ferguson-4231": {
+  "shape": "4-2-3-1",
+  "dates": [
+   "2013-03-05",
+   "2013-02-13",
+   "2012-12-05",
+   "2012-11-07",
+   "2012-09-19",
+   "2012-05-13"
+  ],
+  "fluid": true,
+  "players": [
+   {
+    "name": "Evra",
+    "num": 3,
+    "role": "def",
+    "side": "L",
+    "n": 4,
+    "kick": [
+     "LB",
+     35,
+     13
+    ],
+    "att": [
+     "CMF",
+     27,
+     15
+    ],
+    "def": [
+     "LB",
+     35,
+     13
+    ],
+    "moves": true
+   },
+   {
+    "name": "Evans",
+    "num": 6,
+    "role": "def",
+    "side": "C",
+    "n": 2,
+    "kick": [
+     "CB",
+     35,
+     38
+    ],
+    "att": [
+     "CB",
+     34,
+     31
+    ],
+    "def": [
+     "CB",
+     35,
+     38
+    ],
+    "moves": true
+   },
+   {
+    "name": "Ferdinand",
+    "num": 5,
+    "role": "def",
+    "side": "C",
+    "n": 2,
+    "kick": [
+     "CB",
+     35,
+     64
+    ],
+    "att": [
+     "CB",
+     35,
+     64
+    ],
+    "def": [
+     "CB",
+     36,
+     70
+    ],
+    "moves": true
+   },
+   {
+    "name": "Rafael",
+    "num": 2,
+    "role": "def",
+    "side": "R",
+    "n": 3,
+    "kick": [
+     "RB",
+     35,
+     89
+    ],
+    "att": [
+     "RMF",
+     28,
+     89
+    ],
+    "def": [
+     "RB",
+     35,
+     89
+    ],
+    "moves": true
+   },
+   {
+    "name": "Cleverley",
+    "num": 23,
+    "role": "mid",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "DMF",
+     26,
+     26
+    ],
+    "att": [
+     "DMF",
+     26,
+     31
+    ],
+    "def": [
+     "DMF",
+     27,
+     44
+    ],
+    "moves": true
+   },
+   {
+    "name": "Carrick",
+    "num": 16,
+    "role": "mid",
+    "side": "C",
+    "n": 2,
+    "kick": [
+     "DMF",
+     26,
+     76
+    ],
+    "att": [
+     "DMF",
+     26,
+     73
+    ],
+    "def": [
+     "DMF",
+     28,
+     60
+    ],
+    "moves": true
+   },
+   {
+    "name": "Nani",
+    "num": 17,
+    "role": "mid",
+    "side": "C",
+    "n": 2,
+    "kick": [
+     "CMF",
+     16,
+     17
+    ],
+    "att": [
+     "CMF",
+     16,
+     17
+    ],
+    "def": [
+     "CMF",
+     19,
+     24
+    ],
+    "moves": true
+   },
+   {
+    "name": "Welbeck",
+    "num": 19,
+    "role": "mid",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "AMF",
+     16,
+     51
+    ],
+    "att": [
+     "AMF",
+     16,
+     51
+    ],
+    "def": [
+     "AMF",
+     17,
+     42
+    ],
+    "moves": true
+   },
+   {
+    "name": "Rooney",
+    "num": 10,
+    "role": "mid",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CMF",
+     16,
+     85
+    ],
+    "att": [
+     "CMF",
+     16,
+     85
+    ],
+    "def": [
+     "CMF",
+     22,
+     74
+    ],
+    "moves": true
+   },
+   {
+    "name": "van Persie",
+    "num": 20,
+    "role": "att",
+    "side": "C",
+    "n": 3,
+    "kick": [
+     "CF",
+     7,
+     51
+    ],
+    "att": [
+     "CF",
+     7,
+     51
+    ],
+    "def": [
+     "AMF",
+     18,
+     58
+    ],
+    "moves": true
+   }
+  ]
+ },
+ "ferguson-442-2008": {
+  "shape": "4-4-2",
+  "dates": [
+   "2008-04-29",
+   "2008-04-23",
+   "2008-04-19",
+   "2008-04-06",
+   "2008-03-29"
+  ],
+  "fluid": true,
+  "players": [
+   {
+    "name": "Evra",
+    "num": 3,
+    "role": "def",
+    "side": "L",
+    "n": 1,
+    "kick": [
+     "LB",
+     35,
+     13
+    ],
+    "att": [
+     "CB",
+     32,
+     19
+    ],
+    "def": [
+     "LB",
+     35,
+     13
+    ],
+    "moves": true
+   },
+   {
+    "name": "Brown",
+    "num": 6,
+    "role": "def",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CB",
+     35,
+     38
+    ],
+    "att": [
+     "CB",
+     35,
+     38
+    ],
+    "def": [
+     "CB",
+     36,
+     36
+    ],
+    "moves": true
+   },
+   {
+    "name": "Ferdinand",
+    "num": 5,
+    "role": "def",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CB",
+     35,
+     64
+    ],
+    "att": [
+     "CB",
+     35,
+     64
+    ],
+    "def": [
+     "CB",
+     36,
+     64
+    ],
+    "moves": true
+   },
+   {
+    "name": "Hargreaves",
+    "num": 4,
+    "role": "def",
+    "side": "R",
+    "n": 1,
+    "kick": [
+     "RB",
+     35,
+     89
+    ],
+    "att": [
+     "RB",
+     30,
+     91
+    ],
+    "def": [
+     "RB",
+     35,
+     89
+    ],
+    "moves": true
+   },
+   {
+    "name": "Nani",
+    "num": 17,
+    "role": "mid",
+    "side": "L",
+    "n": 1,
+    "kick": [
+     "LMF",
+     21,
+     13
+    ],
+    "att": [
+     "LMF",
+     21,
+     13
+    ],
+    "def": [
+     "CMF",
+     23,
+     75
+    ],
+    "moves": true
+   },
+   {
+    "name": "Carrick",
+    "num": 16,
+    "role": "mid",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "DMF",
+     21,
+     38
+    ],
+    "att": [
+     "DMF",
+     21,
+     38
+    ],
+    "def": [
+     "DMF",
+     28,
+     60
+    ],
+    "moves": true
+   },
+   {
+    "name": "Scholes",
+    "num": 18,
+    "role": "mid",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CMF",
+     21,
+     64
+    ],
+    "att": [
+     "CMF",
+     21,
+     64
+    ],
+    "def": [
+     "CB",
+     30,
+     44
+    ],
+    "moves": true
+   },
+   {
+    "name": "Park",
+    "num": 13,
+    "role": "mid",
+    "side": "R",
+    "n": 1,
+    "kick": [
+     "RMF",
+     21,
+     89
+    ],
+    "att": [
+     "RMF",
+     21,
+     89
+    ],
+    "def": [
+     "CMF",
+     29,
+     28
+    ],
+    "moves": true
+   },
+   {
+    "name": "Tevez",
+    "num": 32,
+    "role": "att",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CF",
+     7,
+     26
+    ],
+    "att": [
+     "CF",
+     7,
+     26
+    ],
+    "def": [
+     "CMF",
+     25,
+     44
+    ],
+    "moves": true
+   },
+   {
+    "name": "Ronaldo",
+    "num": 7,
+    "role": "att",
+    "side": "C",
+    "n": 1,
+    "kick": [
+     "CF",
+     7,
+     76
+    ],
+    "att": [
+     "CF",
+     7,
+     76
+    ],
+    "def": [
+     "AMF",
+     19,
+     39
+    ],
+    "moves": true
+   }
+  ]
+ },
+ "herrera-433": {
+  "shape": "4-3-3",
+  "dates": [
+   "1981-03-08"
+  ],
+  "fluid": false,
+  "players": [
+   {
+    "name": "Ramos",
+    "num": 4,
+    "role": "def",
+    "side": "L",
+    "n": 0,
+    "kick": [
+     "LB",
+     35,
+     13
+    ],
+    "att": [
+     "LB",
+     35,
+     13
+    ],
+    "def": [
+     "LB",
+     35,
+     13
+    ],
+    "moves": false
+   },
+   {
+    "name": "Alexanko",
+    "num": 2,
+    "role": "def",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CB",
+     35,
+     38
+    ],
+    "att": [
+     "CB",
+     35,
+     38
+    ],
+    "def": [
+     "CB",
+     35,
+     38
+    ],
+    "moves": false
+   },
+   {
+    "name": "Zuviria",
+    "num": 12,
+    "role": "def",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CB",
+     35,
+     64
+    ],
+    "att": [
+     "CB",
+     35,
+     64
+    ],
+    "def": [
+     "CB",
+     35,
+     64
+    ],
+    "moves": false
+   },
+   {
+    "name": "Olmo",
+    "num": 5,
+    "role": "def",
+    "side": "R",
+    "n": 0,
+    "kick": [
+     "RB",
+     35,
+     89
+    ],
+    "att": [
+     "RB",
+     35,
+     89
+    ],
+    "def": [
+     "RB",
+     35,
+     89
+    ],
+    "moves": false
+   },
+   {
+    "name": "P. Martinez",
+    "num": 8,
+    "role": "mid",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CMF",
+     21,
+     17
+    ],
+    "att": [
+     "CMF",
+     21,
+     17
+    ],
+    "def": [
+     "CMF",
+     21,
+     17
+    ],
+    "moves": false
+   },
+   {
+    "name": "Schuster",
+    "num": 7,
+    "role": "mid",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "DMF",
+     21,
+     51
+    ],
+    "att": [
+     "DMF",
+     21,
+     51
+    ],
+    "def": [
+     "DMF",
+     21,
+     51
+    ],
+    "moves": false
+   },
+   {
+    "name": "Estella",
+    "num": 6,
+    "role": "mid",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CMF",
+     21,
+     85
+    ],
+    "att": [
+     "CMF",
+     21,
+     85
+    ],
+    "def": [
+     "CMF",
+     21,
+     85
+    ],
+    "moves": false
+   },
+   {
+    "name": "Vigo",
+    "num": 11,
+    "role": "att",
+    "side": "L",
+    "n": 0,
+    "kick": [
+     "LWF",
+     7,
+     17
+    ],
+    "att": [
+     "LWF",
+     7,
+     17
+    ],
+    "def": [
+     "LWF",
+     7,
+     17
+    ],
+    "moves": false
+   },
+   {
+    "name": "A. Ramirez",
+    "num": 13,
+    "role": "att",
+    "side": "C",
+    "n": 0,
+    "kick": [
+     "CF",
+     7,
+     51
+    ],
+    "att": [
+     "CF",
+     7,
+     51
+    ],
+    "def": [
+     "CF",
+     7,
+     51
+    ],
+    "moves": false
+   },
+   {
+    "name": "Simonsen",
+    "num": 10,
+    "role": "att",
+    "side": "R",
+    "n": 0,
+    "kick": [
+     "RWF",
+     7,
+     85
+    ],
+    "att": [
+     "RWF",
+     7,
+     85
+    ],
+    "def": [
+     "RWF",
+     7,
+     85
+    ],
+    "moves": false
+   }
+  ]
+ }
+}
