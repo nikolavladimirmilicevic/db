@@ -38,6 +38,11 @@
      "kick": 33.0,
      "att": 31.25,
      "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -71,6 +76,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 36.5
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    },
    {
@@ -104,6 +114,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
     }
    },
    {
@@ -126,7 +141,7 @@
     "att": [
      "LMF",
      16,
-     14
+     16
     ],
     "def": [
      "LMF",
@@ -137,6 +152,11 @@
      "kick": 22.733333333333334,
      "att": 15.5,
      "def": 22.733333333333334
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -170,6 +190,11 @@
      "kick": 22.733333333333334,
      "att": 22.733333333333334,
      "def": 29.5
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    },
    {
@@ -197,12 +222,17 @@
     "def": [
      "DMF",
      23,
-     69
+     63
     ],
     "exact": {
      "kick": 22.733333333333334,
      "att": 20.75,
      "def": 22.733333333333334
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -236,6 +266,11 @@
      "kick": 22.733333333333334,
      "att": 5.0,
      "def": 22.733333333333334
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -258,17 +293,22 @@
     "att": [
      "AMF",
      13,
-     27
+     31
     ],
     "def": [
      "AMF",
      19,
-     56
+     50
     ],
     "exact": {
      "kick": 13.4,
      "att": 13.4,
      "def": 19.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    },
    {
@@ -291,7 +331,7 @@
     "att": [
      "SS",
      12,
-     40
+     44
     ],
     "def": [
      "AMF",
@@ -302,6 +342,11 @@
      "kick": 13.4,
      "att": 12.0,
      "def": 13.4
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -335,6 +380,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 10.25
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    }
   ]
@@ -380,6 +430,11 @@
      "kick": 33.0,
      "att": 21.210526315789473,
      "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -413,6 +468,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
     }
    },
    {
@@ -446,6 +506,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
     }
    },
    {
@@ -479,6 +544,11 @@
      "kick": 33.0,
      "att": 25.63157894736842,
      "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -512,6 +582,11 @@
      "kick": 18.44,
      "att": 5.0,
      "def": 18.44
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -534,7 +609,7 @@
     "att": [
      "CMF",
      18,
-     34
+     38
     ],
     "def": [
      "CMF",
@@ -545,6 +620,11 @@
      "kick": 18.44,
      "att": 18.44,
      "def": 21.210526315789473
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    },
    {
@@ -567,7 +647,7 @@
     "att": [
      "AMF",
      18,
-     63
+     64
     ],
     "def": [
      "AMF",
@@ -578,6 +658,11 @@
      "kick": 18.44,
      "att": 18.44,
      "def": 19.736842105263158
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    },
    {
@@ -600,7 +685,7 @@
     "att": [
      "CMF",
      14,
-     47
+     51
     ],
     "def": [
      "RMF",
@@ -611,6 +696,11 @@
      "kick": 18.44,
      "att": 13.842105263157894,
      "def": 18.44
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
     }
    },
    {
@@ -644,6 +734,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 9.421052631578947
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    },
    {
@@ -677,6 +772,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 9.421052631578947
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    }
   ]

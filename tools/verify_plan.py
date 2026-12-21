@@ -171,21 +171,30 @@ for key in 'bad':
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
     assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key
 
-# 8 spacing
+# 8 spacing: a man standing on his kick-off spot was there first and keeps
+# it, and the one who arrived takes the nearest place the game allows; where
+# that cannot be done the pair is simply pushed apart
+HELD={k:{'b':True,'a':att[k]==kick[k],'d':dfn[k]==kick[k]} for k in OUT}
 for key in 'bad':
-    for _ in range(300):
-        moved=False
-        for i,a in enumerate(OUT):
-            for b in OUT[i+1:]:
-                A,B=P[a][key],P[b][key]
-                if abs(A[1]-B[1])<13 and abs(A[0]-B[0])<5:
-                    need=13-abs(A[1]-B[1]); lo,hi=(a,b) if A[1]<=B[1] else (b,a)
-                    x,y=P[lo][key],P[hi][key]
-                    na=max(1,x[1]-need//2); nb=min(101,y[1]+need-need//2)
-                    if nb-na<13:
-                        if na>13: na=nb-13
-                        else: nb=na+13
-                    P[lo][key][1]=na; P[hi][key][1]=nb; moved=True
+    for prio in (True,False):
+        for _ in range(300):
+            moved=False
+            for i,a in enumerate(OUT):
+                for b in OUT[i+1:]:
+                    A,B=P[a][key],P[b][key]
+                    if abs(A[1]-B[1])<13 and abs(A[0]-B[0])<5:
+                        need=13-abs(A[1]-B[1]); lo,hi=(a,b) if A[1]<=B[1] else (b,a)
+                        x,y=P[lo][key],P[hi][key]
+                        hl=HELD[lo][key] and prio; hh=HELD[hi][key] and prio
+                        if hl and not hh: na,nb=x[1],min(101,x[1]+13)
+                        elif hh and not hl: na,nb=max(1,y[1]-13),y[1]
+                        else:
+                            na=max(1,x[1]-need//2); nb=min(101,y[1]+need-need//2)
+                        if nb-na<13:
+                            if na>13: na=nb-13
+                            else: nb=na+13
+                        P[lo][key][1]=na; P[hi][key][1]=nb; moved=True
+            if not moved: break
         if not moved: break
 for key in 'bad':
     for i,a in enumerate(OUT):

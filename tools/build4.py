@@ -83,7 +83,9 @@ def build(pid, LOGS, AVG, KICK):
                     'att': [m[s['att']], s['att'][0], s['att'][1]],
                     'def': [m[s['dfn']], s['dfn'][0], s['dfn'][1]],
                     'exact': {'kick': s['exact']['kick'], 'att': s['exact']['att'],
-                              'def': s['exact']['dfn']}})
+                              'def': s['exact']['dfn']},
+                    'held': {'kick': True, 'att': s['att'] == s['kick'],
+                             'def': s['dfn'] == s['kick']}})
     forwards(S, res, len(sizes))
     return {'shape': shape, 'dates': dates, 'players': res}
 
@@ -141,7 +143,9 @@ def legalise(r, rep, pid):
                       nr, p[key][2]]
             rep.append('%-14s %-16s %s %s %d -> %s %d  (a forward needed)'
                        % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
-        for _ in range(80):
+        for rnd in range(2):
+          prio = rnd == 0
+          for _ in range(80):
             moved = False
             for i in range(len(pl)):
                 for j in range(i + 1, len(pl)):
@@ -150,13 +154,27 @@ def legalise(r, rep, pid):
                         need = MINCOL - abs(a[2] - b[2])
                         lo, hi = (i, j) if a[2] <= b[2] else (j, i)
                         A, B = pl[lo][key], pl[hi][key]
-                        na = max(1, A[2] - need // 2); nb = min(101, B[2] + need - need // 2)
+                        # a man standing on his kick-off spot was there first,
+                        # so he keeps it and the one who arrived with his real
+                        # position takes the nearest place the game allows
+                        hl, hh = pl[lo]['held'][key], pl[hi]['held'][key]
+                        if not prio:
+                            hl = hh = False
+                        if hl and not hh:
+                            na, nb = A[2], min(101, A[2] + MINCOL)
+                        elif hh and not hl:
+                            na, nb = max(1, B[2] - MINCOL), B[2]
+                        else:
+                            na = max(1, A[2] - need // 2)
+                            nb = min(101, B[2] + need - need // 2)
                         if nb - na < MINCOL:
                             if na > MINCOL: na = nb - MINCOL
                             else: nb = na + MINCOL
                         pl[lo][key][2] = na; pl[hi][key][2] = nb; moved = True
             if not moved:
                 break
+          if not moved:
+              break
 
 
 def main():
