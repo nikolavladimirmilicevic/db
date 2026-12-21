@@ -8,9 +8,9 @@ PID=sys.argv[1] if len(sys.argv)>1 else 'riera-a'
 R=json.load(open('/home/claude/db/tools/match_logs.json'))[PID]
 AVG=json.load(open('/home/claude/db/tools/%s_avg.json'%PID))
 SQ={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
-BAND={'CF':(1,7),'SS':(1,12),'LWF':(1,12),'RWF':(1,12),'AMF':(13,20),
-      'CMF':(13,29),'LMF':(13,29),'RMF':(13,29),'DMF':(21,29),
-      'CB':(30,40),'LB':(30,40),'RB':(30,40)}
+BAND={'CF':(1,3),'SS':(1,9),'LWF':(1,9),'RWF':(1,9),'AMF':(10,20),
+      'CMF':(10,31),'LMF':(10,31),'RMF':(10,31),'DMF':(21,31),
+      'CB':(32,40),'LB':(32,40),'RB':(32,40)}
 def lane(p):
     if p in ('LB','LMF','LWF'): return (1,17)
     if p in ('RB','RMF','RWF'): return (85,101)
@@ -64,12 +64,12 @@ for li in range(nl):
     w=[sum(x['lines'][li+1][i][1] for x in R)/len(R) for i in range(n)]
     W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
 # the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
-krow=[round(35-(35-5)*(D[li]-D[0])/(D[-1]-D[0])) for li in range(nl)]
+krow=[round(38-(38-1)*(D[li]-D[0])/(D[-1]-D[0])) for li in range(nl)]
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
 # 4 measurement and phases
-to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
+to_row=lambda d: min(40,max(1,round(1+(81.82-d)/(63.64/39.0))))
 to_col=lambda w: min(101,max(1,round(1+w)))
 meas={}
 for li,i in OUT:
@@ -105,7 +105,7 @@ def label(k):
                    ['DMF','CMF','SS','AMF'] if all(x>=21 for x in rows) else ['CMF','AMF','DMF','SS'])
         else: order=(['LMF','CMF','AMF','DMF','SS'] if s=='L' else ['RMF','CMF','AMF','DMF','SS'])
     else:
-        if s=='C': order=['CF','SS','AMF','CMF'] if all(x<=7 for x in rows) else ['SS','CF','AMF','CMF']
+        if s=='C': order=['CF','SS','AMF','CMF'] if all(x<=3 for x in rows) else ['SS','CF','AMF','CMF']
         else: order=(['LWF','SS','AMF','CMF','LMF'] if s=='L' else ['RWF','SS','AMF','CMF','RMF'])
     order=order+[p for p in BAND if p not in order]
     lk=next(p for p in order if ok(p,*kick[k]))
@@ -124,12 +124,12 @@ for key in 'bad':
         if sum(1 for q in OUT if L[q][key] in DEF)>=2: break
         if L[k][key] in DEF: continue
         s=ln(P[k][key][1]); L[k][key]='LB' if s=='L' else 'RB' if s=='R' else 'CB'
-        P[k][key][0]=max(30,P[k][key][0])
+        P[k][key][0]=max(BAND['CB'][0],P[k][key][0])
     if not any(L[k][key] in FWD for k in OUT):
         # the game wants at least one forward: the highest man becomes one,
         # pulled up into the band a forward is allowed to stand in
         k=min(OUT,key=lambda k:P[k][key][0]); s=ln(P[k][key][1])
-        nr=min(12,max(1,P[k][key][0])); P[k][key][0]=nr
+        nr=min(BAND['SS'][1],max(1,P[k][key][0])); P[k][key][0]=nr
         L[k][key]='LWF' if s=='L' else 'RWF' if s=='R' else ('CF' if nr<=7 else 'SS')
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
     assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key

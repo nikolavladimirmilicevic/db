@@ -75,12 +75,12 @@ def legalise(r, rep, pid):
                 continue
             old = tuple(p[key]); s = lane_of(p[key][2])
             p[key] = ['LB' if s == 'L' else 'RB' if s == 'R' else 'CB',
-                      max(30, p[key][1]), p[key][2]]
+                      max(derive.BAND['CB'][0], p[key][1]), p[key][2]]
             rep.append('%-14s %-16s %s %s %d -> %s %d  (two defenders needed)'
                        % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
         if not any(p[key][0] in FWD for p in pl):
             i = min(range(len(pl)), key=lambda i: pl[i][key][1]); p = pl[i]
-            old = tuple(p[key]); nr = min(12, max(1, p[key][1])); s = lane_of(p[key][2])
+            old = tuple(p[key]); nr = min(derive.BAND['SS'][1], max(1, p[key][1])); s = lane_of(p[key][2])
             p[key] = ['LWF' if s == 'L' else 'RWF' if s == 'R' else ('CF' if nr <= 7 else 'SS'),
                       nr, p[key][2]]
             rep.append('%-14s %-16s %s %s %d -> %s %d  (a forward needed)'
