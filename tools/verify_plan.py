@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Riera from zero. Written against the rules as stated, not reusing derive.py,
+"""A plan from zero. Written against the rules as stated, not reusing derive.py,
    so that agreeing with the published plan means something."""
 import json, re, io, collections
 
-R=json.load(open('/home/claude/db/tools/match_logs.json'))['riera-a']
-AVG=json.load(open('/home/claude/db/tools/riera-a_avg.json'))
+import sys
+PID=sys.argv[1] if len(sys.argv)>1 else 'riera-a'
+R=json.load(open('/home/claude/db/tools/match_logs.json'))[PID]
+AVG=json.load(open('/home/claude/db/tools/%s_avg.json'%PID))
 SQ={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
 BAND={'CF':(1,7),'SS':(1,12),'LWF':(1,12),'RWF':(1,12),'AMF':(13,20),
       'CMF':(13,29),'LMF':(13,29),'RMF':(13,29),'DMF':(21,29),
@@ -112,6 +114,12 @@ for key in 'bad':
         if L[k][key] in DEF: continue
         s=ln(P[k][key][1]); L[k][key]='LB' if s=='L' else 'RB' if s=='R' else 'CB'
         P[k][key][0]=max(30,P[k][key][0])
+    if not any(L[k][key] in FWD for k in OUT):
+        # the game wants at least one forward: the highest man becomes one,
+        # pulled up into the band a forward is allowed to stand in
+        k=min(OUT,key=lambda k:P[k][key][0]); s=ln(P[k][key][1])
+        nr=min(12,max(5,P[k][key][0])); P[k][key][0]=nr
+        L[k][key]='LWF' if s=='L' else 'RWF' if s=='R' else ('CF' if nr<=7 else 'SS')
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
     assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key
 
@@ -150,7 +158,7 @@ for n,l,p,m in mine:
 
 # 9 compare with what is published
 t=io.open('/home/claude/db/index.html',encoding='utf-8').read()
-blk=re.search(r"\{id:'riera-a'.*?\]\},\n", t, re.S).group(0)
+blk=re.search(r"\{id:'"+PID+r"'.*?\]\},\n", t, re.S).group(0)
 pub=re.findall(r"P\('([^']+)','[^']*',\[(.*?)\]\s*,\s*\[(.*?)\],\s*\[(.*?)\]\)", blk)
 pub=[(n,)+tuple(tuple(x.strip().strip("'") for x in g.split(',')) for g in (b,a,d)) for n,b,a,d in pub]
 print('\npublished keeper:', pub[0][0], pub[0][1])
@@ -167,8 +175,9 @@ res=[m['res'] for m in MS]
 print('record', collections.Counter(r[-1] for r in res).most_common(),
       'goals', sum(int(m['res'].split('-')[0]) for m in MS), 'to',
       sum(int(m['res'].split('-')[1].split()[0]) for m in MS))
-print('possession %.1f'%(sum(m['st']['pos'] for m in MS)/10.0),
-      'xG %.2f'%(sum(m['st']['xg'] for m in MS)/10.0),
-      'xGA %.2f'%(sum(m['st']['xga'] for m in MS)/10.0),
-      'shots %.1f'%(sum(m['st']['sh'] for m in MS)/10.0),
-      'against %.1f'%(sum(m['st']['sha'] for m in MS)/10.0))
+avg=lambda k: (sum(m['st'][k] for m in MS)/float(len(MS))
+               if all(k in m['st'] for m in MS) else None)
+# 2008 Sofascore pages carry no expected goals, so those two can be absent
+out=['possession %.1f'%avg('pos'), 'shots %.1f'%avg('sh'), 'against %.1f'%avg('sha')]
+if avg('xg') is not None: out[1:1]=['xG %.2f'%avg('xg'), 'xGA %.2f'%avg('xga')]
+print(' '.join(out))
