@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import sys; sys.path.insert(0,'/home/claude/work/riera2')
+import sys; sys.path.insert(0,'/home/claude/db/tools')
 import json, derive, derive2
 LOGS=json.load(open('match_logs.json')); AVG=json.load(open('riera-a_avg.json'))
 shape,dates,lines,out,hist,SQ,by=derive2.pick_eleven(LOGS,'riera-a')

@@ -1,0 +1,32 @@
+{
+ "riera-a": {
+  "players": [
+   "P('Matheus','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51])",
+   "P('Nakayama','Build Up',['CB',35,21],['DMF',23,30],['CB',35,21])",
+   "P('Gudelj','Build Up',['CB',35,51],['CB',30,54],['CB',35,51])",
+   "P('Gudelj','Build Up',['CB',35,81],['CB',30,67],['CB',35,81])",
+   "P('Lu\u010di\u0107','Roaming Flank',['LMF',24,16],['CMF',14,18],['LMF',24,16])",
+   "P('Kruni\u0107','Orchestrator',['DMF',24,39],['DMF',22,48],['DMF',24,39])",
+   "P('Ga\u0161tarov','Box-to-Box',['CMF',24,63],['CMF',17,62],['CMF',24,63])",
+   "P('Bukari','Prolific Winger',['RMF',24,86],['SS',8,83],['RMF',24,86])",
+   "P('H\u00e4ndel','Hole Player',['AMF',14,31],['AMF',14,31],['AMF',16,60])",
+   "P('Abu Fani','Classic No. 10',['AMF',14,71],['SS',12,44],['AMF',14,73])",
+   "P('Arnautovi\u0107','Target Man',['SS',5,51],['SS',5,51],['SS',11,51])"
+  ]
+ },
+ "ferguson-2008": {
+  "players": [
+   "P('van der Sar','Defensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51])",
+   "P('Evra','Offensive Full-back',['LB',35,16],['LMF',23,16],['LB',35,16])",
+   "P('Vidi\u0107','The Destroyer',['CB',35,39],['CB',31,38],['CB',35,39])",
+   "P('Ferdinand','Build Up',['CB',35,63],['CB',31,61],['CB',35,63])",
+   "P('Hargreaves','Offensive Full-back',['RB',35,86],['RMF',26,89],['RB',35,86])",
+   "P('Nani','Roaming Flank',['LMF',20,16],['SS',12,54],['LMF',20,16])",
+   "P('Carrick','Anchor Man',['CMF',20,39],['CMF',20,39],['CMF',23,44])",
+   "P('Carrick','Anchor Man',['CMF',20,63],['CMF',20,63],['CMF',22,57])",
+   "P('Ronaldo','Dummy Runner',['RMF',20,86],['SS',12,41],['RMF',20,86])",
+   "P('T\u00e9vez','Deep-Lying Forward',['SS',5,31],['SS',5,31],['SS',12,48])",
+   "P('Ronaldo','Dummy Runner',['SS',5,71],['SS',5,71],['AMF',15,35])"
+  ]
+ }
+}

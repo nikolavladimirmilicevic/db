@@ -1,0 +1,584 @@
+{
+ "riera-a": {
+  "shape": "3-4-2-1",
+  "dates": [
+   "2026-11-29",
+   "2026-11-26",
+   "2026-10-31"
+  ],
+  "players": [
+   {
+    "name": "Nakayama",
+    "num": 3,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     23,
+     30
+    ],
+    "kick": [
+     "CB",
+     35,
+     21
+    ],
+    "att": [
+     "DMF",
+     23,
+     30
+    ],
+    "def": [
+     "CB",
+     35,
+     21
+    ]
+   },
+   {
+    "name": "Gudelj",
+    "num": 45,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     26,
+     56
+    ],
+    "kick": [
+     "CB",
+     35,
+     51
+    ],
+    "att": [
+     "CB",
+     30,
+     56
+    ],
+    "def": [
+     "CB",
+     35,
+     51
+    ]
+   },
+   {
+    "name": "Veljković",
+    "num": 13,
+    "role": "def",
+    "side": "C",
+    "how": "line",
+    "n": 3,
+    "proxy": true,
+    "meas": [
+     24,
+     72
+    ],
+    "kick": [
+     "CB",
+     35,
+     81
+    ],
+    "att": [
+     "CB",
+     30,
+     72
+    ],
+    "def": [
+     "CB",
+     35,
+     81
+    ]
+   },
+   {
+    "name": "Lučić",
+    "num": 37,
+    "role": "mid",
+    "side": "L",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     14,
+     22
+    ],
+    "kick": [
+     "LMF",
+     24,
+     16
+    ],
+    "att": [
+     "CMF",
+     14,
+     18
+    ],
+    "def": [
+     "LMF",
+     24,
+     16
+    ]
+   },
+   {
+    "name": "Krunić",
+    "num": 33,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     22,
+     48
+    ],
+    "kick": [
+     "DMF",
+     24,
+     39
+    ],
+    "att": [
+     "DMF",
+     22,
+     48
+    ],
+    "def": [
+     "DMF",
+     24,
+     39
+    ]
+   },
+   {
+    "name": "Gaštarov",
+    "num": 60,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     17,
+     62
+    ],
+    "kick": [
+     "CMF",
+     24,
+     63
+    ],
+    "att": [
+     "CMF",
+     17,
+     62
+    ],
+    "def": [
+     "CMF",
+     24,
+     63
+    ]
+   },
+   {
+    "name": "Bukari",
+    "num": 14,
+    "role": "mid",
+    "side": "R",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     8,
+     83
+    ],
+    "kick": [
+     "RMF",
+     24,
+     86
+    ],
+    "att": [
+     "SS",
+     8,
+     83
+    ],
+    "def": [
+     "RMF",
+     24,
+     86
+    ]
+   },
+   {
+    "name": "Händel",
+    "num": 20,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     16,
+     62
+    ],
+    "kick": [
+     "AMF",
+     14,
+     31
+    ],
+    "att": [
+     "AMF",
+     14,
+     31
+    ],
+    "def": [
+     "AMF",
+     16,
+     60
+    ]
+   },
+   {
+    "name": "Abu Fani",
+    "num": 15,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     12,
+     35
+    ],
+    "kick": [
+     "AMF",
+     14,
+     71
+    ],
+    "att": [
+     "SS",
+     12,
+     44
+    ],
+    "def": [
+     "AMF",
+     14,
+     73
+    ]
+   },
+   {
+    "name": "Arnautović",
+    "num": 7,
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     11,
+     51
+    ],
+    "kick": [
+     "SS",
+     5,
+     51
+    ],
+    "att": [
+     "SS",
+     5,
+     51
+    ],
+    "def": [
+     "SS",
+     11,
+     51
+    ]
+   }
+  ]
+ },
+ "ferguson-2008": {
+  "shape": "4-4-2",
+  "dates": [
+   "2008-04-29",
+   "2008-04-23",
+   "2007-12-12",
+   "2007-11-07",
+   "2007-10-23"
+  ],
+  "players": [
+   {
+    "name": "Evra",
+    "num": 3,
+    "role": "def",
+    "side": "L",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     23,
+     16
+    ],
+    "kick": [
+     "LB",
+     35,
+     16
+    ],
+    "att": [
+     "LMF",
+     23,
+     16
+    ],
+    "def": [
+     "LB",
+     35,
+     16
+    ]
+   },
+   {
+    "name": "Vidić",
+    "num": 15,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     31,
+     38
+    ],
+    "kick": [
+     "CB",
+     35,
+     39
+    ],
+    "att": [
+     "CB",
+     31,
+     38
+    ],
+    "def": [
+     "CB",
+     35,
+     39
+    ]
+   },
+   {
+    "name": "Ferdinand",
+    "num": 5,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     31,
+     61
+    ],
+    "kick": [
+     "CB",
+     35,
+     63
+    ],
+    "att": [
+     "CB",
+     31,
+     61
+    ],
+    "def": [
+     "CB",
+     35,
+     63
+    ]
+   },
+   {
+    "name": "Hargreaves",
+    "num": 4,
+    "role": "def",
+    "side": "R",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     26,
+     89
+    ],
+    "kick": [
+     "RB",
+     35,
+     86
+    ],
+    "att": [
+     "RMF",
+     26,
+     89
+    ],
+    "def": [
+     "RB",
+     35,
+     86
+    ]
+   },
+   {
+    "name": "Nani",
+    "num": 17,
+    "role": "mid",
+    "side": "L",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     12,
+     48
+    ],
+    "kick": [
+     "LMF",
+     20,
+     16
+    ],
+    "att": [
+     "SS",
+     12,
+     48
+    ],
+    "def": [
+     "LMF",
+     20,
+     16
+    ]
+   },
+   {
+    "name": "Carrick",
+    "num": 16,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     23,
+     44
+    ],
+    "kick": [
+     "CMF",
+     20,
+     39
+    ],
+    "att": [
+     "CMF",
+     20,
+     34
+    ],
+    "def": [
+     "CMF",
+     23,
+     48
+    ]
+   },
+   {
+    "name": "Scholes",
+    "num": 18,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     22,
+     38
+    ],
+    "kick": [
+     "CMF",
+     20,
+     63
+    ],
+    "att": [
+     "CMF",
+     20,
+     63
+    ],
+    "def": [
+     "CMF",
+     22,
+     35
+    ]
+   },
+   {
+    "name": "Park",
+    "num": 13,
+    "role": "mid",
+    "side": "R",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     18,
+     42
+    ],
+    "kick": [
+     "RMF",
+     20,
+     86
+    ],
+    "att": [
+     "CMF",
+     18,
+     47
+    ],
+    "def": [
+     "RMF",
+     20,
+     86
+    ]
+   },
+   {
+    "name": "Tévez",
+    "num": 32,
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     15,
+     48
+    ],
+    "kick": [
+     "SS",
+     5,
+     31
+    ],
+    "att": [
+     "SS",
+     5,
+     31
+    ],
+    "def": [
+     "SS",
+     12,
+     48
+    ]
+   },
+   {
+    "name": "Ronaldo",
+    "num": 7,
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     15,
+     35
+    ],
+    "kick": [
+     "SS",
+     5,
+     71
+    ],
+    "att": [
+     "SS",
+     5,
+     71
+    ],
+    "def": [
+     "AMF",
+     15,
+     35
+    ]
+   }
+  ]
+ }
+}

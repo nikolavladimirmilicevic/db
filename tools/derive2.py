@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import sys; sys.path.insert(0,'/home/claude/work/riera2')
+import sys; sys.path.insert(0,'/home/claude/db/tools')
 import json, collections, derive
 
 def pick_eleven(LOGS, pid, shape=None):

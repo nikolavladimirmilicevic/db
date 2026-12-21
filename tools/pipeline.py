@@ -1,14 +1,10 @@
 import json, collections, re, io, importlib, derive
 importlib.reload(derive)
 LOGS=json.load(open('match_logs.json'))
-AVG={}
-for pid,f in (('riera-a','riera-a_avg.json'),('flick-433','flick_avg.json'),
-              ('ferguson-4231','ferguson-4231_avg.json'),
-              ('ferguson-442-2008','ferguson-442-2008_avg.json')):
-    try: AVG[pid]=json.load(open(f))
-    except Exception: AVG[pid]=[]
-P={pid:derive.finish(pid,LOGS,AVG) for pid in
-   ('flick-433','riera-a','ferguson-4231','ferguson-442-2008','herrera-433')}
+KICK=json.load(open('kickoff.json'))
+PIDS=('riera-a','ferguson-2008')
+AVG={pid:json.load(open('%s_avg.json'%pid)) for pid in PIDS}
+P={pid:derive.finish(pid,LOGS,AVG,KICK) for pid in PIDS}
 DEFP={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}
 lane_of=lambda c:'L' if c<=17 else 'R' if c>=85 else 'C'
 rep=[]

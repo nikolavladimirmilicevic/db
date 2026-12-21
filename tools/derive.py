@@ -28,15 +28,24 @@ TOP=5; TOPDEP=89.0; STEP=2.0
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 
-def lanes(n):
-    """Sofascore spreads a line evenly across the width."""
-    return [min(COLS,max(1,int(round((i+0.5)*COLS/n+0.5)))) for i in range(n)]
-def line_rows(nlines):
-    """Lines evenly spread from the back line to the front line."""
-    if nlines==1: return [21]
-    return [int(round(35-(35-7)*i/(nlines-1))) for i in range(nlines)]
+# The kick-off shape is read off the Sofascore formation graphic, which draws
+# the eleven on the team's own half, and not invented here. Depth runs 0 at the
+# team's goal line to 100 at the halfway line, so the drawing covers half a
+# pitch while the game's grid covers a whole one. The keeper's gap in the
+# drawing is drawing space rather than pitch, so what is stretched across the
+# grid is the ten in front of him: the line they draw deepest takes row 35 and
+# the one they draw highest row 5, which is where the game's own preset
+# formations put their deepest and highest lines, and every line between falls
+# where the drawing has it. Across the width the drawing maps straight onto the
+# 101 columns.
+BACKROW=35; FRONTROW=5
+def kick_rows(dep):
+    lo,hi=dep[0],dep[-1]
+    if hi<=lo: return [BACKROW]*len(dep)
+    return [int(round(BACKROW-(BACKROW-FRONTROW)*(d-lo)/(hi-lo))) for d in dep]
+def kick_cols(wid): return [to_col(w) for w in wid]
 
-def build(pid, LOGS, AVG):
+def build(pid, LOGS, AVG, KICK=None):
     L=LOGS[pid]; ms=L['matches']
     SQ={int(k):v for k,v in L['squad'].items()}
     forms={}
@@ -65,13 +74,17 @@ def build(pid, LOGS, AVG):
             played=[d for d in dates if len(by[d]['xi'])-1==len(sizes)
                     and len(by[d]['xi'][li+1])==n and by[d]['xi'][li+1][i]==pick]
             slots.append((li,i,pick,played))
-    rows=line_rows(len(sizes))
-    cols=[lanes(sizes[li])[i] for (li,i,_,_) in slots]
+    K=(KICK or {}).get(pid)
+    if not K or K['shape']!=shape:
+        raise RuntimeError('no kick-off reading for %s in %s'%(pid,shape))
+    rows=kick_rows(K['dep'])
+    lanes=[kick_cols(w) for w in K['wid']]
+    cols=[lanes[li][i] for (li,i,_,_) in slots]
     SIDE=sides(sizes, cols)
     out=[]
     for g,(li,i,num,played) in enumerate(slots):
         n=sizes[li]
-        rk=rows[li]; ck=lanes(n)[i]
+        rk=rows[li]; ck=lanes[li][i]
         avg=[a for a in AVG.get(pid,[]) if a['n']==num and a['d'] in played]
         if avg:
             dep=sum(a['dep'] for a in avg)/len(avg); wid=sum(a['wid'] for a in avg)/len(avg)
@@ -84,6 +97,7 @@ def build(pid, LOGS, AVG):
 
 if __name__=='__main__':
     LOGS=json.load(open('match_logs.json'))
+    KICK=json.load(open('kickoff.json'))
     AVG={}
     for pid,f in (('riera-a','riera-a_avg.json'),('flick-433','flick_avg.json'),
                   ('ferguson-4231','ferguson-4231_avg.json'),
@@ -91,7 +105,7 @@ if __name__=='__main__':
         try: AVG[pid]=json.load(open(f))
         except Exception: AVG[pid]=[]
     for pid in ('flick-433','riera-a','ferguson-4231'):
-        b=build(pid,LOGS,AVG)
+        b=build(pid,LOGS,AVG,KICK)
         print('== %s   %s   from %d matches'%(pid,b['shape'],len(b['dates'])))
         for s in b['slots']:
             k='row %2d col %3d'%s['kick']
@@ -159,8 +173,8 @@ def pick_label(role,side,pts):
         else: out.append(next((p for p in order if legal(p,r,c)), None))
     return out, len(set(out))==1
 
-def finish(pid,LOGS,AVG):
-    b=build(pid,LOGS,AVG)
+def finish(pid,LOGS,AVG,KICK=None):
+    b=build(pid,LOGS,AVG,KICK)
     if not b: return None
     nl=len(b['sizes']); res=[]
     fluid=any(s['meas'][0] is not None and s['meas']!=s['kick'] for s in b['slots'])

@@ -52,10 +52,21 @@ assert len(used)==11
 
 # 3 kick-off
 nl=len(sizes)
-krow=[round(35-(35-7)*i/(nl-1)) for i in range(nl)]
-kcol=lambda n,i: min(101,max(1,round((i+0.5)*101/n+0.5)))
+KK=json.load(open('/home/claude/db/tools/kickoff.json'))[PID]
+assert KK['shape']==shape, (KK['shape'], shape)
+R=KK['raw']
+assert sorted(x['d'] for x in R)==sorted(dates), (sorted(x['d'] for x in R), sorted(dates))
+# every graphic of one formation is the same drawing: average, then fold
+D=[sum(x['lines'][li+1][0][0] for x in R)/len(R) for li in range(nl)]
+W=[]
+for li in range(nl):
+    n=sizes[li]
+    w=[sum(x['lines'][li+1][i][1] for x in R)/len(R) for i in range(n)]
+    W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
+# the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
+krow=[round(35-(35-5)*(D[li]-D[0])/(D[-1]-D[0])) for li in range(nl)]
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
-kick={(li,i):(krow[li],kcol(sizes[li],i)) for li,i in OUT}
+kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
 # 4 measurement and phases
 to_row=lambda d: min(40,max(5,round(1+(89-d)/2.0)))

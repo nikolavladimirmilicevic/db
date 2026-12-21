@@ -1,0 +1,83 @@
+"""Average the kick-off shape out of the lineup graphics of one window.
+
+Only the matches played in the plan's own shape are read, since those are the
+ones the eleven is drawn from. Every graphic of one shape is the same drawing,
+so the readings are averaged and then folded about the middle: the drawing is
+symmetric by construction, and folding takes the measurement error out of it.
+"""
+import json, sys, collections
+sys.path.insert(0, '.')
+import lineup
+
+U = '/mnt/user-data/uploads/'
+
+SRC = {
+ 'riera-a': ('dark', [
+    ('2026-11-29', '26963a81-image.png'),
+    ('2026-11-26', '792a7aef-image.png'),
+    ('2026-10-31', '8d81a0c6-image.png')]),
+ 'ferguson-2008': ('light', [
+    ('2008-04-29', '0245ab0c-image.png'),
+    ('2008-04-23', '6a0e1ea1-image.png'),
+    ('2007-12-12', 'be7b14e6-image.png'),
+    ('2007-11-07', '2a3489d1-image.png'),
+    ('2007-10-23', '6803a728-image.png')]),
+}
+
+
+def shape_of(pid, logs):
+    forms = {}
+    for m in logs[pid]['matches']:
+        forms[m['d']] = m.get('form') or '-'.join(str(len(l)) for l in m['xi'][1:])
+    c = collections.Counter(forms.values())
+    best = max(c.values()); tied = [f for f, n in c.items() if n == best]
+    return max(tied, key=lambda f: max(d for d, ff in forms.items() if ff == f)), forms
+
+
+def main():
+    logs = json.load(open('match_logs.json'))
+    out = {}
+    for pid, (layout, files) in SRC.items():
+        shape, forms = shape_of(pid, logs)
+        sizes = [int(x) for x in shape.split('-')]
+        reads = []; raw = []
+        for d, f in files:
+            if forms.get(d) != shape:
+                print('  skip %s %s (%s, not %s)' % (pid, d, forms.get(d), shape))
+                continue
+            r = lineup.read(U + f, 'right', layout, sizes)
+            # back to front, then across
+            r.sort(key=lambda p: (-p[0], p[1]))
+            lines, i = [], 0
+            while i < len(r):
+                j = i
+                while j + 1 < len(r) and abs(r[j + 1][0] - r[i][0]) < 3.0:
+                    j += 1
+                lines.append(r[i:j + 1]); i = j + 1
+            lines = lines[::-1]            # keeper first
+            if [len(l) for l in lines[1:]] != sizes:
+                raise RuntimeError('%s %s reads %s, the log says %s'
+                                   % (pid, d, [len(l) for l in lines[1:]], sizes))
+            reads.append(lines); raw.append({'d': d, 'lines': [[list(q) for q in l] for l in lines]})
+        if not reads:
+            continue
+        dep = [sum(r[li][0][0] for r in reads) / len(reads)
+               for li in range(1, len(sizes) + 1)]
+        wid = []
+        for li in range(1, len(sizes) + 1):
+            n = sizes[li - 1]
+            w = [sum(r[li][i][1] for r in reads) / len(reads) for i in range(n)]
+            w = [(w[i] + 100.0 - w[n - 1 - i]) / 2.0 for i in range(n)]
+            wid.append(w)
+        out[pid] = {'raw': raw, 'shape': shape, 'n': len(reads),
+                    'dates': [d for d, f in files if forms.get(d) == shape],
+                    'dep': dep, 'wid': wid}
+        print('%-14s %-8s from %d graphics' % (pid, shape, len(reads)))
+        for li in range(len(sizes)):
+            print('   dep %5.1f   wid %s' % (dep[li],
+                  ' '.join('%5.1f' % x for x in wid[li])))
+    json.dump(out, open('kickoff.json', 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

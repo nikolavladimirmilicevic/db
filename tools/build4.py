@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+"""Build a plan from its window: eleven, kick-off, the two measured shapes.
+
+The kick-off comes from kickoff.json, which is read off the Sofascore
+formation graphics; everything else follows the rules in index.html.
+"""
+import sys, json, collections
+sys.path.insert(0, '/home/claude/db/tools')
+import derive, derive2
+
+DEFP = {'CB', 'LB', 'RB'}
+FWD = {'CF', 'SS', 'LWF', 'RWF'}
+MINROW, MINCOL = 5, 13
+lane_of = lambda c: 'L' if c <= 17 else 'R' if c >= 85 else 'C'
+
+
+def build(pid, LOGS, AVG, KICK):
+    shape, dates, lines, out, hist, SQ, by = derive2.pick_eleven(LOGS, pid)
+    sizes = [int(x) for x in shape.split('-')]
+    K = KICK[pid]
+    if K['shape'] != shape:
+        raise RuntimeError('kick-off is for %s, the window says %s' % (K['shape'], shape))
+    rows = derive.kick_rows(K['dep'])
+    cols = [derive.kick_cols(w) for w in K['wid']]
+    S = []
+    for li, n in enumerate(sizes):
+        for i in range(n):
+            num, cnt, last, how = out[(li + 1, i)]
+            played = [d for d in dates if by[d]['xi'][li + 1][i] == num]
+            S.append(dict(line=li, idx=i, num=num, name=SQ[num], how=how,
+                          kick=(rows[li], cols[li][i]), played=played))
+    SIDE = derive.sides(sizes, [s['kick'][1] for s in S])
+    for g, s in enumerate(S):
+        s['role'], s['side'] = SIDE[g]
+        a = [x for x in AVG[pid] if x['n'] == s['num'] and x['d'] in s['played']]
+        s['proxy'] = False
+        if not a:
+            who = [(d, by[d]['xi'][s['line'] + 1][s['idx']]) for d in dates]
+            a = [x for x in AVG[pid] for d, num in who if x['d'] == d and x['n'] == num]
+            s['proxy'] = True
+        s['n'] = len(a)
+        s['meas'] = (derive.to_row(sum(x['dep'] for x in a) / len(a)),
+                     derive.to_col(sum(x['wid'] for x in a) / len(a))) if a else (None, None)
+        Kk, M = s['kick'], s['meas']
+        if M[0] is None or M[0] == Kk[0]:
+            s['att'] = s['dfn'] = Kk
+        elif M[0] < Kk[0]:
+            s['att'], s['dfn'] = M, Kk
+        else:
+            s['att'], s['dfn'] = Kk, M
+        s['pts'] = [Kk] if s['att'] == s['dfn'] == Kk else [Kk, s['att'] if s['att'] != Kk else s['dfn']]
+    res = []
+    for s in S:
+        lab, _ = derive.pick_label(s['role'], s['side'], s['pts'])
+        m = dict(zip(s['pts'], lab))
+        res.append({'name': s['name'], 'num': s['num'], 'role': s['role'],
+                    'side': s['side'], 'how': s['how'], 'n': s['n'],
+                    'proxy': s['proxy'], 'meas': list(s['meas']),
+                    'kick': [m[s['kick']], s['kick'][0], s['kick'][1]],
+                    'att': [m[s['att']], s['att'][0], s['att'][1]],
+                    'def': [m[s['dfn']], s['dfn'][0], s['dfn'][1]]})
+    return {'shape': shape, 'dates': dates, 'players': res}
+
+
+def legalise(r, rep, pid):
+    """The game wants two defenders and a forward in every formation, and
+       keeps every pair of badges apart."""
+    pl = r['players']
+    for key, lab in (('kick', 'kick-off'), ('att', 'in possession'), ('def', 'out of possession')):
+        for i in sorted(range(len(pl)), key=lambda i: -pl[i][key][1]):
+            if sum(1 for p in pl if p[key][0] in DEFP) >= 2:
+                break
+            p = pl[i]
+            if p[key][0] in DEFP:
+                continue
+            old = tuple(p[key]); s = lane_of(p[key][2])
+            p[key] = ['LB' if s == 'L' else 'RB' if s == 'R' else 'CB',
+                      max(30, p[key][1]), p[key][2]]
+            rep.append('%-14s %-16s %s %s %d -> %s %d  (two defenders needed)'
+                       % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
+        if not any(p[key][0] in FWD for p in pl):
+            i = min(range(len(pl)), key=lambda i: pl[i][key][1]); p = pl[i]
+            old = tuple(p[key]); nr = min(12, max(5, p[key][1])); s = lane_of(p[key][2])
+            p[key] = ['LWF' if s == 'L' else 'RWF' if s == 'R' else ('CF' if nr <= 7 else 'SS'),
+                      nr, p[key][2]]
+            rep.append('%-14s %-16s %s %s %d -> %s %d  (a forward needed)'
+                       % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
+        for _ in range(80):
+            moved = False
+            for i in range(len(pl)):
+                for j in range(i + 1, len(pl)):
+                    a, b = pl[i][key], pl[j][key]
+                    if abs(a[2] - b[2]) < MINCOL and abs(a[1] - b[1]) < MINROW:
+                        need = MINCOL - abs(a[2] - b[2])
+                        lo, hi = (i, j) if a[2] <= b[2] else (j, i)
+                        A, B = pl[lo][key], pl[hi][key]
+                        na = max(1, A[2] - need // 2); nb = min(101, B[2] + need - need // 2)
+                        if nb - na < MINCOL:
+                            if na > MINCOL: na = nb - MINCOL
+                            else: nb = na + MINCOL
+                        pl[lo][key][2] = na; pl[hi][key][2] = nb; moved = True
+            if not moved:
+                break
+
+
+def main():
+    LOGS = json.load(open('/home/claude/db/tools/match_logs.json'))
+    KICK = json.load(open('/home/claude/db/tools/kickoff.json'))
+    pids = sys.argv[1:] or ['riera-a', 'ferguson-2008']
+    AVG = {p: json.load(open('/home/claude/db/tools/%s_avg.json' % p)) for p in pids}
+    allr, rep = {}, []
+    for pid in pids:
+        r = build(pid, LOGS, AVG, KICK)
+        legalise(r, rep, pid)
+        allr[pid] = r
+        print('== %s  %s  from %d matches' % (pid, r['shape'], len(r['dates'])))
+        for p in r['players']:
+            print('   %-14s kick %-4s %2d/%3d   att %-4s %2d/%3d   def %-4s %2d/%3d  (n=%d%s)'
+                  % (p['name'], p['kick'][0], p['kick'][1], p['kick'][2],
+                     p['att'][0], p['att'][1], p['att'][2],
+                     p['def'][0], p['def'][1], p['def'][2], p['n'],
+                     ', slot average' if p['proxy'] else ''))
+    bad = 0
+    for pid, r in allr.items():
+        for key in ('kick', 'att', 'def'):
+            pl = r['players']
+            for i, p in enumerate(pl):
+                if not derive.legal(p[key][0], p[key][1], p[key][2]):
+                    print('ILLEGAL', pid, key, p['name'], p[key]); bad += 1
+                for j in range(i + 1, len(pl)):
+                    if abs(p[key][2] - pl[j][key][2]) < MINCOL and abs(p[key][1] - pl[j][key][1]) < MINROW:
+                        print('TOO CLOSE', pid, key, p['name'], pl[j]['name']); bad += 1
+    json.dump(allr, open('/home/claude/db/tools/plan_raw.json', 'w'),
+              ensure_ascii=False, indent=1)
+    print(); print('\n'.join(rep)); print('problems:', bad)
+
+
+if __name__ == '__main__':
+    main()
