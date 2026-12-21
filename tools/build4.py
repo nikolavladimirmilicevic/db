@@ -20,15 +20,19 @@ def build(pid, LOGS, AVG, KICK):
     K = KICK[pid]
     if K['shape'] != shape:
         raise RuntimeError('kick-off is for %s, the window says %s' % (K['shape'], shape))
-    rows = derive.kick_rows(K['dep'])
+    raw = derive.kick_rows(K['dep'])
     cols = [derive.kick_cols(w) for w in K['wid']]
+    perline = [n for n in sizes]
+    klay, kexact = derive.anchor_on([raw[li] for li, n in enumerate(sizes)
+                                     for _ in range(n)])
     S = []
     for li, n in enumerate(sizes):
         for i in range(n):
             num, cnt, last, how = out[(li + 1, i)]
             played = [d for d in dates if by[d]['xi'][li + 1][i] == num]
             S.append(dict(line=li, idx=i, num=num, name=SQ[num], how=how,
-                          kick=(rows[li], cols[li][i]), played=played))
+                          kick=(klay(raw[li]), cols[li][i]),
+                          kexact=kexact(raw[li]), played=played))
     SIDE = derive.sides(sizes, [s['kick'][1] for s in S])
     for g, s in enumerate(S):
         s['role'], s['side'] = SIDE[g]
@@ -43,8 +47,13 @@ def build(pid, LOGS, AVG, KICK):
         s['mwid'] = sum(x['wid'] for x in a) / len(a) if a else None
     # the average positions are slid as one set, so every gap the graphic drew
     # between the eleven survives the move
+    # the real shape is laid out on its own reading, and across the width it
+    # is stretched onto the kick-off's own widest men
+    lay, exact = derive.anchor_on([derive.to_row(s['mdep']) for s in S])
+    rc = derive.real_cols([s['mwid'] for s in S], [s['kick'][1] for s in S])
     for g, s in enumerate(S):
-        s['meas'] = (derive.to_row(s['mdep']), derive.to_col(s['mwid']))
+        s['meas'] = (lay(derive.to_row(s['mdep'])), rc[g])
+        s['mexact'] = exact(derive.to_row(s['mdep']))
         Kk, M = s['kick'], s['meas']
         if M[0] is None or M[0] == Kk[0]:
             s['att'] = s['dfn'] = Kk
@@ -53,15 +62,9 @@ def build(pid, LOGS, AVG, KICK):
         else:
             s['att'], s['dfn'] = Kk, M
         s['pts'] = [Kk] if s['att'] == s['dfn'] == Kk else [Kk, s['att'] if s['att'] != Kk else s['dfn']]
-    # the grid is laid out once, on the kick-off formation, and the same line
-    # serves all three, so nothing a man does between phases is turned around
-    lay, exact = derive.anchor_on([s['kick'][0] for s in S])
     for s in S:
-        s['exact'] = {}
-    for key in ('kick', 'att', 'dfn'):
-        for s in S:
-            s['exact'][key] = exact(s[key][0])
-            s[key] = (lay(s[key][0]), s[key][1])
+        s['exact'] = {k: (s['kexact'] if s[k] == s['kick'] else s['mexact'])
+                      for k in ('kick', 'att', 'dfn')}
     for s in S:
         # anchoring each formation on its own can leave a man on three
         # different spots, so the label has to suit all of them

@@ -65,38 +65,46 @@ for li in range(nl):
     W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
 # the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
 to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
-krow=[to_row(D[li]) for li in range(nl)]
+_krw=[to_row(D[li]) for li in range(nl)]
+def _line(rows):
+    hi=min(rows); sec=sorted(rows)[-2]
+    g=0.0 if sec<=hi else 28.0/(sec-hi)
+    e=lambda r: 5+(r-hi)*g
+    return (lambda r: min(40,max(1,int(round(e(r)))))), e
+_kl,_ke=_line([_krw[li] for li,n in enumerate(sizes) for _ in range(n)])
+krow=[_kl(r) for r in _krw]
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
 # 4 measurement and phases
 to_col=lambda w: min(101,max(1,round(1+w)))
-meas={}; mdep={}
+meas={}; mdep={}; mwid={}
 for li,i in OUT:
     num=asg[(li+1,i)]
     mine=[(d,num) for d in dates if by[d]['xi'][li+1][i]==num]
     src=mine if mine else [(d,by[d]['xi'][li+1][i]) for d in dates]
     a=[x for x in AVG for d,nn in src if x['d']==d and x['n']==nn]
     mdep[(li,i)]=sum(x['dep'] for x in a)/len(a)
+    mwid[(li,i)]=sum(x['wid'] for x in a)/len(a)
     meas[(li,i)]=(None, to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
-for k in OUT: meas[k]=(to_row(mdep[k]),)+meas[k][1:]
+# the real shape on its own reading, stretched across onto the kick-off's
+# own widest men
+_mrw={k:to_row(mdep[k]) for k in OUT}
+_ml,_me=_line([_mrw[k] for k in OUT])
+_kc=[kick[k][1] for k in OUT]
+_ws=[mwid[k] for k in OUT]; _lo,_hi2=min(_ws),max(_ws); _a,_b2=min(_kc),max(_kc)
+_cg=0.0 if _hi2<=_lo else float(_b2-_a)/(_hi2-_lo)
+for k in OUT:
+    meas[k]=(_ml(_mrw[k]), min(101,max(1,int(round(_a+(mwid[k]-_lo)*_cg)))))+meas[k][2:]
 att={}; dfn={}
 for k in OUT:
     K=kick[k]; M=meas[k][:2]
     if M[0]==K[0]: att[k]=dfn[k]=K   # no gap up the pitch means no phase
     elif M[0]<K[0]: att[k],dfn[k]=M,K
     else: att[k],dfn[k]=K,M
-# the grid is laid out once, on the kick-off: furthest forward on 5, second
-# deepest on 33, and the same line serves all three formations
-_rs=[kick[k][0] for k in OUT]; _hi=min(_rs); _sec=sorted(_rs)[-2]
-_g=0.0 if _sec<=_hi else 28.0/(_sec-_hi)
-exct=lambda r: 5+(r-_hi)*_g
-lay=lambda r: min(40,max(1,int(round(exct(r)))))
 EX={}
 for _nm,_d in (('b',kick),('a',att),('d',dfn)):
-    for k in OUT: EX[(_nm,k)]=exct(_d[k][0])
-anch=lambda d:{k:(lay(d[k][0]),d[k][1]) for k in OUT}
-kick=anch(kick); att=anch(att); dfn=anch(dfn)
+    for k in OUT: EX[(_nm,k)]=(_ke(_krw[k[0]]) if _d[k]==kick[k] else _me(_mrw[k]))
 
 # 5 wide or central, by lanes
 role=lambda li:'def' if li==0 else ('att' if li==nl-1 else 'mid')
