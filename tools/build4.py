@@ -143,38 +143,39 @@ def legalise(r, rep, pid):
                       nr, p[key][2]]
             rep.append('%-14s %-16s %s %s %d -> %s %d  (a forward needed)'
                        % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
-        for rnd in range(2):
-          prio = rnd == 0
-          for _ in range(80):
-            moved = False
-            for i in range(len(pl)):
-                for j in range(i + 1, len(pl)):
-                    a, b = pl[i][key], pl[j][key]
-                    if abs(a[2] - b[2]) < MINCOL and abs(a[1] - b[1]) < MINROW:
-                        need = MINCOL - abs(a[2] - b[2])
-                        lo, hi = (i, j) if a[2] <= b[2] else (j, i)
-                        A, B = pl[lo][key], pl[hi][key]
-                        # a man standing on his kick-off spot was there first,
-                        # so he keeps it and the one who arrived with his real
-                        # position takes the nearest place the game allows
-                        hl, hh = pl[lo]['held'][key], pl[hi]['held'][key]
-                        if not prio:
-                            hl = hh = False
-                        if hl and not hh:
-                            na, nb = A[2], min(101, A[2] + MINCOL)
-                        elif hh and not hl:
-                            na, nb = max(1, B[2] - MINCOL), B[2]
-                        else:
-                            na = max(1, A[2] - need // 2)
-                            nb = min(101, B[2] + need - need // 2)
-                        if nb - na < MINCOL:
-                            if na > MINCOL: na = nb - MINCOL
-                            else: nb = na + MINCOL
-                        pl[lo][key][2] = na; pl[hi][key][2] = nb; moved = True
-            if not moved:
-                break
-          if not moved:
-              break
+        # The man standing on his kick-off spot was there first and never
+        # moves. The one who arrives with his real position takes the nearest
+        # place the game allows him: nearest counting a position up the pitch
+        # as worth the thirteen columns across that match the five up it, and
+        # only a place his own position is legal on.
+        placed = [(p[key][1], p[key][2]) for p in pl if p['held'][key]]
+        clear = lambda r, c: all(abs(c - pc) >= MINCOL or abs(r - pr) >= MINROW
+                                 for pr, pc in placed)
+        for p in pl:
+            if p['held'][key]:
+                continue
+            r0, c0 = p[key][1], p[key][2]
+            if not clear(r0, c0):
+                best = None
+                for dr in range(-14, 15):
+                    r = r0 + dr
+                    if not 1 <= r <= 40:
+                        continue
+                    for dc in range(-60, 61):
+                        c = c0 + dc
+                        if not 1 <= c <= 101 or not clear(r, c):
+                            continue
+                        if not derive.legal(p[key][0], r, c):
+                            continue
+                        d = (dr * float(MINCOL) / MINROW) ** 2 + dc * dc
+                        if best is None or d < best[0]:
+                            best = (d, r, c)
+                if best:
+                    if best[1] != r0 or best[2] != c0:
+                        rep.append('%-14s %-16s %s %s %d/%d -> %d/%d  (the spot was taken)'
+                                   % (pid, lab, p['name'], p[key][0], r0, c0, best[1], best[2]))
+                    p[key][1], p[key][2] = best[1], best[2]
+            placed.append((p[key][1], p[key][2]))
 
 
 def main():

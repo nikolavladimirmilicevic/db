@@ -171,10 +171,30 @@ for key in 'bad':
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
     assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key
 
-# 8 spacing: a man standing on his kick-off spot was there first and keeps
-# it, and the one who arrived takes the nearest place the game allows; where
-# that cannot be done the pair is simply pushed apart
+# 8 the man on his kick-off spot was there first and never moves; the one who
+# arrives takes the nearest place the game allows, a position up the pitch
+# counting as worth the thirteen columns that match the five up it
 HELD={k:{'b':True,'a':att[k]==kick[k],'d':dfn[k]==kick[k]} for k in OUT}
+for key in 'bad':
+    done=[tuple(P[k][key]) for k in OUT if HELD[k][key]]
+    free=lambda r,c: all(abs(c-pc)>=13 or abs(r-pr)>=5 for pr,pc in done)
+    for k in OUT:
+        if HELD[k][key]:
+            continue
+        r0,c0=P[k][key]
+        if not free(r0,c0):
+            best=None
+            for dr in range(-14,15):
+                r=r0+dr
+                if not 1<=r<=40: continue
+                for dc in range(-60,61):
+                    c=c0+dc
+                    if not 1<=c<=101 or not free(r,c): continue
+                    if not ok(L[k][key],r,c): continue
+                    d=(dr*13.0/5)**2+dc*dc
+                    if best is None or d<best[0]: best=(d,r,c)
+            if best: P[k][key]=[best[1],best[2]]
+        done.append(tuple(P[k][key]))
 for key in 'bad':
     for prio in (True,False):
         for _ in range(300):
