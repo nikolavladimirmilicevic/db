@@ -1,0 +1,174 @@
+# -*- coding: utf-8 -*-
+"""Riera from zero. Written against the rules as stated, not reusing derive.py,
+   so that agreeing with the published plan means something."""
+import json, re, io, collections
+
+R=json.load(open('/home/claude/db/tools/match_logs.json'))['riera-a']
+AVG=json.load(open('/home/claude/db/tools/riera-a_avg.json'))
+SQ={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
+BAND={'CF':(1,7),'SS':(1,12),'LWF':(1,12),'RWF':(1,12),'AMF':(13,20),
+      'CMF':(13,29),'LMF':(13,29),'RMF':(13,29),'DMF':(21,29),
+      'CB':(30,40),'LB':(30,40),'RB':(30,40)}
+def lane(p):
+    if p in ('LB','LMF','LWF'): return (1,17)
+    if p in ('RB','RMF','RWF'): return (85,101)
+    if p in ('CF','AMF','DMF'): return (18,84)
+    return (1,101)
+ok=lambda p,r,c:(BAND[p][0]<=r<=BAND[p][1] and lane(p)[0]<=c<=lane(p)[1])
+
+# 1 shape
+cnt=collections.Counter(m['form'] for m in MS); top=max(cnt.values())
+shape=max([f for f,n in cnt.items() if n==top],
+          key=lambda f:max(m['d'] for m in MS if m['form']==f))
+dates=sorted([m['d'] for m in MS if m['form']==shape], reverse=True)
+by={m['d']:m for m in MS}; sizes=[int(x) for x in shape.split('-')]
+print('shape',shape,cnt.most_common()); print('dates',dates)
+
+# 2 eleven
+S=[(li,i) for li,n in enumerate([1]+sizes) for i in range(n)]
+H={s:collections.Counter() for s in S}; LAST={s:{} for s in S}
+for s in S:
+    for d in dates:
+        n=by[d]['xi'][s[0]][s[1]]; H[s][n]+=1; LAST[s].setdefault(n,d)
+LH={}; LL={}
+for li,n in enumerate([1]+sizes):
+    LH[li]=collections.Counter(); LL[li]={}
+    for d in dates:
+        for num in by[d]['xi'][li]: LH[li][num]+=1; LL[li].setdefault(num,d)
+asg={}; used=set()
+claims=sorted(((H[s][n],LAST[s][n],s,n) for s in S for n in H[s]),
+              key=lambda t:(t[0],t[1]), reverse=True)
+for c,l,s,n in claims:
+    if s in asg or n in used: continue
+    asg[s]=n; used.add(n)
+for s in S:
+    if s in asg: continue
+    free={k:v for k,v in LH[s[0]].items() if k not in used}
+    n=max(free, key=lambda k:(free[k], LL[s[0]][k])); asg[s]=n; used.add(n)
+    print('  fallback: slot',s,'->',SQ[n],'from the line')
+assert len(used)==11
+
+# 3 kick-off
+nl=len(sizes)
+krow=[round(35-(35-7)*i/(nl-1)) for i in range(nl)]
+kcol=lambda n,i: min(101,max(1,round((i+0.5)*101/n+0.5)))
+OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
+kick={(li,i):(krow[li],kcol(sizes[li],i)) for li,i in OUT}
+
+# 4 measurement and phases
+to_row=lambda d: min(40,max(5,round(1+(89-d)/2.0)))
+to_col=lambda w: min(101,max(1,round(1+w)))
+meas={}
+for li,i in OUT:
+    num=asg[(li+1,i)]
+    mine=[(d,num) for d in dates if by[d]['xi'][li+1][i]==num]
+    src=mine if mine else [(d,by[d]['xi'][li+1][i]) for d in dates]
+    a=[x for x in AVG for d,nn in src if x['d']==d and x['n']==nn]
+    meas[(li,i)]=(to_row(sum(x['dep'] for x in a)/len(a)),
+                  to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
+att={}; dfn={}
+for k in OUT:
+    K=kick[k]; M=meas[k][:2]
+    if M==K: att[k]=dfn[k]=K
+    elif M[0]<K[0]: att[k],dfn[k]=M,K
+    else: att[k],dfn[k]=K,M
+
+# 5 wide or central, by lanes
+role=lambda li:'def' if li==0 else ('att' if li==nl-1 else 'mid')
+side={k:'C' for k in OUT}
+for r,need in (('def',4),('mid',4),('att',3)):
+    grp=[k for k in OUT if role(k[0])==r]
+    if grp and len(set(kick[k][1] for k in grp))>=need:
+        side[min(grp,key=lambda k:kick[k][1])]='L'
+        side[max(grp,key=lambda k:kick[k][1])]='R'
+
+# 6 labels
+def label(k):
+    r=role(k[0]); s=side[k]; pts=[kick[k],att[k],dfn[k]]; rows=[p[0] for p in pts]
+    if r=='def': order=['CB','DMF','CMF'] if s=='C' else ([ 'LB','CB','LMF','CMF'] if s=='L' else ['RB','CB','RMF','CMF'])
+    elif r=='mid':
+        if s=='C':
+            order=['AMF','CMF','SS','DMF'] if all(x<=20 for x in rows) else (
+                   ['DMF','CMF','SS','AMF'] if all(x>=21 for x in rows) else ['CMF','AMF','DMF','SS'])
+        else: order=(['LMF','CMF','AMF','DMF','SS'] if s=='L' else ['RMF','CMF','AMF','DMF','SS'])
+    else:
+        if s=='C': order=['CF','SS','AMF','CMF'] if all(x<=7 for x in rows) else ['SS','CF','AMF','CMF']
+        else: order=(['LWF','SS','AMF','CMF','LMF'] if s=='L' else ['RWF','SS','AMF','CMF','RMF'])
+    order=order+[p for p in BAND if p not in order]
+    lk=next(p for p in order if ok(p,*kick[k]))
+    out={}
+    for key,P in (('b',kick[k]),('a',att[k]),('d',dfn[k])):
+        out[key]=lk if ok(lk,*P) else next(p for p in order if ok(p,*P))
+    return out
+L={k:label(k) for k in OUT}
+P={k:{'b':list(kick[k]),'a':list(att[k]),'d':list(dfn[k])} for k in OUT}
+
+# 7 PES minimums
+DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}
+ln=lambda c:'L' if c<=17 else ('R' if c>=85 else 'C')
+for key in 'bad':
+    for k in sorted(OUT,key=lambda k:-P[k][key][0]):
+        if sum(1 for q in OUT if L[q][key] in DEF)>=2: break
+        if L[k][key] in DEF: continue
+        s=ln(P[k][key][1]); L[k][key]='LB' if s=='L' else 'RB' if s=='R' else 'CB'
+        P[k][key][0]=max(30,P[k][key][0])
+    assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
+    assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key
+
+# 8 spacing
+for key in 'bad':
+    for _ in range(300):
+        moved=False
+        for i,a in enumerate(OUT):
+            for b in OUT[i+1:]:
+                A,B=P[a][key],P[b][key]
+                if abs(A[1]-B[1])<13 and abs(A[0]-B[0])<5:
+                    need=13-abs(A[1]-B[1]); lo,hi=(a,b) if A[1]<=B[1] else (b,a)
+                    x,y=P[lo][key],P[hi][key]
+                    na=max(1,x[1]-need//2); nb=min(101,y[1]+need-need//2)
+                    if nb-na<13:
+                        if na>13: na=nb-13
+                        else: nb=na+13
+                    P[lo][key][1]=na; P[hi][key][1]=nb; moved=True
+        if not moved: break
+for key in 'bad':
+    for i,a in enumerate(OUT):
+        assert ok(L[a][key],*P[a][key]), (a,key,L[a][key],P[a][key])
+        for b in OUT[i+1:]:
+            assert not(abs(P[a][key][1]-P[b][key][1])<13 and abs(P[a][key][0]-P[b][key][0])<5)
+
+# keeper
+gk=collections.Counter(); gl={}
+for d in dates: n=by[d]['xi'][0][0]; gk[n]+=1; gl.setdefault(n,d)
+t=max(gk.values()); GK=SQ[max([k for k,v in gk.items() if v==t], key=lambda k:gl[k])]
+mine=[(SQ[asg[(li+1,i)]], L[(li,i)], P[(li,i)], meas[(li,i)]) for li,i in OUT]
+print('\nkeeper', GK)
+for n,l,p,m in mine:
+    print(' %-12s %-4s %2d/%3d | %-4s %2d/%3d | %-4s %2d/%3d   meas row %2d col %3d n=%d%s'%(
+      n,l['b'],p['b'][0],p['b'][1],l['a'],p['a'][0],p['a'][1],l['d'],p['d'][0],p['d'][1],
+      m[0],m[1],m[2],'' if m[3] else ' (slot average)'))
+
+# 9 compare with what is published
+t=io.open('/home/claude/db/index.html',encoding='utf-8').read()
+blk=re.search(r"\{id:'riera-a'.*?\]\},\n", t, re.S).group(0)
+pub=re.findall(r"P\('([^']+)','[^']*',\[(.*?)\]\s*,\s*\[(.*?)\],\s*\[(.*?)\]\)", blk)
+pub=[(n,)+tuple(tuple(x.strip().strip("'") for x in g.split(',')) for g in (b,a,d)) for n,b,a,d in pub]
+print('\npublished keeper:', pub[0][0], pub[0][1])
+bad=0
+if pub[0][0]!=GK: print('MISMATCH keeper', pub[0][0], GK); bad+=1
+for (n,l,p,_),q in zip(mine,pub[1:]):
+    want=[(l['b'],)+tuple(map(str,p['b'])),(l['a'],)+tuple(map(str,p['a'])),(l['d'],)+tuple(map(str,p['d']))]
+    if n!=q[0] or [tuple(x) for x in q[1:]]!=want:
+        print('MISMATCH',n,q[1:],'vs',want); bad+=1
+print('\nmismatches:',bad)
+
+# 10 the stats block
+res=[m['res'] for m in MS]
+print('record', collections.Counter(r[-1] for r in res).most_common(),
+      'goals', sum(int(m['res'].split('-')[0]) for m in MS), 'to',
+      sum(int(m['res'].split('-')[1].split()[0]) for m in MS))
+print('possession %.1f'%(sum(m['st']['pos'] for m in MS)/10.0),
+      'xG %.2f'%(sum(m['st']['xg'] for m in MS)/10.0),
+      'xGA %.2f'%(sum(m['st']['xga'] for m in MS)/10.0),
+      'shots %.1f'%(sum(m['st']['sh'] for m in MS)/10.0),
+      'against %.1f'%(sum(m['st']['sha'] for m in MS)/10.0))
