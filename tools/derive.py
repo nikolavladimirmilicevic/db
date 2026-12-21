@@ -63,8 +63,10 @@ def build(pid, LOGS, AVG):
                     and len(by[d]['xi'][li+1])==n and by[d]['xi'][li+1][i]==pick]
             slots.append((li,i,pick,played))
     rows=line_rows(len(sizes))
+    cols=[lanes(sizes[li])[i] for (li,i,_,_) in slots]
+    SIDE=sides(sizes, cols)
     out=[]
-    for (li,i,num,played) in slots:
+    for g,(li,i,num,played) in enumerate(slots):
         n=sizes[li]
         rk=rows[li]; ck=lanes(n)[i]
         avg=[a for a in AVG.get(pid,[]) if a['n']==num and a['d'] in played]
@@ -74,7 +76,7 @@ def build(pid, LOGS, AVG):
         else:
             rm=cm=None
         out.append({'line':li,'idx':i,'n':n,'num':num,'name':SQ.get(num,'?'),
-                    'kick':(rk,ck),'meas':(rm,cm),'nmatch':len(avg),'played':played})
+                    'side':SIDE[g],'kick':(rk,ck),'meas':(rm,cm),'nmatch':len(avg),'played':played})
     return {'shape':shape,'dates':dates,'slots':out,'sizes':sizes}
 
 if __name__=='__main__':
@@ -103,13 +105,32 @@ PREF={('att','L'):['LWF','SS','AMF','CMF','LMF'],
       ('def','L'):['LB','CB','LMF','CMF'],
       ('def','C'):['CB','DMF','CMF'],
       ('def','R'):['RB','CB','RMF','CMF']}
-def role_side(li,i,n,nlines):
-    role='def' if li==0 else ('att' if li==nlines-1 else 'mid')
-    wide = (n>=4) if role in ('def','mid') else (n>=3)
-    side='C'
-    if wide and i==0: side='L'
-    if wide and i==n-1: side='R'
-    return role,side
+def role_of(li,nlines): return 'def' if li==0 else ('att' if li==nlines-1 else 'mid')
+def sides(sizes, cols):
+    """Who takes a wide position. The back line gives one out to each flank
+       once it holds four, the front line once it holds three, and midfield
+       once it holds four counted across all of its lines, because a 4-2-3-1
+       has its wide pair in the second of them. The one midfield that cannot
+       say which two are the outer ones is the box, two high and two low, and
+       there nobody goes wide."""
+    nl=len(sizes); out={}
+    idx=[]; o=0
+    for li,n in enumerate(sizes):
+        idx.append(list(range(o,o+n))); o+=n
+    for li,n in enumerate(sizes):
+        role=role_of(li,nl)
+        for k,g in enumerate(idx[li]): out[g]=(role,'C')
+        if role=='def' and n>=4:
+            out[idx[li][0]]=(role,'L'); out[idx[li][-1]]=(role,'R')
+        if role=='att' and n>=3:
+            out[idx[li][0]]=(role,'L'); out[idx[li][-1]]=(role,'R')
+    mid=[g for li in range(nl) if role_of(li,nl)=='mid' for g in idx[li]]
+    midsizes=[sizes[li] for li in range(nl) if role_of(li,nl)=='mid']
+    box = len(midsizes)==2 and all(x==2 for x in midsizes)
+    if len(mid)>=4 and not box:
+        lo=min(mid,key=lambda g:cols[g]); hi=max(mid,key=lambda g:cols[g])
+        out[lo]=('mid','L'); out[hi]=('mid','R')
+    return out
 ALL=['CF','SS','LWF','RWF','AMF','CMF','LMF','RMF','DMF','CB','LB','RB']
 def pick_label(role,side,pts):
     """The kick-off slot takes the position its line and place call for. The
@@ -138,7 +159,7 @@ def finish(pid,LOGS,AVG):
     nl=len(b['sizes']); res=[]
     fluid=any(s['meas'][0] is not None and s['meas']!=s['kick'] for s in b['slots'])
     for s in b['slots']:
-        role,side=role_side(s['line'],s['idx'],s['n'],nl)
+        role,side=s['side']
         K=s['kick']; M=s['meas']
         if M[0] is None or M==K:
             att=dfn=K; pts=[K]

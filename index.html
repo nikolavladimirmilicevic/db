@@ -1067,7 +1067,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <span><i style="background:var(--tc-gk)"></i>Goalkeeper</span>
     <span><i style="background:var(--gold)"></i>Selected player</span>
     <span><i style="border:1.5px dashed var(--silver);background:none"></i>Base position, the line shows the move</span>
-    <span>The grass is mown into the same eleven stripes the game draws. Over them, the three tinted bands are the room each kind of position is given: 1 to 12 for forwards, 13 to 29 for midfielders, 30 to 40 for defenders. The pale columns down the sides are the wide lanes, the outer 17 of the 101 columns, where a position beginning with L or R has to stand. The halfway line runs exactly between positions 20 and 21, and nobody stands above 5 because the game keeps the top four clear for the head above the badge.</span>
+    <span>The grass is mown into the same eleven stripes the game draws, and the halfway line runs exactly between positions 20 and 21. A forward belongs in positions 1 to 12, a midfielder 13 to 29 and a defender 30 to 40, and a position beginning with L or R has to stand in the outer 17 of the 101 columns. Nobody stands above position 5, because the game keeps the top four clear for the head above the badge.</span>
   </p>
   <p class="tc-check" id="tc-check"></p>
   <details class="tc-ranges">
@@ -2701,7 +2701,6 @@ const SIDE_L=[1,17], SIDE_R=[85,COLS], CENTRE=[18,84];
 const LANE=l=>/^L(B|MF|WF)$/.test(l)?SIDE_L:/^R(B|MF|WF)$/.test(l)?SIDE_R
             :/^(CF|AMF|DMF)$/.test(l)?CENTRE:[1,COLS];
 const GKR=ROWS+4, GKC=51;
-const SHOW=[[1,12,'var(--tc-fw)'],[13,29,'var(--tc-mf)'],[30,40,'var(--tc-df)']];
 const ROLE=l=>l==='GK'?'var(--tc-gk)':/^(CB|LB|RB)$/.test(l)?'var(--tc-df)'
             :/^(DMF|CMF|AMF|LMF|RMF)$/.test(l)?'var(--tc-mf)':'var(--tc-fw)';
 const P=(n,s,b,a,d)=>({n,s,b,a,d});
@@ -3215,9 +3214,9 @@ players:[
   P('Rafael','Offensive Full-back',['RB',35,89],['RMF',23,86],['RB',35,89]),
   P('Cleverley','Box-to-Box',['DMF',26,26],['DMF',22,44],['DMF',26,26]),
   P('Carrick','Orchestrator',['DMF',26,76],['DMF',23,60],['DMF',26,76]),
-  P('Nani','Roaming Flank',['CMF',16,17],['CMF',16,17],['CMF',16,24]),
+  P('Nani','Roaming Flank',['LMF',16,17],['LMF',16,17],['CMF',16,24]),
   P('Welbeck','Hole Player',['AMF',16,51],['AMF',14,50],['AMF',16,57]),
-  P('Rooney','Deep-Lying Forward',['CMF',16,85],['CMF',16,85],['CMF',18,71]),
+  P('Rooney','Deep-Lying Forward',['RMF',16,85],['RMF',16,85],['CMF',18,71]),
   P('van Persie','Goal Poacher',['CF',7,51],['CF',7,51],['SS',12,44])],
 att:[['Attacking Style','Possession Game','55% of the ball across the eight ties with full data, and over half in six of them'],['Build Up','Long Ball','62 long balls a match at 68% accurate, far more direct than the passing totals suggest'],['Attacking Area','Wide','24 crosses a match, the clearest signal in the ten'],['Positioning','Flexible','Fluid formation on. The back four and Carrick hold their line; the full-backs climb a stripe and spread, the wingers go from midfield to the last line, and Kagawa steps up behind the striker'],['Support Range','6','60 final-third entries a match needs runners, but the middle still has to be guarded']],
 def:[['Defensive Style','Frontline Pressure','The front four closes the first pass; what happens after it is set by Pressuring below'],['Containment Area','Wide','Play is pushed away from the middle, where the two pivots sit'],['Pressuring','Conservative','Fewer tackles than every opponent, 15.8 against their 21.3, and 34 clearances a match. This side keeps its shape and heads it away rather than diving in'],['Defensive Line','5','Neither high nor deep. Against Real Madrid it dropped on its own; against everyone else it did not have to'],['Compactness','5','The wingers stay on the touchline and the full-backs push on, so the block is never narrow']],
@@ -3301,23 +3300,18 @@ const save=(id,v)=>{try{localStorage.setItem(KEY(id),JSON.stringify(v))}catch(e)
 const VIEWS=()=>T.fluid?[['b','Kick-off',T.preset],['a','In possession','fluid formation'],['d','Out of possession','fluid formation']]:[['b','Formation',T.preset]];
 
 function pitch(key,name,sub){
- /* The eleven grass stripes are drawn first, exactly as the game mows them,
-    then the role bands and the wide lanes are tinted over the top. The grid
-    is laid so that position 20.5, between the twentieth and the twenty-first,
-    lands on the halfway line. */
+ /* The pitch is the eleven grass stripes the game mows, and nothing else over
+    them. The grid is laid so that position 20.5, between the twentieth and
+    the twenty-first, falls on the halfway line. */
  const W=83, NS=11, SH=100/NS, X=c=>(c-1)/(COLS-1)*W, Y=r=>r>ROWS?97.5:4+(r-1)*(92/(ROWS-1)), ln='#ffffff80';
  let s='';
  for(let i=0;i<NS;i++)s+=`<rect x="0" y="${i*SH}" width="${W}" height="${SH+.05}" fill="${i%2?'var(--tc-a)':'var(--tc-b)'}"/>`;
- for(const [lo,hi,c] of SHOW)s+=`<rect x="0" y="${Y(lo)-1}" width="${W}" height="${Y(hi)-Y(lo)+2}" fill="${c}" opacity=".16"/>`;
- s+=`<rect x="0" y="0" width="${X(17)}" height="100" fill="#ffffff" opacity=".05"/>`
-  +`<rect x="${X(85)}" y="0" width="${W-X(85)}" height="100" fill="#ffffff" opacity=".05"/>`;
- for(const r of [5,7,12,20,21,29,40])s+=`<line x1="-1.4" y1="${Y(r)}" x2="-0.2" y2="${Y(r)}" stroke="var(--muted)" stroke-width=".3"/><text x="-2" y="${Y(r)+1}" text-anchor="end" font-size="2.4" fill="var(--muted)">${r}</text>`;
  s+=`<g fill="none" stroke="${ln}" stroke-width=".45"><rect x="0" y="0" width="${W}" height="100"/><line x1="0" y1="50" x2="${W}" y2="50"/><circle cx="${W/2}" cy="50" r="9.4"/><rect x="${X(26)}" y="0" width="${X(77)-X(26)}" height="16"/><rect x="${X(26)}" y="84" width="${X(77)-X(26)}" height="16"/><rect x="${X(40)}" y="0" width="${X(63)-X(40)}" height="5.4"/><rect x="${X(40)}" y="94.6" width="${X(63)-X(40)}" height="5.4"/></g>`;
  if(key!=='b')T.players.forEach((p,i)=>{const [,r,c]=p[key],[,br,bc]=p.b,on=i===sel;
   if(br!==r||bc!==c)s+=`<g opacity="${on?1:.5}"><line x1="${X(bc)}" y1="${Y(br)}" x2="${X(c)}" y2="${Y(r)}" stroke="${on?'var(--gold)':'#fff'}" stroke-width=".4" stroke-dasharray="1.2 .9"/><circle cx="${X(bc)}" cy="${Y(br)}" r="1.4" fill="none" stroke="${on?'var(--gold)':'#fff'}" stroke-width=".35" stroke-dasharray=".8 .6"/></g>`});
  T.players.forEach((p,i)=>{const [l,r,c]=p[key],on=i===sel,cx=X(c),cy=Y(r),col=ROLE(l);
   s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-6.4}" y="${cy-2.9}" width="12.8" height="10.4" rx="1.2" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${cx-5.4}" y="${cy-1.9}" width="10.8" height="3.8" rx=".5" fill="#17132e"/><text x="${cx}" y="${cy+1}" text-anchor="middle" font-size="2.7" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text><text x="${cx}" y="${cy+5.6}" text-anchor="middle" font-size="2.8" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".55" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
- return `<figure class="tc-fig"><figcaption class="tc-cap"><b>${esc(name)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="-6 -3 93 108" role="img" aria-label="${esc(name)} formation">${s}</svg></figure>`;
+ return `<figure class="tc-fig"><figcaption class="tc-cap"><b>${esc(name)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="-2 -3 87 108" role="img" aria-label="${esc(name)} formation">${s}</svg></figure>`;
 }
 
 function draw(){

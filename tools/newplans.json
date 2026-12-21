@@ -639,15 +639,15 @@
     "name": "Nani",
     "num": 17,
     "role": "mid",
-    "side": "C",
+    "side": "L",
     "n": 2,
     "kick": [
-     "CMF",
+     "LMF",
      16,
      17
     ],
     "att": [
-     "CMF",
+     "LMF",
      16,
      17
     ],
@@ -685,15 +685,15 @@
     "name": "Rooney",
     "num": 10,
     "role": "mid",
-    "side": "C",
+    "side": "R",
     "n": 1,
     "kick": [
-     "CMF",
+     "RMF",
      16,
      85
     ],
     "att": [
-     "CMF",
+     "RMF",
      16,
      85
     ],
