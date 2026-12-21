@@ -1,0 +1,391 @@
+{
+ "riera-a": {
+  "club": "Crvena zvezda",
+  "window": "26 Nov to 17 Dec 2026",
+  "squad": {
+   "1": "Matheus",
+   "3": "Nakayama",
+   "4": "Ivanić",
+   "7": "Arnautović",
+   "8": "Bajo",
+   "9": "Dieng",
+   "13": "Veljković",
+   "14": "Bukari",
+   "15": "Abu Fani",
+   "19": "Kim",
+   "20": "Händel",
+   "21": "Elšnik",
+   "22": "Kostov",
+   "23": "Ristić",
+   "33": "Krunić",
+   "37": "Lučić",
+   "45": "Gudelj",
+   "60": "Gaštarov",
+   "70": "Cham-Saračević",
+   "75": "Loizou",
+   "77": "Guteša"
+  },
+  "matches": [
+   {
+    "d": "2026-12-17",
+    "opp": "Trabzonspor",
+    "ha": "H",
+    "comp": "UECL, League phase, Round 6",
+    "res": "2-1 W",
+    "form": "3-3-1-3",
+    "xi": [
+     [
+      77
+     ],
+     [
+      3,
+      45,
+      60
+     ],
+     [
+      22,
+      33,
+      21
+     ],
+     [
+      20
+     ],
+     [
+      37,
+      9,
+      14
+     ]
+    ],
+    "goals": [
+     "64 Dieng (Lučić)",
+     "85 Händel (Krunić)"
+    ],
+    "subs": [
+     "55 Kim for Bukari",
+     "76 Abu Fani for Kostov",
+     "76 Ivanić for Lučić",
+     "81 Veljković for Elšnik"
+    ],
+    "st": {
+     "pos": 65,
+     "xg": 2.33,
+     "xga": 1.16,
+     "sh": 21,
+     "sha": 10,
+     "sot": 6,
+     "sota": 2,
+     "bc": 3,
+     "bca": 2,
+     "pas": 573,
+     "pasa": 310,
+     "acc": 512,
+     "f3": 72,
+     "f3a": 32,
+     "f3p": 82,
+     "lb": "29/39",
+     "crs": "5/14",
+     "tck": 12,
+     "itc": 10,
+     "rec": 58,
+     "clr": 11,
+     "box": 35,
+     "cor": 4,
+     "cora": 2,
+     "yel": 1,
+     "yela": 1,
+     "dist": 108.6,
+     "spr": 133
+    },
+    "note": "Back three, three across, Händel alone behind a front three. A goal down at the break and won with two in the last half hour, Händel the scorer on 85 and the best man on the pitch. 65 per cent of the ball, 21 shots to 10, 2.33 xG to 1.16."
+   },
+   {
+    "d": "2026-12-10",
+    "opp": "FC Iberia 1999",
+    "ha": "A",
+    "comp": "UECL, League phase, Round 5",
+    "res": "1-0 W",
+    "form": "3-3-1-3",
+    "xi": [
+     [
+      1
+     ],
+     [
+      3,
+      45,
+      60
+     ],
+     [
+      22,
+      33,
+      20
+     ],
+     [
+      4
+     ],
+     [
+      37,
+      7,
+      14
+     ]
+    ],
+    "goals": [
+     "60 Abu Fani (Lučić)"
+    ],
+    "subs": [
+     "54 Loizou for Bukari",
+     "55 Abu Fani for Ivanić",
+     "73 Dieng for Arnautović",
+     "73 Cham-Saračević for Händel",
+     "85 Veljković for Kostov"
+    ],
+    "st": {
+     "pos": 69,
+     "xg": 2.28,
+     "xga": 0.19,
+     "sh": 25,
+     "sha": 6,
+     "sot": 8,
+     "sota": 0,
+     "bc": 5,
+     "bca": 0,
+     "pas": 613,
+     "pasa": 278,
+     "acc": 542,
+     "f3": 70,
+     "f3a": 24,
+     "f3p": 85,
+     "lb": "12/23",
+     "crs": "7/28",
+     "tck": 22,
+     "itc": 2,
+     "rec": 59,
+     "clr": 11,
+     "box": 62,
+     "cor": 8,
+     "cora": 1,
+     "yel": 4,
+     "yela": 3,
+     "dist": 100.7,
+     "spr": 95
+    },
+    "note": "The same shape away in Tbilisi, with Ivanić behind Arnautović. Twenty-five shots to six and eight on target to none, and still only one goal, Abu Fani five minutes after coming on."
+   },
+   {
+    "d": "2026-12-05",
+    "opp": "Železničar Pančevo",
+    "ha": "H",
+    "comp": "Superliga, Round 18",
+    "res": "3-0 W",
+    "form": "3-1-4-2",
+    "xi": [
+     [
+      77
+     ],
+     [
+      3,
+      45,
+      60
+     ],
+     [
+      33
+     ],
+     [
+      37,
+      22,
+      20,
+      14
+     ],
+     [
+      7,
+      4
+     ]
+    ],
+    "goals": [
+     "17 Lučić (Händel)",
+     "25 Kostov (penalty)",
+     "75 Bukari"
+    ],
+    "subs": [
+     "66 Abu Fani for Ivanić",
+     "83 Kim for Arnautović",
+     "90+1 Bajo for Krunić"
+    ],
+    "st": {
+     "pos": 64,
+     "xg": 2.24,
+     "xga": 0.44,
+     "sh": 12,
+     "sha": 4,
+     "sot": 7,
+     "sota": 1,
+     "bc": 5,
+     "bca": 2,
+     "pas": 620,
+     "pasa": 352,
+     "acc": 546,
+     "f3": 47,
+     "f3a": 30,
+     "f3p": 78,
+     "lb": "18/44",
+     "crs": "4/10",
+     "tck": 15,
+     "itc": 11,
+     "rec": 47,
+     "clr": 5,
+     "box": 31,
+     "cor": 6,
+     "cora": 1,
+     "dist": 97.6,
+     "spr": 126
+    },
+    "note": "Krunić alone in front of the back three with four across above him and two strikers. Two up by the break and out of sight, Lučić the best man on the pitch."
+   },
+   {
+    "d": "2026-11-29",
+    "opp": "Novi Pazar",
+    "ha": "A",
+    "comp": "Superliga, Round 17",
+    "res": "3-0 W",
+    "form": "3-4-2-1",
+    "xi": [
+     [
+      77
+     ],
+     [
+      3,
+      13,
+      45
+     ],
+     [
+      37,
+      33,
+      60,
+      14
+     ],
+     [
+      20,
+      15
+     ],
+     [
+      7
+     ]
+    ],
+    "goals": [
+     "30 Bukari (Abu Fani)",
+     "36 Bukari (Lučić)",
+     "70 Arnautović (Cham-Saračević)"
+    ],
+    "subs": [
+     "67 Loizou for Bukari",
+     "67 Cham-Saračević for Händel",
+     "75 Ivanić for Lučić",
+     "75 Bajo for Krunić",
+     "80 Kostov for Arnautović"
+    ],
+    "st": {
+     "pos": 66,
+     "xg": 2.95,
+     "xga": 0.21,
+     "sh": 19,
+     "sha": 4,
+     "sot": 7,
+     "sota": 1,
+     "bc": 6,
+     "bca": 1,
+     "pas": 649,
+     "pasa": 332,
+     "acc": 576,
+     "f3": 77,
+     "f3a": 53,
+     "f3p": 83,
+     "lb": "39/63",
+     "crs": "7/16",
+     "tck": 7,
+     "itc": 5,
+     "rec": 58,
+     "clr": 11,
+     "box": 43,
+     "cor": 4,
+     "cora": 4,
+     "yel": 0,
+     "yela": 1,
+     "dist": 103.5,
+     "spr": 106
+    },
+    "note": "Wing-backs and two behind Arnautović, with Gaštarov pushed up the right. Bukari scored twice inside seven minutes and 2.95 xG to 0.21 says it was never a contest."
+   },
+   {
+    "d": "2026-11-26",
+    "opp": "KAA Gent",
+    "ha": "A",
+    "comp": "UECL, League phase, Round 4",
+    "res": "1-1 D",
+    "form": "3-4-2-1",
+    "xi": [
+     [
+      1
+     ],
+     [
+      3,
+      45,
+      60
+     ],
+     [
+      4,
+      33,
+      8,
+      37
+     ],
+     [
+      15,
+      20
+     ],
+     [
+      22
+     ]
+    ],
+    "goals": [
+     "85 Gaštarov (Händel)"
+    ],
+    "subs": [
+     "64 Ristić for Bajo",
+     "64 Bukari for Kostov",
+     "77 Arnautović for Lučić",
+     "88 Veljković for Ristić",
+     "88 Kim for Ivanić"
+    ],
+    "st": {
+     "pos": 71,
+     "xg": 1.39,
+     "xga": 0.43,
+     "sh": 25,
+     "sha": 10,
+     "sot": 3,
+     "sota": 3,
+     "bc": 0,
+     "bca": 1,
+     "pas": 695,
+     "pasa": 276,
+     "acc": 618,
+     "f3": 80,
+     "f3a": 40,
+     "f3p": 76,
+     "lb": "29/45",
+     "crs": "4/20",
+     "tck": 11,
+     "itc": 3,
+     "rec": 46,
+     "clr": 12,
+     "box": 37,
+     "cor": 10,
+     "cora": 3,
+     "yel": 3,
+     "yela": 1,
+     "dist": 100.6,
+     "spr": 62
+    },
+    "note": "Kostov alone at the top with Abu Fani and Händel behind him. Seventy-one per cent of the ball and twenty-five shots, none of them a big chance, and the point came from a centre-back on 85."
+   }
+  ]
+ }
+}
