@@ -111,11 +111,12 @@ PREF={('att','L'):['LWF','SS','AMF','CMF','LMF'],
 def role_of(li,nlines): return 'def' if li==0 else ('att' if li==nlines-1 else 'mid')
 def sides(sizes, cols):
     """Who takes a wide position. The back line gives one out to each flank
-       once it holds four, the front line once it holds three, and midfield
-       once it holds four counted across all of its lines, because a 4-2-3-1
-       has its wide pair in the second of them. The one midfield that cannot
-       say which two are the outer ones is the box, two high and two low, and
-       there nobody goes wide."""
+       once it holds four, and the front line once it holds three. Midfield
+       goes by lanes across the width, not by how many players it holds,
+       counting every one of its lines together: four or more lanes and the
+       outermost two go wide, three or fewer and every position is central.
+       A box, two high and two low, sits on two lanes and so stays central
+       without needing a rule of its own."""
     nl=len(sizes); out={}
     idx=[]; o=0
     for li,n in enumerate(sizes):
@@ -128,9 +129,7 @@ def sides(sizes, cols):
         if role=='att' and n>=3:
             out[idx[li][0]]=(role,'L'); out[idx[li][-1]]=(role,'R')
     mid=[g for li in range(nl) if role_of(li,nl)=='mid' for g in idx[li]]
-    midsizes=[sizes[li] for li in range(nl) if role_of(li,nl)=='mid']
-    box = len(midsizes)==2 and all(x==2 for x in midsizes)
-    if len(mid)>=4 and not box:
+    if len(set(cols[g] for g in mid))>=4:
         lo=min(mid,key=lambda g:cols[g]); hi=max(mid,key=lambda g:cols[g])
         out[lo]=('mid','L'); out[hi]=('mid','R')
     return out

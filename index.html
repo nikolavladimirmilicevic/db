@@ -2763,9 +2763,11 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'kick-off',a:
              players on even lanes, (i+0.5)/n across the 101 columns.
    positions at kick-off, a back line of four or more and a front line of
              three or more give the outer man on each side a wide position.
-             Midfield is counted across all of its lines together: four or
-             more and its widest pair go wide too, unless it is a box, two
-             high and two low, where there is no saying which two are outer.
+             Midfield goes by lanes across the width rather than by how
+             many players it holds, counting all of its lines together: four
+             or more lanes and the outermost two go wide, three or fewer and
+             every midfield position is central. A box, two high and two low,
+             sits on two lanes and so stays central.
              A central midfielder takes AMF if he stays in 13-20 in every
              formation, DMF if he stays in 21-29, and CMF if he crosses
              between them. A forward takes CF where every formation leaves
@@ -2783,14 +2785,15 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'kick-off',a:
 const MATCH_LOGS={
 "riera-a": {
   "club": "Crvena zvezda",
-  "window": "26 Nov to 17 Dec 2026",
+  "window": "25 Oct to 17 Dec 2026",
   "squad": {
    "1": "Matheus",
    "3": "Nakayama",
    "4": "Ivanić",
+   "6": "Bajo",
    "7": "Arnautović",
-   "8": "Bajo",
    "9": "Dieng",
+   "10": "Katai",
    "13": "Veljković",
    "14": "Bukari",
    "15": "Abu Fani",
@@ -2799,9 +2802,12 @@ const MATCH_LOGS={
    "21": "Elšnik",
    "22": "Kostov",
    "23": "Ristić",
+   "27": "Strika",
+   "32": "Luckassen",
    "33": "Krunić",
    "37": "Lučić",
    "45": "Gudelj",
+   "50": "Radanović",
    "60": "Gaštarov",
    "70": "Cham-Saračević",
    "75": "Loizou",
@@ -3115,7 +3121,7 @@ const MATCH_LOGS={
      [
       4,
       33,
-      8,
+      6,
       37
      ],
      [
@@ -3167,34 +3173,391 @@ const MATCH_LOGS={
      "spr": 62
     },
     "note": "Kostov alone at the top with Abu Fani and Händel behind him. Seventy-one per cent of the ball and twenty-five shots, none of them a big chance, and the point came from a centre-back on 85."
+   },
+   {
+    "d": "2026-11-21",
+    "opp": "Radnik Surdulica",
+    "ha": "H",
+    "comp": "Superliga, Round 16",
+    "res": "2-0 W",
+    "form": "3-5-2",
+    "xi": [
+     [
+      1
+     ],
+     [
+      3,
+      13,
+      45
+     ],
+     [
+      37,
+      33,
+      60,
+      20,
+      75
+     ],
+     [
+      22,
+      4
+     ]
+    ],
+    "goals": [
+     "58 Bukari",
+     "90+3 Ivanić"
+    ],
+    "subs": [
+     "46 Bukari for Loizou",
+     "46 Abu Fani for Kostov",
+     "71 Kim for Lučić",
+     "90+3 Bajo for Krunić"
+    ],
+    "st": {
+     "pos": 66,
+     "xg": 2.9,
+     "xga": 1.26,
+     "sh": 19,
+     "sha": 7,
+     "sot": 7,
+     "sota": 2,
+     "bc": 4,
+     "bca": 2,
+     "pas": 633,
+     "pasa": 323,
+     "acc": 572,
+     "f3": 98,
+     "f3a": 36,
+     "f3p": 83,
+     "lb": "24/41",
+     "crs": "5/21",
+     "tck": 9,
+     "itc": 13,
+     "rec": 57,
+     "clr": 11,
+     "box": 37,
+     "cor": 4,
+     "cora": 5,
+     "yel": 0,
+     "yela": 2,
+     "dist": 103.1,
+     "spr": 107
+    },
+    "note": "A five across the middle with Gaštarov the deepest of them and Kostov and Ivanić paired above. Goalless at the break, settled by two substitutes' minutes, Bukari on 58 and Ivanić in added time."
+   },
+   {
+    "d": "2026-11-08",
+    "opp": "Vojvodina",
+    "ha": "A",
+    "comp": "Superliga, Round 15",
+    "res": "1-0 W",
+    "form": "4-2-3-1",
+    "xi": [
+     [
+      1
+     ],
+     [
+      3,
+      45,
+      33,
+      32
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      4,
+      22,
+      37
+     ],
+     [
+      7
+     ]
+    ],
+    "goals": [
+     "87 Bajo (Händel)"
+    ],
+    "subs": [
+     "59 Bajo for Krunić",
+     "70 Bukari for Lučić",
+     "84 Kim for Arnautović"
+    ],
+    "st": {
+     "pos": 68,
+     "xg": 1.79,
+     "xga": 0.82,
+     "sh": 14,
+     "sha": 9,
+     "sot": 4,
+     "sota": 6,
+     "bc": 3,
+     "bca": 1,
+     "pas": 534,
+     "pasa": 252,
+     "acc": 450,
+     "f3": 60,
+     "f3a": 41,
+     "f3p": 72,
+     "lb": "34/55",
+     "crs": "7/20",
+     "tck": 9,
+     "itc": 4,
+     "rec": 36,
+     "clr": 16,
+     "box": 29,
+     "cor": 6,
+     "cora": 3,
+     "yel": 3,
+     "yela": 3,
+     "dist": 95.0,
+     "spr": 100
+    },
+    "note": "The only back four of the window, with Krunić inside it and Luckassen on the right. A tight away win at the second-placed side, decided by Bajo two minutes after Händel found him."
+   },
+   {
+    "d": "2026-11-05",
+    "opp": "Inter Club d'Escaldes",
+    "ha": "H",
+    "comp": "UECL, League phase, Round 3",
+    "res": "2-1 W",
+    "form": "3-2-4-1",
+    "xi": [
+     [
+      1
+     ],
+     [
+      60,
+      13,
+      3
+     ],
+     [
+      33,
+      21
+     ],
+     [
+      19,
+      22,
+      20,
+      75
+     ],
+     [
+      10
+     ]
+    ],
+    "goals": [
+     "80 Lučić (Krunić)",
+     "90+2 Díaz (own goal)"
+    ],
+    "subs": [
+     "46 Dieng for Kim",
+     "46 Bukari for Loizou",
+     "46 Luckassen for Händel",
+     "68 Ivanić for Kostov",
+     "79 Lučić for Dieng"
+    ],
+    "st": {
+     "pos": 55,
+     "xg": 3.23,
+     "xga": 1.59,
+     "sh": 29,
+     "sha": 6,
+     "sot": 8,
+     "sota": 3,
+     "bc": 6,
+     "bca": 2,
+     "pas": 464,
+     "pasa": 377,
+     "acc": 412,
+     "f3": 56,
+     "f3a": 38,
+     "f3p": 85,
+     "lb": "20/33",
+     "crs": "6/22",
+     "tck": 14,
+     "itc": 14,
+     "rec": 56,
+     "clr": 15,
+     "box": 60,
+     "cor": 6,
+     "cora": 3,
+     "yel": 2,
+     "yela": 5,
+     "dist": 97.1,
+     "spr": 114
+    },
+    "note": "Katai sent off on 35 and a goal down on 62, and still 29 shots to six and 3.23 xG. Lučić levelled on 80 and an own goal in added time won it."
+   },
+   {
+    "d": "2026-10-31",
+    "opp": "Mačva Šabac",
+    "ha": "A",
+    "comp": "Superliga, Round 14",
+    "res": "4-2 W",
+    "form": "3-4-2-1",
+    "xi": [
+     [
+      1
+     ],
+     [
+      23,
+      45,
+      3
+     ],
+     [
+      37,
+      33,
+      60,
+      21
+     ],
+     [
+      22,
+      75
+     ],
+     [
+      9
+     ]
+    ],
+    "goals": [
+     "16 Dieng",
+     "29 Dieng (Elšnik)",
+     "84 Dieng (Kim)",
+     "86 Elšnik (Kostov)"
+    ],
+    "subs": [
+     "64 Kim for Loizou",
+     "90 Sibinović for Ristić",
+     "90 Abu Fani for Elšnik",
+     "90 Händel for Nakayama"
+    ],
+    "st": {
+     "pos": 65,
+     "xg": 2.68,
+     "xga": 1.15,
+     "sh": 19,
+     "sha": 9,
+     "sot": 10,
+     "sota": 3,
+     "bc": 2,
+     "bca": 1,
+     "pas": 630,
+     "pasa": 328,
+     "acc": 569,
+     "f3": 60,
+     "f3a": 40,
+     "f3p": 84,
+     "lb": "23/36",
+     "crs": "5/17",
+     "tck": 12,
+     "itc": 9,
+     "rec": 42,
+     "clr": 15,
+     "box": 40,
+     "cor": 6,
+     "cora": 2,
+     "yel": 0,
+     "yela": 2,
+     "dist": 97.3,
+     "spr": 80
+    },
+    "note": "The same 3-4-2-1, with Nakayama on the right of the back three for once and Ristić on the left. Dieng scored three and was rated 9.3, the best single performance of the window."
+   },
+   {
+    "d": "2026-10-25",
+    "opp": "OFK Beograd",
+    "ha": "A",
+    "comp": "Superliga, Round 13",
+    "res": "1-0 W",
+    "form": "3-4-3",
+    "xi": [
+     [
+      50
+     ],
+     [
+      23,
+      13,
+      45
+     ],
+     [
+      22,
+      33,
+      3,
+      70
+     ],
+     [
+      37,
+      10,
+      75
+     ]
+    ],
+    "goals": [
+     "45+1 Katai (Loizou)"
+    ],
+    "subs": [
+     "55 Händel for Cham-Saračević",
+     "63 Ivanić for Lučić",
+     "79 Bukari for Loizou",
+     "79 Strika for Ristić",
+     "79 Arnautović for Katai"
+    ],
+    "st": {
+     "pos": 67,
+     "xg": 1.63,
+     "xga": 0.78,
+     "sh": 15,
+     "sha": 13,
+     "sot": 6,
+     "sota": 3,
+     "bc": 2,
+     "bca": 2,
+     "pas": 611,
+     "pasa": 283,
+     "acc": 541,
+     "f3": 65,
+     "f3a": 46,
+     "f3p": 79,
+     "lb": "21/37",
+     "crs": "5/20",
+     "tck": 12,
+     "itc": 12,
+     "rec": 63,
+     "clr": 18,
+     "box": 35,
+     "cor": 10,
+     "cora": 6,
+     "yel": 1,
+     "yela": 3,
+     "dist": 101.7,
+     "spr": 102
+    },
+    "note": "A front three rather than a pair behind a striker, with Nakayama played as a midfielder. Katai scored on the stroke of half time and Radanović kept the only clean sheet of his window."
    }
   ]
  }
 };
 
 const PLANS=[
-{id:'riera-a',author:'Mili',coach:'Riera',label:'Riera · 3-3-1-3 possession (fluid)',preset:'3-3-1-3',fluid:true,updated:'21 Dec 2026, 11:45 CET',
-window:'26 Nov to 17 Dec 2026 at Crvena zvezda. Only a match whose Sofascore page carries the average positions graphic goes into the window, so this one holds five rather than ten.',
-source:'Formations, starting elevens, goals, substitutions and statistics are read off the Sofascore match pages. The shape is the one that turns up most often across the window: 3-3-1-3 twice, 3-4-2-1 twice and 3-1-4-2 once, and the tie goes to the more recent pair, so 3-3-1-3. The eleven is then the player who started each slot most often in the two matches that used that shape, ties again to the more recent, which is why this is the side that started against Trabzonspor. The kick-off is the formation graphic and nothing else: every line flat, the four lines spread evenly from position 35 at the back to 7 at the front, and inside a line the players on even lanes across the 101 columns. The two fluid shapes come from the average positions graphic, each man measured only in the matches he started that slot in that shape, so Elšnik, Händel and Dieng rest on one graphic each and the rest on two. Nothing is corrected where a pair reads as swapped. Two forced moves: in possession the measurement left nobody in the defensive band, so the two deepest, Nakayama and Gudelj, are held at 30, and three midfielders measured within thirteen columns of each other were spread to the minimum the game allows. Playing styles, instructions and play tips are suggestions that follow from the numbers, not part of the source.',
-summary:'A 3-3-1-3 that keeps the ball and then empties its own half. At kick-off it is a back three, three across the middle, Händel alone behind a front three. On the ball the whole side climbs: Nakayama and Gudelj are the only two left behind, Gaštarov leaves the back line entirely and plays as a midfielder on the right, and Kostov and Elšnik fold inside so that everything runs through the middle. Off the ball it drops back into the kick-off shape with Lučić and Dieng coming short. Bukari is the one man who never moves: wide right, high, in all three.',
-stats:[['5 matches','26 Nov to 17 Dec 2026, every one with average positions'],['4 wins, 1 draw','10 goals scored, 2 conceded'],['67% of the ball','65, 69, 64, 66 and 71 across the five'],['2.24 xG per match','0.49 against, and 20.4 shots to 6.8'],['3-3-1-3 twice','3-4-2-1 twice, 3-1-4-2 once; the tie goes to the more recent']],
+{id:'riera-a',author:'Mili',coach:'Riera',label:'Riera · 3-4-2-1 possession (fluid)',preset:'3-4-2-1',fluid:true,updated:'21 Dec 2026, 12:15 CET',
+window:'25 Oct to 17 Dec 2026 at Crvena zvezda, ten matches. Only a match whose Sofascore page carries the average positions graphic goes in, and all ten of these do.',
+source:'Formations, starting elevens, goals, substitutions and statistics are read off the Sofascore match pages. Riera changed shape almost every week, seven of them across ten matches, and 3-4-2-1 is the one that turns up most often, three times. The eleven is the player who started each slot most often in those three matches. Gudelj won both the middle and the right of the back three, and since a man can only stand in one place he keeps the slot he filled more often, the middle, which left the right with nobody who had started there and still free, so it went to the next man out of that same back three, Veljković. He never started on the right of it, so he has no measurement and stands still in all three shapes. The kick-off is the formation graphic and nothing else: every line flat, the four lines spread evenly from position 35 at the back to 7 at the front, the players on even lanes across the 101 columns, and everyone in one line carrying the same position. The two fluid shapes come from the average positions, each man measured only in the matches he started that slot in that shape, which is three for Krunić, two for Nakayama, Gudelj, Lučić and Gaštarov, and one for Bukari, Händel, Abu Fani and Arnautović. Nothing is corrected where a pair reads as swapped, which is why Händel and Abu Fani cross. Two forced moves: in possession the measurement left only one man in the defensive band, so Gudelj is held at 30, and Lučić, Händel and Abu Fani measured within thirteen columns of each other and were spread to the minimum the game allows. Playing styles, instructions and play tips are suggestions that follow from the numbers, not part of the source.',
+summary:'A 3-4-2-1 that turns into something else the moment it has the ball, which is the whole point of a coach who used seven shapes in ten matches. At kick-off it is a back three, two wing-backs around two central midfielders, two behind a striker. On the ball Nakayama leaves the back line and plays as a holding midfielder, Lučić climbs twelve positions off the left, Bukari goes from wing-back to second striker, and Abu Fani crosses to the left while Händel holds the middle. Only Veljković and Arnautović stand still. Off the ball it folds back into the kick-off shape with Arnautović dropping off the front.',
+stats:[['10 matches','25 Oct to 17 Dec 2026, every one of them with average positions'],['9 wins, 1 draw','20 goals scored, 5 conceded'],['65.6% of the ball','never below 55, and above 64 in nine of the ten'],['2.34 xG per match','0.80 against, and 19.8 shots to 7.8'],['Seven different shapes','3-4-2-1 three times, 3-3-1-3 twice, and one each of 3-1-4-2, 3-5-2, 4-2-3-1, 3-2-4-1 and 3-4-3']],
 players:[
-P('Guteša','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-P('Nakayama','Build Up',['CB',35,17],['CB',30,24],['CB',35,17]),
+P('Matheus','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
+P('Nakayama','Build Up',['CB',35,17],['DMF',23,30],['CB',35,17]),
 P('Gudelj','Build Up',['CB',35,51],['CB',30,56],['CB',35,51]),
-P('Gaštarov','Build Up',['CB',35,85],['CMF',19,76],['CB',35,85]),
-P('Kostov','Roaming Flank',['LMF',26,17],['CMF',14,28],['LMF',26,17]),
-P('Krunić','Orchestrator',['CMF',26,51],['CMF',19,44],['CMF',26,51]),
-P('Elšnik','Roaming Flank',['RMF',26,85],['CMF',16,57],['RMF',26,85]),
-P('Händel','Hole Player',['AMF',16,51],['AMF',14,70],['AMF',16,55]),
-P('Lučić','Roaming Flank',['LWF',7,17],['LWF',7,17],['SS',10,22]),
-P('Dieng','Deep-Lying Forward',['CF',7,51],['CF',7,51],['AMF',17,42]),
-P('Bukari','Prolific Winger',['RWF',7,85],['RWF',7,85],['SS',7,84])],
-att:[['Attacking Style','Possession Game','Two thirds of the ball in every match of the window, 573 to 695 passes a game'],['Build Up','Short Pass','Long balls are seven per cent of what they play, and 85 per cent of passes in the final third found a man against Iberia'],['Attacking Area','Centre','The measurement says so even though the shape does not: Elšnik comes in from column 85 to 57, Kostov from 17 to 28, Lučić from 17 to 22'],['Positioning','Flexible','This is what makes the two fluid shapes switch. On Maintain Formation none of the movement below happens'],['Support Range','4','Low keeps team-mates near the man on the ball, which is what short passing needs. Raise it only if you want a longer game']],
-def:[['Defensive Style','Frontline Pressure','They win it high: opponents were held to 276 to 352 passes while Zvezda recovered 46 to 59 balls a game'],['Containment Area','Wide','Play is pushed to the touchline, where a back three defends crosses. Opponents managed 2 of 6, 1 of 6 and 5 of 12 from wide'],['Pressuring','Aggressive','The press is what the possession rests on, not the other way round'],['Defensive Line','7','The whole side lives in the opposition half. Distance covered stays at 97 to 108 km, which is a compact block, not a chase'],['Compactness','7','Tight enough to win the second ball, loose enough that the three at the back are not left one against one']],
-adv:[['Attacking 1','Tiki Taka','Possession Game and Short Pass are already set, so this is the instruction that matches them'],['Attacking 2','Out Wide','Target: Bukari. He is the only man who holds the touchline in all three shapes, column 84 or 85 every time, so he is the release when the middle closes'],['Defensive 1','Defensive','Target: Krunić. With Gaštarov leaving the back line and both wide midfielders inside, somebody has to stay in front of the two centre-backs'],['Defensive 2','Off','Leave it off. Swarm the Box only to protect a lead late, and expect to give the ball up while it is on']],
+P('Veljković','The Destroyer',['CB',35,85],['CB',35,85],['CB',35,85]),
+P('Lučić','Roaming Flank',['LMF',26,13],['CMF',14,16],['LMF',26,13]),
+P('Krunić','Orchestrator',['CMF',26,38],['CMF',22,48],['CMF',26,38]),
+P('Gaštarov','Box-to-Box',['CMF',26,64],['CMF',17,62],['CMF',26,64]),
+P('Bukari','Prolific Winger',['RMF',26,89],['SS',8,83],['RMF',26,89]),
+P('Händel','Hole Player',['AMF',16,26],['AMF',16,29],['AMF',16,62]),
+P('Abu Fani','Classic No. 10',['AMF',16,76],['SS',12,42],['AMF',16,76]),
+P('Arnautović','Target Man',['CF',7,51],['CF',7,51],['SS',11,51])],
+att:[['Attacking Style','Possession Game','Two thirds of the ball across ten matches, 534 to 695 passes a game'],['Build Up','Short Pass','Long balls are a twentieth of what they play, and 83 to 85 per cent of passes in the final third found a man in the biggest wins'],['Attacking Area','Centre','Crossing is the one thing this side does badly: 5 of 21, 4 of 20, 5 of 17. The damage is done through the middle, 35 to 62 touches in the opposition box'],['Positioning','Flexible','This is what makes the two fluid shapes switch. On Maintain Formation none of the movement below happens'],['Support Range','4','Low keeps team-mates near the man on the ball, which is what short passing needs. Raise it only if you want a longer game']],
+def:[['Defensive Style','Frontline Pressure','Opponents were held to 252 to 377 passes while Zvezda recovered 36 to 63 balls a game'],['Containment Area','Wide','Play is pushed to the touchline, where three centre-backs defend crosses. Nobody beat them from wide in the window'],['Pressuring','Aggressive','The press is what the possession rests on, not the other way round'],['Defensive Line','7','The side lives in the opposition half. Distance covered stays at 95 to 109 km, which is a compact block rather than a chase'],['Compactness','7','Tight enough to win the second ball, loose enough that three at the back are not left one against one']],
+adv:[['Attacking 1','Tiki Taka','Possession Game and Short Pass are already set, so this is the instruction that matches them'],['Attacking 2','Out Wide','Target: Bukari. He is the one who turns a wing-back slot into a second striker, column 83 and position 8, so the flank is where the shape breaks open'],['Defensive 1','Defensive','Target: Krunić. He started all three matches of the shape and barely moves between the phases, which is what you want in front of a back three that loses Nakayama'],['Defensive 2','Off','Leave it off. Swarm the Box only to protect a lead late, and expect to give the ball up while it is on']],
 subs:[],
-play:['Set Positioning to Flexible first. Everything below is the two fluid shapes, and on Maintain Formation none of it happens.','Gaštarov is the move. He starts as the right of a back three and plays in possession as a midfielder sixteen positions higher. If that feels wrong in a match, he is the first thing to pull back.','The width is a lie at kick-off. Kostov and Elšnik both fold into the middle on the ball, so the shape that looks like three across plays like a box. Bukari is the only real width.','Dieng comes short rather than runs in behind: off the ball he sits seventeen positions up, which is a No. 10 in all but name. Play him as the man who links, and let Bukari and Lučić attack the space behind him.','Two centre-backs is the minimum the game allows and that is exactly what you have on the ball. Against a side that counters, drop the Defensive Line a notch before touching anything else.','Händel is the one to give the ball to. He was the best man on the pitch against Trabzonspor and scored the winner, and he is the only player who stays central and high in all three shapes.']},
+play:['Set Positioning to Flexible first. Everything below is the two fluid shapes, and on Maintain Formation none of it happens.','Nakayama is the move that makes this work. He starts as the left of a back three and plays on the ball as a holding midfielder twelve positions higher. If a side counters you through that space, he is the first thing to pull back.','Bukari is the one who wins matches here. Wing-back at kick-off, second striker on the ball, eighteen positions higher. Give him the ball early and let the shape catch up.','Händel and Abu Fani swap sides on the ball and that is not a mistake, it is what the graphics show. Do not try to tidy it up; the crossing movement is what pulls a back four apart.','Two defenders is the minimum the game allows and that is exactly what you have in possession. Against a side that breaks fast, drop the Defensive Line a notch before touching anything else.','Veljković is the anchor by accident: he is the only outfield player who stands in the same spot in all three shapes. Use him as the man who stays when everyone else goes.','Riera changed shape nearly every week, so treat this as his most common week rather than his only one. If an opponent is set up for a back three, the 3-3-1-3 and the 4-2-3-1 in the match list are the two he reached for next.']},
 {id:'meta-4213',author:'Mili',coach:'Online meta',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
 window:'screenshot "Online meta 4-3-3 formation & tactic that the pros use" (Manchester United squad). The title says 4-3-3; the screen shows 4-2-1-3, which is what is used here.',
 source:'Formations, starting elevens, goals, substitutions and statistics are read from the Sofascore match pages across the rolling ten. The preset is the shape that turns up most often across those ten, not the one from the latest match: 3-4-2-1 four times, 3-2-4-1 twice, and once each 3-3-1-3, 3-1-4-2, 3-4-3 and 4-2-3-1. The kick-off badges are the official formation graphic. The kick-off is built to look like that graphic and nothing else: every line is flat, the lines are spread evenly from the back one at 20 to the front one at 80, and inside a line the players sit in even lanes across the width, so a line of three takes 17, 50 and 83 and a line of four takes 12, 38, 62 and 88. Players in the same line carry the same position, so a line is never part DMF and part CMF. Nothing about who does what survives in the kick-off; all of that lives in the two phases. Six of the ten matches also carry average positions, and those place the two fluid phases: each player\u2019s measured average is set against what his kick-off slot alone would predict, and the gap says which way he leaned over ninety minutes. Kostov and Kruni\u0107 lived behind their slots and are pulled back in both phases; Lu\u010di\u0107, Bukari and Ga\u0161tarov lived ahead of theirs and are pushed on. Six graphics, and a possession range of only 55 to 71 per cent, are enough to say which way a player leaned but not how far he travelled, so the size of each swing is still the reading of the matches. The widths are read the same way, sideways instead of up and down, and where two players share one kick-off position the measurement decides which of them is the left one. Here it confirmed the order the plan already had. Playing styles and play tips are suggestions that fit these settings, not part of the source.',
