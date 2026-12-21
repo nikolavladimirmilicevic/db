@@ -28,13 +28,62 @@ TOP=1; TOPDEP=89.0; STEP=2.0
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 
-# The kick-off shape is taken off the Sofascore formation graphic as closely as
-# the drawing allows. That graphic lays the eleven out on the team's own half,
-# so a player drawn a given fraction of the way up that half stands the same
-# fraction of the way up the whole pitch here, and the reading maps straight
-# across: depth within the half becomes depth up the pitch, and width becomes
-# the column. Nothing is defaulted, spread or anchored.
-def kick_rows(dep): return [to_row(d) for d in dep]
+# Both Sofascore graphics, the formation and the average positions, lay the
+# eleven out on the team's own half, so a player drawn a given fraction of the
+# way up that half stands the same fraction of the way up the whole pitch here.
+# That reading is kept whole: the only thing done to it is to slide the set up
+# or down the grid, which moves everybody by the same amount and so leaves
+# every gap between them exactly as the drawing had it. The slide is the
+# smallest one that lands the reading in the zones the game shows beside the
+# pitch. At kick-off the line at the back belongs in the blue, the line in
+# front in the red and everything between in the green. Among the average
+# positions the two deepest men belong in the blue and the highest in the red.
+FW=(1,12); MF=(13,29); DF=(30,40)
+def fit(rows, want):
+    """Move a reading onto the grid without disturbing what it says.
+
+       The whole set is slid up or down by one amount, which leaves every gap
+       between the eleven exactly as the drawing had it. Where no slide can
+       reach the zones, because the drawing is packed into a shorter span than
+       they allow, the set is also stretched about itself by the smallest
+       factor that will do, which keeps every gap in proportion."""
+    step = 0.0
+    while step < 1.0:
+        for a in ((1.0,) if step == 0 else (1.0 + step, 1.0 - step)):
+            lo = max(l - a * rows[i] for i, (l, h) in want)
+            hi = min(h - a * rows[i] for i, (l, h) in want)
+            if lo > hi:
+                continue
+            # the least movement that works: the shift nearest to none at all
+            cands = sorted({int(lo + 0.999), int(hi), 0, round(lo), round(hi)},
+                           key=abs)
+            for b in cands:
+                if not lo - 1e-9 <= b <= hi + 1e-9:
+                    continue
+                out = [int(round(a * r + b)) for r in rows]
+                if all(l <= out[i] <= h for i, (l, h) in want):
+                    return [min(40, max(1, r)) for r in out], a, b
+        step += 0.005
+    return None, None, None
+
+def kick_rows(dep):
+    rows = [to_row(d) for d in dep]
+    n = len(rows)
+    want = [(0, DF), (n - 1, FW)] + [(i, MF) for i in range(1, n - 1)]
+    out, a, b = fit(rows, want)
+    if out is None:
+        raise RuntimeError('nothing puts %s in its zones' % rows)
+    return out
+
+def meas_rows(rows):
+    """The average positions: the two deepest belong in the blue zone and the
+       highest in the red."""
+    order = sorted(range(len(rows)), key=lambda i: rows[i])
+    want = [(order[-1], DF), (order[-2], DF), (order[0], FW)]
+    out, a, b = fit(rows, want)
+    if out is None:
+        raise RuntimeError('nothing puts %s in its zones' % rows)
+    return out, (a, b)
 def kick_cols(wid): return [to_col(w) for w in wid]
 
 def build(pid, LOGS, AVG, KICK=None):

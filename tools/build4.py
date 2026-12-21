@@ -40,8 +40,13 @@ def build(pid, LOGS, AVG, KICK):
             s['proxy'] = True
         s['n'] = len(a)
         s['mdep'] = sum(x['dep'] for x in a) / len(a) if a else None
-        s['meas'] = (derive.to_row(sum(x['dep'] for x in a) / len(a)),
-                     derive.to_col(sum(x['wid'] for x in a) / len(a))) if a else (None, None)
+        s['mwid'] = sum(x['wid'] for x in a) / len(a) if a else None
+    # the average positions are slid as one set, so every gap the graphic drew
+    # between the eleven survives the move
+    raw = [derive.to_row(s['mdep']) for s in S]
+    slid, step = derive.meas_rows(raw)
+    for g, s in enumerate(S):
+        s['meas'] = (slid[g], derive.to_col(s['mwid']))
         Kk, M = s['kick'], s['meas']
         if M[0] is None or M[0] == Kk[0]:
             s['att'] = s['dfn'] = Kk
