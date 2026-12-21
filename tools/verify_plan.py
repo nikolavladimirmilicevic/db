@@ -69,7 +69,7 @@ OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
 # 4 measurement and phases
-to_row=lambda d: min(40,max(5,round(1+(89-d)/2.0)))
+to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
 to_col=lambda w: min(101,max(1,round(1+w)))
 meas={}
 for li,i in OUT:
@@ -129,7 +129,7 @@ for key in 'bad':
         # the game wants at least one forward: the highest man becomes one,
         # pulled up into the band a forward is allowed to stand in
         k=min(OUT,key=lambda k:P[k][key][0]); s=ln(P[k][key][1])
-        nr=min(12,max(5,P[k][key][0])); P[k][key][0]=nr
+        nr=min(12,max(1,P[k][key][0])); P[k][key][0]=nr
         L[k][key]='LWF' if s=='L' else 'RWF' if s=='R' else ('CF' if nr<=7 else 'SS')
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
     assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key

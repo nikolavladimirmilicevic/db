@@ -22,9 +22,9 @@ def legal(pos,r,c):
 # middle of the tenth, and the halfway line falls exactly between the
 # twentieth and the twenty-first. That makes one position two per cent of the
 # pitch: the first is 89 from your own goal and the fortieth 11, with 20.5 on
-# the halfway line. Nobody may stand in the top 4, which the game keeps clear
-# for the head above the badge.
-TOP=5; TOPDEP=89.0; STEP=2.0
+# the halfway line. Position 1 is as high as a badge goes, and the game does
+# let a forward be pushed all the way to it.
+TOP=1; TOPDEP=89.0; STEP=2.0
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 
