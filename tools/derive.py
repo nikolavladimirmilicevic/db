@@ -16,9 +16,13 @@ def legal(pos,r,c):
     lo,hi=BAND[pos]; xl,xh=hzone(pos)
     return lo<=r<=hi and xl<=c<=xh
 
-# Sofascore depth 0..100 (own goal to opponent goal) onto the 40 rows:
-# row 1 sits on the opponent goal line, row 40 one minimum gap above the keeper.
-def to_row(dep): return min(ROWS,max(1,int(round(1+(100-dep)/((100-17)/(ROWS-1))))))
+# Sofascore depth 0..100 (own goal to opponent goal) onto the 40 rows. The
+# halfway line falls exactly between positions 20 and 21, so the scale is
+# symmetric: position 20.5 is the middle of the pitch and one position is
+# 100/39 of its length. Nobody may stand in the top 4, which the game keeps
+# clear for the head above the badge.
+TOP=5
+def to_row(dep): return min(ROWS,max(TOP,int(round(1+(100-dep)*(ROWS-1)/100.0))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 
 def lanes(n):

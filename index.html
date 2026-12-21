@@ -1067,7 +1067,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <span><i style="background:var(--tc-gk)"></i>Goalkeeper</span>
     <span><i style="background:var(--gold)"></i>Selected player</span>
     <span><i style="border:1.5px dashed var(--silver);background:none"></i>Base position, the line shows the move</span>
-    <span>The three tinted bands are the room each kind of position is given: positions 1 to 12 for forwards, 13 to 29 for midfielders, 30 to 40 for defenders. The two pale columns down the sides are the wide lanes, the outer 17 of the 101 columns, where a position beginning with L or R has to stand.</span>
+    <span>The grass is mown into the same eleven stripes the game draws. Over them, the three tinted bands are the room each kind of position is given: 1 to 12 for forwards, 13 to 29 for midfielders, 30 to 40 for defenders. The pale columns down the sides are the wide lanes, the outer 17 of the 101 columns, where a position beginning with L or R has to stand. The halfway line runs exactly between positions 20 and 21, and nobody stands above 5 because the game keeps the top four clear for the head above the badge.</span>
   </p>
   <p class="tc-check" id="tc-check"></p>
   <details class="tc-ranges">
@@ -2684,12 +2684,17 @@ var initTactics = (function(){
    the middle 67 the central one. A position whose name begins with L or R
    belongs in its own wide lane, CF, AMF and DMF belong in the central lane,
    and SS, CMF and CB may stand anywhere across the pitch.
-   Two players whose badges would overlap across the pitch, which is 16 of
-   the 101 columns, must be at least five positions apart up the pitch. That
-   is the rule the keeper imposes on how deep a defender may stand, and it is
-   why a measured spot is sometimes nudged sideways on this page: the game
-   will not take two badges on top of each other. */
-const ROWS=40, COLS=101, MINROW=5, MINCOL=16;
+   Two players must be either five positions apart up the pitch or thirteen
+   across it: side by side the second one can only go on the fourteenth
+   column, and in the same column only on the sixth position. That is the
+   rule the keeper imposes on how deep a defender may stand, and it is why a
+   measured spot is sometimes nudged sideways here.
+   The halfway line falls exactly between positions 20 and 21, so the scale
+   is symmetric and one position is a thirty-ninth of the pitch. Nobody may
+   stand in the top four positions, which the game keeps clear for the head
+   above the badge, and every formation needs at least two defenders, one
+   midfielder and one forward. */
+const ROWS=40, COLS=101, MINROW=5, MINCOL=13, TOPROW=5;
 const BAND={CF:[1,7],SS:[1,12],LWF:[1,12],RWF:[1,12],AMF:[13,20],CMF:[13,29],
             LMF:[13,29],RMF:[13,29],DMF:[21,29],CB:[30,40],LB:[30,40],RB:[30,40]};
 const SIDE_L=[1,17], SIDE_R=[85,COLS], CENTRE=[18,84];
@@ -3138,14 +3143,14 @@ summary:'A back three with Krunić as the hub. The kick-off is the shape Sofasco
 stats:[['W9 D1 L0','results, goals 22 to 7'],['65%','possession'],['20.2 vs 7.2','shots per match'],['2.39 vs 0.78','xG per match'],['601','passes per match'],['9 of 22','goals from 75 min on']],
 players:[
   P('Guteša','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Nakayama','Build Up',['CB',35,17],['DMF',26,30],['CB',35,17]),
+  P('Nakayama','Build Up',['CB',35,17],['DMF',22,37],['CB',35,17]),
   P('Veljković','Build Up',['CB',35,51],['CB',35,51],['CB',35,51]),
   P('Gudelj','Build Up',['CB',35,85],['CB',35,85],['CB',35,85]),
-  P('Lučić','Roaming Flank',['LMF',26,13],['CMF',19,17],['LMF',26,13]),
-  P('Krunić','Orchestrator',['DMF',26,38],['DMF',26,46],['DMF',26,49]),
-  P('Bajo','Anchor Man',['DMF',26,64],['DMF',23,62],['DMF',26,65]),
+  P('Lučić','Roaming Flank',['LMF',26,13],['CMF',16,18],['LMF',26,13]),
+  P('Krunić','Orchestrator',['DMF',26,38],['DMF',22,50],['DMF',26,38]),
+  P('Bajo','Anchor Man',['CMF',26,64],['CMF',19,63],['CMF',26,64]),
   P('Cham-Saračević','Roaming Flank',['RMF',26,89],['RMF',26,89],['RMF',26,89]),
-  P('Kim','Hole Player',['AMF',16,26],['AMF',16,33],['AMF',16,26]),
+  P('Kim','Hole Player',['AMF',16,26],['AMF',16,31],['AMF',16,26]),
   P('Kostov','Creative Playmaker',['AMF',16,76],['AMF',16,76],['AMF',16,76]),
   P('Loizou','Goal Poacher',['CF',7,51],['CF',7,51],['CF',7,51])],
 att:[['Attacking Style','Possession Game','55% to 71% possession in every league and European match'],['Build Up','Short Pass','About 43 long balls out of 601 passes'],['Attacking Area','Centre','Crosses 30% accurate; most shots from inside the box through the middle'],['Positioning','Flexible','Gaštarov plays CB, CM and forward; Krunić drops into the back line'],['Support Range','3','Short distances between passers']],
@@ -3160,13 +3165,13 @@ summary:'A fast counter-attacking 4-2-1-3: four centre-backs in a flat line, one
 stats:[],
 players:[
 P('De Gea','Offensive Goalkeeper',['GK',44,51]),
-P('Jones','Destroyer',['CB',38,22]),
-P('Bailly','Destroyer',['CB',38,40]),
-P('Maguire','Build Up',['CB',38,62]),
-P('Lindelöf','Build Up',['CB',38,80]),
-P('Matić','Anchor Man',['DMF',29,51]),
-P('Pogba','Box-to-Box',['CMF',23,65]),
-P('Bruno','Hole Player',['AMF',17,42]),
+P('Jones','Destroyer',['CB',32,22]),
+P('Bailly','Destroyer',['CB',32,40]),
+P('Maguire','Build Up',['CB',32,62]),
+P('Lindelöf','Build Up',['CB',32,80]),
+P('Matić','Anchor Man',['DMF',25,51]),
+P('Pogba','Box-to-Box',['CMF',20,65]),
+P('Bruno','Hole Player',['AMF',15,42]),
 P('Martial','Goal Poacher',['CF',7,32]),
 P('Ighalo','Target Man',['CF',7,51]),
 P('Rashford','Goal Poacher',['CF',7,69])],
@@ -3182,14 +3187,14 @@ summary:'A 4-3-1-2 diamond that defends deep and attacks in straight lines. A fl
 stats:[],
 players:[
 P('Keeper','Defensive Goalkeeper',['GK',44,51]),
-P('Left back','Defensive Full-back',['LB',36,17]),
-P('Left CB','Build Up',['CB',38,40]),
-P('Right CB','Destroyer',['CB',38,62]),
-P('Right back','Defensive Full-back',['RB',36,85]),
-P('Anchor','Anchor Man',['DMF',29,51]),
-P('Left 8','Orchestrator',['CMF',24,30]),
-P('Right 8','Box-to-Box',['CMF',24,72]),
-P('Playmaker','Hole Player',['AMF',17,51]),
+P('Left back','Defensive Full-back',['LB',30,17]),
+P('Left CB','Build Up',['CB',32,40]),
+P('Right CB','Destroyer',['CB',32,62]),
+P('Right back','Defensive Full-back',['RB',30,85]),
+P('Anchor','Anchor Man',['DMF',25,51]),
+P('Left 8','Orchestrator',['CMF',21,30]),
+P('Right 8','Box-to-Box',['CMF',21,72]),
+P('Playmaker','Hole Player',['AMF',15,51]),
 P('Target','Target Man',['CF',7,39]),
 P('Runner','Goal Poacher',['CF',7,63])],
 att:[['Attacking Style','Counter Attack','As in the source'],['Build Up','Short Pass','As in the source'],['Attacking Area','Centre','As in the source. The diamond has no winger, so everything is meant to go through the middle'],['Positioning','Maintain Formation','As in the source. The shape never breaks, which is what keeps the diamond tight'],['Support Range','4','4 of 10 bars in the source; 5 works too and gives the strikers a little more help']],
@@ -3204,16 +3209,16 @@ summary:'A 4-2-3-1 built on a double pivot and two wingers who stay on the touch
 stats:[['W6 D1 L3','results, goals 14 to 9'],['55%','possession'],['14.6 vs 15.9','shots per match'],['538','passes per match'],['24','crosses per match'],['4 of 14','goals from 75 min on']],
 players:[
   P('De Gea','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Evra','Offensive Full-back',['LB',35,13],['CMF',27,15],['LB',35,13]),
-  P('Evans','Destroyer',['CB',35,38],['CB',34,31],['CB',35,38]),
-  P('Ferdinand','Build Up',['CB',35,64],['CB',35,64],['CB',36,70]),
-  P('Rafael','Offensive Full-back',['RB',35,89],['RMF',28,89],['RB',35,89]),
-  P('Cleverley','Box-to-Box',['DMF',26,26],['DMF',26,31],['DMF',27,44]),
-  P('Carrick','Orchestrator',['DMF',26,76],['DMF',26,73],['DMF',28,60]),
-  P('Nani','Roaming Flank',['CMF',16,17],['CMF',16,17],['CMF',19,24]),
-  P('Welbeck','Hole Player',['AMF',16,51],['AMF',16,51],['AMF',17,42]),
-  P('Rooney','Deep-Lying Forward',['CMF',16,85],['CMF',16,85],['CMF',22,74]),
-  P('van Persie','Goal Poacher',['CF',7,51],['CF',7,51],['AMF',18,58])],
+  P('Evra','Offensive Full-back',['LB',35,13],['CMF',23,20],['LB',35,13]),
+  P('Evans','Destroyer',['CB',35,38],['CB',30,31],['CB',35,38]),
+  P('Ferdinand','Build Up',['CB',35,64],['CB',30,70],['CB',35,64]),
+  P('Rafael','Offensive Full-back',['RB',35,89],['RMF',23,86],['RB',35,89]),
+  P('Cleverley','Box-to-Box',['DMF',26,26],['DMF',22,44],['DMF',26,26]),
+  P('Carrick','Orchestrator',['DMF',26,76],['DMF',23,60],['DMF',26,76]),
+  P('Nani','Roaming Flank',['CMF',16,17],['CMF',16,17],['CMF',16,24]),
+  P('Welbeck','Hole Player',['AMF',16,51],['AMF',14,50],['AMF',16,57]),
+  P('Rooney','Deep-Lying Forward',['CMF',16,85],['CMF',16,85],['CMF',18,71]),
+  P('van Persie','Goal Poacher',['CF',7,51],['CF',7,51],['SS',12,44])],
 att:[['Attacking Style','Possession Game','55% of the ball across the eight ties with full data, and over half in six of them'],['Build Up','Long Ball','62 long balls a match at 68% accurate, far more direct than the passing totals suggest'],['Attacking Area','Wide','24 crosses a match, the clearest signal in the ten'],['Positioning','Flexible','Fluid formation on. The back four and Carrick hold their line; the full-backs climb a stripe and spread, the wingers go from midfield to the last line, and Kagawa steps up behind the striker'],['Support Range','6','60 final-third entries a match needs runners, but the middle still has to be guarded']],
 def:[['Defensive Style','Frontline Pressure','The front four closes the first pass; what happens after it is set by Pressuring below'],['Containment Area','Wide','Play is pushed away from the middle, where the two pivots sit'],['Pressuring','Conservative','Fewer tackles than every opponent, 15.8 against their 21.3, and 34 clearances a match. This side keeps its shape and heads it away rather than diving in'],['Defensive Line','5','Neither high nor deep. Against Real Madrid it dropped on its own; against everyone else it did not have to'],['Compactness','5','The wingers stay on the touchline and the full-backs push on, so the block is never narrow']],
 adv:[['Attacking 1','Centring Target','Target: the CF. 24 crosses a match need somebody attacking them, and he is the only one in the box'],['Attacking 2','Off','Nothing in the ten asks for a second one. Wing Rotation is worth it only if both your wingers can play either side'],['Defensive 1','Defensive','Target: Carrick. He screens the back four and does not follow the ball out, which is what lets Cleverley run'],['Defensive 2','Off','Turn Swarm the Box on only to protect a lead. This plan already concedes shots, so inviting more is not the idea']],
@@ -3248,16 +3253,16 @@ summary:'A 4-4-2 that wins without the ball. Five different shapes across the te
 stats:[['W6 D3 L1','results, goals 17 to 6'],['11-1 vs 6-5','goals home and away'],['6 of 10','clean sheets'],['41%','possession, European ties only'],['10 vs 16','shots per match, same four'],['Rooney 5, Ronaldo 5','leading scorers']],
 players:[
   P('van der Sar','Defensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Evra','Offensive Full-back',['LB',35,13],['CB',32,19],['LB',35,13]),
-  P('Brown','Defensive Full-back',['CB',35,38],['CB',35,38],['CB',36,36]),
-  P('Ferdinand','Build Up',['CB',35,64],['CB',35,64],['CB',36,64]),
-  P('Hargreaves','Offensive Full-back',['RB',35,89],['RB',30,91],['RB',35,89]),
-  P('Nani','Roaming Flank',['LMF',21,13],['LMF',21,13],['CMF',23,75]),
-  P('Carrick','Orchestrator',['DMF',21,38],['DMF',21,38],['DMF',28,60]),
-  P('Scholes','Box-to-Box',['CMF',21,64],['CMF',21,64],['CB',30,44]),
-  P('Park','Roaming Flank',['RMF',21,89],['RMF',21,89],['CMF',29,28]),
-  P('Tevez','Goal Poacher',['CF',7,26],['CF',7,26],['CMF',25,44]),
-  P('Ronaldo','Prolific Winger',['CF',7,76],['CF',7,76],['AMF',19,39])],
+  P('Evra','Offensive Full-back',['LB',35,13],['CMF',27,19],['LB',35,13]),
+  P('Brown','Defensive Full-back',['CB',35,38],['CB',30,36],['CB',35,38]),
+  P('Ferdinand','Build Up',['CB',35,64],['CB',30,64],['CB',35,64]),
+  P('Hargreaves','Offensive Full-back',['RB',35,89],['RMF',25,101],['RB',35,89]),
+  P('Nani','Roaming Flank',['LMF',21,13],['CMF',19,75],['LMF',21,13]),
+  P('Carrick','Orchestrator',['DMF',21,38],['DMF',21,38],['DMF',23,65]),
+  P('Scholes','Box-to-Box',['DMF',21,64],['DMF',21,62],['DMF',25,39]),
+  P('Park','Roaming Flank',['RMF',21,89],['RMF',21,88],['CMF',24,26]),
+  P('Tevez','Goal Poacher',['CF',7,26],['CF',7,26],['CMF',21,52]),
+  P('Ronaldo','Prolific Winger',['CF',7,76],['CF',7,76],['SS',12,39])],
 att:[['Attacking Style','Counter Attack','41% of the ball, ten shots a match to sixteen conceded, and seventeen goals out of it. Nothing about this side is trying to dominate the ball'],['Build Up','Long Ball','62 long balls a match and only a third of them finding a man. The ball leaves the back four early and the forwards chase it'],['Attacking Area','Wide','18 crosses a match attempted, at 37% the best completion of any plan here, with two forwards waiting on them'],['Positioning','Flexible','Fluid formation on, and this window demands it: five different shapes in ten matches. The wide midfielders are the ones that move, from the last line to a flat four'],['Support Range','5','Enough to get the second forward and a midfielder into the break, not so much that the block empties behind them']],
 def:[['Defensive Style','Frontline Pressure','28 tackles a match, more than every one of those four opponents managed, Barcelona included. This side hunts the ball even while giving it up'],['Containment Area','Wide','Those four opponents attempted 23 crosses a match and completed 18% of them. Play is pushed out there on purpose, because that is where it dies'],['Pressuring','Aggressive','Same tackle count. The reputation and the numbers agree here, which they did not in the 2013 window'],['Defensive Line','4','39 clearances a match and sixteen shots conceded, but only 3.8 of them on target. The line sits and the bodies block'],['Compactness','7','Two banks of four with the gaps shut. Six clean sheets in ten is what this buys']],
 adv:[['Attacking 1','Counter Target','Target: a CF. The ball goes forward the moment it is won, and he is the one running the channel for it'],['Attacking 2','Off','Nothing here asks for a second one. The fluid phases already do the wide work'],['Defensive 1','Defensive','Target: a CMF. Carrick started all ten and sat in front of the back four in every shape it took'],['Defensive 2','Swarm the Box','On, and this is the one plan on this page where it belongs from the start. The whole idea is to flood the area and make the 23 crosses a match worthless']],
@@ -3270,16 +3275,16 @@ summary:'A 4-3-3 that takes the ball and keeps it: 68% a match and 653 passes, o
 stats:[['W7 D1 L2','results, goals 28 to 12'],['25-5 vs 3-7','goals home and away'],['68%','possession, 653 passes'],['2.60 vs 1.34','xG per match'],['17.4 vs 9.4','shots per match'],['38%','of shots on target']],
 players:[
   P('J. Garcia','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Balde','Offensive Full-back',['LB',35,13],['LMF',24,8],['LB',35,13]),
-  P('E. Garcia','Build Up',['CB',35,38],['DMF',25,40],['CB',35,38]),
+  P('Balde','Offensive Full-back',['LB',35,13],['LMF',20,17],['LB',35,13]),
+  P('E. Garcia','Build Up',['CB',35,38],['CB',30,40],['CB',35,38]),
   P('Cubarsi','Destroyer',['CB',35,64],['CB',30,58],['CB',35,64]),
-  P('Kounde','Offensive Full-back',['RB',35,89],['CMF',25,82],['RB',35,89]),
-  P('Olmo','Hole Player',['CMF',21,17],['CMF',21,24],['CMF',22,44]),
-  P('Bernal','Box-to-Box',['DMF',21,51],['DMF',21,56],['DMF',26,62]),
-  P('F. Lopez','Creative Playmaker',['CMF',21,85],['CMF',19,72],['CMF',21,93]),
-  P('Raphinha','Roaming Flank',['LWF',7,17],['LWF',7,17],['AMF',16,29]),
-  P('F. Torres','Goal Poacher',['CF',7,51],['CF',7,51],['AMF',17,46]),
-  P('Yamal','Prolific Winger',['RWF',7,85],['RWF',7,85],['AMF',17,77])],
+  P('Kounde','Offensive Full-back',['RB',35,89],['CMF',21,82],['RB',35,89]),
+  P('Olmo','Hole Player',['CMF',21,17],['CMF',19,41],['CMF',21,17]),
+  P('Bernal','Box-to-Box',['DMF',21,51],['DMF',21,54],['DMF',22,62]),
+  P('F. Lopez','Creative Playmaker',['CMF',21,85],['CMF',16,58],['CMF',21,85]),
+  P('Raphinha','Roaming Flank',['LWF',7,17],['LWF',7,17],['SS',12,29]),
+  P('F. Torres','Goal Poacher',['CF',7,51],['CF',7,51],['AMF',15,46]),
+  P('Yamal','Prolific Winger',['RWF',7,85],['RWF',7,85],['AMF',14,84])],
 att:[['Attacking Style','Possession Game','68% of the ball across all ten, with a low of 54% and a high of 76%. There is nothing to argue with'],['Build Up','Short Pass','39 long balls out of 653 passes a match, six per cent, by far the lowest share of any plan here'],['Attacking Area','Centre','33 touches in the opposition box a match, and crossing that does not pay: 18 attempted at 23%. The damage is done inside, not from the byline'],['Positioning','Flexible','Fluid on, and the measured average positions say where the movement actually is: the back four and the pivot swing hardest, the two eights swing a little, the front three hold their depth all match'],['Support Range','8','66 final-third entries a match against the opponent 36. Everybody arrives, the pivot included: Bernal scored five from there']],
 def:[['Defensive Style','Frontline Pressure','47 recoveries a match while holding 68% of the ball means the ball comes back high and comes back fast'],['Containment Area','Centre','Three in midfield and both full-backs high, so the middle is where the bodies are. Push play into them'],['Pressuring','Aggressive','16 tackles and 9 interceptions is not a lot, but 47 recoveries is, and that is the press working before a tackle is needed'],['Defensive Line','9','Eighteen clearances a match, the lowest figure on this page. This back four defends on the halfway line, not in its own box'],['Compactness','8','The whole side lives inside forty metres. It is also the reason the away column reads the way it does']],
 adv:[['Attacking 1','Tiki Taka','653 passes a match at six per cent long. This is the instruction that setting was written for'],['Attacking 2','Off','Getting bodies forward is not the problem. 17.4 shots for 2.60 xG is about seven shots per xG, so the side already shoots from the wrong places; a second attacking instruction makes that worse'],['Defensive 1','Defensive','Target: Bernal. Somebody has to stay home when both full-backs are on the halfway line'],['Defensive 2','Off','With a line this high the thing that kills you is the ball over the top, not the cross. Swarm the Box does nothing about that']],
@@ -3296,19 +3301,22 @@ const save=(id,v)=>{try{localStorage.setItem(KEY(id),JSON.stringify(v))}catch(e)
 const VIEWS=()=>T.fluid?[['b','Kick-off',T.preset],['a','In possession','fluid formation'],['d','Out of possession','fluid formation']]:[['b','Formation',T.preset]];
 
 function pitch(key,name,sub){
- const W=83, X=c=>(c-1)/(COLS-1)*W, Y=r=>3+(r-1)/(ROWS-1)*84, ln='#ffffff80';
+ /* The eleven grass stripes are drawn first, exactly as the game mows them,
+    then the role bands and the wide lanes are tinted over the top. The grid
+    is laid so that position 20.5, between the twentieth and the twenty-first,
+    lands on the halfway line. */
+ const W=83, NS=11, SH=100/NS, X=c=>(c-1)/(COLS-1)*W, Y=r=>r>ROWS?97.5:4+(r-1)*(92/(ROWS-1)), ln='#ffffff80';
  let s='';
- /* the three role bands and the two wide lanes, so the legal room for each
-    position is visible behind the badges */
- for(const [lo,hi,c] of SHOW)s+=`<rect x="0" y="${Y(lo)-1}" width="${W}" height="${Y(hi)-Y(lo)+2}" fill="${c}" opacity=".13"/>`;
+ for(let i=0;i<NS;i++)s+=`<rect x="0" y="${i*SH}" width="${W}" height="${SH+.05}" fill="${i%2?'var(--tc-a)':'var(--tc-b)'}"/>`;
+ for(const [lo,hi,c] of SHOW)s+=`<rect x="0" y="${Y(lo)-1}" width="${W}" height="${Y(hi)-Y(lo)+2}" fill="${c}" opacity=".16"/>`;
  s+=`<rect x="0" y="0" width="${X(17)}" height="100" fill="#ffffff" opacity=".05"/>`
   +`<rect x="${X(85)}" y="0" width="${W-X(85)}" height="100" fill="#ffffff" opacity=".05"/>`;
- for(const r of [1,7,12,20,29,40])s+=`<line x1="-1.4" y1="${Y(r)}" x2="-0.2" y2="${Y(r)}" stroke="var(--muted)" stroke-width=".3"/><text x="-2" y="${Y(r)+1}" text-anchor="end" font-size="2.5" fill="var(--muted)">${r}</text>`;
+ for(const r of [5,7,12,20,21,29,40])s+=`<line x1="-1.4" y1="${Y(r)}" x2="-0.2" y2="${Y(r)}" stroke="var(--muted)" stroke-width=".3"/><text x="-2" y="${Y(r)+1}" text-anchor="end" font-size="2.4" fill="var(--muted)">${r}</text>`;
  s+=`<g fill="none" stroke="${ln}" stroke-width=".45"><rect x="0" y="0" width="${W}" height="100"/><line x1="0" y1="50" x2="${W}" y2="50"/><circle cx="${W/2}" cy="50" r="9.4"/><rect x="${X(26)}" y="0" width="${X(77)-X(26)}" height="16"/><rect x="${X(26)}" y="84" width="${X(77)-X(26)}" height="16"/><rect x="${X(40)}" y="0" width="${X(63)-X(40)}" height="5.4"/><rect x="${X(40)}" y="94.6" width="${X(63)-X(40)}" height="5.4"/></g>`;
  if(key!=='b')T.players.forEach((p,i)=>{const [,r,c]=p[key],[,br,bc]=p.b,on=i===sel;
   if(br!==r||bc!==c)s+=`<g opacity="${on?1:.5}"><line x1="${X(bc)}" y1="${Y(br)}" x2="${X(c)}" y2="${Y(r)}" stroke="${on?'var(--gold)':'#fff'}" stroke-width=".4" stroke-dasharray="1.2 .9"/><circle cx="${X(bc)}" cy="${Y(br)}" r="1.4" fill="none" stroke="${on?'var(--gold)':'#fff'}" stroke-width=".35" stroke-dasharray=".8 .6"/></g>`});
  T.players.forEach((p,i)=>{const [l,r,c]=p[key],on=i===sel,cx=X(c),cy=Y(r),col=ROLE(l);
-  s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-7.5}" y="${cy-2.9}" width="15" height="10.4" rx="1.2" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${cx-6.5}" y="${cy-1.9}" width="13" height="3.8" rx=".5" fill="#17132e"/><text x="${cx}" y="${cy+1}" text-anchor="middle" font-size="2.7" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text><text x="${cx}" y="${cy+5.6}" text-anchor="middle" font-size="2.8" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".55" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
+  s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-6.4}" y="${cy-2.9}" width="12.8" height="10.4" rx="1.2" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${cx-5.4}" y="${cy-1.9}" width="10.8" height="3.8" rx=".5" fill="#17132e"/><text x="${cx}" y="${cy+1}" text-anchor="middle" font-size="2.7" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text><text x="${cx}" y="${cy+5.6}" text-anchor="middle" font-size="2.8" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".55" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
  return `<figure class="tc-fig"><figcaption class="tc-cap"><b>${esc(name)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="-6 -3 93 108" role="img" aria-label="${esc(name)} formation">${s}</svg></figure>`;
 }
 
