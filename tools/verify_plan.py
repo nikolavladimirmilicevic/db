@@ -8,9 +8,9 @@ PID=sys.argv[1] if len(sys.argv)>1 else 'riera-a'
 R=json.load(open('/home/claude/db/tools/match_logs.json'))[PID]
 AVG=json.load(open('/home/claude/db/tools/%s_avg.json'%PID))
 SQ={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
-BAND={'CF':(1,3),'SS':(1,9),'LWF':(1,9),'RWF':(1,9),'AMF':(10,20),
-      'CMF':(10,31),'LMF':(10,31),'RMF':(10,31),'DMF':(21,31),
-      'CB':(32,40),'LB':(32,40),'RB':(32,40)}
+BAND={'CF':(1,7),'SS':(1,12),'LWF':(1,12),'RWF':(1,12),'AMF':(13,20),
+      'CMF':(13,29),'LMF':(13,29),'RMF':(13,29),'DMF':(21,29),
+      'CB':(30,40),'LB':(30,40),'RB':(30,40)}
 def lane(p):
     if p in ('LB','LMF','LWF'): return (1,17)
     if p in ('RB','RMF','RWF'): return (85,101)
@@ -71,7 +71,7 @@ OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 
 # 4 measurement and phases
-to_row=lambda d: min(40,max(1,round(1+(81.82-d)/(63.64/39.0))))
+to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
 to_col=lambda w: min(101,max(1,round(1+w)))
 meas={}
 for li,i in OUT:
@@ -107,7 +107,7 @@ def label(k):
                    ['DMF','CMF','SS','AMF'] if all(x>=21 for x in rows) else ['CMF','AMF','DMF','SS'])
         else: order=(['LMF','CMF','AMF','DMF','SS'] if s=='L' else ['RMF','CMF','AMF','DMF','SS'])
     else:
-        if s=='C': order=['CF','SS','AMF','CMF'] if all(x<=3 for x in rows) else ['SS','CF','AMF','CMF']
+        if s=='C': order=['CF','SS','AMF','CMF'] if all(x<=7 for x in rows) else ['SS','CF','AMF','CMF']
         else: order=(['LWF','SS','AMF','CMF','LMF'] if s=='L' else ['RWF','SS','AMF','CMF','RMF'])
     order=order+[p for p in BAND if p not in order]
     lk=next(p for p in order if ok(p,*kick[k]))

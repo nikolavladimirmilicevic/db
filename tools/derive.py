@@ -3,9 +3,9 @@ import json, collections, sys
 # ---- the PES grid, exactly as Nikola read it off the game -------------------
 ROWS=40                       # 1 = the attacking edge, 40 = the defensive edge
 COLS=101                      # 1 = left touchline, 51 = middle, 101 = right
-BAND={'CF':(1,3),'SS':(1,9),'LWF':(1,9),'RWF':(1,9),
-      'AMF':(10,20),'CMF':(10,31),'LMF':(10,31),'RMF':(10,31),'DMF':(21,31),
-      'CB':(32,40),'LB':(32,40),'RB':(32,40)}
+BAND={'CF':(1,7),'SS':(1,12),'LWF':(1,12),'RWF':(1,12),
+      'AMF':(13,20),'CMF':(13,29),'LMF':(13,29),'RMF':(13,29),'DMF':(21,29),
+      'CB':(30,40),'LB':(30,40),'RB':(30,40)}
 SIDE_L=(1,17); CENTRE=(18,84); SIDE_R=(85,101)
 def hzone(pos):
     if pos[0]=='L' and pos!='LWF' or pos in ('LWF','LMF','LB'): return SIDE_L
@@ -24,7 +24,7 @@ def legal(pos,r,c):
 # pitch: the first is 89 from your own goal and the fortieth 11, with 20.5 on
 # the halfway line. Position 1 is as high as a badge goes, and the game does
 # let a forward be pushed all the way to it.
-TOP=1; TOPDEP=81.82; STEP=63.64/39.0
+TOP=1; TOPDEP=89.0; STEP=2.0
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 
