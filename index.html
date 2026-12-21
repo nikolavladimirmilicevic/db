@@ -2740,426 +2740,50 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'kick-off',a:
    Nothing here is rendered. It is stored so a later session can roll a
    window (drop the oldest match, add the newest) and rebuild that plan from
    the same input instead of from the finished text.
-   One entry per plan id, each holding ten matches, newest first. A plan
-   built from a screenshot rather than from matches has no entry here.
-   A plan belongs to the coach, never to a club: `club` only records where
-   he was during this window, and a move to another club just starts a new
-   window of his matches there.
+   A match only goes in if Sofascore carries its average positions. A match
+   with a formation graphic and nothing else cannot say where anyone really
+   stood, and a window of those produces a shape that looks measured and is
+   not. One entry per plan id, ten matches, newest first.
+   A plan belongs to the coach, never to a club: `club` only records where he
+   was during this window, and a move to another club starts a new window.
    Source: Sofascore match pages, pasted by hand.
    squad: shirt number to surname, for the xi lines.
-   xi:    lines from the back to the front; inside a line, left to right
-          from the attacking team's point of view.
+   xi:    lines from the back to the front; inside a line, left to right from
+          the attacking team's point of view.
    st:    the coach's side first, the opponent in the keys ending in "a".
-   partial: a thin Sofascore statistics tab, so the match is left out of the
-          averages. Both cup ties in the Riera window are marked this way.
 
-   How a plan is built from a window, so a later session keeps it consistent:
-   preset    the shape that appears most often across the ten matches, never
-             simply the one from the latest match.
-   kick-off  the official Sofascore formation graphic and nothing else. That
-             graphic is a schematic: every line is flat, the lines are spread
-             evenly, and inside a line the players sit in even lanes across
-             the width. Measured on two of them, the lines fall 107 to 112
-             pixels apart and a line of three sits at 18, 48 and 82 per cent
-             of the width, so the rule is lane (i+0.5)/n for n players in a
-             line, and depth 20 for the back line through 80 for the front
-             one. Every player in a line carries the same position, so a line
-             is never part DMF and part CMF, which also keeps a line clear of
-             the lower ceiling a DMF badge has. Nothing about role or
-             behaviour belongs in the kick-off; it all lives in the phases,
-             which keep their offsets from the kick-off when it moves.
-             The one-position-per-line rule is for the kick-off only. In the
-             two phases each player gets whatever position his place on the
-             pitch and his job there call for, so a line that was four CMFs
-             at kick-off can be a DMF, two CMFs and a winger once the ball
-             moves.
-   phases    the average-positions graphic, over as many of the ten as carry
-             one. With all ten, each player's position can be fitted against
-             the possession share of the match it was measured in, and the
-             slope gives how far he swings. With fewer, it only gives which
-             way he leaned against what his slot predicts, and the size of the
-             swing stays the reading of the matches.
-   Badges are 15.6 wide, so two of them less than that apart overlap on the
-   pitch and in the game. Keep every pair at least 16 apart in all three. */
+   How a plan is built from a window:
+   shape     the formation that appears most often across the ten, ties going
+             to the more recent.
+   eleven    for each slot of that shape, the player who started there most
+             often in the matches that used it, ties to the more recent.
+   kick-off  the Sofascore formation graphic and nothing else, which is a
+             schematic: every line flat, the lines spread evenly from
+             position 35 at the back to 7 at the front, and inside a line the
+             players on even lanes, (i+0.5)/n across the 101 columns.
+   positions at kick-off, a back line of four or more and a front line of
+             three or more give the outer man on each side a wide position.
+             Midfield is counted across all of its lines together: four or
+             more and its widest pair go wide too, unless it is a box, two
+             high and two low, where there is no saying which two are outer.
+             A central midfielder takes AMF if he stays in 13-20 in every
+             formation, DMF if he stays in 21-29, and CMF if he crosses
+             between them. A forward takes CF where every formation leaves
+             him inside 1-7, and SS otherwise.
+   phases    each of the eleven is measured only in the matches he started
+             that slot in that shape. If his average sits higher than his
+             kick-off slot, that average is the on-ball shape and the off-ball
+             one copies kick-off; if lower, the other way round. Nothing is
+             corrected when a pair reads as swapped left to right; they cross.
+             If no match in the chosen shape carries average positions there
+             is no fluid formation at all, just the one shape.
+   Minimums the game imposes: two defenders, one midfielder, one forward, and
+             where the measurement leaves a formation short the nearest
+             player is held at the edge of the band to fill it. */
 const MATCH_LOGS={
-'riera-a':{
- club:'Crvena zvezda',
- window:'28 Oct to 10 Dec 2026',
- squad:{1:'Matheus',3:'Nakayama',4:'Ivanić',6:'Bajo',7:'Arnautović',8:'Balov',9:'Dieng',10:'Katai',13:'Veljković',14:'Bukari',15:'Abu Fani',19:'Kim',20:'Händel',21:'Elšnik',22:'Kostov',23:'Ristić',27:'Strika',30:'Tebo',32:'Luckassen',33:'Krunić',37:'Lučić',45:'Gudelj',60:'Gaštarov',70:'Cham-Saračević',75:'Loizou',77:'Guteša'},
- matches:[
-{d:'2026-12-17',opp:'Trabzonspor',ha:'H',comp:'UECL, League phase, Round 6',res:'2-1 W',form:'3-2-4-1',
- xi:[[77],[3,45,60],[20,33],[37,22,21,14],[9]],
- goals:['64 Dieng (Lučić)','85 Händel (Krunić)'],
- subs:['55 Kim for Bukari','76 Ivanić for Lučić','76 Abu Fani for Kostov','81 Veljković for Elšnik'],
- st:{pos:65,xg:2.07,xga:0.90,sh:21,sha:10,sot:6,sota:2,bc:3,bca:1,pas:569,pasa:310,acc:507,f3:72,f3a:33,f3p:81,lb:'36/45',crs:'5/14',tck:14,itc:8,rec:58,clr:12,box:32,cor:4,cora:2,yel:1,yela:1},
- note:'The shape the plan is named after, exactly as drawn: back three, Händel and Krunić as the pair, four across, Dieng alone. A goal down at the break and won with two in the last half hour, Händel the scorer on 85 and the best player on the pitch. 65% of the ball, 21 shots to 10 and 2.07 xG to 0.90.'},
-{d:'2026-12-10',opp:'FC Iberia 1999',ha:'A',comp:'UECL, Round 5',res:'1-0 W',form:'3-3-1-3',
- xi:[[1],[3,45,60],[22,33,20],[4],[37,7,14]],
- goals:['60 Abu Fani (Lučić)'],
- subs:['54 Loizou for Bukari','55 Abu Fani for Ivanić','73 Dieng for Arnautović','73 Cham-Saračević for Händel','85 Veljković for Kostov'],
- st:{pos:69,xg:2.28,xga:0.19,sh:25,sha:6,sot:8,sota:0,bc:5,bca:0,pas:613,pasa:278,acc:542,f3:70,f3a:24,f3p:85,lb:'12/23',crs:'7/28',tck:22,itc:2,rec:59,clr:11,box:62,cor:8,cora:1,dist:100.7,spr:95},
- note:'Average positions sat as 1-3-2-4: Gudelj alone deepest, then Nakayama, Krunić and Gaštarov across, Kostov and Händel paired, four across the front. Abu Fani scored five minutes after coming on.'},
-{d:'2026-12-05',opp:'FK Železničar Pančevo',ha:'H',comp:'Superliga, Round 18',res:'3-0 W',form:'3-1-4-2',
- xi:[[77],[3,45,60],[33],[37,22,20,14],[7,4]],
- goals:['17 Lučić (Händel)','25 Kostov (pen)','75 Bukari'],
- subs:['66 Abu Fani for Ivanić','83 Kim for Arnautović','90+1 Bajo for Krunić'],
- st:{pos:64,xg:2.24,xga:0.44,sh:12,sha:4,sot:7,sota:1,bc:5,bca:2,pas:620,pasa:352,acc:546,f3:47,f3a:30,f3p:78,lb:'18/44',crs:'4/10',tck:15,itc:11,rec:47,clr:5,box:31,cor:6,cora:1,dist:97.6,spr:126},
- note:'Average positions confirm the wide pair: Nakayama left of the back three, Gaštarov right, Lučić on the left flank and Bukari highest on the right.'},
-{d:'2026-12-02',opp:'GFK Sloven Ruma',ha:'A',comp:'Cup, Round of 16',res:'3-2 W',form:'3-4-2-1',
- xi:[[77],[3,13,45],[8,33,6,70],[19,22],[75]],
- goals:['13 Kostov','28 Kim','50 Cham-Saračević'],
- subs:['46 Gaštarov for Krunić','63 Ivanić for Gudelj','63 Bukari for Kostov','63 Arnautović for Balov','63 Abu Fani for Nakayama'],
- st:{pos:61,sot:8,sota:2,partial:true},
- note:'A rotated side: Balov, Kim, Bajo, Cham-Saračević and Loizou all started, Guteša in goal. Sofascore published only a thin statistics tab for this one, so possession and shots on target are all that is stored. Three up at 50 min, then two conceded at 80 and 90 with the first team off the pitch.'},
-{d:'2026-11-29',opp:'FK Novi Pazar',ha:'A',comp:'Superliga, Round 17',res:'3-0 W',form:'3-4-2-1',
- xi:[[77],[3,13,45],[37,33,60,14],[20,15],[7]],
- goals:['30 Bukari (Abu Fani)','36 Bukari (Lučić)','70 Arnautović (Cham-Saračević)'],
- subs:['67 Loizou for Bukari','67 Cham-Saračević for Händel','75 Ivanić for Lučić','75 Bajo for Krunić','80 Kostov for Arnautović'],
- st:{pos:66,xg:2.95,xga:0.21,sh:19,sha:4,sot:7,sota:1,bc:6,bca:1,pas:649,pasa:332,acc:576,f3:77,f3a:53,f3p:83,lb:'39/63',crs:'7/16',tck:7,itc:5,rec:58,clr:11,box:43,cor:4,cora:4,dist:103.5,spr:106},
- note:'Highest xG of the six. Bukari taken off on 67 with the game won; five changes between 67 and 80.'},
-{d:'2026-11-26',opp:'KAA Gent',ha:'A',comp:'UECL, Round 4',res:'1-1 D',form:'3-4-2-1',
- xi:[[1],[3,45,60],[4,33,6,20],[15,37],[22]],
- goals:['85 Gaštarov (Händel)'],
- subs:['64 Ristić for Bajo','64 Bukari for Kostov','77 Arnautović for Lučić','88 Veljković for Ristić','88 Kim for Ivanić'],
- st:{pos:71,xg:1.35,xga:0.43,sh:24,sha:10,sot:3,sota:3,bc:0,bca:1,pas:696,pasa:276,acc:618,f3:80,f3a:40,f3p:75,lb:'29/45',crs:'4/20',tck:11,itc:3,rec:46,clr:12,box:37,cor:10,cora:3,dist:100.6,spr:62},
- note:'The only dropped points of the six and the only match without a single big chance: 24 shots but 3 on target, and 10 corners. Sides swapped here, Lučić right and Abu Fani left. A centre-back equalised on 85 after the forwards came on.'},
-{d:'2026-11-21',opp:'FK Radnik Surdulica',ha:'H',comp:'Superliga, Round 16',res:'2-0 W',form:'',
- xi:[[1],[3,13,45],[60,33,20,37],[75,4,22]],
- goals:['58 Bukari','90+3 Ivanić'],
- subs:['46 Abu Fani for Kostov','46 Bukari for Loizou','71 Kim for Lučić','90+3 Bajo for Krunić'],
- st:{pos:66,xg:2.90,xga:1.26,sh:19,sha:7,sot:7,sota:2,bc:4,bca:2,pas:633,pasa:323,acc:572,f3:98,f3a:36,f3p:83,lb:'24/41',crs:'5/21',tck:9,itc:13,rec:57,clr:11,box:37,cor:4,cora:5,dist:103.1,spr:107},
- note:'The formation graphic was not in the paste, so the lines here are read off the average positions: Veljković deepest of the three, Gaštarov and Lučić wide, Loizou and Kostov either side of Ivanić. 98 final-third entries, the highest of the six, but goalless until 58. Both half-time changes were attacking.'},
-{d:'2026-11-08',opp:'FK Vojvodina',ha:'A',comp:'Superliga, Round 15',res:'1-0 W',form:'4-2-3-1',
- xi:[[1],[3,45,33,32],[60,20],[4,22,37],[7]],
- goals:['87 Bajo (Händel)'],
- subs:['59 Bajo for Krunić','70 Bukari for Lučić','84 Kim for Arnautović'],
- st:{pos:68,xg:1.79,xga:0.82,sh:14,sha:9,sot:4,sota:6,bc:3,bca:1,pas:534,pasa:252,acc:450,f3:60,f3a:41,f3p:72,lb:'34/55',crs:'7/20',tck:9,itc:4,rec:36,clr:16,box:29,cor:6,cora:3,dist:95.0,spr:100},
- note:'The only back four of the ten, with Krunić in it and Gaštarov alongside Händel in the pivot. Fewest passes of the eight full-data matches and the only match with three changes instead of five. Bajo came on for Krunić on 59 and scored the winner on 87.'},
-{d:'2026-11-05',opp:"Inter Club d'Escaldes",ha:'H',comp:'UECL, Round 3',res:'2-1 W',form:'3-2-4-1',
- xi:[[1],[60,13,3],[33,21],[19,22,20,75],[10]],
- goals:['80 Lučić (Krunić)','90+2 Díaz own goal'],
- subs:['46 Dieng for Kim','46 Bukari for Loizou','46 Luckassen for Händel','68 Ivanić for Kostov','79 Lučić for Dieng'],
- st:{pos:55,xg:3.23,xga:1.59,sh:29,sha:6,sot:8,sota:3,bc:6,bca:2,pas:464,pasa:377,acc:412,f3:56,f3a:38,f3p:85,lb:'20/33',crs:'6/22',tck:14,itc:14,rec:56,clr:15,box:60,cor:6,cora:3,dist:97.1,spr:114},
- note:'The 3-2-4-1 the PES preset is taken from, and the only match in which it was used. Katai sent off on 35 for violent conduct, so 55 minutes with ten men, which is why possession is the lowest of the ten. Six big chances missed from 29 shots, three off the woodwork, and the winner an own goal in stoppage time. Three changes at half-time.'},
-{d:'2026-10-31',opp:'FK Mačva Šabac',ha:'A',comp:'Superliga, Round 14',res:'4-2 W',form:'3-4-2-1',
- xi:[[1],[23,45,3],[37,33,60,21],[22,75],[9]],
- goals:['16 Dieng','29 Dieng (Elšnik)','84 Dieng (Kim)','86 Elšnik (Kostov)'],
- subs:['64 Kim for Loizou','90 Sibinović for Ristić','90 Abu Fani for Elšnik','90 Händel for Nakayama'],
- st:{pos:65,xg:2.68,xga:1.15,sh:19,sha:9,sot:10,sota:3,bc:2,bca:1,pas:630,pasa:328,acc:569,f3:60,f3a:40,f3p:84,lb:'23/36',crs:'5/17',tck:12,itc:9,rec:42,clr:15,box:40,cor:6,cora:2,dist:97.3,spr:80},
- note:'The only hat-trick of the ten, by Dieng, and the only league match in which two were conceded, both while leading. Elšnik, Ristić and Loizou started; ten shots on target, the most of the ten.'}]},
-'ferguson-4231':{
- club:'Manchester United',
- window:'6 May 2012 to 5 Mar 2013',
- /* 2012-13 numbers throughout. The two league matches are from the season
-    before, when Valencia still wore 25 and Rafael 21, and their graphics show
-    no numbers at all, so the later numbers are used for both. */
- squad:{1:'De Gea',2:'Rafael',3:'Evra',4:'Jones',5:'Ferdinand',6:'Evans',7:'Valencia',8:'Anderson',10:'Rooney',11:'Giggs',12:'Smalling',13:'Lindegaard',14:'Hernández',15:'Vidić',16:'Carrick',17:'Nani',18:'Young',19:'Welbeck',20:'van Persie',22:'Scholes',23:'Cleverley',24:'Fletcher',25:'Powell',26:'Kagawa',27:'Macheda',28:'Büttner',31:'Wootton',41:'King'},
- matches:[
-{d:'2013-03-05',opp:'Real Madrid',ha:'H',comp:'UCL, Round of 16 second leg',res:'1-2 L',form:'4-2-3-1',
- xi:[[1],[3,15,5,2],[23,16],[17,19,11],[20]],
- goals:['48 Ramos own goal'],
- subs:['73 Rooney for Cleverley','81 Young for Welbeck','87 Valencia for Rafael'],
- st:{pos:37,sh:19,sha:22,sot:7,sota:10,bc:3,bca:2,pas:308,pasa:550,acc:226,f3:57,f3a:81,f3p:59,lb:'20/45',crs:'8/24',tck:19,itc:9,rec:61,clr:38,box:29,cor:9,cora:12,yel:2,red:1},
- note:'Nani sent off on 56 at 1-0 up; Real scored twice in the next thirteen minutes. Aggregate 2-3. Giggs on the right of the three, Nani on the left.'},
-{d:'2013-02-13',opp:'Real Madrid',ha:'A',comp:'UCL, Round of 16 first leg',res:'1-1 D',form:'4-2-3-1',
- xi:[[1],[3,6,5,2],[16,4],[19,26,10],[20]],
- goals:['20 Welbeck (Rooney)'],
- subs:['64 Giggs for Kagawa','73 Valencia for Welbeck','84 Anderson for Rooney'],
- st:{pos:39,sh:13,sha:28,sot:6,sota:8,bc:3,bca:0,pas:320,pasa:487,acc:232,f3:53,f3a:69,f3p:45,lb:'26/59',crs:'6/18',tck:23,itc:10,rec:57,clr:50,box:17,cor:8,cora:12,yel:3,red:0},
- note:'Thirteen shots to twenty-eight and 39% of the ball, but three big chances to none. Jones alongside Carrick in the pivot, Kagawa at the tip. Fifty clearances, the most of the five.'},
-{d:'2012-12-05',opp:'CFR 1907 Cluj',ha:'H',comp:'UCL, Group H, Round 6',res:'0-1 L',form:'4-2-3-1',
- xi:[[1],[28,31,12,4],[23,11],[25,19,10],[14]],
- goals:[],
- subs:['45 Scholes for Cleverley','73 Macheda for Powell','86 Fletcher for Giggs'],
- st:{pos:64,sh:22,sha:9,sot:5,sota:2,bc:2,bca:1,pas:613,pasa:357,acc:532,f3:64,f3a:54,lb:'62/77',crs:'10/37',tck:18,itc:14,rec:69,clr:33,cor:6,cora:7,yel:1,red:0},
- note:'A rotated side with the group already won: Wootton and Powell starting, Giggs captain, Büttner at left back. 64% of the ball and twenty-two shots, five on target, and lost it to one goal on 56.'},
-{d:'2012-11-20',opp:'Galatasaray',ha:'A',comp:'UCL, Group H, Round 5',res:'0-1 L',form:'4-3-1-2',
- xi:[[13],[28,4,16,2],[23,24,8],[25],[14,19]],
- goals:[],
- subs:['74 Macheda for Powell','74 Young for Anderson','85 King for Welbeck'],
- st:{pos:55,sh:9,sha:20,sot:3,sota:7,bc:2,bca:1,pas:508,pasa:403,acc:432,f3:50,f3a:62,f3p:70,lb:'34/53',crs:'2/21',tck:15,itc:9,rec:51,clr:32,box:22,cor:8,cora:3,yel:1,red:0},
- note:'The only shape of the five that is not 4-2-3-1: a diamond with Powell at the tip and two up. Carrick played centre-back, Lindegaard in goal. Dispossessed twenty-two times to their nine.'},
-{d:'2012-11-07',opp:'Sporting Braga',ha:'A',comp:'UCL, Group H, Round 4',res:'3-1 W',form:'4-2-3-1',
- xi:[[1],[3,6,12,7],[11,8],[19,10,17],[14]],
- goals:['80 van Persie (Giggs)','84 Rooney (pen)','90+2 Hernández'],
- subs:['57 Ferdinand for Evans','64 van Persie for Welbeck','73 Rafael for Nani'],
- st:{pos:60,sh:9,sha:13,sot:5,sota:4,bc:3,bca:1,pas:624,pasa:406,acc:563,f3:66,f3a:56,lb:'52/68',crs:'3/15',tck:10,itc:9,rec:47,clr:21,cor:4,cora:2,yel:1,red:0},
- note:'One down at 49, three scored in the last ten minutes, two of them by substitutes. Valencia at right back, Giggs and Anderson in the pivot. Ten tackles, the fewest of the ten.'},
-{d:'2012-10-23',opp:'Sporting Braga',ha:'H',comp:'UCL, Group H, Round 3',res:'3-2 W',form:'4-3-1-2',
- xi:[[1],[28,6,16,2],[26,24,23],[10],[14,20]],
- goals:['25 Hernández (Kagawa)','62 Evans','75 Hernández (Cleverley)'],
- subs:['46 Nani for Kagawa','80 Giggs for Hernández'],
- st:{pos:58,sh:12,sha:10,sot:7,sota:3,bc:4,bca:0,pas:594,pasa:446,acc:533,f3:69,f3a:49,f3p:77,lb:'43/56',crs:'6/32',tck:13,itc:11,rec:54,clr:29,box:27,cor:8,cora:4,yel:0,red:0},
- note:'Two down inside twenty minutes and won it anyway, the only comeback of the ten. Carrick at centre-back again, Rooney alone at the tip of the diamond. Four big chances to none.'},
-{d:'2012-10-02',opp:'CFR 1907 Cluj',ha:'A',comp:'UCL, Group H, Round 2',res:'2-1 W',form:'4-3-3',
- xi:[[1],[3,6,5,2],[8,24,23],[10,20,14]],
- goals:['29 van Persie (Rooney)','49 van Persie (Rooney)'],
- subs:['79 Wootton for Evans','83 Welbeck for Hernández'],
- st:{pos:72,sh:13,sha:11,sot:6,sota:3,bc:1,bca:0,pas:853,pasa:304,acc:789,f3:62,f3a:47,f3p:84,lb:'76/91',crs:'5/21',tck:14,itc:8,rec:60,clr:38,box:16,cor:5,cora:7,yel:1,red:0},
- note:'853 passes and 72% of the ball, both the highest of the ten, and the only 4-3-3. Rooney assisted both goals from the left of the front three, van Persie scored them.'},
-{d:'2012-09-19',opp:'Galatasaray',ha:'H',comp:'UCL, Group H, Round 1',res:'1-0 W',form:'4-2-3-1',
- xi:[[1],[3,15,6,2],[22,16],[17,26,7],[20]],
- goals:['7 Carrick (Kagawa)'],
- subs:['79 Fletcher for Scholes','81 Hernández for van Persie','84 Welbeck for Kagawa'],
- st:{pos:53,sh:20,sha:14,sot:6,sota:3,bc:4,bca:0,pas:482,pasa:439,acc:412,f3:62,f3a:55,lb:'29/51',crs:'5/24',tck:14,itc:14,rec:57,clr:33,cor:7,cora:7,yel:3,red:0},
- note:'Carrick scored it in the seventh minute, from the pivot, and was the best player on the pitch. Four big chances to none again, and twenty-two fouls given away, the most of the ten.'},
-{d:'2012-05-13',opp:'Sunderland',ha:'A',comp:'Premier League, Round 38',res:'1-0 W',form:'4-2-3-1',
- xi:[[1],[3,6,5,4],[16,22],[18,11,7],[10]],
- goals:['20 Rooney (Jones)'],
- subs:['82 Nani for Young'],
- st:{partial:true},
- note:'The last day of the previous season, the title lost on goal difference minutes later. Jones at right back, Giggs through the middle. Sofascore holds no statistics for this one beyond cards.'},
-{d:'2012-05-06',opp:'Swansea City',ha:'H',comp:'Premier League, Round 37',res:'2-0 W',form:'4-4-2',
- xi:[[1],[3,5,12,4],[18,22,16,7],[10,14]],
- goals:['28 Scholes (Carrick)','41 Young (Rooney)'],
- subs:['68 Cleverley for Scholes','78 Berbatov for Rooney','88 Rafael for Ferdinand'],
- st:{partial:true},
- note:'The only flat 4-4-2 of the ten, with Rooney and Hernández paired. Scholes and Carrick together in the middle. Statistics again limited to cards.'}]},
-'flick-433':{
- club:'FC Barcelona',
- window:'7 Feb to 18 Mar 2026',
- squad:{2:'Cancelo',3:'Balde',4:'Araujo',5:'Cubarsi',6:'Gavi',7:'F. Torres',8:'Pedri',9:'Lewandowski',
-        10:'Yamal',11:'Raphinha',13:'J. Garcia',14:'Rashford',16:'F. Lopez',17:'Casado',18:'G. Martin',
-        19:'Bardghji',20:'Olmo',21:'de Jong',22:'Bernal',23:'Kounde',24:'E. Garcia',25:'Szczesny',42:'Espart',43:'Marques'},
- matches:[
-{d:'2026-03-18',opp:'Newcastle United',ha:'H',comp:'UCL, Round of 16, 2nd leg',res:'7-2 W',form:'4-2-3-1',lineup:'graphic',
- xi:[[13],[2,18,5,24],[8,22],[11,16,10],[9]],
- goals:['6 Raphinha (F. Lopez)','18 Bernal (G. Martin)','45+7 Yamal','51 F. Lopez (Raphinha)','56 Lewandowski (Raphinha)','61 Lewandowski (Yamal)','72 Raphinha'],
- subs:['22 Araujo for E. Garcia','66 F. Torres for Lewandowski','66 Espart for Cancelo','67 Olmo for F. Lopez','82 Szczesny for J. Garcia'],
- st:{pos:63,xg:4.29,xga:1.54,sh:18,sha:8,sot:13,sota:5,bc:10,bca:2,pas:459,pasa:269,acc:401,f3:38,f3a:43,f3p:73,
-     lb:'10/28',crs:'5/12',tck:11,itc:6,rec:43,clr:24,box:29,cor:6,cora:2,yel:1,yela:3,dist:107.1,spr:110},
- note:'Ten big chances and 4.29 xG, both the highest of the five, and 13 shots on target from 18 taken. Eric Garcia off injured on 22 and the shape held. Only 38 final-third entries, fewer than Newcastle managed: this was not territory, it was finishing.'},
-{d:'2026-03-15',opp:'Sevilla',ha:'H',comp:'LaLiga, Round 28',res:'5-2 W',form:'4-3-3',lineup:'graphic',
- xi:[[13],[2,18,5,42],[20,22,8],[11,9,19]],
- goals:['9 Raphinha (pen)','21 Raphinha (pen)','38 Olmo','51 Raphinha (F. Lopez)','60 Cancelo'],
- subs:['46 F. Lopez for Pedri','66 Araujo for Cancelo','67 Casado for Bernal','67 Yamal for Bardghji','82 Gavi for Raphinha'],
- st:{pos:61,xg:3.65,xga:0.83,sh:13,sha:8,sot:8,sota:4,bc:7,bca:2,pas:616,pasa:380,acc:550,f3:53,f3a:37,f3p:63,
-     lb:'22/41',crs:'3/9',tck:10,itc:16,rec:46,clr:15,box:26,cor:3,cora:4,yel:0,yela:1,dist:105.4,spr:191},
- note:'Raphinha a hat-trick, two of them penalties, and Cancelo scored from the back four having won the first of them. Bardghji started wide right, his one start of the five. No Barcelona booking, and five fouls given away, the fewest of the window.'},
-{d:'2026-03-10',opp:'Newcastle United',ha:'A',comp:'UCL, Round of 16, 1st leg',res:'1-1 D',form:'4-2-3-1',lineup:'graphic',
- xi:[[13],[2,18,5,4],[8,22],[11,16,10],[9]],
- goals:['90+6 Yamal (pen)'],
- subs:['70 Olmo for Pedri','70 Rashford for Lewandowski','73 Casado for Bernal','88 Espart for Araujo','88 F. Torres for F. Lopez'],
- st:{pos:54,xg:1.42,xga:1.30,sh:9,sha:16,sot:2,sota:4,bc:2,bca:1,pas:406,pasa:330,acc:328,f3:46,f3a:43,f3p:59,
-     lb:'16/53',crs:'2/9',tck:29,itc:5,rec:41,clr:35,box:20,cor:4,cora:9,yel:1,yela:2,dist:111.8,spr:121},
- note:'The hardest night of the five and the only dropped points. Sixteen shots conceded, 35 clearances and 29 tackles, all the highest of the window, and rescued by a Yamal penalty in the sixth minute of added time.'},
-{d:'2026-03-07',opp:'Athletic Club',ha:'A',comp:'LaLiga, Round 27',res:'1-0 W',form:'4-3-3',lineup:'graphic',
- xi:[[13],[2,18,5,24],[17,22,20],[14,7,10]],
- goals:['68 Yamal (Pedri)'],
- subs:['46 Pedri for Bernal','62 F. Lopez for Olmo','62 Raphinha for Rashford','62 Lewandowski for F. Torres','78 Araujo for Casado'],
- st:{pos:70,xg:0.40,xga:0.84,sh:7,sha:10,sot:2,sota:3,bc:1,bca:3,pas:658,pasa:262,acc:586,f3:62,f3a:48,f3p:71,
-     lb:'26/54',crs:'2/10',tck:21,itc:12,rec:51,clr:23,box:13,cor:4,cora:2,yel:1,yela:2,dist:110.8,spr:180},
- note:'70% of the ball and 658 passes, and out of all that 0.40 xG from seven shots. Athletic had the better chances and lost anyway, to a Yamal goal on 68 set up by Pedri, who had come on at the break. Joan Garcia was the best player on the pitch.'},
-{d:'2026-03-03',opp:'Atletico Madrid',ha:'H',comp:'Copa del Rey, Semifinal, 2nd leg',res:'3-0 W',form:'4-2-3-1',lineup:'graphic',
- xi:[[13],[2,18,5,23],[8,22],[11,16,10],[7]],
- goals:['29 Bernal (Yamal)','45+5 Raphinha (pen)','72 Bernal (Cancelo)'],
- subs:['13 Balde for Kounde','64 Olmo for F. Lopez','64 Rashford for F. Torres','71 Araujo for Balde'],
- st:{pos:71,xg:2.93,xga:0.67,sh:21,sha:7,sot:9,sota:2,bc:4,bca:1,pas:686,pasa:287,acc:614,f3:98,f3a:21,
-     lb:'39/49',crs:'5/45',tck:23,itc:4,rec:59,clr:6,cor:15,cora:0,yel:3,yela:1},
- note:'Won 3-0 and went out, 4-3 on aggregate after losing the first leg 4-0. The most extreme match of the five: 71% of the ball, 686 passes, 98 final-third entries to 21, fifteen corners to none, and 45 crosses attempted at 11% accurate. Bernal scored twice from the pivot.'},
-{d:'2026-02-28',opp:'Villarreal',ha:'H',comp:'LaLiga, Round 26',res:'4-1 W',form:'4-3-3',lineup:'graphic',
- xi:[[13],[3,24,5,23],[20,22,16],[11,7,10]],
- goals:['28 Yamal (F. Lopez)','37 Yamal (F. Lopez)','69 Yamal (Pedri)','90+1 Lewandowski (Kounde)'],
- subs:['59 Pedri for Olmo','67 Araujo for Bernal','67 Lewandowski for F. Torres','73 Bardghji for Yamal','73 Rashford for Raphinha'],
- st:{pos:74,xg:3.19,xga:1.31,sh:19,sha:6,sot:8,sota:1,bc:6,bca:3,pas:778,pasa:271,acc:711,f3:70,f3a:38,f3p:82,
-     lb:'24/34',crs:'1/7',tck:15,itc:15,rec:46,clr:14,box:40,cor:3,cora:2,yel:2,yela:1,dist:106.1,spr:186},
- note:'A Yamal hat-trick, two of them from Fermin Lopez passes, and 778 passes at 74% of the ball. Eight shots on target and not one save needed at the other end until Gueye scored on 49. One cross attempted all match, the fewest of the ten.'},
-{d:'2026-02-22',opp:'Levante UD',ha:'H',comp:'LaLiga, Round 25',res:'3-0 W',form:'4-2-3-1',lineup:'graphic',
- xi:[[13],[2,18,24,23],[21,22],[11,20,10],[9]],
- goals:['4 Bernal (E. Garcia)','32 de Jong (Cancelo)','81 F. Lopez (Yamal)'],
- subs:['66 Pedri for Bernal','66 F. Lopez for Olmo','66 F. Torres for Lewandowski','88 Bardghji for Yamal','88 Araujo for G. Martin'],
- st:{pos:73,xg:2.88,xga:0.84,sh:22,sha:5,sot:9,sota:2,bc:7,bca:2,pas:770,pasa:279,acc:728,f3:71,f3a:37,f3p:88,
-     lb:'20/28',crs:'5/28',tck:10,itc:5,rec:43,clr:21,box:46,cor:13,cora:6,yel:2,yela:1,dist:105.7,spr:185},
- note:'88% of passes completed in the final third and 46 touches in the opposition box, both the highest of the ten, against six for Levante. De Jong the best player on the pitch with a goal from the pivot. Five big chances missed, the most of the window.'},
-{d:'2026-02-16',opp:'Girona FC',ha:'A',comp:'LaLiga, Round 24',res:'1-2 L',form:'4-3-3',lineup:'graphic',
- xi:[[13],[18,24,5,23],[20,21,16],[11,7,10]],
- goals:['59 Cubarsi (Kounde)'],
- subs:['63 Balde for G. Martin','63 Bardghji for Raphinha','73 Araujo for E. Garcia','73 Lewandowski for F. Torres','80 Bernal for Olmo'],
- st:{pos:71,xg:2.71,xga:2.86,sh:27,sha:13,sot:4,sota:9,bc:3,bca:5,pas:739,pasa:308,acc:667,f3:91,f3a:39,f3p:82,
-     lb:'22/34',crs:'11/30',tck:19,itc:9,rec:48,clr:15,box:58,cor:7,cora:3,yel:3,yela:1,dist:113.9,spr:227},
- note:'The clearest warning of the ten. 27 shots, 58 touches in the opposition box and 91 final-third entries, and out of all that four on target and 2.71 xG. Girona had thirteen shots and 2.86 xG, and won it on 86 with ten men to come.'},
-{d:'2026-02-12',opp:'Atletico Madrid',ha:'A',comp:'Copa del Rey, Semifinal, 1st leg',res:'0-4 L',form:'4-3-3',lineup:'graphic',
- xi:[[13],[3,24,5,23],[21,17,16],[20,7,10]],
- goals:[],
- subs:['37 Lewandowski for Casado','77 Cancelo for Balde','77 Araujo for Cubarsi','87 G. Martin for F. Lopez'],
- st:{pos:65,xg:1.83,xga:2.39,sh:14,sha:12,sot:4,sota:8,bc:2,bca:4,pas:647,pasa:331,acc:578,f3:54,f3a:33,
-     lb:'19/33',crs:'7/17',tck:11,itc:6,rec:49,clr:12,cor:8,cora:5,yel:3,yela:5,red:1,reda:0},
- note:'The heaviest defeat of the ten and the only red card. An Eric Garcia own goal on 7, three more by half-time, and the first change forced on 37. Still 65% of the ball and 647 passes while four down, which is the whole problem in one line.'},
-{d:'2026-02-07',opp:'Mallorca',ha:'H',comp:'LaLiga, Round 23',res:'3-0 W',form:'4-3-3',lineup:'graphic',
- xi:[[13],[3,24,5,23],[20,17,16],[14,9,10]],
- goals:['29 Lewandowski (Olmo)','61 Yamal (Olmo)','83 Bernal (F. Lopez)'],
- subs:['67 Bernal for Olmo','67 F. Torres for Rashford','78 Cancelo for Lewandowski','78 Bardghji for Yamal','84 Marques for F. Lopez'],
- st:{pos:76,xg:2.73,xga:0.80,sh:24,sha:9,sot:7,sota:4,bc:4,bca:1,pas:774,pasa:235,acc:705,f3:76,f3a:24,f3p:85,
-     lb:'24/39',crs:'1/16',tck:15,itc:8,rec:43,clr:15,box:36,cor:12,cora:3,yel:0,yela:0,dist:100.4,spr:165},
- note:'76% of the ball, the highest of the ten, and 100.4 km covered, the lowest. Thirteen of the 24 shots came from outside the box and eleven were blocked. Not a single card in the match, and Rashford started wide left, his one start of the window.'}]},
-'ferguson-442-2008':{
- club:'Manchester United',
- window:'23 Mar to 29 Apr 2008',
- squad:{1:'van der Sar',3:'Evra',4:'Hargreaves',5:'Ferdinand',6:'Brown',7:'Ronaldo',8:'Anderson',
-        10:'Rooney',11:'Giggs',13:'Park',15:'Vidic',16:'Carrick',17:'Nani',18:'Scholes',
-        22:"O'Shea",2:'Neville',19:'Pique',24:'Fletcher',27:'Silvestre',29:'Kuszczak',32:'Tevez'},
- matches:[
-{d:'2008-04-29',opp:'FC Barcelona',ha:'H',comp:'UCL, Semifinal, 2nd leg',res:'1-0 W',form:'4-4-2',lineup:'graphic',
- xi:[[1],[3,6,5,4],[17,16,18,13],[32,7]],
- goals:['14 Scholes'],
- subs:['77 Fletcher for Scholes','77 Giggs for Nani','90+3 Silvestre for Evra'],
- st:{pos:39,sh:8,sha:14,sot:2,sota:3,pas:350,pasa:572,acc:248,f3:51,f3a:84,f3p:65,lb:'12/43',crs:'8/22',
-     tck:32,itc:25,rec:51,clr:53,box:22,cor:5,cora:4,yel:2,yela:3,red:0,reda:0},
- note:'Into the final on a Scholes strike from outside the box in the fourteenth minute, then 39% of the ball and 53 clearances for the rest of it. Eight shots to fourteen, 350 passes to 572, and the only match of the five with Hargreaves at right back in a flat four.'},
-{d:'2008-04-26',opp:'Chelsea',ha:'A',comp:'Premier League, Round 36',res:'1-2 L',form:'4-2-3-1',lineup:'graphic',
- xi:[[1],[27,5,15,6],[16,24],[11,8,17],[10]],
- goals:['57 Rooney'],
- subs:['14 Hargreaves for Vidic','63 Ronaldo for Rooney','65 O\'Shea for Anderson'],
- st:{yel:4,yela:3,red:0,reda:0,partial:true},
- note:'Vidic off injured on 14, level through Rooney on 57, beaten by a Ballack penalty on 84. Four bookings, the most of the five. Sofascore holds nothing for this one beyond cards.'},
-{d:'2008-04-23',opp:'FC Barcelona',ha:'A',comp:'UCL, Semifinal, 1st leg',res:'0-0 D',form:'4-4-2',lineup:'graphic',
- xi:[[1],[3,5,6,4],[13,18,16,10],[32,7]],
- goals:[],
- subs:['76 Nani for Rooney','85 Giggs for Tevez'],
- st:{pos:29,sh:7,sha:20,sot:1,sota:6,pas:271,pasa:692,acc:193,f3:44,f3a:92,f3p:47,lb:'18/58',crs:'3/11',
-     tck:35,itc:21,rec:49,clr:31,box:8,cor:3,cora:7,yel:1,yela:1,red:0,reda:0},
- note:'The lowest possession of the five at 29% and the fewest passes at 271, against 692. Twenty shots conceded, one on target of their own, and van der Sar rated the best player on the pitch bar Xavi. Thirty-five tackles, the most of the five.'},
-{d:'2008-04-19',opp:'Blackburn Rovers',ha:'A',comp:'Premier League, Round 35',res:'1-1 D',form:'4-4-2',lineup:'graphic',
- xi:[[29,3,5,15,6,11,16,18,7,32,10]],
- goals:['86 Tevez (Scholes)'],
- subs:['46 Nani for Giggs','81 O\'Shea for Brown','90 Park for Rooney'],
- st:{yel:1,yela:1,red:0,reda:0,partial:true},
- note:'Kuszczak in goal, the one match of the five van der Sar missed. Behind on 21, rescued by Tevez on 86 from a Scholes pass. Cards are all Sofascore keeps for this one.'},
-{d:'2008-04-13',opp:'Arsenal',ha:'H',comp:'Premier League, Round 34',res:'2-1 W',form:'4-2-3-1',lineup:'graphic',
- xi:[[1],[3,5,19,6],[16,4],[13,18,7],[10]],
- goals:['53 Ronaldo (pen)','71 Hargreaves'],
- subs:['55 Anderson for Scholes','55 Tevez for Park','89 Giggs for Hargreaves'],
- st:{yel:2,yela:6,red:0,reda:0,partial:true},
- note:'Pique at centre-back, the only start of his in the five. A goal down on 48, level from the spot on 53, won by a Hargreaves free kick on 71. Two changes at once on 55. Arsenal were booked six times.'},
-{d:'2008-04-09',opp:'AS Roma',ha:'H',comp:'UCL, Quarterfinal, 2nd leg',res:'1-0 W',form:'4-1-4-1',lineup:'graphic',
- xi:[[1],[27,19,5,6],[4],[11,8,16,13],[32]],
- goals:['70 Tevez (Hargreaves)'],
- subs:["74 O'Shea for Carrick",'74 Rooney for Giggs','81 Neville for Anderson'],
- st:{pos:49,sh:13,sha:16,sot:5,sota:5,pas:410,pasa:430,acc:321,f3:63,f3a:84,f3p:59,lb:'27/66',crs:'8/30',
-     tck:26,itc:26,rec:60,clr:34,box:20,cor:13,cora:8,yel:0,yela:1,red:0,reda:0},
- note:'The only 4-1-4-1 of the ten, Hargreaves alone in front of the back four and Tevez alone up top. Thirteen corners, the most of the ten, and the only match without a single Manchester United booking. Through on aggregate.'},
-{d:'2008-04-06',opp:'Middlesbrough',ha:'A',comp:'Premier League, Round 33',res:'2-2 D',form:'4-4-2',lineup:'graphic',
- xi:[[1],[3,6,5,22],[11,16,18,7],[32,10]],
- goals:['9 Ronaldo (Carrick)','74 Rooney (Park)'],
- subs:['63 Park for Tevez',"67 Hargreaves for O'Shea",'69 Pique for Ferdinand'],
- st:{yel:1,yela:3,red:0,reda:0,partial:true},
- note:"Ahead inside nine minutes, behind by the hour, level again through Rooney on 74. O'Shea at right back. The only match of the ten in which a lead was lost."},
-{d:'2008-04-01',opp:'AS Roma',ha:'A',comp:'UCL, Quarterfinal, 1st leg',res:'2-0 W',form:'4-3-2-1',lineup:'graphic',
- xi:[[1],[3,15,5,6],[8,18,16],[13,7],[10]],
- goals:['39 Ronaldo (Scholes)','66 Rooney'],
- subs:["34 O'Shea for Vidic",'56 Hargreaves for Anderson','84 Tevez for Rooney'],
- st:{pos:47,sh:12,sha:15,sot:4,sota:1,pas:452,pasa:495,acc:349,f3:69,f3a:81,f3p:54,lb:'25/82',crs:'8/10',
-     tck:20,itc:11,rec:66,clr:38,box:13,cor:1,cora:11,yel:1,yela:2,red:0,reda:0},
- note:'Won away in Rome with four shots on target to one, and the eight crosses attempted went in at 80%, by far the best rate of the ten. One corner to eleven. Vidic off injured on 34, the shape held anyway.'},
-{d:'2008-03-29',opp:'Aston Villa',ha:'H',comp:'Premier League, Round 32',res:'4-0 W',form:'4-4-2',lineup:'graphic',
- xi:[[29,3,5,15,6,11,16,18,7,32,10]],
- goals:['16 Ronaldo','33 Tevez (Ronaldo)','53 Rooney (Ronaldo)','70 Rooney (Ronaldo)'],
- subs:['60 Hargreaves for Ferdinand',"60 O'Shea for Evra",'60 Anderson for Carrick'],
- st:{yel:1,yela:1,red:0,reda:0,partial:true},
- note:'The biggest win of the ten. Ronaldo scored one and set up the other three, Kuszczak in goal again. Three changes at once on 60 with the game gone.'},
-{d:'2008-03-23',opp:'Liverpool FC',ha:'H',comp:'Premier League, Round 31',res:'3-0 W',form:'4-3-3',lineup:'graphic',
- xi:[[1],[3,5,15,6],[18,16,8],[11,10,7]],
- goals:['34 Brown (Rooney)','79 Ronaldo (Nani)','81 Nani (Rooney)'],
- subs:['73 Nani for Giggs','73 Tevez for Anderson'],
- st:{yel:1,yela:3,red:0,reda:1,partial:true},
- note:'The only 4-3-3 of the ten, with Giggs, Rooney and Ronaldo across the front. A centre-back opened it on 34, then two in three minutes at the end, both involving Nani, who had come on at 73. Liverpool finished with ten.'}]},
-'herrera-433':{
- club:'FC Barcelona',
- window:'22 Feb to 26 Apr 1981',
- /* Sofascore shows no shirt numbers for 1981, so these keys are internal ids,
-    not shirts. Nine of the ten lineup pages give a plain list of eleven names
-    with no formation attached, so for those `xi` holds that list in Sofascore's
-    own order as a single line and `lineup` is 'list'. Only the Atletico match
-    carries a formation graphic; there `xi` is split into real lines and
-    `lineup` is 'graphic'. There are no match statistics for 1981 beyond cards. */
- squad:{1:'Artola',2:'Alexanko',3:'Migueli',4:'Ramos',5:'Olmo',6:'Estella',7:'Schuster',
-        8:'P. Martinez',9:'Quini',10:'Simonsen',11:'Vigo',12:'Zuviria',13:'A. Ramirez',
-        14:'T. Sanchez',15:'Landaburu',16:'Rexach',17:'Carrasco',18:'Albaladejo'},
- matches:[
-{d:'1981-04-26',opp:'Sevilla',ha:'A',comp:'LaLiga, Round 34',res:'1-1 D',form:null,lineup:'list',
- xi:[[1,2,3,4,5,15,7,10,11,12,9]],
- goals:['27 Simonsen'],
- subs:['68 A. Ramirez for Quini','80 T. Sanchez for Landaburu'],
- st:{yel:0,yela:1,red:0,reda:0,partial:true},
- note:'Simonsen put them ahead before the half hour and Pintinho levelled it on 75. Migueli back in the four for the third match running. No card for Barcelona.'},
-{d:'1981-04-19',opp:'Athletic Club',ha:'H',comp:'LaLiga, Round 33',res:'0-1 L',form:null,lineup:'list',
- xi:[[1,2,3,4,5,7,11,12,13,9,10]],
- goals:[],
- subs:['30 P. Martinez for A. Ramirez','60 T. Sanchez for Ramos'],
- st:{yel:3,yela:2,red:0,reda:0,partial:true},
- note:'Beaten at home by an Endika goal on 89. The first change came on 30, the earliest of the ten after the Madrid match, and three Barcelona players were booked, the most in the window.'},
-{d:'1981-04-12',opp:'AD Almeria',ha:'A',comp:'LaLiga, Round 32',res:'5-2 W',form:null,lineup:'list',
- xi:[[1,2,3,4,5,8,7,10,12,11,9]],
- goals:['18 Quini','43 Migueli','72 Schuster','80 Quini','85 Schuster'],
- subs:['64 A. Ramirez for P. Martinez','71 T. Sanchez for Vigo'],
- st:{yel:0,yela:2,red:0,reda:0,partial:true},
- note:'The best away day of the ten. Two up at the break, pegged back to 2-2 by the 68th, then three goals in the last eighteen minutes. Quini and Schuster two each, a centre-back on the scoresheet as well.'},
-{d:'1981-04-05',opp:'Real Valladolid',ha:'H',comp:'LaLiga, Round 31',res:'2-1 W',form:null,lineup:'list',
- xi:[[1,2,4,5,15,8,14,11,12,13,9]],
- goals:['15 A. Ramirez','89 A. Ramirez'],
- subs:['70 Rexach for P. Martinez'],
- st:{yel:1,yela:1,red:0,reda:0,partial:true},
- note:'Quini back in the side after four matches out. Andres Ramirez scored both, the opener on 15 and the winner on 89. The only match of the ten in which Herrera used a single substitute.'},
-{d:'1981-03-29',opp:'Real Madrid',ha:'A',comp:'LaLiga, Round 30',res:'0-3 L',form:null,lineup:'list',
- xi:[[1,2,4,5,6,7,8,14,12,11,10]],
- goals:[],
- subs:['17 Landaburu for Estella','74 A. Ramirez for P. Martinez'],
- st:{yel:2,yela:0,red:0,reda:0,partial:true},
- note:'The heaviest defeat of the ten and the earliest change, Landaburu on for Estella after seventeen minutes. Goalless at the break, then a penalty on 53 and two more inside twenty-three minutes.'},
-{d:'1981-03-22',opp:'Real Zaragoza',ha:'H',comp:'LaLiga, Round 29',res:'0-0 D',form:null,lineup:'list',
- xi:[[1,2,4,5,6,7,14,12,13,10,16]],
- goals:[],
- subs:['46 Vigo for A. Ramirez','60 Carrasco for Rexach'],
- st:{yel:1,yela:1,red:0,reda:0,partial:true},
- note:'A clean sheet at both ends, and the only goalless match of the ten. Rexach started here, his one start in the window. Cards taken from the match timeline rather than the statistics tab.'},
-{d:'1981-03-15',opp:'UD Salamanca',ha:'A',comp:'LaLiga, Round 28',res:'1-2 L',form:null,lineup:'list',
- xi:[[1,2,5,4,7,8,6,11,13,12,10]],
- goals:['69 Vigo'],
- subs:['46 Rexach for P. Martinez','62 Landaburu for A. Ramirez'],
- st:{yel:0,yela:0,red:0,reda:0,partial:true},
- note:'Behind on 25, two down on 65, Vigo pulled one back four minutes later and that was that. The only match of the ten without a single card on either side.'},
-{d:'1981-03-08',opp:'Atletico Madrid',ha:'A',comp:'LaLiga, Round 27',res:'0-1 L',form:'4-3-3',lineup:'graphic',
- xi:[[1],[4,2,12,5],[8,7,6],[11,13,10]],
- goals:[],
- subs:['46 Albaladejo for Olmo','60 Carrasco for A. Ramirez'],
- st:{yel:0,yela:1,red:0,reda:0,partial:true},
- note:'The only one of the ten with a formation graphic, and it is a 4-3-3: Ramos, Alexanko, Zuviria and Olmo across the back, P. Martinez, Schuster and Estella in the middle, Vigo, A. Ramirez and Simonsen in front. Zuviria played in the back four here, which is why the lists of the other nine cannot simply be split the same way. Beaten by a Marcos Alonso goal on 20.'},
-{d:'1981-03-01',opp:'Hercules CF',ha:'H',comp:'LaLiga, Round 26',res:'6-0 W',form:null,lineup:'list',
- xi:[[1,2,4,5,8,6,7,10,11,12,9]],
- goals:['11 Estella','30 Schuster','36 Quini','39 Quini','68 Zuviria','70 Simonsen'],
- subs:['46 T. Sanchez for Estella','65 Landaburu for Schuster'],
- st:{yel:2,yela:1,red:0,reda:0,partial:true},
- note:'Four up at half-time and six by the 70th, the biggest win of the ten and six different phases of the attack scoring. Both goalscorers in the middle, Estella and Schuster, were taken off once it was settled.'},
-{d:'1981-02-22',opp:'Real Betis',ha:'A',comp:'LaLiga, Round 25',res:'1-1 D',form:null,lineup:'list',
- xi:[[1,4,2,5,8,6,7,10,11,12,9]],
- goals:['71 Schuster'],
- subs:['65 Landaburu for P. Martinez','81 T. Sanchez for Vigo'],
- st:{yel:2,yela:1,red:0,reda:0,partial:true},
- note:'Behind on 62, level through Schuster on 71. The same eleven as the Hercules rout a week later, with the two centre-halves listed the other way round.'}]}
 };
 
 const PLANS=[
-{id:'riera-a',author:'Mili',coach:'Albert Riera',label:'Albert Riera · 3-4-2-1 possession (fluid)',preset:'3-4-2-1',fluid:true,updated:'21 Dec 2026, 10:30 CET',
-window:'The coach\u2019s last 10 matches, 31 Oct to 17 Dec 2026 (Sofascore). Rolling window: a new match pushes out the oldest. The plan follows the coach, so it carries over if he changes club.',
-summary:'A back three with Krunić as the hub. The kick-off is the shape Sofascore draws, a flat three, a flat four and two behind the striker. With the ball the four splits: the wing-backs go to the last line on the box-line edges while the two tens hold just behind them, so the side fills five lanes and reads as a 3-2-4-1. Without it the wing-backs drop to 30, as deep as PES lets a wide midfielder stand, and the front three stay up and press. Back three in 9 of the last 10 matches, a central pair in front of it in 8, and 3-4-2-1 is the single most common shape of the ten.',
-stats:[['W9 D1 L0','results, goals 22 to 7'],['65%','possession'],['20.2 vs 7.2','shots per match'],['2.39 vs 0.78','xG per match'],['601','passes per match'],['9 of 22','goals from 75 min on']],
-players:[
-  P('Guteša','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Nakayama','Build Up',['CB',35,17],['DMF',23,37],['CB',35,17]),
-  P('Veljković','Build Up',['CB',35,51],['CB',35,51],['CB',35,51]),
-  P('Gudelj','Build Up',['CB',35,85],['CB',35,85],['CB',35,85]),
-  P('Lučić','Roaming Flank',['LMF',26,13],['CMF',15,18],['LMF',26,13]),
-  P('Krunić','Orchestrator',['DMF',26,38],['DMF',22,50],['DMF',26,38]),
-  P('Bajo','Anchor Man',['CMF',26,64],['CMF',19,63],['CMF',26,64]),
-  P('Cham-Saračević','Roaming Flank',['RMF',26,89],['RMF',26,89],['RMF',26,89]),
-  P('Kim','Hole Player',['AMF',16,26],['AMF',16,31],['AMF',16,26]),
-  P('Kostov','Creative Playmaker',['AMF',16,76],['AMF',16,76],['AMF',16,76]),
-  P('Loizou','Goal Poacher',['CF',7,51],['CF',7,51],['CF',7,51])],
-att:[['Attacking Style','Possession Game','55% to 71% possession in every league and European match'],['Build Up','Short Pass','About 43 long balls out of 601 passes'],['Attacking Area','Centre','Crosses 30% accurate; most shots from inside the box through the middle'],['Positioning','Flexible','Fluid on, but only four of the eleven have a graphic behind them: two of the four 3-4-2-1 matches carry average positions. Nakayama steps out of the back three into midfield with the ball and Lučić goes with him, Bajo edges up, and Krunić is the one who slides across without it. The other seven hold their kick-off slot, because nothing measured says they should not'],['Support Range','3','Short distances between passers']],
-def:[['Defensive Style','Frontline Pressure','Opponents average 314 passes and 35% of the ball'],['Containment Area','Centre','Opponents manage 7.2 shots a match and 0.78 xG out of them. Four in midfield and two behind the striker is where the bodies are, so play belongs in there'],['Pressuring','Aggressive','About 51 recoveries per match; opponent pass accuracy 69% to 83%'],['Defensive Line','8','Twelve clearances a match, the lowest figure on this page, against 51 recoveries. The back three defends around halfway and almost never in its own box'],['Compactness','7','Four across midfield with two tens tucked behind the striker. The block is narrow by construction, and the opponents\u2019 0.78 xG a match says it works']],
-adv:[['Attacking 1','Tiki-Taka','Players move into space around the ball carrier: fits 601 passes a game and a Possession Game style'],['Attacking 2','Off','Anchoring would be the one to add, but the player it was written for is not in this eleven any more, and of the four matches in this shape only two carry average positions. That is too thin to pin a man to a lane. Leave it empty rather than guess'],['Defensive 1','Gegenpress','Win it back straight after losing it (about 51 recoveries a game). It drains stamina: keep it on only with fresh legs, which the early changes provide'],['Defensive 2','Tight Marking','Target: the opponent’s playmaker. It marks one chosen player closely, not the whole team']],
-subs:['First change between 46 and 67 min (57 on average); 3 of the 10 at the break.','Level at 55 to 60 min: fresh RMF and AMF. Bajo is the like-for-like pivot (on at 59 min at Vojvodina, scored the winner at 87).','Not winning at 60 min: put a second striker alongside Loizou. At Gent and against Inter d\u2019Escaldes that is what the window did, and the goals came on 80, 85 and 90+2.','Substitutes scored 5 of 22 (Bukari, Bajo, Lučić, Abu Fani, Katai).','Ahead: like-for-like around 65 min, but keep attacking.','Watch out: at least 4 of the 7 goals conceded came while leading. Trabzonspor scored theirs at 0-0 and it was turned round inside the last half hour.','All four Advanced Instructions start ON. Toggle them with L2/LT + Up/Down (Tiki-Taka, Anchoring) and L2/LT + Left/Right (Gegenpress, Tight Marking). If legs go before your changes, switch Gegenpress off first.','Set the Tight Marking target before every match: their main playmaker.'],
-play:['Every build-up goes through Krunić; never skip him with a long ball.','Keep five lanes filled: Lučić and Cham-Saračević on the flanks, Kim and Kostov in the half-spaces, Loizou central. That is the 3-4-2-1 doing the work a 3-2-4-1 used to do here, and it is why Attacking Area sits on Centre: 41 touches in the opposition box a match, with crossing at 30%.','Shoot from the edge of the box: 35% of the shots come from outside.','Cross only as a last resort: 30% of crosses arrive.','After losing the ball, press at once with the nearest three; Gudelj never leaves his zone.','Keep shot volume high: big chances get wasted (6 missed vs Inter, 5 vs Iberia).']},
 {id:'meta-4213',author:'Mili',coach:'Online meta',label:'Online meta · 4-2-1-3 counter (no fluid)',preset:'4-2-1-3',fluid:false,updated:'14 Dec 2026, 10:05 CET',
 window:'screenshot "Online meta 4-3-3 formation & tactic that the pros use" (Manchester United squad). The title says 4-3-3; the screen shows 4-2-1-3, which is what is used here.',
 source:'Formations, starting elevens, goals, substitutions and statistics are read from the Sofascore match pages across the rolling ten. The preset is the shape that turns up most often across those ten, not the one from the latest match: 3-4-2-1 four times, 3-2-4-1 twice, and once each 3-3-1-3, 3-1-4-2, 3-4-3 and 4-2-3-1. The kick-off badges are the official formation graphic. The kick-off is built to look like that graphic and nothing else: every line is flat, the lines are spread evenly from the back one at 20 to the front one at 80, and inside a line the players sit in even lanes across the width, so a line of three takes 17, 50 and 83 and a line of four takes 12, 38, 62 and 88. Players in the same line carry the same position, so a line is never part DMF and part CMF. Nothing about who does what survives in the kick-off; all of that lives in the two phases. Six of the ten matches also carry average positions, and those place the two fluid phases: each player\u2019s measured average is set against what his kick-off slot alone would predict, and the gap says which way he leaned over ninety minutes. Kostov and Kruni\u0107 lived behind their slots and are pulled back in both phases; Lu\u010di\u0107, Bukari and Ga\u0161tarov lived ahead of theirs and are pushed on. Six graphics, and a possession range of only 55 to 71 per cent, are enough to say which way a player leaned but not how far he travelled, so the size of each swing is still the reading of the matches. The widths are read the same way, sideways instead of up and down, and where two players share one kick-off position the measurement decides which of them is the left one. Here it confirmed the order the plan already had. Playing styles and play tips are suggestions that fit these settings, not part of the source.',
@@ -3204,94 +2828,6 @@ def:[['Defensive Style','All-out Defence','As in the source'],['Containment Area
 adv:[['Attacking 1','Counter Target','Target: AMF. He is the first man forward the moment the ball is won, which is the whole point of the shape'],['Attacking 2','Anchoring','Target: the striker shown here as Target. Anchoring stops him drifting, so he stays central as the focal point while Runner attacks the space behind him'],['Defensive 1','Defensive','Target: DMF. He stays in front of the back four and does not follow the ball out'],['Defensive 2','Off','Left off in the source. Turn Swarm the Box on only to protect a lead late, and expect to hand over the ball completely while it is on']],
 subs:[],
 play:['Let them come. All-out Defence on a line of 4 with Conservative pressing means nobody chases; the block keeps its shape and waits for a mistake.','Win it in the middle. Containment Area Centre funnels play into the diamond, where the anchor and the two 8s outnumber whoever carries the ball.','Go the moment you win it. Counter Target sends the 10 forward first, so look for him before anything else.','Target holds, Runner goes. Anchoring keeps the focal point central while the other attacks the space behind the back line.','Short Pass with Support Range 4 keeps passers close, so leave your half in a few quick passes rather than one long ball.','The diamond has no natural width. The full-backs are the only wide outlet, and Maintain Formation means they will not fly forward, so use them late rather than early.','Hold the central lane going the other way too: with a deep line the danger is a cross from a flank you have conceded on purpose.']},
-{id:'ferguson-4231',author:'Golrance',coach:'Alex Ferguson',label:'Alex Ferguson · 4-2-3-1 possession (fluid)',preset:'4-2-3-1',fluid:true,updated:'21 Dec 2026, 10:30 CET',
-window:'the ten matches Sofascore holds for this coach, 6 May 2012 to 5 Mar 2013. Eight Champions League ties and the last two league matches of the season before, and not ten in a row: a whole league season sits between them that the data does not cover.',
-source:'Formations, starting elevens, goals, substitutions and statistics are read from the Sofascore match pages. Sofascore publishes no xG for 2012 and 2013, and the two league matches carry nothing beyond cards, so every average here is over the eight European ties. Positions, playing styles and all three instruction blocks are derived from those matches, not copied from a Game Plan screen. Sofascore does publish average positions for these matches, and seven of the ten carry them. The kick-off badges stay the official formation graphic. The kick-off is built to look like that graphic and nothing else: every line is flat, the lines are spread evenly from the back one at 20 to the front one at 80, and inside a line the players sit in even lanes across the width, so a line of three takes 17, 50 and 83 and a line of four takes 12, 38, 62 and 88. Players in the same line carry the same position, so a line is never part DMF and part CMF. Nothing about who does what survives in the kick-off; all of that lives in the two phases. The two fluid phases are placed from those seven, by setting each player\u2019s measured average against what his kick-off slot alone would predict. The gap is the clearest thing in this window: both full-backs lived well ahead of their slots and Carrick, Ferdinand and Evans well behind theirs, which is the counter-attacking shape turning up in the measurement rather than in the prose. Seven graphics are enough to say which way a player leaned but not how far he travelled, so the size of each swing is still the reading of the matches. The widths are read the same way, and where two players share one kick-off position the measurement decides which of them is the left one. That turned up a real error: Ferdinand had been drawn on the left of the pair and Evans on the right, but Ferdinand was measured at 68 across the width of the pitch in all three of his matches and Evans at 37 in four of his five. They are now the other way round.',
-summary:'A 4-2-3-1 built on a double pivot and two wingers who stay on the touchline. A back four in all ten matches and this same shape in six of them. Fluid formation is on, so the badges move between the three phases: the full-backs and the wingers do nearly all of that moving, while the back four and Carrick hold their ground. Carrick sits and distributes, his partner runs, the full-backs overlap, and all that width turns into crosses: twenty-four a match, the loudest number in the data. Out of possession it holds a shape rather than hunting the ball, with fewer tackles than every opponent and thirty-four clearances a match, which is why it concedes more shots than it takes.',
-stats:[['W6 D1 L3','results, goals 14 to 9'],['55%','possession'],['14.6 vs 15.9','shots per match'],['538','passes per match'],['24','crosses per match'],['4 of 14','goals from 75 min on']],
-players:[
-  P('De Gea','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Evra','Offensive Full-back',['LB',35,13],['CMF',23,20],['LB',35,13]),
-  P('Evans','Destroyer',['CB',35,38],['CB',30,31],['CB',35,38]),
-  P('Ferdinand','Build Up',['CB',35,64],['CB',33,70],['CB',35,64]),
-  P('Rafael','Offensive Full-back',['RB',35,89],['RMF',24,86],['RB',35,89]),
-  P('Cleverley','Box-to-Box',['DMF',26,26],['DMF',23,44],['DMF',26,26]),
-  P('Carrick','Orchestrator',['DMF',26,76],['DMF',24,60],['DMF',26,76]),
-  P('Nani','Roaming Flank',['LMF',16,17],['CMF',15,24],['LMF',16,17]),
-  P('Welbeck','Hole Player',['CMF',16,51],['SS',12,50],['CMF',16,57]),
-  P('Rooney','Deep-Lying Forward',['RMF',16,85],['RMF',16,85],['CMF',18,71]),
-  P('van Persie','Goal Poacher',['CF',7,51],['CF',7,51],['SS',12,44])],
-att:[['Attacking Style','Possession Game','55% of the ball across the eight with full data. In the five 4-2-3-1 matches it falls to 51%, and the side is outshot 17.2 to 16.6 in them, so this is a possession style by habit rather than by dominance'],['Build Up','Long Ball','62 long balls a match at 68% accurate, far more direct than the passing totals suggest'],['Attacking Area','Wide','24 crosses a match, the clearest signal in the ten'],['Positioning','Flexible','Fluid formation on. The full-backs are what move: Evra and Rafael both step a long way up with the ball. Without it everything in front of the pivot drops instead, Nani, Welbeck, Rooney and van Persie together, which is the 4-2-3-1 folding into two banks'],['Support Range','6','60 final-third entries a match needs runners, but the middle still has to be guarded']],
-def:[['Defensive Style','Frontline Pressure','The front four closes the first pass; what happens after it is set by Pressuring below'],['Containment Area','Wide','Play is pushed away from the middle, where the two pivots sit'],['Pressuring','Conservative','Fewer tackles than every opponent, 15.8 against their 21.3, and 34 clearances a match. This side keeps its shape and heads it away rather than diving in'],['Defensive Line','5','Neither high nor deep. Against Real Madrid it dropped on its own; against everyone else it did not have to'],['Compactness','5','The wingers stay on the touchline and the full-backs push on, so the block is never narrow']],
-adv:[['Attacking 1','Centring Target','Target: the CF. 24 crosses a match need somebody attacking them, and he is the only one in the box'],['Attacking 2','Off','Nothing in the ten asks for a second one. Wing Rotation is worth it only if both your wingers can play either side'],['Defensive 1','Defensive','Target: Carrick. He screens the back four and does not follow the ball out, which is what lets Cleverley run'],['Defensive 2','Off','Turn Swarm the Box on only to protect a lead. This plan already concedes shots, so inviting more is not the idea']],
-subs:['Late and few: the first change came on 67 on average and never before 45. Three of the ten used fewer than three substitutes and one used a single one.','Like for like, almost always. Macheda for Powell, Welbeck for Hernandez, Fletcher for Scholes: the shape rarely changed with the change.','Not a finishing tool. One substitute goal in fourteen: van Persie on 80 at Braga, having come on at 64.'],
-play:['Get it wide early. Twenty-four crosses a match is the loudest number of the ten and the whole point of the shape.','Carrick is the outlet, not the runner. He takes the ball off the back four every time, and scored the winner against Galatasaray from exactly that spot.','Only one of them goes at a time. The full-back is the width when the winger comes inside, the winger is the width when the full-back holds.','Against a better side this same plan sits deep without being told to: 37% and 39% of the ball in the two matches against Real Madrid, against 53% to 72% in the other six.','Two of the six wins came from behind, at Cluj and at home to Braga, both times with the front pair scoring in pairs. The shape does not need changing to chase a game.','Do not count on a late finish. Four of the fourteen goals came from 75 minutes on, and three of those were in one match at Braga.']},
-{id:'herrera-433',author:'Golrance',coach:'Helenio Herrera',label:'Helenio Herrera · 4-3-3 (single formation)',preset:'4-3-3',fluid:false,updated:'21 Dec 2026, 10:30 CET',
-window:'the ten matches Sofascore holds for this coach, 22 Feb to 26 Apr 1981. Rounds 25 to 34 of the Spanish league, and unlike most windows here these really are ten in a row.',
-source:'Lineups, goals, substitutions and cards are read from the Sofascore match pages. The kick-off is built to look like that graphic and nothing else: every line is flat, the lines are spread evenly from the back one at 20 to the front one at 80, and inside a line the players sit in even lanes across the width, so a line of three takes 17, 50 and 83 and a line of four takes 12, 38, 62 and 88. Players in the same line carry the same position, so a line is never part DMF and part CMF. Nothing about who does what survives in the kick-off; all of that lives in the two phases. This window is thinner than any other on this page: Sofascore keeps no match statistics for 1981 beyond cards, and no average positions, so there is not one possession, pass, shot or tackle figure behind this plan. Only one of the ten, away at Atletico Madrid, carries a formation graphic, and it is a 4-3-3; the other nine give a plain list of eleven names with no shape attached, and that list cannot be split into lines by eye, because the one graphic puts Zuviria in the back four while the lists place him much further forward. So the positions, the playing styles and all three instruction blocks come from that single graphic, from who actually started, and from how the matches went. Treat the settings as a reading, not a measurement. The three fluid phases are the same kind of reading: there are no average positions for 1981 to measure them against.',
-summary:'A 4-3-3 with two wingers and a proper number nine, built on five men who started all ten matches: Artola in goal, Ramos, Alexanko, Zuviria and Olmo in front of him. Three in midfield with Schuster as the one who makes it go, and three forwards who all scored. Fluid formation is on: in defence the two wingers drop into a midfield line and the whole thing becomes a 4-5-1, and going forward the full-backs climb and the midfield three pushes up behind the front three. It is a front-foot plan with a thin margin behind it: sixteen goals in ten matches but twelve conceded, eight scored at home against two conceded, and eight scored away against ten conceded. Four of the ten ended without a goal, and every one of those four was a defeat or the goalless draw.',
-stats:[['W3 D3 L4','results, goals 16 to 12'],['8-2 vs 8-10','goals home and away'],['4 of 10','matches without a goal'],['Quini 4, Schuster 4','leading scorers'],['6 of 10','first change by half-time'],['0 of 16','goals from a substitute']],
-players:[
-  P('Artola','Defensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Ramos','Defensive Full-back',['LB',35,13],['LB',35,13],['LB',35,13]),
-  P('Alexanko','Build Up',['CB',35,38],['CB',35,38],['CB',35,38]),
-  P('Zuviria','Extra Frontman',['CB',35,64],['CB',35,64],['CB',35,64]),
-  P('Olmo','Hole Player',['RB',35,89],['RB',35,89],['RB',35,89]),
-  P('P. Martinez','Anchor Man',['CMF',21,17],['CMF',21,17],['CMF',21,17]),
-  P('Schuster','Orchestrator',['DMF',21,51],['DMF',21,51],['DMF',21,51]),
-  P('Estella','Box-to-Box',['CMF',21,85],['CMF',21,85],['CMF',21,85]),
-  P('Vigo','Roaming Flank',['LWF',7,17],['LWF',7,17],['LWF',7,17]),
-  P('A. Ramirez','Goal Poacher',['CF',7,51],['CF',7,51],['CF',7,51]),
-  P('Simonsen','Prolific Winger',['RWF',7,85],['RWF',7,85],['RWF',7,85])],
-att:[['Attacking Style','Possession Game','Three forwards and three in midfield, with Schuster in the middle of it. There are no possession figures for 1981, so this rests on the shape and on who was picked'],['Build Up','Short Pass','Same reasoning. The midfield three is the route forward in this shape, not a long ball over it'],['Attacking Area','Wide','Two wingers in the one formation graphic there is, and both of them scored in the window'],['Positioning','Maintain Formation','No fluid formation here, and that is not a choice. Sofascore labels one of the ten matches and carries average positions for none of them, so there is nothing to build a second or third shape from. One formation, held'],['Support Range','5','Six different players scored the sixteen goals, so bodies do arrive. Middle of the range: there is no passing data to justify pulling it down for a short game or up for a long one']],
-def:[['Defensive Style','Frontline Pressure','A 4-3-3 with wingers either presses from the front or leaves two men standing. There are no tackle or recovery numbers to check it against'],['Containment Area','Wide','Three in midfield guard the middle; the danger comes round them'],['Pressuring','Aggressive','The one thing the results say is that this side is not built to sit: 8-2 at home and 8-10 away, with four blanks. Dropping off suits it worse than pressing'],['Defensive Line','5','Twelve conceded in ten, and three to Real Madrid in twenty-three minutes. High enough to squeeze, not high enough to be run through'],['Compactness','6','Wingers stay wide and the full-backs are split between an attacking one and a defensive one, so the block cannot be tight']],
-adv:[['Attacking 1','Centring Target','Target: the CF. Two wingers and a number nine who scored four in six starts is the whole idea of this shape'],['Attacking 2','Off','There is no data here to justify a second instruction. Leave the slot empty rather than guess'],['Defensive 1','Defensive','Target: P. Martinez. He holds while the other two go, and in the window he was the man taken off five times out of seven, which is what a runner in front of the back four looks like'],['Defensive 2','Off','Swarm the Box only when you are ahead late. Three of the twelve conceded came in the last fifteen minutes']],
-subs:['Half-time or nothing. The first change came on 50 on average, but that average hides the shape of it: six of the ten changes came by the 46th minute, including on 17 against Real Madrid and on 30 against Athletic. If it is not working, it is changed at the break.','Only two substitutes were allowed in 1981, and Herrera used both in nine of the ten. Against Valladolid he used one.','Not a single one of the sixteen goals was scored by a substitute. The changes were for shape and legs, never for a finish.'],
-play:['Score first and the match is yours. The three wins came from leading inside the first twenty minutes or turning it round early; three of the four defeats were matches in which this side never scored at all.','Home and away are two different teams here. 8-2 at home, 8-10 away. Against a better opponent on the road, this plan will concede, so take the points when they are there.','Quini is the finish and Schuster is the reason. Four goals each, and between them half of everything scored in the window. The eleven here comes from the one match Sofascore labels, and that one had A. Ramirez through the middle, so if you want Quini in it he goes in that slot.','The full-backs are not a pair. One pushes on and one holds, which is how the one formation graphic has it. Do not send both.','The goals are spread across the match, eight in the first half and eight in the second, so there is no window to sit in. Three of the sixteen came from 75 minutes on.','Against the top sides this shape gets opened up: 0-3 at Real Madrid, 0-1 at Atletico, 0-1 at home to Athletic. If you want to play this plan in a hard tie, drop the line a notch and turn Pressuring down first.']},
-{id:'ferguson-442-2008',author:'Golrance',coach:'Alex Ferguson',label:'Alex Ferguson · 4-4-2 counter (fluid)',preset:'4-4-2',fluid:true,updated:'21 Dec 2026, 10:30 CET',
-window:'the ten matches Sofascore holds for this coach across the 2008 European run, 23 March to 29 April 2008. Ten in a row: six league matches and four Champions League knockout ties.',
-source:'Lineups, formations, goals, substitutions and statistics are read from the Sofascore match pages, and nine of the ten carry a formation graphic. The kick-off is built to look like that graphic and nothing else: every line is flat, the lines are spread evenly from the back one at 20 to the front one at 80, and inside a line the players sit in even lanes across the width, so a line of three takes 17, 50 and 83 and a line of four takes 12, 38, 62 and 88. Players in the same line carry the same position, so a line is never part DMF and part CMF. Nothing about who does what survives in the kick-off; all of that lives in the two phases. Sofascore publishes no xG for 2008, and the six league matches carry nothing beyond cards, so every average on this page comes from the four European ties alone: two against Barcelona and two against Roma. That is the hardest sample in the window, and it drags the possession and shot figures a long way below what the league matches would have given, so read them as how this side handled the best opponents, not as how it played every week. Average positions exist for all four of those ties. They anchor the kick-off shape, but Sofascore averages each player over the whole match rather than by phase, so the other two phases are a reading. Positions, playing styles and all three instruction blocks are derived from the matches, not copied from a Game Plan screen.',
-summary:'A 4-4-2 that wins without the ball. Five different shapes across the ten and a back four in every one, so this is as fluid as anything on this page: the wide midfielders push up to the last line going forward and drop back into a flat four of their own when it has to be defended. Six clean sheets in ten, seventeen goals to six, and 41% of the ball with ten shots a match against sixteen conceded in the four European ties. Rooney and Ronaldo scored five each and Ronaldo set up three more. Every home match was won, 11-1; on the road it was one win, three draws and a defeat.',
-stats:[['W6 D3 L1','results, goals 17 to 6'],['11-1 vs 6-5','goals home and away'],['6 of 10','clean sheets'],['41%','possession, European ties only'],['10 vs 16','shots per match, same four'],['Rooney 5, Ronaldo 5','leading scorers']],
-players:[
-  P('van der Sar','Defensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Evra','Offensive Full-back',['LB',35,13],['CMF',28,19],['LB',35,13]),
-  P('Brown','Defensive Full-back',['CB',35,38],['CB',32,36],['CB',35,38]),
-  P('Ferdinand','Build Up',['CB',35,64],['CB',33,64],['CB',35,64]),
-  P('Hargreaves','Offensive Full-back',['RB',35,89],['RMF',26,91],['RB',35,89]),
-  P('Nani','Roaming Flank',['LMF',21,13],['CMF',19,76],['LMF',21,13]),
-  P('Carrick','Orchestrator',['DMF',21,38],['DMF',21,38],['DMF',24,57]),
-  P('Scholes','Box-to-Box',['DMF',21,64],['DMF',21,63],['DMF',26,43]),
-  P('Park','Roaming Flank',['RMF',21,89],['RMF',21,89],['CMF',25,30]),
-  P('Tevez','Goal Poacher',['CF',7,26],['CF',7,26],['CMF',21,44]),
-  P('Ronaldo','Prolific Winger',['CF',7,76],['CF',7,76],['SS',12,39])],
-att:[['Attacking Style','Counter Attack','41% of the ball, ten shots a match to sixteen conceded, and seventeen goals out of it. Nothing about this side is trying to dominate the ball'],['Build Up','Long Ball','62 long balls a match and only a third of them finding a man. The ball leaves the back four early and the forwards chase it'],['Attacking Area','Wide','18 crosses a match attempted, at 37% the best completion of any plan here, with two forwards waiting on them'],['Positioning','Flexible','Fluid formation on. One of the five 4-4-2 matches carries average positions, the Barcelona semi-final, and it drops almost the whole side without the ball: Carrick, Scholes, Park, Tevez and Ronaldo all deeper, Ronaldo from the front line into the second striker band. Evra and Hargreaves are the two who push up with it'],['Support Range','5','Enough to get the second forward and a midfielder into the break, not so much that the block empties behind them']],
-def:[['Defensive Style','Frontline Pressure','28 tackles a match, more than every one of those four opponents managed, Barcelona included. This side hunts the ball even while giving it up'],['Containment Area','Wide','Those four opponents attempted 23 crosses a match and completed 18% of them. Play is pushed out there on purpose, because that is where it dies'],['Pressuring','Aggressive','Same tackle count. The reputation and the numbers agree here, which they did not in the 2013 window'],['Defensive Line','4','39 clearances a match and sixteen shots conceded, but only 3.8 of them on target. The line sits and the bodies block'],['Compactness','7','Two banks of four with the gaps shut. Six clean sheets in ten is what this buys']],
-adv:[['Attacking 1','Counter Target','Target: a CF. The ball goes forward the moment it is won, and he is the one running the channel for it'],['Attacking 2','Off','Nothing here asks for a second one. The fluid phases already do the wide work'],['Defensive 1','Defensive','Target: Carrick. He started all ten and sat in front of the back four in every shape the window took'],['Defensive 2','Swarm the Box','On, and this is the one plan on this page where it belongs from the start. The whole idea is to flood the area and make the 23 crosses a match worthless']],
-subs:['Around the hour, and often all at once. The first change came on 57 on average and three were used in eight of the ten. Against Villa all three went on together on 60 with the match gone.','Like for like in the attack. More than half the changes swapped one forward or wide man for another, Rooney, Tevez, Park, Nani and Giggs rotating among themselves without the shape moving.','One substitute goal in seventeen: Nani on at 73 against Liverpool, assisting on 79 and scoring on 81.'],
-play:['Give them the ball and mean it. 41% possession, ten shots a match to sixteen, six clean sheets and seventeen goals to six. The plan is not broken when you are pinned in; that is the plan.','Keep the box full and let them cross. Those four opponents put in 23 crosses a match and 18% found a head. Compactness 7 and Swarm the Box are what make that number happen.','Out-tackle them. 28 a match, more than Barcelona or Roma managed in any of the four. Giving up the ball is not the same as standing off it.','Ronaldo is the entire right side. Five goals and three assists in eight starts, and between phases he goes from the midfield four to the last line.','Home and away are two different teams. Five wins from five at home, 11-1; one win in five away, 6-5. On the road a draw is a good night.','Do not wait for a late one. Three of the seventeen came from 75 minutes on and only one from a substitute. If it is level on 80, settle for level.']},
-{id:'flick-433',author:'Mili',coach:'Hansi Flick',label:'Hansi Flick · 4-3-3 possession (fluid)',preset:'4-3-3',fluid:true,updated:'21 Dec 2026, 10:30 CET',
-window:'the ten matches Sofascore holds for this coach from this spring, 7 February to 18 March 2026. Ten in a row: six league matches, two Champions League ties and both legs of a cup semifinal.',
-source:'Lineups, formations, goals, substitutions and statistics are read from the Sofascore match pages. This is the best supported window on the page: all ten carry a full statistics tab with xG, all ten carry a formation graphic and all ten carry average positions, and the two graphics are used for different things. The kick-off badges are the official formation graphic. The kick-off is built to look like that graphic and nothing else: every line is flat, the lines are spread evenly from the back one at 20 to the front one at 80, and inside a line the players sit in even lanes across the width, so a line of three takes 17, 50 and 83 and a line of four takes 12, 38, 62 and 88. Players in the same line carry the same position, so a line is never part DMF and part CMF. Nothing about who does what survives in the kick-off; all of that lives in the two phases. The two fluid phases come from the average positions, read off all ten graphics and measured against how much of the ball the side had in each match. Sofascore gives one average per player per match across the whole ninety minutes, not one per phase, so a single graphic cannot separate the phases on its own. Ten of them can: possession ran from 54% at Newcastle to 76% against Mallorca, and each player\u2019s average position was fitted against that. How far a player\u2019s average travels as the side sees more of the ball is how far he swings here, scaled to the room his position is given on the PES grid. That measurement is the surprise in this plan. The back four and the pivot move most, and the front three barely move at all: Lewandowski sits at the same depth in a 54% match and a 76% one, so he is given no swing. Positions, playing styles and all three instruction blocks are still derived from those matches, not copied from a Game Plan screen. The widths are read the same way. A player\u2019s measured average width is set against what his kick-off slot alone would predict, and the gap moves him sideways in the two phases: that is what puts Raphinha further infield than the badge suggests and keeps Kound\u00e9 and Yamal pinned to the touchline. Where two players share one kick-off position, the measurement decides which of them is the left one and which the right.',
-summary:'A 4-3-3 that takes the ball and keeps it: 68% a match and 653 passes, only six per cent of them long. The back four and the front three hold their lines while the full-backs climb and the two eights go past the pivot, which is how a holding midfielder ends up third top scorer. It wins by territory, 66 final-third entries a match to 36, and it is overwhelming at home, 25-5 from six wins out of six. The same plan on the road is 3-7, because the one thing it does badly is turn all that into clean chances: 17.4 shots a match for 2.60 xG, and only 38% of them on target.',
-stats:[['W7 D1 L2','results, goals 28 to 12'],['25-5 vs 3-7','goals home and away'],['68%','possession, 653 passes'],['2.60 vs 1.34','xG per match'],['17.4 vs 9.4','shots per match'],['38%','of shots on target']],
-players:[
-  P('J. Garcia','Offensive Goalkeeper',['GK',44,51],['GK',44,51],['GK',44,51]),
-  P('Balde','Offensive Full-back',['LB',35,13],['LMF',19,17],['LB',35,13]),
-  P('E. Garcia','Build Up',['CB',35,38],['CB',30,40],['CB',35,38]),
-  P('Cubarsi','Destroyer',['CB',35,64],['CB',30,58],['CB',35,64]),
-  P('Kounde','Offensive Full-back',['RB',35,89],['CMF',21,82],['RB',35,89]),
-  P('Olmo','Hole Player',['CMF',21,17],['CMF',18,41],['CMF',21,17]),
-  P('Bernal','Box-to-Box',['DMF',21,51],['DMF',21,54],['DMF',22,62]),
-  P('F. Lopez','Creative Playmaker',['CMF',21,85],['CMF',15,58],['CMF',21,85]),
-  P('Raphinha','Roaming Flank',['LWF',7,17],['LWF',7,17],['SS',12,29]),
-  P('F. Torres','Goal Poacher',['CF',7,51],['CF',7,51],['AMF',13,46]),
-  P('Yamal','Prolific Winger',['RWF',7,85],['RWF',7,85],['SS',12,84])],
-att:[['Attacking Style','Possession Game','68% of the ball across all ten, with a low of 54% and a high of 76%. There is nothing to argue with'],['Build Up','Short Pass','39 long balls out of 653 passes a match, six per cent, by far the lowest share of any plan here'],['Attacking Area','Centre','33 touches in the opposition box a match, and crossing that does not pay: 18 attempted at 23%. The damage is done inside, not from the byline'],['Positioning','Flexible','Fluid on. Measured against their kick-off slots across the six 4-3-3 matches, the back four is what moves: Balde, E. Garcia, Cubarsi and Kounde all step up with the ball, Balde as far as midfield. Without it the whole front three drops off instead, Raphinha and Yamal into the second striker band. The midfield three barely moves either way'],['Support Range','3','653 passes a match at 90% accurate. A low support range is what keeps team-mates close to the man on the ball; the high end spreads them out to play long, which is the opposite of this side. The 66 final-third entries a match come from the passing, not from the distance']],
-def:[['Defensive Style','Frontline Pressure','47 recoveries a match while holding 68% of the ball means the ball comes back high and comes back fast'],['Containment Area','Centre','Three in midfield and both full-backs high, so the middle is where the bodies are. Push play into them'],['Pressuring','Aggressive','16 tackles and 9 interceptions is not a lot, but 47 recoveries is, and that is the press working before a tackle is needed'],['Defensive Line','9','Eighteen clearances a match, the lowest figure on this page. This back four defends on the halfway line, not in its own box'],['Compactness','8','The whole side lives inside forty metres. It is also the reason the away column reads the way it does']],
-adv:[['Attacking 1','Tiki Taka','653 passes a match at six per cent long. This is the instruction that setting was written for'],['Attacking 2','Off','Getting bodies forward is not the problem. 17.4 shots for 2.60 xG is about seven shots per xG, so the side already shoots from the wrong places; a second attacking instruction makes that worse'],['Defensive 1','Defensive','Target: Bernal. Somebody has to stay home when both full-backs are on the halfway line'],['Defensive 2','Off','With a line this high the thing that kills you is the ball over the top, not the cross. Swarm the Box does nothing about that']],
-subs:['Five changes in eight of the ten, with the first on 49 on average. The range is the real story: on 13 at Atletico when the match was already gone, on 70 at Newcastle when it was not.','Three at once around the hour. Against Villarreal, Levante and Mallorca the game was settled and three went on together between 59 and 67.','Three substitute goals in 28, and all three came in matches already won by two or more. This bench closes matches out, it does not rescue them.'],
-play:['This is two different teams. Six wins from six at home, 25-5. One win in four away, 3-7. Nothing in the settings changes between them, so what the away column shows is this same high line meeting a better opponent.','Shots are not the problem, shot quality is. Seven shots per xG and only 38% on target. At Girona it was 27 shots, 58 touches in their box, four on target, and a 2-1 defeat.','Yamal and Raphinha are thirteen of the 28 goals. Everything starts wide and finishes inside, which is why Attacking Area sits on Centre and not on Wide.','Let Bernal go. Five goals from central midfield in this window, third most of anyone in it, and that is the player you do not want anchored. The measurement keeps him almost level with his kick-off slot with the ball and drops him two without it, so the instruction has to do what the coordinates will not.','Fermin Lopez is the supply. Five assists, more than anyone in the window, including two of the Yamal hat-trick against Villarreal.','The high line is the whole bet, and when it loses it loses fast: four down by half-time at Atletico while still holding 65% of the ball. If you are away to somebody good, drop the line a notch before kick-off, not after the second goal.']}
 ];
 
 const $=s=>document.querySelector(s);
