@@ -110,28 +110,24 @@ PREF={('att','L'):['LWF','SS','AMF','CMF','LMF'],
       ('def','R'):['RB','CB','RMF','CMF']}
 def role_of(li,nlines): return 'def' if li==0 else ('att' if li==nlines-1 else 'mid')
 def sides(sizes, cols):
-    """Who takes a wide position. The back line gives one out to each flank
-       once it holds four, and the front line once it holds three. Midfield
-       goes by lanes across the width, not by how many players it holds,
-       counting every one of its lines together: four or more lanes and the
-       outermost two go wide, three or fewer and every position is central.
-       A box, two high and two low, sits on two lanes and so stays central
-       without needing a rule of its own."""
+    """Who takes a wide position, decided by lanes across the width rather
+       than by how many players a line holds, counting every line of the unit
+       together. Defence and midfield: four or more lanes and the outermost
+       two go wide, three or fewer and everything is central. Attack: three or
+       more lanes and the outermost two are wingers, two or fewer and they are
+       central. A box midfield, two high and two low, sits on two lanes and so
+       stays central without a rule of its own."""
     nl=len(sizes); out={}
     idx=[]; o=0
     for li,n in enumerate(sizes):
         idx.append(list(range(o,o+n))); o+=n
     for li,n in enumerate(sizes):
-        role=role_of(li,nl)
-        for k,g in enumerate(idx[li]): out[g]=(role,'C')
-        if role=='def' and n>=4:
-            out[idx[li][0]]=(role,'L'); out[idx[li][-1]]=(role,'R')
-        if role=='att' and n>=3:
-            out[idx[li][0]]=(role,'L'); out[idx[li][-1]]=(role,'R')
-    mid=[g for li in range(nl) if role_of(li,nl)=='mid' for g in idx[li]]
-    if len(set(cols[g] for g in mid))>=4:
-        lo=min(mid,key=lambda g:cols[g]); hi=max(mid,key=lambda g:cols[g])
-        out[lo]=('mid','L'); out[hi]=('mid','R')
+        for g in idx[li]: out[g]=(role_of(li,nl),'C')
+    for role,need in (('def',4),('mid',4),('att',3)):
+        grp=[g for li in range(nl) if role_of(li,nl)==role for g in idx[li]]
+        if not grp or len(set(cols[g] for g in grp))<need: continue
+        lo=min(grp,key=lambda g:cols[g]); hi=max(grp,key=lambda g:cols[g])
+        out[lo]=(role,'L'); out[hi]=(role,'R')
     return out
 ALL=['CF','SS','LWF','RWF','AMF','CMF','LMF','RMF','DMF','CB','LB','RB']
 def pick_label(role,side,pts):
@@ -141,11 +137,19 @@ def pick_label(role,side,pts):
        central midfield chooses between AMF, DMF and CMF, and it chooses by
        whether the player stays in the upper band, the lower one, or crosses."""
     order=list(PREF[(role,side)])
+    # The halfway line sits between 20 and 21, so the upper half is 1 to 20
+    # and the lower 21 to 40. That is the test, not the AMF or DMF band: a
+    # player can be in the upper half and still too high to be an AMF, and he
+    # then takes the nearest position that is legal where he stands.
     if role=='mid' and side=='C':
         rows=[r for r,_ in pts]
-        if all(13<=r<=20 for r in rows): order=['AMF','CMF','SS','DMF']
-        elif all(21<=r<=29 for r in rows): order=['DMF','CMF','SS','AMF']
+        if all(r<=20 for r in rows): order=['AMF','CMF','SS','DMF']
+        elif all(r>=21 for r in rows): order=['DMF','CMF','SS','AMF']
         else: order=['CMF','AMF','DMF','SS']
+    # A centre-forward is a CF only where every formation leaves him inside
+    # the 1 to 7 the game allows one; anywhere lower and he is an SS.
+    if role=='att' and side=='C' and not all(r<=BAND['CF'][1] for r,_ in pts):
+        order=['SS','CF','AMF','CMF']
     order+= [p for p in ALL if p not in order]
     kick=pts[0]
     lab_k=next((p for p in order if legal(p,*kick)), None)

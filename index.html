@@ -2761,17 +2761,20 @@ function check(t){const out=[],ks=t.fluid?['b','a','d']:['b'],N={b:'kick-off',a:
              schematic: every line flat, the lines spread evenly from
              position 35 at the back to 7 at the front, and inside a line the
              players on even lanes, (i+0.5)/n across the 101 columns.
-   positions at kick-off, a back line of four or more and a front line of
-             three or more give the outer man on each side a wide position.
-             Midfield goes by lanes across the width rather than by how
-             many players it holds, counting all of its lines together: four
-             or more lanes and the outermost two go wide, three or fewer and
-             every midfield position is central. A box, two high and two low,
-             sits on two lanes and so stays central.
-             A central midfielder takes AMF if he stays in 13-20 in every
-             formation, DMF if he stays in 21-29, and CMF if he crosses
-             between them. A forward takes CF where every formation leaves
-             him inside 1-7, and SS otherwise.
+   positions wide or central is decided by lanes across the width, never by
+             how many players a line holds, and every line of a unit counts
+             together. Defence and midfield: four or more lanes and the
+             outermost two go wide, three or fewer and everything is central.
+             Attack: three or more lanes and the outermost two are wingers,
+             two or fewer and they are central. A box midfield, two high and
+             two low, sits on two lanes and so stays central.
+             The halfway line falls between 20 and 21, so the upper half is
+             1-20. A central midfielder who stays in the upper half in every
+             formation is an AMF, one who stays in the lower half a DMF, and
+             one who crosses a CMF; where that position is not legal exactly
+             where he stands he takes the nearest one that is. A forward is a
+             CF only where every formation leaves him inside 1-7, and an SS
+             otherwise.
    phases    each of the eleven is measured only in the matches he started
              that slot in that shape. One man can only stand in one place, so
              where the same player wins two slots he keeps the one he filled
@@ -3542,9 +3545,9 @@ const MATCH_LOGS={
 };
 
 const PLANS=[
-{id:'riera-a',author:'Mili',coach:'Riera',label:'Riera · 3-4-2-1 possession (fluid)',preset:'3-4-2-1',fluid:true,updated:'21 Dec 2026, 12:40 CET',
+{id:'riera-a',author:'Mili',coach:'Riera',label:'Riera · 3-4-2-1 possession (fluid)',preset:'3-4-2-1',fluid:true,updated:'21 Dec 2026, 12:50 CET',
 window:'25 Oct to 17 Dec 2026 at Crvena zvezda, ten matches. Only a match whose Sofascore page carries the average positions graphic goes in, and all ten of these do.',
-source:'Formations, starting elevens, goals, substitutions and statistics are read off the Sofascore match pages. Riera changed shape almost every week, seven of them across ten matches, and 3-4-2-1 is the one that turns up most often, three times. The eleven is the player who started each slot most often in those three matches. Gudelj won both the middle and the right of the back three, and since a man can only stand in one place he keeps the slot he filled more often, the middle, which left the right with nobody who had started there and still free, so it went to the next man out of that same back three, Veljković. He never started on the right of it, so his two fluid shapes are measured from the slot rather than from the man: the average of Gudelj, Gaštarov and Nakayama, who are the three who did stand there. The kick-off is the formation graphic and nothing else: every line flat, the four lines spread evenly from position 35 at the back to 7 at the front, the players on even lanes across the 101 columns, and everyone in one line carrying the same position. The two fluid shapes come from the average positions, each man measured only in the matches he started that slot in that shape, which is three for Krunić, two for Nakayama, Gudelj, Lučić and Gaštarov, and one for Bukari, Händel, Abu Fani and Arnautović. Nothing is corrected where a pair reads as swapped, which is why Händel and Abu Fani cross. Two forced moves: in possession the measurement left only one man in the defensive band, so Gudelj and Veljković are held at 30, and Lučić, Händel and Abu Fani measured within thirteen columns of each other and were spread to the minimum the game allows. Playing styles, instructions and play tips are suggestions that follow from the numbers, not part of the source.',
+source:'Formations, starting elevens, goals, substitutions and statistics are read off the Sofascore match pages. Riera changed shape almost every week, seven of them across ten matches, and 3-4-2-1 is the one that turns up most often, three times. The eleven is the player who started each slot most often in those three matches. Gudelj won both the middle and the right of the back three, and since a man can only stand in one place he keeps the slot he filled more often, the middle, which left the right with nobody who had started there and still free, so it went to the next man out of that same back three, Veljković. He never started on the right of it, so his two fluid shapes are measured from the slot rather than from the man: the average of Gudelj, Gaštarov and Nakayama, who are the three who did stand there. The kick-off is the formation graphic and nothing else: every line flat, the four lines spread evenly from position 35 at the back to 7 at the front, the players on even lanes across the 101 columns, Whether a position is wide or central is decided by lanes across the width, counting every line of a unit together: four or more lanes in defence or midfield and the outermost two go wide, three or more in attack and the outermost two are wingers. The two fluid shapes come from the average positions, each man measured only in the matches he started that slot in that shape, which is three for Krunić, two for Nakayama, Gudelj, Lučić and Gaštarov, and one for Bukari, Händel, Abu Fani and Arnautović. Nothing is corrected where a pair reads as swapped, which is why Händel and Abu Fani cross. Two forced moves: in possession the measurement left only one man in the defensive band, so Gudelj and Veljković are held at 30, and Lučić, Händel and Abu Fani measured within thirteen columns of each other and were spread to the minimum the game allows. Playing styles, instructions and play tips are suggestions that follow from the numbers, not part of the source.',
 summary:'A 3-4-2-1 that turns into something else the moment it has the ball, which is the whole point of a coach who used seven shapes in ten matches. At kick-off it is a back three, two wing-backs around two central midfielders, two behind a striker. On the ball Nakayama leaves the back line and plays as a holding midfielder, Lučić climbs twelve positions off the left, Bukari goes from wing-back to second striker, and Abu Fani crosses to the left while Händel holds the middle. Only Arnautović stands still. Off the ball it folds back into the kick-off shape with Arnautović dropping off the front.',
 stats:[['10 matches','25 Oct to 17 Dec 2026, every one of them with average positions'],['9 wins, 1 draw','20 goals scored, 5 conceded'],['65.6% of the ball','never below 55, and above 64 in nine of the ten'],['2.34 xG per match','0.80 against, and 19.8 shots to 7.8'],['Seven different shapes','3-4-2-1 three times, 3-3-1-3 twice, and one each of 3-1-4-2, 3-5-2, 4-2-3-1, 3-2-4-1 and 3-4-3']],
 players:[
@@ -3553,12 +3556,12 @@ P('Nakayama','Build Up',['CB',35,17],['DMF',23,30],['CB',35,17]),
 P('Gudelj','Build Up',['CB',35,51],['CB',30,56],['CB',35,51]),
 P('Veljković','The Destroyer',['CB',35,85],['CB',30,72],['CB',35,85]),
 P('Lučić','Roaming Flank',['LMF',26,13],['CMF',14,16],['LMF',26,13]),
-P('Krunić','Orchestrator',['CMF',26,38],['CMF',22,48],['CMF',26,38]),
+P('Krunić','Orchestrator',['DMF',26,38],['DMF',22,48],['DMF',26,38]),
 P('Gaštarov','Box-to-Box',['CMF',26,64],['CMF',17,62],['CMF',26,64]),
 P('Bukari','Prolific Winger',['RMF',26,89],['SS',8,83],['RMF',26,89]),
 P('Händel','Hole Player',['AMF',16,26],['AMF',16,29],['AMF',16,62]),
 P('Abu Fani','Classic No. 10',['AMF',16,76],['SS',12,42],['AMF',16,76]),
-P('Arnautović','Target Man',['CF',7,51],['CF',7,51],['SS',11,51])],
+P('Arnautović','Target Man',['SS',7,51],['SS',7,51],['SS',11,51])],
 att:[['Attacking Style','Possession Game','Two thirds of the ball across ten matches, 534 to 695 passes a game'],['Build Up','Short Pass','Long balls are a twentieth of what they play, and 83 to 85 per cent of passes in the final third found a man in the biggest wins'],['Attacking Area','Centre','Crossing is the one thing this side does badly: 5 of 21, 4 of 20, 5 of 17. The damage is done through the middle, 35 to 62 touches in the opposition box'],['Positioning','Flexible','This is what makes the two fluid shapes switch. On Maintain Formation none of the movement below happens'],['Support Range','4','Low keeps team-mates near the man on the ball, which is what short passing needs. Raise it only if you want a longer game']],
 def:[['Defensive Style','Frontline Pressure','Opponents were held to 252 to 377 passes while Zvezda recovered 36 to 63 balls a game'],['Containment Area','Wide','Play is pushed to the touchline, where three centre-backs defend crosses. Nobody beat them from wide in the window'],['Pressuring','Aggressive','The press is what the possession rests on, not the other way round'],['Defensive Line','7','The side lives in the opposition half. Distance covered stays at 95 to 109 km, which is a compact block rather than a chase'],['Compactness','7','Tight enough to win the second ball, loose enough that three at the back are not left one against one']],
 adv:[['Attacking 1','Tiki Taka','Possession Game and Short Pass are already set, so this is the instruction that matches them'],['Attacking 2','Out Wide','Target: Bukari. He is the one who turns a wing-back slot into a second striker, column 83 and position 8, so the flank is where the shape breaks open'],['Defensive 1','Defensive','Target: Krunić. He started all three matches of the shape and barely moves between the phases, which is what you want in front of a back three that loses Nakayama'],['Defensive 2','Off','Leave it off. Swarm the Box only to protect a lead late, and expect to give the ball up while it is on']],
