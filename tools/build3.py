@@ -27,7 +27,7 @@ for g,s in enumerate(S):
     s['meas']=(derive.to_row(sum(x['dep'] for x in a)/len(a)),
                derive.to_col(sum(x['wid'] for x in a)/len(a))) if a else (None,None)
     K,M=s['kick'],s['meas']
-    if M[0] is None or M==K: s['att']=s['dfn']=K
+    if M[0] is None or M[0]==K[0]: s['att']=s['dfn']=K
     elif M[0]<K[0]: s['att'],s['dfn']=M,K
     else: s['att'],s['dfn']=K,M
     s['pts']=[K] if s['att']==s['dfn']==K else [K,s['att'] if s['att']!=K else s['dfn']]

@@ -167,7 +167,10 @@ def finish(pid,LOGS,AVG):
     for s in b['slots']:
         role,side=s['side']
         K=s['kick']; M=s['meas']
-        if M[0] is None or M==K:
+        # The gap up the pitch is what says which phase a measurement belongs
+        # to, so when there is no gap there is no phase: he keeps his kick-off
+        # spot in both, and the sideways reading is dropped.
+        if M[0] is None or M[0]==K[0]:
             att=dfn=K; pts=[K]
         elif M[0]<K[0]:            # measured further forward -> that is the on-ball shape
             att,dfn=M,K; pts=[K,M]

@@ -69,7 +69,7 @@ for li,i in OUT:
 att={}; dfn={}
 for k in OUT:
     K=kick[k]; M=meas[k][:2]
-    if M==K: att[k]=dfn[k]=K
+    if M[0]==K[0]: att[k]=dfn[k]=K   # no gap up the pitch means no phase
     elif M[0]<K[0]: att[k],dfn[k]=M,K
     else: att[k],dfn[k]=K,M
 
