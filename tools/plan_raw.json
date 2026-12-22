@@ -39,6 +39,11 @@
      "att": 31.25,
      "def": 33.0
     },
+    "cols": {
+     "kick": 16,
+     "att": 20,
+     "def": 16
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -76,6 +81,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 36.5
+    },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 53
     },
     "held": {
      "kick": true,
@@ -115,6 +125,11 @@
      "att": 33.0,
      "def": 33.0
     },
+    "cols": {
+     "kick": 86,
+     "att": 86,
+     "def": 86
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -152,6 +167,11 @@
      "kick": 22.733333333333334,
      "att": 15.5,
      "def": 22.733333333333334
+    },
+    "cols": {
+     "kick": 9,
+     "att": 9,
+     "def": 9
     },
     "held": {
      "kick": true,
@@ -191,6 +211,11 @@
      "att": 22.733333333333334,
      "def": 31.25
     },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 43
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -228,6 +253,11 @@
      "kick": 22.733333333333334,
      "att": 20.75,
      "def": 22.733333333333334
+    },
+    "cols": {
+     "kick": 65,
+     "att": 64,
+     "def": 65
     },
     "held": {
      "kick": true,
@@ -267,6 +297,11 @@
      "att": 5.0,
      "def": 22.733333333333334
     },
+    "cols": {
+     "kick": 93,
+     "att": 93,
+     "def": 93
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -304,6 +339,11 @@
      "kick": 13.4,
      "att": 13.4,
      "def": 19.0
+    },
+    "cols": {
+     "kick": 28,
+     "att": 28,
+     "def": 64
     },
     "held": {
      "kick": true,
@@ -343,6 +383,11 @@
      "att": 12.0,
      "def": 13.4
     },
+    "cols": {
+     "kick": 74,
+     "att": 28,
+     "def": 74
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -380,6 +425,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 10.25
+    },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 49
     },
     "held": {
      "kick": true,
@@ -431,6 +481,11 @@
      "att": 20.555555555555557,
      "def": 33.0
     },
+    "cols": {
+     "kick": 9,
+     "att": 9,
+     "def": 9
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -468,6 +523,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 36.111111111111114
+    },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 35
     },
     "held": {
      "kick": true,
@@ -507,6 +567,11 @@
      "att": 33.0,
      "def": 33.0
     },
+    "cols": {
+     "kick": 65,
+     "att": 65,
+     "def": 65
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -544,6 +609,11 @@
      "kick": 33.0,
      "att": 22.11111111111111,
      "def": 33.0
+    },
+    "cols": {
+     "kick": 93,
+     "att": 93,
+     "def": 93
     },
     "held": {
      "kick": true,
@@ -583,6 +653,11 @@
      "att": 5.0,
      "def": 18.44
     },
+    "cols": {
+     "kick": 9,
+     "att": 46,
+     "def": 9
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -620,6 +695,11 @@
      "kick": 18.44,
      "att": 18.44,
      "def": 22.11111111111111
+    },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 42
     },
     "held": {
      "kick": true,
@@ -659,6 +739,11 @@
      "att": 18.44,
      "def": 19.0
     },
+    "cols": {
+     "kick": 65,
+     "att": 65,
+     "def": 36
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -696,6 +781,11 @@
      "kick": 18.44,
      "att": 12.777777777777779,
      "def": 18.44
+    },
+    "cols": {
+     "kick": 93,
+     "att": 41,
+     "def": 93
     },
     "held": {
      "kick": true,
@@ -735,6 +825,11 @@
      "att": 5.0,
      "def": 8.11111111111111
     },
+    "cols": {
+     "kick": 28,
+     "att": 28,
+     "def": 46
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -772,6 +867,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 5.0
+    },
+    "cols": {
+     "kick": 74,
+     "att": 74,
+     "def": 74
     },
     "held": {
      "kick": true,
@@ -824,6 +924,11 @@
      "att": 27.90909090909091,
      "def": 33.0
     },
+    "cols": {
+     "kick": 9,
+     "att": 9,
+     "def": 9
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -861,6 +966,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 33.0
+    },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 37
     },
     "held": {
      "kick": true,
@@ -900,6 +1010,11 @@
      "att": 33.0,
      "def": 40.63636363636363
     },
+    "cols": {
+     "kick": 65,
+     "att": 65,
+     "def": 60
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -937,6 +1052,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 33.0
+    },
+    "cols": {
+     "kick": 93,
+     "att": 93,
+     "def": 93
     },
     "held": {
      "kick": true,
@@ -976,6 +1096,11 @@
      "att": 19.560000000000002,
      "def": 22.818181818181817
     },
+    "cols": {
+     "kick": 16,
+     "att": 16,
+     "def": 44
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1013,6 +1138,11 @@
      "kick": 19.560000000000002,
      "att": 19.560000000000002,
      "def": 30.454545454545453
+    },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 65
     },
     "held": {
      "kick": true,
@@ -1052,6 +1182,11 @@
      "att": 15.181818181818182,
      "def": 19.560000000000002
     },
+    "cols": {
+     "kick": 86,
+     "att": 60,
+     "def": 86
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -1089,6 +1224,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 5.0
+    },
+    "cols": {
+     "kick": 16,
+     "att": 16,
+     "def": 16
     },
     "held": {
      "kick": true,
@@ -1128,6 +1268,11 @@
      "att": 5.0,
      "def": 7.545454545454545
     },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 44
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1165,6 +1310,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 7.545454545454545
+    },
+    "cols": {
+     "kick": 86,
+     "att": 86,
+     "def": 93
     },
     "held": {
      "kick": true,
@@ -1221,6 +1371,11 @@
      "att": 25.533333333333335,
      "def": 33.0
     },
+    "cols": {
+     "kick": 8,
+     "att": 8,
+     "def": 8
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -1258,6 +1413,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 34.86666666666667
+    },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 40
     },
     "held": {
      "kick": true,
@@ -1297,6 +1457,11 @@
      "att": 33.0,
      "def": 33.0
     },
+    "cols": {
+     "kick": 65,
+     "att": 65,
+     "def": 65
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1334,6 +1499,11 @@
      "kick": 33.0,
      "att": 16.2,
      "def": 33.0
+    },
+    "cols": {
+     "kick": 94,
+     "att": 94,
+     "def": 94
     },
     "held": {
      "kick": true,
@@ -1373,6 +1543,11 @@
      "att": 18.066666666666666,
      "def": 19.560000000000002
     },
+    "cols": {
+     "kick": 16,
+     "att": 24,
+     "def": 16
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -1410,6 +1585,11 @@
      "kick": 19.560000000000002,
      "att": 19.560000000000002,
      "def": 21.8
+    },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 50
     },
     "held": {
      "kick": true,
@@ -1449,6 +1629,11 @@
      "att": 19.560000000000002,
      "def": 21.8
     },
+    "cols": {
+     "kick": 86,
+     "att": 86,
+     "def": 62
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1486,6 +1671,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 8.733333333333334
+    },
+    "cols": {
+     "kick": 16,
+     "att": 16,
+     "def": 14
     },
     "held": {
      "kick": true,
@@ -1525,6 +1715,11 @@
      "att": 5.0,
      "def": 5.0
     },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 51
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1562,6 +1757,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 8.733333333333334
+    },
+    "cols": {
+     "kick": 86,
+     "att": 86,
+     "def": 65
     },
     "held": {
      "kick": true,
@@ -1613,6 +1813,11 @@
      "att": 25.0,
      "def": 33.0
     },
+    "cols": {
+     "kick": 9,
+     "att": 9,
+     "def": 9
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -1650,6 +1855,11 @@
      "kick": 33.0,
      "att": 33.0,
      "def": 33.0
+    },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 37
     },
     "held": {
      "kick": true,
@@ -1689,6 +1899,11 @@
      "att": 33.0,
      "def": 37.0
     },
+    "cols": {
+     "kick": 65,
+     "att": 65,
+     "def": 71
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1726,6 +1941,11 @@
      "kick": 33.0,
      "att": 31.0,
      "def": 33.0
+    },
+    "cols": {
+     "kick": 93,
+     "att": 77,
+     "def": 93
     },
     "held": {
      "kick": true,
@@ -1765,6 +1985,11 @@
      "att": 23.666666666666668,
      "def": 25.0
     },
+    "cols": {
+     "kick": 28,
+     "att": 28,
+     "def": 57
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1802,6 +2027,11 @@
      "kick": 23.666666666666668,
      "att": 23.666666666666668,
      "def": 25.0
+    },
+    "cols": {
+     "kick": 74,
+     "att": 74,
+     "def": 49
     },
     "held": {
      "kick": true,
@@ -1841,6 +2071,11 @@
      "att": 14.333333333333334,
      "def": 15.0
     },
+    "cols": {
+     "kick": 16,
+     "att": 16,
+     "def": 18
+    },
     "held": {
      "kick": true,
      "att": true,
@@ -1878,6 +2113,11 @@
      "kick": 14.333333333333334,
      "att": 14.333333333333334,
      "def": 19.0
+    },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 47
     },
     "held": {
      "kick": true,
@@ -1917,6 +2157,11 @@
      "att": 5.0,
      "def": 14.333333333333334
     },
+    "cols": {
+     "kick": 86,
+     "att": 93,
+     "def": 86
+    },
     "held": {
      "kick": true,
      "att": false,
@@ -1954,6 +2199,11 @@
      "kick": 5.0,
      "att": 5.0,
      "def": 9.0
+    },
+    "cols": {
+     "kick": 51,
+     "att": 51,
+     "def": 54
     },
     "held": {
      "kick": true,

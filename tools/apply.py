@@ -149,6 +149,31 @@ def main(write):
     for s in thin:
         print('  ', s)
 
+    # A badge does not always sit where the man was measured: the bands clamp
+    # him, a position may be held by someone who was there first, and two men
+    # cannot stand within five rows and thirteen columns of each other. Small
+    # gaps are rounding. A gap of three rows or more changes how the shape
+    # reads and belongs in the prose, so it is listed on every run.
+    far = []
+    for pid in DERIVED:
+        for p in raws[pid]['players']:
+            for k in ('kick', 'att', 'def'):
+                g = abs(int(round(p['exact'][k])) - p[k][1])
+                if g >= 3:
+                    far.append('%-14s %-20s %-4s measured row %2d, badge %s %2d  (%d rows)'
+                               % (pid, p['name'], k, int(round(p['exact'][k])),
+                                  p[k][0], p[k][1], g))
+                # and the same across, because a dimension is never checked
+                # alone: five rows and thirteen columns are the same distance
+                # to the spacing rule, so three rows match eight columns
+                c = abs(p.get('cols', {}).get(k, p[k][2]) - p[k][2])
+                if c >= 8:
+                    far.append('%-14s %-20s %-4s measured col %2d, badge %s %2d  (%d columns)'
+                               % (pid, p['name'], k, p['cols'][k], p[k][0], p[k][2], c))
+    print('badges far from the measurement:', len(far))
+    for f in far:
+        print('  ', f)
+
     print('shape or style changed:', len(changes))
     for c in changes:
         print('  ', c)

@@ -530,3 +530,29 @@ that changes exactly one style, Terzic's, back to Offensive Full-back.
 
 verify_plan.py carries the flank rule and the kick-off precedence too, written
 separately, and the check for a doubled flank position runs with the others.
+
+## When the badge is not where the man stands
+
+Terzic's case was not the only one of its kind, so it is now measured rather
+than noticed. A badge can sit away from the measurement for three reasons: the
+band clamps him, the position is held by someone who was there first, or two
+men cannot stand within five rows and thirteen columns of one another.
+
+Across all five derived plans, six badges differ from the measured row and
+none by more than five. Four differ by one or two, which is rounding and
+clamping and not worth a word. Two are large enough to change how the shape
+reads, and both are now stated on the page:
+
+- Riera, in possession: Abu Fani measures row 12, his badge sits at 8. He and
+  Handel converge on the same column with the ball, Handel at 13 holding the
+  position he had at kick-off, and the game will not hold two badges that
+  close, so Abu Fani is lifted clear. The tip now says to read him as a second
+  ten level with Handel and not as a second striker.
+- Serbia, in possession: Terzic measures row 25, his badge sits at 30, for the
+  flank rule and the kick-off precedence above.
+
+The check runs in apply.py on every pass, across and up: three rows or eight
+columns, which are the same distance to the spacing rule. build4.py now keeps
+each man's pre-legalisation column alongside his pre-legalisation row so the
+sideways half of that check is possible at all. No column gap currently
+reaches eight.

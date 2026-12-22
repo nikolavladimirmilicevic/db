@@ -107,6 +107,10 @@ def build(pid, LOGS, AVG, KICK):
                     'def': [m[s['dfn']], s['dfn'][0], s['dfn'][1]],
                     'exact': {'kick': s['exact']['kick'], 'att': s['exact']['att'],
                               'def': s['exact']['dfn']},
+                    # the column before legalising, so the gap between badge
+                    # and measurement can be read across as well as up
+                    'cols': {'kick': s['kick'][1], 'att': s['att'][1],
+                             'def': s['dfn'][1]},
                     'held': {'kick': True, 'att': s['att'] == s['kick'],
                              'def': s['dfn'] == s['kick']}})
     forwards(S, res, len(sizes))
