@@ -167,6 +167,14 @@ if nf in (1,2,3):
             # wherever the spot he was measured at still allows it
             elif ok(name,*P[k][key]): L[k][key]=name
 
+# a man who never stands in his own half should not carry a position whose
+# band reaches into it: CMF, LMF and RMF run from 13 to 29, which is both
+# halves, while AMF stops at the halfway line between 20 and 21
+for k in P:
+    if max(P[k][x][0] for x in 'bad')>20: continue
+    for x in 'bad':
+        if L[k][x] in ('CMF','LMF','RMF') and ok('AMF',*P[k][x]): L[k][x]='AMF'
+
 # 7 PES minimums
 DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}
 ln=lambda c:'L' if c<=17 else ('R' if c>=85 else 'C')

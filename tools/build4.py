@@ -88,7 +88,26 @@ def build(pid, LOGS, AVG, KICK):
                     'held': {'kick': True, 'att': s['att'] == s['kick'],
                              'def': s['dfn'] == s['kick']}})
     forwards(S, res, len(sizes))
+    upper_half(res)
     return {'shape': shape, 'dates': dates, 'players': res}
+
+
+HALF = 20          # the halfway line falls between 20 and 21
+BOTH = ('CMF', 'LMF', 'RMF')   # the midfield positions whose band crosses it
+
+
+def upper_half(res):
+    """A man who never stands in his own half should not carry a position
+       whose band reaches into it. CMF, LMF and RMF are allowed anywhere from
+       13 to 29, which is both halves; AMF stops at the halfway line. So where
+       a player is above the line in all three formations and the game lets
+       him be an attacking midfielder on that spot, that is what he is."""
+    for p in res:
+        if max(p[k][1] for k in ('kick', 'att', 'def')) > HALF:
+            continue
+        for k in ('kick', 'att', 'def'):
+            if p[k][0] in BOTH and derive.legal('AMF', p[k][1], p[k][2]):
+                p[k][0] = 'AMF'
 
 
 def forwards(S, res, nlines):
