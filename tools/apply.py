@@ -1,0 +1,134 @@
+"""Write everything derived back into index.html, in one pass.
+
+Until now the splice was done by hand each time a rule changed, which is how
+five fields once got deleted from four plans. Everything the tools work out
+goes through here instead: the three shapes, the playing styles and the
+fourteen setting values. Nothing else in the page is touched.
+
+Two things are deliberately left alone. The note beside each setting is prose
+rather than output, so the script never writes one; when a value changes it
+says so and the note is rewritten by hand. And the two screen-read plans have
+their styles printed on the photograph they came from, so those are data and
+not something to derive.
+
+    python3 -I apply.py          what would change
+    python3 -I apply.py --write  change it
+"""
+import io, json, os, re, sys
+
+D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, D)
+import settings as S
+import styles as STY
+
+PAGE = os.path.join(os.path.dirname(D), 'index.html')
+DERIVED = ('riera-a', 'ferguson-2008', 'flick-433', 'enrique-433', 'paunovic-srb')
+STATIC = ('meta-4213', 'diamond-4312')
+ROW = re.compile(r"P\('([^']*)','([^']*)',"
+                 r"\['(\w+)',([\d.]+),([\d.]+)\],"
+                 r"\['(\w+)',([\d.]+),([\d.]+)\],"
+                 r"\['(\w+)',([\d.]+),([\d.]+)\]\)")
+
+
+def blocks(t):
+    """Where each plan object starts and ends. Found by counting brackets,
+       because searching for the next ']},' lands on the end of some inner
+       array instead and takes four fields of the plan with it."""
+    out = {}
+    for m in re.finditer(r"\{id:'([a-z0-9-]+)'", t):
+        i, d = m.start(), 0
+        for j in range(i, len(t)):
+            if t[j] == '{':
+                d += 1
+            elif t[j] == '}':
+                d -= 1
+                if d == 0:
+                    out[m.group(1)] = (i, j + 1)
+                    break
+    return out
+
+
+def rows_of(blk):
+    return [m for m in ROW.finditer(blk)]
+
+
+def want_rows(pid, raw, page_rows):
+    """The eleven P() rows this plan should carry. The keeper has no derived
+       shape, so he keeps the one the page already holds."""
+    st = STY.of_plan(raw['players'])
+    by = {p['name']: p for p in raw['players']}
+    out = []
+    for m in page_rows:
+        name = m.group(1)
+        if name not in by:                      # the goalkeeper
+            out.append(m.group(0))
+            continue
+        p, s = by[name], st[name]
+        out.append("P('%s','%s',['%s',%d,%d],['%s',%d,%d],['%s',%d,%d])" % (
+            name, s,
+            p['kick'][0], p['kick'][1], p['kick'][2],
+            p['att'][0], p['att'][1], p['att'][2],
+            p['def'][0], p['def'][1], p['def'][2]))
+    return out
+
+
+def main(write):
+    t = io.open(PAGE, encoding='utf-8').read()
+    logs = json.load(open(os.path.join(D, 'match_logs.json')))
+    raws = json.load(open(os.path.join(D, 'plan_raw.json')))
+    statics = json.load(open(os.path.join(D, 'static_rows.json')))
+    changes, notes = [], []
+
+    for pid in DERIVED + STATIC:
+        i, j = blocks(t)[pid]
+        blk = t[i:j]
+        new = blk
+
+        # the three shapes and the playing style
+        pr = rows_of(blk)
+        if pid in DERIVED:
+            fresh = want_rows(pid, raws[pid], pr)
+        else:
+            fresh, k = [], 0
+            for m in pr:
+                if m.group(3) == 'GK':
+                    fresh.append(m.group(0))
+                    continue
+                g, s = m.groups(), statics[pid][k]; k += 1
+                fresh.append("P('%s','%s',['%s',%d,%d],['%s',%d,%d],['%s',%d,%d])" % (
+                    g[0], g[1], s['pos'], s['row'], s['col'],
+                    s['pos'], s['row'], s['col'], s['pos'], s['row'], s['col']))
+        for m, f in zip(pr, fresh):
+            if m.group(0) != f:
+                changes.append('%-14s %s' % (pid, m.group(1)))
+                new = new.replace(m.group(0), f)
+
+        # the fourteen setting values, notes left as they are
+        if pid in DERIVED:
+            a = S.agg(logs[pid]['matches'])
+            want = dict(S.settings(a))
+            want.update(S.advanced(a, raws[pid]))
+            for k, v in want.items():
+                pat = re.compile(r"\['%s','([^']*)'" % re.escape(k))
+                m = pat.search(new)
+                if m and m.group(1) != str(v):
+                    notes.append('%-14s %-12s %r -> %r' % (pid, k, m.group(1), str(v)))
+                    new = new[:m.start()] + "['%s','%s'" % (k, v) + new[m.end():]
+
+        t = t[:i] + new + t[j:]
+
+    print('shape or style changed:', len(changes))
+    for c in changes:
+        print('  ', c)
+    print('setting values changed:', len(notes), '(each one needs its note rewritten)')
+    for n in notes:
+        print('  ', n)
+    if write:
+        io.open(PAGE, 'w', encoding='utf-8').write(t)
+        print('written')
+    else:
+        print('dry run, nothing written')
+
+
+if __name__ == '__main__':
+    main('--write' in sys.argv)
