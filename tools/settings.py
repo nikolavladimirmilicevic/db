@@ -17,7 +17,7 @@ def agg(matches):
         n = float(len(v))
         return (sum(int(x.split('/')[0]) for x in v) / n,
                 sum(int(x.split('/')[1]) for x in v) / n)
-    a = {k: g(k) for k in ('pos','pas','f3','f3a','box','rec','clr','sh','sha','tck','itc','cor')}
+    a = {k: g(k) for k in ('pos','pas','f3','f3a','box','rec','clr','sh','sha','tck','itc','cor','cora')}
     a['lb'], a['lbt'] = frac('lb')
     a['crs'], a['crst'] = frac('crs')
     return a
@@ -54,6 +54,10 @@ if __name__ == '__main__':
             print('   %-18s %s' % (k, v))
 
 
+def plan_def(plan, name):
+    return [p['def'] for p in plan['players'] if p['name'] == name][0]
+
+
 def advanced(a, plan):
     """The four advanced slots, from the game's own two lists.
 
@@ -73,8 +77,43 @@ def advanced(a, plan):
     front = sum(1 for s in kick.values() if s[1] <= 12)
     a1 = ('Tiki-Taka' if a['lbt'] / a['pas'] * 100 < 10 and a['pos'] >= 55
           else 'Centring Targets' if a['crst'] / a['box'] >= 0.9 and front >= 2 else 'Off')
+    # Read against what the game says each one does. Attacking Full Backs is
+    # both full-backs surging forward, and the game adds that the wingers come
+    # inside as they go, so it covers a shape where both things happen at
+    # once. False Full Backs is a full-back leaving his touchline for the
+    # middle without climbing. Hug the Touchline says the flank players stay
+    # close to the touchline even when the ball is on the other side, so it
+    # cannot be claimed for a side whose full-back comes inside.
+    inside = [n for n, s in kick.items()
+              if s[0] in ('LB', 'RB')
+              and abs(att[n][2] - 51) <= abs(s[2] - 51) - 10]
     a2 = ('Attacking Full Backs' if climb
+          else 'False Full Backs' if inside
           else 'Hug the Touchline' if min(wide) <= 12 or max(wide) >= 90 else 'Off')
-    d1 = 'Gegenpress' if a['rec'] >= 45 and a['clr'] < 25 else 'Counter Target'
-    d2 = 'Swarm the Box' if a['sha'] >= 12 else 'Off'
+    # The defending pair, read against what the game says each one does
+    # rather than against whatever figure was nearest to hand.
+    #
+    # Counter Target is "certain forwards stay in the vicinity of the
+    # opposition's box rather than dropping back", so it is claimed only for a
+    # side whose forward measurably does not drop. Gegenpress is winning it
+    # back at once with several men, which is recoveries high on clearances
+    # low; the game adds that it demands a lot of stamina. Wing Back is wide
+    # men dropping to cover, which the measurement shows directly. And Swarm
+    # the Box is for "when the opponent is pushing forward up the wing", so it
+    # goes on wing pressure, for which corners conceded is the only signal
+    # these match pages carry, and not on shots conceded, which is a different
+    # thing. Where fewer than two are evidenced the rest stay Off: a window
+    # that shows nothing should not be made to recommend something.
+    fwd_stays = any(s[0] in ('CF', 'SS') and plan_def(plan, n)[1] - s[1] <= 1
+                    for n, s in kick.items())
+    wide_drops = any(s[0] in ('LMF', 'RMF', 'LWF', 'RWF')
+                     and plan_def(plan, n)[1] - s[1] >= 3
+                     for n, s in kick.items())
+    picked = []
+    if a['rec'] >= 45 and a['clr'] < 25: picked.append('Gegenpress')
+    if fwd_stays: picked.append('Counter Target')
+    if wide_drops: picked.append('Wing Back')
+    if a.get('cora', 0) >= 5: picked.append('Swarm the Box')
+    picked += ['Off', 'Off']
+    d1, d2 = picked[0], picked[1]
     return {'Attacking 1': a1, 'Attacking 2': a2, 'Defensive 1': d1, 'Defensive 2': d2}

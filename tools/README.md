@@ -309,3 +309,64 @@ Worth keeping in mind when a note is written: Containment Area Centre is not
 about having bodies in the middle, it is about cutting the forward pass and
 herding play there. Pressuring is about the FIRST defender only, not about how
 hard the whole side presses, which is what Defensive Style decides.
+
+## The advanced instructions in the game's own words
+
+Photographed off the Advanced Instructions help screens, attacking and
+defending. Every one of the eighteen names already matched; what the
+descriptions changed was the reasoning behind three rules.
+
+Attacking: Anchoring holds a man in his horizontal position. False Winger
+takes the wide men inside and sends the full-back on that side up. Defensive
+keeps the named players from pushing forward. Hug the Touchline keeps the
+flank players near their touchline even when the ball is on the far side.
+Attacking Full Backs sends both full-backs forward with midfielders dropping
+to cover AND the wingers coming towards the centre. Wing Rotation sends a
+teammate to the touchline to give the man on the wing an option. Tiki-Taka
+prioritises passing and makes players TEND NOT to dash into the space behind
+the defence. False No. 9 drops the striker into the hole and pushes the others
+into the space he leaves. Centring Targets puts the forwards in front of goal
+to wait for the cross. False Full Backs takes the full-backs out of their
+traditional positions and into the CENTRE.
+
+Defending: Wing Back drops the wide midfielders or wingers back to cover.
+Tight Marking marks certain men much tighter, and space opens up as they track
+their man. Deep Defensive Line drops the team to guard against through balls,
+and because nobody is tightly marked it is easier to pass to feet. Swarm the
+Box groups players in front of goal WHEN THE OPPONENT IS PUSHING UP THE WING,
+and makes it easier for them to shoot from distance. Counter Target keeps
+certain forwards near the opposition box rather than dropping back, and saves
+their energy. Gegenpress wins it back at once with several men, and demands a
+lot of stamina.
+
+Three rules changed because of this.
+
+False Full Backs is a full-back going inside rather than forward, which is
+Eraković exactly: column 93 to 78 with the ball, still in the back line. His
+slot had been Hug the Touchline, and that instruction claims a flank player
+stays near his touchline, which he plainly does not. The rule now tries
+Attacking Full Backs, then False Full Backs, then Hug the Touchline.
+
+Attacking Full Backs turns out to describe a whole shape rather than two
+players, since the game says the wingers come inside as the full-backs go.
+That is Ferguson's plan in one line and it is why one instruction covers it.
+
+The defending pair was the bigger fault. Counter Target had been the
+else-branch of a test about recoveries, so Serbia carried it without a single
+forward who stays up; Swarm the Box had been keyed on shots conceded, which is
+not what the game says it is for. Each of the four is now its own test, in
+this order, and what is not evidenced stays Off:
+
+- Gegenpress: recoveries at least 45 on clearances under 25.
+- Counter Target: a forward whose off-the-ball row is no deeper than his
+  kick-off row plus one.
+- Wing Back: a wide man who drops three rows or more off the ball.
+- Swarm the Box: at least 5 corners conceded a match, the only wing-pressure
+  signal these match pages carry.
+
+Riera and Ferguson came out unchanged. Flick gains Wing Back on Yamal, PSG
+gains Counter Target on Dembélé, and Serbia loses Counter Target it was never
+entitled to, keeping Swarm the Box alone.
+
+The costs the game states are now in the notes: Tiki-Taka suppressing runs in
+behind, Swarm the Box conceding the long shot, Gegenpress demanding stamina.
