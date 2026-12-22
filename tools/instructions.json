@@ -1,0 +1,6 @@
+{
+ "_": "The Advanced Instructions menu, read off the game itself from five photographs of the two lists. These names are the game's, spelling included: False Winger is singular, Tiki-Taka is hyphenated, Centring Targets is spelt the British way. Defensive is an attacking instruction and Counter Target a defending one, which is the opposite of what the app used to say.",
+ "attacking": ["Anchoring","False Winger","Defensive","Hug the Touchline","Attacking Full Backs",
+               "Wing Rotation","Tiki-Taka","False No. 9","Centring Targets","False Full Backs"],
+ "defending": ["Wing Back","Tight Marking","Deep Defensive Line","Swarm the Box","Counter Target","Gegenpress"]
+}

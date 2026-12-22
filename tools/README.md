@@ -71,3 +71,34 @@ man at each end of the grid, and both agree that column 1 sits on 7.5 per cent
 of the width and column 101 on 92.5, so a column is worth 0.85 per cent of it.
 The grid stops short of both touchlines exactly as it stops short of both goal
 lines. Every other number in the app follows from those four readings.
+
+## Where the settings come from
+
+`instructions.json` holds the two Advanced Instructions lists exactly as the
+game names them, read off five photographs of the menu. Defensive is an
+attacking instruction and Counter Target a defending one, which is the
+opposite of what the app said before, and there is no instruction called Out
+Wide at all.
+
+`settings.py` works the ten basic settings and the four advanced slots out of
+the ten matches behind a plan, one or two figures to a setting, so two plans
+with the same figures get the same answer:
+
+- Attacking Style: possession at 55 per cent or more.
+- Build Up: long balls under a tenth of all passes.
+- Attacking Area and Containment Area: crosses against touches in the box.
+- Support Range: touches in the opposition box, five to a notch.
+- Defensive Style and Defensive Line: clearances a match.
+- Pressuring: tackles and interceptions together.
+- Compactness: shots conceded a match.
+- Attacking 1: Tiki-Taka where the side keeps the ball and passes it short,
+  Centring Targets where it attacks wide with two men up.
+- Attacking 2: Attacking Full Backs where both full-backs climb a line with
+  the ball, Hug the Touchline where the kick-off puts its widest men outside
+  column 12 or 90.
+- Defending 1: Gegenpress where the ball comes back high, Counter Target where
+  the side sits deep.
+- Defending 2: Swarm the Box at twelve shots conceded a match or more.
+
+The meta and Klompa are read off their own screens, so for those two only the
+slot and the spelling were corrected, never a value.
