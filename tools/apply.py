@@ -117,6 +117,26 @@ def main(write):
 
         t = t[:i] + new + t[j:]
 
+    # The window line tells the reader how many of the ten matches were
+    # actually started in the plan's formation, because the badges rest on
+    # those and every figure on the page rests on all ten. A new match can
+    # make that sentence a lie, so it is checked here rather than trusted.
+    import collections
+    WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five',
+            6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
+    stale = []
+    for pid in DERIVED:
+        i, j = blocks(t)[pid]
+        w = re.search(r"window:'([^']*)'", t[i:j]).group(1)
+        n = collections.Counter(m['form'] for m in logs[pid]['matches'])[raws[pid]['shape']]
+        said = WORD[n] + ' of the ten' if n < 10 else 'All ten'
+        if said.lower() not in w.lower():
+            stale.append('%-14s window should say %r (%d of %d in %s)'
+                         % (pid, said, n, len(logs[pid]['matches']), raws[pid]['shape']))
+    print('window lines out of date:', len(stale))
+    for s in stale:
+        print('  ', s)
+
     print('shape or style changed:', len(changes))
     for c in changes:
         print('  ', c)

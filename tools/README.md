@@ -401,3 +401,28 @@ each plan object with a bracket count, and it never writes a note: when a
 value changes it prints the change so the prose beside it gets rewritten by
 hand. It replaces the hand-made edits that once deleted five fields from four
 plans at a stroke.
+
+## How much evidence each shape actually rests on
+
+Every window holds ten matches and all five now have the average positions
+read for all ten, 110 readings each. But the three shapes are built only from
+the matches the coach STARTED in that plan's formation, because averaging a
+4-4-2 together with a 4-2-3-1 smears the badges into a shape he never used.
+That is deliberate, and it means the badges and the figures can rest on
+different populations:
+
+    plan            formation   started in   the rest
+    riera-a         3-4-2-1       3 of 10    3-3-1-3 x2, five others once
+    ferguson-2008   4-4-2         5 of 10    4-3-3 x2, three others once
+    flick-433       4-3-3         6 of 10    4-2-3-1 x4
+    enrique-433     4-3-3        10 of 10    none
+    paunovic-srb    4-2-3-1       5 of 10    5-4-1 x2, three others once
+
+The page said nothing about this, so a reader would take the badges for an
+average of ten matches. Each window line now states the count, and Riera's
+says plainly that no coach on the page changes shape more often: his plan is
+the modal one at three, with a second shape at two behind it. PSG is the only
+window where the badges and the figures come from exactly the same ten.
+
+apply.py checks the sentence against the data, so adding an eleventh match
+cannot quietly leave a wrong count on the page.
