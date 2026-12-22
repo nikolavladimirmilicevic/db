@@ -55,6 +55,8 @@ The rules they follow:
   newcomer who cannot stand there takes the nearest free position instead.
 - A wide man who changes line keeps a wide position where the band allows one,
   a central man a central one.
+- A winger the front line names keeps that name in the other two formations
+  wherever the spot he was measured at still allows it.
 
 ## Where the grid comes from
 

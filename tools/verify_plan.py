@@ -162,6 +162,9 @@ if nf in (1,2,3):
         for key in 'ad':
             if P[k][key]==was and L[k][key]==old:
                 L[k][key]=name; P[k][key]=[P[k][key][0],col]
+            # the other formation keeps the position the front line gave him
+            # wherever the spot he was measured at still allows it
+            elif ok(name,*P[k][key]): L[k][key]=name
 
 # 7 PES minimums
 DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}

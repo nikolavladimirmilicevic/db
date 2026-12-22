@@ -130,6 +130,10 @@ def forwards(S, res, nlines):
             if tuple(res[i][key][1:]) == was and res[i][key][0] == old:
                 res[i][key][0] = name
                 res[i][key][2] = col
+            elif derive.legal(name, *res[i][key][1:]):
+                # the other formation keeps the position the front line gave
+                # him wherever the spot he was measured at still allows it
+                res[i][key][0] = name
 
 
 def legalise(r, rep, pid):
