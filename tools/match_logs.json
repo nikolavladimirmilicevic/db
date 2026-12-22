@@ -5,29 +5,29 @@
   "squad": {
    "1": "Matheus",
    "3": "Nakayama",
-   "4": "Ivanić",
+   "4": "Ivani\u0107",
    "6": "Bajo",
-   "7": "Arnautović",
+   "7": "Arnautovi\u0107",
    "9": "Dieng",
    "10": "Katai",
-   "13": "Veljković",
+   "13": "Veljkovi\u0107",
    "14": "Bukari",
    "15": "Abu Fani",
    "19": "Kim",
-   "20": "Händel",
-   "21": "Elšnik",
+   "20": "H\u00e4ndel",
+   "21": "El\u0161nik",
    "22": "Kostov",
-   "23": "Ristić",
+   "23": "Risti\u0107",
    "27": "Strika",
    "32": "Luckassen",
-   "33": "Krunić",
-   "37": "Lučić",
+   "33": "Kruni\u0107",
+   "37": "Lu\u010di\u0107",
    "45": "Gudelj",
-   "50": "Radanović",
-   "60": "Gaštarov",
-   "70": "Cham-Saračević",
+   "50": "Radanovi\u0107",
+   "60": "Ga\u0161tarov",
+   "70": "Cham-Sara\u010devi\u0107",
    "75": "Loizou",
-   "77": "Guteša"
+   "77": "Gute\u0161a"
   },
   "matches": [
    {
@@ -61,14 +61,14 @@
      ]
     ],
     "goals": [
-     "64 Dieng (Lučić)",
-     "85 Händel (Krunić)"
+     "64 Dieng (Lu\u010di\u0107)",
+     "85 H\u00e4ndel (Kruni\u0107)"
     ],
     "subs": [
      "55 Kim for Bukari",
      "76 Abu Fani for Kostov",
-     "76 Ivanić for Lučić",
-     "81 Veljković for Elšnik"
+     "76 Ivani\u0107 for Lu\u010di\u0107",
+     "81 Veljkovi\u0107 for El\u0161nik"
     ],
     "st": {
      "pos": 65,
@@ -100,7 +100,7 @@
      "dist": 108.6,
      "spr": 133
     },
-    "note": "Back three, three across, Händel alone behind a front three. A goal down at the break and won with two in the last half hour, Händel the scorer on 85 and the best man on the pitch. 65 per cent of the ball, 21 shots to 10, 2.33 xG to 1.16."
+    "note": "Back three, three across, H\u00e4ndel alone behind a front three. A goal down at the break and won with two in the last half hour, H\u00e4ndel the scorer on 85 and the best man on the pitch. 65 per cent of the ball, 21 shots to 10, 2.33 xG to 1.16."
    },
    {
     "d": "2026-12-10",
@@ -133,14 +133,14 @@
      ]
     ],
     "goals": [
-     "60 Abu Fani (Lučić)"
+     "60 Abu Fani (Lu\u010di\u0107)"
     ],
     "subs": [
      "54 Loizou for Bukari",
-     "55 Abu Fani for Ivanić",
-     "73 Dieng for Arnautović",
-     "73 Cham-Saračević for Händel",
-     "85 Veljković for Kostov"
+     "55 Abu Fani for Ivani\u0107",
+     "73 Dieng for Arnautovi\u0107",
+     "73 Cham-Sara\u010devi\u0107 for H\u00e4ndel",
+     "85 Veljkovi\u0107 for Kostov"
     ],
     "st": {
      "pos": 69,
@@ -172,11 +172,11 @@
      "dist": 100.7,
      "spr": 95
     },
-    "note": "The same shape away in Tbilisi, with Ivanić behind Arnautović. Twenty-five shots to six and eight on target to none, and still only one goal, Abu Fani five minutes after coming on."
+    "note": "The same shape away in Tbilisi, with Ivani\u0107 behind Arnautovi\u0107. Twenty-five shots to six and eight on target to none, and still only one goal, Abu Fani five minutes after coming on."
    },
    {
     "d": "2026-12-05",
-    "opp": "Železničar Pančevo",
+    "opp": "\u017delezni\u010dar Pan\u010devo",
     "ha": "H",
     "comp": "Superliga, Round 18",
     "res": "3-0 W",
@@ -205,14 +205,14 @@
      ]
     ],
     "goals": [
-     "17 Lučić (Händel)",
+     "17 Lu\u010di\u0107 (H\u00e4ndel)",
      "25 Kostov (penalty)",
      "75 Bukari"
     ],
     "subs": [
-     "66 Abu Fani for Ivanić",
-     "83 Kim for Arnautović",
-     "90+1 Bajo for Krunić"
+     "66 Abu Fani for Ivani\u0107",
+     "83 Kim for Arnautovi\u0107",
+     "90+1 Bajo for Kruni\u0107"
     ],
     "st": {
      "pos": 64,
@@ -242,7 +242,7 @@
      "dist": 97.6,
      "spr": 126
     },
-    "note": "Krunić alone in front of the back three with four across above him and two strikers. Two up by the break and out of sight, Lučić the best man on the pitch."
+    "note": "Kruni\u0107 alone in front of the back three with four across above him and two strikers. Two up by the break and out of sight, Lu\u010di\u0107 the best man on the pitch."
    },
    {
     "d": "2026-11-29",
@@ -276,15 +276,15 @@
     ],
     "goals": [
      "30 Bukari (Abu Fani)",
-     "36 Bukari (Lučić)",
-     "70 Arnautović (Cham-Saračević)"
+     "36 Bukari (Lu\u010di\u0107)",
+     "70 Arnautovi\u0107 (Cham-Sara\u010devi\u0107)"
     ],
     "subs": [
      "67 Loizou for Bukari",
-     "67 Cham-Saračević for Händel",
-     "75 Ivanić for Lučić",
-     "75 Bajo for Krunić",
-     "80 Kostov for Arnautović"
+     "67 Cham-Sara\u010devi\u0107 for H\u00e4ndel",
+     "75 Ivani\u0107 for Lu\u010di\u0107",
+     "75 Bajo for Kruni\u0107",
+     "80 Kostov for Arnautovi\u0107"
     ],
     "st": {
      "pos": 66,
@@ -316,7 +316,7 @@
      "dist": 103.5,
      "spr": 106
     },
-    "note": "Wing-backs and two behind Arnautović, with Gaštarov pushed up the right. Bukari scored twice inside seven minutes and 2.95 xG to 0.21 says it was never a contest."
+    "note": "Wing-backs and two behind Arnautovi\u0107, with Ga\u0161tarov pushed up the right. Bukari scored twice inside seven minutes and 2.95 xG to 0.21 says it was never a contest."
    },
    {
     "d": "2026-11-26",
@@ -349,14 +349,14 @@
      ]
     ],
     "goals": [
-     "85 Gaštarov (Händel)"
+     "85 Ga\u0161tarov (H\u00e4ndel)"
     ],
     "subs": [
-     "64 Ristić for Bajo",
+     "64 Risti\u0107 for Bajo",
      "64 Bukari for Kostov",
-     "77 Arnautović for Lučić",
-     "88 Veljković for Ristić",
-     "88 Kim for Ivanić"
+     "77 Arnautovi\u0107 for Lu\u010di\u0107",
+     "88 Veljkovi\u0107 for Risti\u0107",
+     "88 Kim for Ivani\u0107"
     ],
     "st": {
      "pos": 71,
@@ -388,7 +388,7 @@
      "dist": 100.6,
      "spr": 62
     },
-    "note": "Kostov alone at the top with Abu Fani and Händel behind him. Seventy-one per cent of the ball and twenty-five shots, none of them a big chance, and the point came from a centre-back on 85."
+    "note": "Kostov alone at the top with Abu Fani and H\u00e4ndel behind him. Seventy-one per cent of the ball and twenty-five shots, none of them a big chance, and the point came from a centre-back on 85."
    },
    {
     "d": "2026-11-21",
@@ -420,13 +420,13 @@
     ],
     "goals": [
      "58 Bukari",
-     "90+3 Ivanić"
+     "90+3 Ivani\u0107"
     ],
     "subs": [
      "46 Bukari for Loizou",
      "46 Abu Fani for Kostov",
-     "71 Kim for Lučić",
-     "90+3 Bajo for Krunić"
+     "71 Kim for Lu\u010di\u0107",
+     "90+3 Bajo for Kruni\u0107"
     ],
     "st": {
      "pos": 66,
@@ -458,7 +458,7 @@
      "dist": 103.1,
      "spr": 107
     },
-    "note": "A five across the middle with Gaštarov the deepest of them and Kostov and Ivanić paired above. Goalless at the break, settled by two substitutes' minutes, Bukari on 58 and Ivanić in added time."
+    "note": "A five across the middle with Ga\u0161tarov the deepest of them and Kostov and Ivani\u0107 paired above. Goalless at the break, settled by two substitutes' minutes, Bukari on 58 and Ivani\u0107 in added time."
    },
    {
     "d": "2026-11-08",
@@ -491,12 +491,12 @@
      ]
     ],
     "goals": [
-     "87 Bajo (Händel)"
+     "87 Bajo (H\u00e4ndel)"
     ],
     "subs": [
-     "59 Bajo for Krunić",
-     "70 Bukari for Lučić",
-     "84 Kim for Arnautović"
+     "59 Bajo for Kruni\u0107",
+     "70 Bukari for Lu\u010di\u0107",
+     "84 Kim for Arnautovi\u0107"
     ],
     "st": {
      "pos": 68,
@@ -528,7 +528,7 @@
      "dist": 95,
      "spr": 100
     },
-    "note": "The only back four of the window, with Krunić inside it and Luckassen on the right. A tight away win at the second-placed side, decided by Bajo two minutes after Händel found him."
+    "note": "The only back four of the window, with Kruni\u0107 inside it and Luckassen on the right. A tight away win at the second-placed side, decided by Bajo two minutes after H\u00e4ndel found him."
    },
    {
     "d": "2026-11-05",
@@ -561,15 +561,15 @@
      ]
     ],
     "goals": [
-     "80 Lučić (Krunić)",
-     "90+2 Díaz (own goal)"
+     "80 Lu\u010di\u0107 (Kruni\u0107)",
+     "90+2 D\u00edaz (own goal)"
     ],
     "subs": [
      "46 Dieng for Kim",
      "46 Bukari for Loizou",
-     "46 Luckassen for Händel",
-     "68 Ivanić for Kostov",
-     "79 Lučić for Dieng"
+     "46 Luckassen for H\u00e4ndel",
+     "68 Ivani\u0107 for Kostov",
+     "79 Lu\u010di\u0107 for Dieng"
     ],
     "st": {
      "pos": 55,
@@ -601,11 +601,11 @@
      "dist": 97.1,
      "spr": 114
     },
-    "note": "Katai sent off on 35 and a goal down on 62, and still 29 shots to six and 3.23 xG. Lučić levelled on 80 and an own goal in added time won it."
+    "note": "Katai sent off on 35 and a goal down on 62, and still 29 shots to six and 3.23 xG. Lu\u010di\u0107 levelled on 80 and an own goal in added time won it."
    },
    {
     "d": "2026-10-31",
-    "opp": "Mačva Šabac",
+    "opp": "Ma\u010dva \u0160abac",
     "ha": "A",
     "comp": "Superliga, Round 14",
     "res": "4-2 W",
@@ -635,15 +635,15 @@
     ],
     "goals": [
      "16 Dieng",
-     "29 Dieng (Elšnik)",
+     "29 Dieng (El\u0161nik)",
      "84 Dieng (Kim)",
-     "86 Elšnik (Kostov)"
+     "86 El\u0161nik (Kostov)"
     ],
     "subs": [
      "64 Kim for Loizou",
-     "90 Sibinović for Ristić",
-     "90 Abu Fani for Elšnik",
-     "90 Händel for Nakayama"
+     "90 Sibinovi\u0107 for Risti\u0107",
+     "90 Abu Fani for El\u0161nik",
+     "90 H\u00e4ndel for Nakayama"
     ],
     "st": {
      "pos": 65,
@@ -675,7 +675,7 @@
      "dist": 97.3,
      "spr": 80
     },
-    "note": "The same 3-4-2-1, with Nakayama on the right of the back three for once and Ristić on the left. Dieng scored three and was rated 9.3, the best single performance of the window."
+    "note": "The same 3-4-2-1, with Nakayama on the right of the back three for once and Risti\u0107 on the left. Dieng scored three and was rated 9.3, the best single performance of the window."
    },
    {
     "d": "2026-10-25",
@@ -709,11 +709,11 @@
      "45+1 Katai (Loizou)"
     ],
     "subs": [
-     "55 Händel for Cham-Saračević",
-     "63 Ivanić for Lučić",
+     "55 H\u00e4ndel for Cham-Sara\u010devi\u0107",
+     "63 Ivani\u0107 for Lu\u010di\u0107",
      "79 Bukari for Loizou",
-     "79 Strika for Ristić",
-     "79 Arnautović for Katai"
+     "79 Strika for Risti\u0107",
+     "79 Arnautovi\u0107 for Katai"
     ],
     "st": {
      "pos": 67,
@@ -745,7 +745,7 @@
      "dist": 101.7,
      "spr": 102
     },
-    "note": "A front three rather than a pair behind a striker, with Nakayama played as a midfielder. Katai scored on the stroke of half time and Radanović kept the only clean sheet of his window."
+    "note": "A front three rather than a pair behind a striker, with Nakayama played as a midfielder. Katai scored on the stroke of half time and Radanovi\u0107 kept the only clean sheet of his window."
    }
   ]
  },
@@ -765,11 +765,11 @@
    "10": "Rooney",
    "11": "Giggs",
    "13": "Park",
-   "15": "Vidić",
+   "15": "Vidi\u0107",
    "16": "Carrick",
    "17": "Nani",
    "18": "Scholes",
-   "19": "Piqué",
+   "19": "Piqu\u00e9",
    "22": "O'Shea",
    "23": "Evans",
    "24": "Fletcher",
@@ -777,7 +777,7 @@
    "26": "Dong",
    "27": "Silvestre",
    "29": "Kuszczak",
-   "32": "Tévez",
+   "32": "T\u00e9vez",
    "33": "Eagles"
   },
   "matches": [
@@ -874,7 +874,7 @@
     "goals": [],
     "subs": [
      "76 Nani for Rooney",
-     "85 Giggs for Tévez"
+     "85 Giggs for T\u00e9vez"
     ],
     "st": {
      "pos": 29,
@@ -933,7 +933,7 @@
      ]
     ],
     "goals": [
-     "70 Tévez (Hargreaves)"
+     "70 T\u00e9vez (Hargreaves)"
     ],
     "subs": [
      "74 O'Shea for Carrick",
@@ -964,7 +964,7 @@
      "yel": 0,
      "yela": 1
     },
-    "note": "Hargreaves alone in front of the back four and Tévez alone up top. Three nil on aggregate and van der Sar the best man on the pitch again."
+    "note": "Hargreaves alone in front of the back four and T\u00e9vez alone up top. Three nil on aggregate and van der Sar the best man on the pitch again."
    },
    {
     "d": "2008-04-01",
@@ -1001,9 +1001,9 @@
      "66 Rooney"
     ],
     "subs": [
-     "34 O'Shea for Vidić",
+     "34 O'Shea for Vidi\u0107",
      "56 Hargreaves for Anderson",
-     "84 Tévez for Rooney"
+     "84 T\u00e9vez for Rooney"
     ],
     "st": {
      "pos": 47,
@@ -1063,7 +1063,7 @@
      "41 Ronaldo"
     ],
     "subs": [
-     "70 Tévez for Anderson",
+     "70 T\u00e9vez for Anderson",
      "90+2 Hargreaves for Ronaldo"
     ],
     "st": {
@@ -1121,11 +1121,11 @@
      ]
     ],
     "goals": [
-     "87 Tévez"
+     "87 T\u00e9vez"
     ],
     "subs": [
      "65 Nani for Giggs",
-     "65 Tévez for Scholes",
+     "65 T\u00e9vez for Scholes",
      "78 Carrick for Hargreaves"
     ],
     "st": {
@@ -1152,7 +1152,7 @@
      "yel": 1,
      "yela": 3
     },
-    "note": "Five across the middle and Rooney alone. A goal down on 54 and rescued by Tévez three minutes from the end, three minutes after coming on he was not: he had been on since 65."
+    "note": "Five across the middle and Rooney alone. A goal down on 54 and rescued by T\u00e9vez three minutes from the end, three minutes after coming on he was not: he had been on since 65."
    },
    {
     "d": "2007-12-12",
@@ -1183,7 +1183,7 @@
      ]
     ],
     "goals": [
-     "34 Piqué (Nani)"
+     "34 Piqu\u00e9 (Nani)"
     ],
     "subs": [
      "54 Brown for O'Shea",
@@ -1213,7 +1213,7 @@
      "yel": 0,
      "yela": 1
     },
-    "note": "A reserve side with the group already won: Kuszczak, Evans, Eagles and Dong all on the pitch. Piqué scored and Mancini equalised."
+    "note": "A reserve side with the group already won: Kuszczak, Evans, Eagles and Dong all on the pitch. Piqu\u00e9 scored and Mancini equalised."
    },
    {
     "d": "2007-11-27",
@@ -1244,11 +1244,11 @@
      ]
     ],
     "goals": [
-     "61 Tévez (Ronaldo)",
+     "61 T\u00e9vez (Ronaldo)",
      "90+2 Ronaldo"
     ],
     "subs": [
-     "46 Tévez for Fletcher",
+     "46 T\u00e9vez for Fletcher",
      "46 Giggs for Nani",
      "79 Hargreaves for Saha"
     ],
@@ -1307,15 +1307,15 @@
      ]
     ],
     "goals": [
-     "31 Piqué (Tévez)",
-     "37 Tévez (Rooney)",
+     "31 Piqu\u00e9 (T\u00e9vez)",
+     "37 T\u00e9vez (Rooney)",
      "76 Rooney (Nani)",
      "88 Ronaldo (Evra)"
     ],
     "subs": [
      "46 Kuszczak for van der Sar",
-     "68 Saha for Tévez",
-     "73 Evans for Piqué"
+     "68 Saha for T\u00e9vez",
+     "73 Evans for Piqu\u00e9"
     ],
     "st": {
      "pos": 59,
@@ -1341,7 +1341,7 @@
      "yel": 1,
      "yela": 2
     },
-    "note": "The most complete night of the window: 23 shots, ten on target, four goals and a clean sheet, with Piqué and Simpson in the back four."
+    "note": "The most complete night of the window: 23 shots, ten on target, four goals and a clean sheet, with Piqu\u00e9 and Simpson in the back four."
    },
    {
     "d": "2007-10-23",
@@ -1378,7 +1378,7 @@
      "68 Ronaldo (penalty)"
     ],
     "subs": [
-     "73 Nani for Tévez",
+     "73 Nani for T\u00e9vez",
      "80 Kuszczak for van der Sar",
      "80 Simpson for Giggs"
     ],
@@ -2911,6 +2911,392 @@
      "spr": 166
     },
     "note": "The heaviest beating of the window and the most one-sided match in it. Seventy-seven per cent of the ball, 105 final-third entries against 28, 3.10 xG against 0.61, and lost 2-1: Endrick and Moreira scored inside eighteen minutes and that was that."
+   }
+  ]
+ },
+ "paunovic-srb": {
+  "club": "Serbia",
+  "window": "24 Sep to 16 Nov 2026 (5 of 10)",
+  "squad": {
+   "1": "\u0110. Petrovi\u0107",
+   "2": "Nedeljkovi\u0107",
+   "3": "S. Pavlovi\u0107",
+   "4": "Milenkovi\u0107",
+   "5": "Maksimovi\u0107",
+   "6": "N. Gudelj",
+   "7": "Stankovi\u0107",
+   "8": "L. Jovi\u0107",
+   "9": "Jovelji\u0107",
+   "10": "Tadi\u0107",
+   "11": "Kosti\u0107",
+   "13": "Simi\u0107",
+   "14": "\u017divkovi\u0107",
+   "15": "Babi\u0107",
+   "16": "Erakovi\u0107",
+   "17": "Terzi\u0107",
+   "18": "Cvetkovi\u0107",
+   "19": "D\u017eodi\u0107",
+   "20": "S. Milinkovi\u0107-Savi\u0107",
+   "21": "Samard\u017ei\u0107",
+   "22": "Luki\u0107",
+   "23": "V. Milinkovi\u0107-Savi\u0107"
+  },
+  "matches": [
+   {
+    "d": "2026-11-16",
+    "opp": "Greece",
+    "ha": "A",
+    "comp": "Nations League A, Gr. 2, R6",
+    "res": "0-1 L",
+    "form": "3-5-2",
+    "lineup": "graphic",
+    "sq": {
+     "3": "Bukinac",
+     "9": "Mitrovi\u0107"
+    },
+    "xi": [
+     [
+      1
+     ],
+     [
+      16,
+      4,
+      15
+     ],
+     [
+      2,
+      5,
+      22,
+      20,
+      3
+     ],
+     [
+      9,
+      8
+     ]
+    ],
+    "goals": [],
+    "subs": [
+     "46 S. Gudelj for Babi\u0107",
+     "65 Tadi\u0107 for L. Jovi\u0107",
+     "65 Cvetkovi\u0107 for Mitrovi\u0107",
+     "75 Lu\u010di\u0107 for Nedeljkovi\u0107",
+     "80 Suka\u010dev for Bukinac"
+    ],
+    "st": {
+     "pos": 42,
+     "xg": 0.19,
+     "xga": 1.73,
+     "sh": 5,
+     "sha": 19,
+     "sot": 1,
+     "sota": 6,
+     "bc": 0,
+     "bca": 3,
+     "pas": 394,
+     "pasa": 545,
+     "acc": 325,
+     "f3": 50,
+     "f3a": 63,
+     "f3p": 64,
+     "lb": "23/51",
+     "crs": "1/12",
+     "tck": 20,
+     "itc": 13,
+     "rec": 49,
+     "clr": 27,
+     "box": 12,
+     "cor": 0,
+     "cora": 10,
+     "yel": 1,
+     "yela": 1,
+     "dist": 106.1,
+     "spr": 109
+    },
+    "note": "Volos. Masouras scored on 69 and Serbia had five shots and not a single corner in ninety minutes. Petrovi\u0107 made five saves."
+   },
+   {
+    "d": "2026-10-04",
+    "opp": "Netherlands",
+    "ha": "A",
+    "comp": "Nations League A, Gr. 2, R4",
+    "res": "1-2 L",
+    "form": "5-3-2",
+    "lineup": "graphic",
+    "sq": {
+     "19": "S. Gudelj"
+    },
+    "xi": [
+     [
+      23
+     ],
+     [
+      2,
+      19,
+      15,
+      3,
+      17
+     ],
+     [
+      21,
+      22,
+      7
+     ],
+     [
+      18,
+      10
+     ]
+    ],
+    "goals": [
+     "35 Cvetkovi\u0107 (Terzi\u0107)"
+    ],
+    "subs": [
+     "66 L. Jovi\u0107 for Tadi\u0107",
+     "66 Maksimovi\u0107 for Stankovi\u0107",
+     "72 \u017divkovi\u0107 for Samard\u017ei\u0107",
+     "72 Kosti\u0107 for Terzi\u0107",
+     "79 N. Gudelj for S. Gudelj"
+    ],
+    "st": {
+     "pos": 36,
+     "xg": 1.79,
+     "xga": 2.97,
+     "sh": 14,
+     "sha": 22,
+     "sot": 4,
+     "sota": 7,
+     "bc": 3,
+     "bca": 3,
+     "pas": 334,
+     "pasa": 617,
+     "acc": 255,
+     "f3": 43,
+     "f3a": 67,
+     "f3p": 64,
+     "lb": "23/49",
+     "crs": "5/15",
+     "tck": 11,
+     "itc": 11,
+     "rec": 42,
+     "clr": 14,
+     "box": 26,
+     "cor": 4,
+     "cora": 6,
+     "yel": 5,
+     "yela": 1,
+     "dist": 104.8,
+     "spr": 101
+    },
+    "note": "Eindhoven. Level at the break through Cvetkovi\u0107, beaten by Zirkzee on 72. Fourteen shots away from home, the most in the window."
+   },
+   {
+    "d": "2026-10-01",
+    "opp": "Germany",
+    "ha": "A",
+    "comp": "Nations League A, Gr. 2, R3",
+    "res": "0-2 L",
+    "form": "5-4-1",
+    "lineup": "graphic",
+    "xi": [
+     [
+      1
+     ],
+     [
+      2,
+      16,
+      6,
+      15,
+      11
+     ],
+     [
+      14,
+      5,
+      19,
+      10
+     ],
+     [
+      8
+     ]
+    ],
+    "goals": [],
+    "subs": [
+     "66 Samard\u017ei\u0107 for \u017divkovi\u0107",
+     "67 Luki\u0107 for Tadi\u0107",
+     "67 Cvetkovi\u0107 for D\u017eodi\u0107",
+     "67 S. Pavlovi\u0107 for Erakovi\u0107",
+     "88 Kostov for Maksimovi\u0107"
+    ],
+    "st": {
+     "pos": 26,
+     "xg": 0.01,
+     "xga": 3.81,
+     "sh": 1,
+     "sha": 32,
+     "sot": 1,
+     "sota": 8,
+     "bc": 1,
+     "bca": 7,
+     "pas": 265,
+     "pasa": 739,
+     "acc": 188,
+     "f3": 26,
+     "f3a": 80,
+     "f3p": 35,
+     "lb": "14/53",
+     "crs": "1/3",
+     "tck": 21,
+     "itc": 10,
+     "rec": 39,
+     "clr": 31,
+     "box": 3,
+     "cor": 1,
+     "cora": 12,
+     "yel": 2,
+     "yela": 0
+    },
+    "note": "Munich. One shot, three touches in the German box and twenty goal kicks. Germany had 74 per cent of the ball and 32 shots."
+   },
+   {
+    "d": "2026-09-27",
+    "opp": "Netherlands",
+    "ha": "H",
+    "comp": "Nations League A, Gr. 2, R2",
+    "res": "1-2 L",
+    "form": "5-4-1",
+    "lineup": "graphic",
+    "xi": [
+     [
+      23
+     ],
+     [
+      17,
+      3,
+      15,
+      6,
+      2
+     ],
+     [
+      20,
+      22,
+      7,
+      14
+     ],
+     [
+      9
+     ]
+    ],
+    "goals": [
+     "46 L. Jovi\u0107 (Luki\u0107)"
+    ],
+    "subs": [
+     "46 L. Jovi\u0107 for Jovelji\u0107",
+     "46 Tadi\u0107 for S. Milinkovi\u0107-Savi\u0107",
+     "59 Erakovi\u0107 for Nedeljkovi\u0107",
+     "59 Maksimovi\u0107 for Stankovi\u0107",
+     "71 Kosti\u0107 for S. Pavlovi\u0107"
+    ],
+    "st": {
+     "pos": 33,
+     "xg": 1.32,
+     "xga": 2.74,
+     "sh": 11,
+     "sha": 25,
+     "sot": 6,
+     "sota": 8,
+     "bc": 4,
+     "bca": 6,
+     "pas": 303,
+     "pasa": 634,
+     "acc": 234,
+     "f3": 40,
+     "f3a": 75,
+     "f3p": 63,
+     "lb": "17/40",
+     "crs": "4/11",
+     "tck": 17,
+     "itc": 9,
+     "rec": 41,
+     "clr": 19,
+     "box": 15,
+     "cor": 3,
+     "cora": 4,
+     "yel": 1,
+     "yela": 1,
+     "dist": 104.0,
+     "spr": 100
+    },
+    "note": "Marakana. Jovi\u0107 levelled it straight after the break, Meerdink won it on 69. Vanja Milinkovi\u0107-Savi\u0107 made six saves and was the best man on the pitch."
+   },
+   {
+    "d": "2026-09-24",
+    "opp": "Greece",
+    "ha": "H",
+    "comp": "Nations League A, Gr. 2, R1",
+    "res": "1-2 L",
+    "form": "4-4-2",
+    "lineup": "graphic",
+    "xi": [
+     [
+      23
+     ],
+     [
+      11,
+      3,
+      16,
+      13
+     ],
+     [
+      18,
+      20,
+      5,
+      14
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    "goals": [
+     "4 \u017divkovi\u0107 (Tadi\u0107)"
+    ],
+    "subs": [
+     "46 Luki\u0107 for Cvetkovi\u0107",
+     "71 Terzi\u0107 for Kosti\u0107",
+     "71 Jovelji\u0107 for L. Jovi\u0107",
+     "81 N. Gudelj for Simi\u0107",
+     "90 Suka\u010dev for Tadi\u0107"
+    ],
+    "st": {
+     "pos": 39,
+     "xg": 1.52,
+     "xga": 2.52,
+     "sh": 9,
+     "sha": 26,
+     "sot": 4,
+     "sota": 9,
+     "bc": 4,
+     "bca": 2,
+     "pas": 379,
+     "pasa": 588,
+     "acc": 324,
+     "f3": 36,
+     "f3a": 57,
+     "f3p": 68,
+     "lb": "25/42",
+     "crs": "4/12",
+     "tck": 17,
+     "itc": 8,
+     "rec": 43,
+     "clr": 33,
+     "box": 19,
+     "cor": 2,
+     "cora": 6,
+     "yel": 2,
+     "yela": 1,
+     "dist": 106.8,
+     "spr": 113
+    },
+    "note": "Marakana, the opening round. Ahead after four through \u017divkovi\u0107, beaten by Tzolis on 74 and by Douvikas in the fifth minute of added time."
    }
   ]
  }

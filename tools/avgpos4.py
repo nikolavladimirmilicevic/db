@@ -23,54 +23,103 @@ def pitches(img):
     return keep
 
 
-def discs(img, rect):
+LADDER = ((20, 18), (17, 14), (16, 12), (15, 10))
+SEP = 19          # no two discs on these graphics are drawn closer than this
+
+
+def _find(g, md, p2):
+    c = cv2.HoughCircles(g, cv2.HOUGH_GRADIENT, dp=1, minDist=md, param1=90,
+                         param2=p2, minRadius=12, maxRadius=19)
+    if c is None:
+        return []
+    return [{'x': int(px), 'y': int(py), 'r': float(pr)}
+            for px, py, pr in np.round(c[0]).astype(int)]
+
+
+def discs(img, rect, step=0):
     """Every disc on the pitch. They are drawn as circles of one size, about
        thirty-two pixels across, so the circle finder picks them out and leaves
-       the halfway line, the centre circle and the arrow alone."""
+       the halfway line, the centre circle and the arrow alone.
+
+       Where men stand on top of one another the discs overlap, and a man drawn
+       underneath two others shows so little of his outline that at the strict
+       setting the finder walks past him. So looser settings come in a ladder,
+       and a looser rung may only ADD to what the strict rung found: it never
+       replaces it, and nothing it offers is taken within `SEP` pixels of a
+       disc already accepted, which is closer than this drawing ever puts two
+       men. That keeps the half-circles the looser settings imagine along the
+       arrow and the centre circle out of the reading."""
     x, y, w, h = rect
     sub = img[y:y + h, x:x + w]
     g = cv2.medianBlur(cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY), 3)
-    c = cv2.HoughCircles(g, cv2.HOUGH_GRADIENT, dp=1, minDist=20, param1=90,
-                         param2=18, minRadius=12, maxRadius=19)
     out = []
-    if c is not None:
-        for px, py, pr in np.round(c[0]).astype(int):
-            out.append({'x': int(px), 'y': int(py), 'r': float(pr)})
+    for rung in range(min(step, len(LADDER) - 1) + 1):
+        for d in _find(g, *LADDER[rung]):
+            if any((d['x'] - q['x']) ** 2 + (d['y'] - q['y']) ** 2 < SEP * SEP
+                   for q in out):
+                continue
+            out.append(d)
     return out, sub
 
 
 def read(sub, d, hard=False):
-    """The number inside one disc, voted over several crops and settings."""
-    g = cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY)
+    """The number inside one disc, voted over several crops and settings.
+
+       The page draws these numbers with sub-pixel smoothing, so a white digit
+       on a red disc comes out fringed in orange and violet, and the ordinary
+       grey conversion keeps the fringe and can turn a 4 into a 7. Taking each
+       pixel's strongest channel instead collapses the fringe back to white.
+       It is slower and it is only wanted where the plain reading failed, so
+       the second, harder pass tries both and the first pass does not."""
+    greys = [cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY)]
+    if hard:
+        greys.append(sub.max(axis=2))
     votes = {}
     pads = [int(d['r']) - k for k in (1, 2, 3)]
     if hard:
         pads = [int(d['r']) - k for k in (0, 1, 2, 3, 4, 5)]
-    for pad in pads:
-        if pad < 4:
-            continue
-        c = g[max(0, d['y'] - pad):d['y'] + pad, max(0, d['x'] - pad):d['x'] + pad]
-        if c.size == 0:
-            continue
-        for sc in ((6, 8, 10, 12, 16, 20) if hard else (8, 12, 16)):
-            c2 = cv2.resize(c, None, fx=sc, fy=sc, interpolation=cv2.INTER_CUBIC)
-            if c2.mean() < 128:
-                c2 = 255 - c2
-            c2 = cv2.threshold(c2, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
-            c2 = cv2.copyMakeBorder(c2, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=255)
-            for psm in ('7', '8', '10', '13'):
-                t = pytesseract.image_to_string(
-                    c2, config='--psm ' + psm + ' -c tessedit_char_whitelist=0123456789').strip()
-                if t.isdigit() and 1 <= int(t) <= 99:
-                    votes[int(t)] = votes.get(int(t), 0) + 1
+    for g in greys:
+      for pad in pads:
+          if pad < 4:
+              continue
+          c = g[max(0, d['y'] - pad):d['y'] + pad, max(0, d['x'] - pad):d['x'] + pad]
+          if c.size == 0:
+              continue
+          for sc in ((6, 8, 10, 12, 16, 20) if hard else (8, 12, 16)):
+              c2 = cv2.resize(c, None, fx=sc, fy=sc, interpolation=cv2.INTER_CUBIC)
+              if c2.mean() < 128:
+                  c2 = 255 - c2
+              c2 = cv2.threshold(c2, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
+              c2 = cv2.copyMakeBorder(c2, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=255)
+              for psm in ('7', '8', '10', '13'):
+                  t = pytesseract.image_to_string(
+                      c2, config='--psm ' + psm + ' -c tessedit_char_whitelist=0123456789').strip()
+                  if t.isdigit() and 1 <= int(t) <= 99:
+                      votes[int(t)] = votes.get(int(t), 0) + 1
     return votes
 
 
 def extract(path, want, gk):
+    """The whole reading. Each rung of the ladder is read in full, and the
+       walk stops at the first rung that finds every man; if none does, the
+       rung that found the most of them is the answer."""
     img = cv2.imread(path)
     best = None
+    for step in range(len(LADDER)):
+        r = _one(img, path, want, step)
+        if r is None:
+            continue
+        if best is None or len(r['missing']) < len(best['missing']):
+            best = r
+        if not r['missing']:
+            break
+    return best
+
+
+def _one(img, path, want, step):
+    best = None
     for rect in pitches(img):
-        ds, sub = discs(img, rect)
+        ds, sub = discs(img, rect, step=step)
         if len(ds) < 9:
             continue
         for d in ds:
