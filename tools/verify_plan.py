@@ -7,7 +7,16 @@ import sys
 PID=sys.argv[1] if len(sys.argv)>1 else 'riera-a'
 R=json.load(open('/home/claude/db/tools/match_logs.json'))[PID]
 AVG=json.load(open('/home/claude/db/tools/%s_avg.json'%PID))
-SQ={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
+BASE={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
+# A club keeps its numbers all season; a national side hands them out again
+# every camp, so the man, not the number, is the identity. Where a match
+# carries its own number-to-name map it wins over the window's standing one.
+def who(d, num):
+    return {**BASE, **{int(k): v for k, v in by0[d].get('sq', {}).items()}}[num]
+by0={m['d']: m for m in MS}
+SQ={v: v for v in BASE.values()}
+for _m in MS:
+    for _v in _m.get('sq', {}).values(): SQ[_v]=_v
 BAND={'CF':(1,7),'SS':(1,12),'LWF':(1,12),'RWF':(1,12),'AMF':(13,20),
       'CMF':(13,29),'LMF':(13,29),'RMF':(13,29),'DMF':(21,29),
       'CB':(30,40),'LB':(30,40),'RB':(30,40)}
@@ -31,12 +40,13 @@ S=[(li,i) for li,n in enumerate([1]+sizes) for i in range(n)]
 H={s:collections.Counter() for s in S}; LAST={s:{} for s in S}
 for s in S:
     for d in dates:
-        n=by[d]['xi'][s[0]][s[1]]; H[s][n]+=1; LAST[s].setdefault(n,d)
+        n=who(d, by[d]['xi'][s[0]][s[1]]); H[s][n]+=1; LAST[s].setdefault(n,d)
 LH={}; LL={}
 for li,n in enumerate([1]+sizes):
     LH[li]=collections.Counter(); LL[li]={}
     for d in dates:
-        for num in by[d]['xi'][li]: LH[li][num]+=1; LL[li].setdefault(num,d)
+        for num in by[d]['xi'][li]:
+            num=who(d,num); LH[li][num]+=1; LL[li].setdefault(num,d)
 asg={}; used=set()
 claims=sorted(((H[s][n],LAST[s][n],s,n) for s in S for n in H[s]),
               key=lambda t:(t[0],t[1]), reverse=True)
@@ -55,7 +65,12 @@ nl=len(sizes)
 KK=json.load(open('/home/claude/db/tools/kickoff.json'))[PID]
 assert KK['shape']==shape, (KK['shape'], shape)
 R=KK['raw']
-assert sorted(x['d'] for x in R)==sorted(dates), (sorted(x['d'] for x in R), sorted(dates))
+# Every graphic of one shape is the same drawing, so one that could not be
+# read is dropped rather than guessed at: the readings must come from the
+# shape's own matches, but need not be all of them.
+assert set(x['d'] for x in R) <= set(dates), (sorted(x['d'] for x in R), sorted(dates))
+assert R, 'no kick-off graphic was read at all'
+print('kick-off from %d of the %d %s graphics' % (len(R), len(dates), shape))
 # every graphic of one formation is the same drawing: average, then fold
 D=[sum(x['lines'][li+1][0][0] for x in R)/len(R) for li in range(nl)]
 W=[]
@@ -84,9 +99,9 @@ to_col=lambda w: min(101,max(1,round(1+(w-7.5)/0.85)))
 meas={}; mdep={}; mwid={}
 for li,i in OUT:
     num=asg[(li+1,i)]
-    mine=[(d,num) for d in dates if by[d]['xi'][li+1][i]==num]
-    src=mine if mine else [(d,by[d]['xi'][li+1][i]) for d in dates]
-    a=[x for x in AVG for d,nn in src if x['d']==d and x['n']==nn]
+    mine=[(d,num) for d in dates if who(d, by[d]['xi'][li+1][i])==num]
+    src=mine if mine else [(d,who(d, by[d]['xi'][li+1][i])) for d in dates]
+    a=[x for x in AVG for d,nn in src if x['d']==d and x['name']==nn]
     mdep[(li,i)]=sum(x['dep'] for x in a)/len(a)
     mwid[(li,i)]=sum(x['wid'] for x in a)/len(a)
     meas[(li,i)]=(None, to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
@@ -251,7 +266,7 @@ for key in 'bad':
 
 # keeper
 gk=collections.Counter(); gl={}
-for d in dates: n=by[d]['xi'][0][0]; gk[n]+=1; gl.setdefault(n,d)
+for d in dates: n=who(d, by[d]['xi'][0][0]); gk[n]+=1; gl.setdefault(n,d)
 t=max(gk.values()); GK=SQ[max([k for k,v in gk.items() if v==t], key=lambda k:gl[k])]
 mine=[(SQ[asg[(li+1,i)]], L[(li,i)], P[(li,i)], meas[(li,i)]) for li,i in OUT]
 print('\nkeeper', GK)

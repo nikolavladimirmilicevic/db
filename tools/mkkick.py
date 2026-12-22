@@ -33,6 +33,12 @@ SRC = {
     ('2026-04-25', 'c4e3255d-image.png'),
     ('2026-04-22', 'b8741ff0-image.png'),
     ('2026-04-19', 'c6b0aaae-image.png')]),
+ 'paunovic-srb': ('dark', [
+    ('2026-06-05', '6f567e42-image.png', 'right'),
+    ('2026-05-31', '40970f56-image.png', 'right'),
+    ('2026-03-31', 'baf20754-image.png', 'left'),
+    ('2026-03-27', '24e21029-image.png', 'right'),
+    ('2025-11-16', 'dbbf5c9c-image.png', 'left')]),
  'flick-433': ('dark', [
     ('2026-03-18', '3abe1df8-image.png'),
     ('2026-03-15', '667caa97-image.png'),
@@ -63,11 +69,24 @@ def main():
         shape, forms = shape_of(pid, logs)
         sizes = [int(x) for x in shape.split('-')]
         reads = []; raw = []
-        for d, f in files:
+        for entry in files:
+            d, f = entry[0], entry[1]
+            # Most windows are one club drawn on the same half every time; a
+            # national team is at home in some of its matches and away in
+            # others, so which half it is drawn on is given per graphic.
+            side = entry[2] if len(entry) > 2 else 'right'
             if forms.get(d) != shape:
                 print('  skip %s %s (%s, not %s)' % (pid, d, forms.get(d), shape))
                 continue
-            r = lineup.read(U + f, 'right', layout, sizes)
+            try:
+                r = lineup.read(U + f, side, layout, sizes)
+            except RuntimeError as e:
+                # An advertisement drawn over the foot of the pitch can hide a
+                # disc and put a brighter one of its own in its place. Every
+                # graphic of one shape is the same drawing, so a graphic that
+                # cannot be read is dropped and said so rather than guessed at.
+                print('  LOST %s %s: %s' % (pid, d, e))
+                continue
             # back to front, then across
             r.sort(key=lambda p: (-p[0], p[1]))
             lines, i = [], 0
@@ -92,7 +111,7 @@ def main():
             w = [(w[i] + 100.0 - w[n - 1 - i]) / 2.0 for i in range(n)]
             wid.append(w)
         out[pid] = {'raw': raw, 'shape': shape, 'n': len(reads),
-                    'dates': [d for d, f in files if forms.get(d) == shape],
+                    'dates': [e[0] for e in files if forms.get(e[0]) == shape],
                     'dep': dep, 'wid': wid}
         print('%-14s %-8s from %d graphics' % (pid, shape, len(reads)))
         for li in range(len(sizes)):

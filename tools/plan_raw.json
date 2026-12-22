@@ -9,7 +9,7 @@
   "players": [
    {
     "name": "Nakayama",
-    "num": 3,
+    "num": "Nakayama",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -47,7 +47,7 @@
    },
    {
     "name": "Gudelj",
-    "num": 45,
+    "num": "Gudelj",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -85,7 +85,7 @@
    },
    {
     "name": "Veljković",
-    "num": 13,
+    "num": "Veljković",
     "role": "def",
     "side": "C",
     "how": "line",
@@ -123,7 +123,7 @@
    },
    {
     "name": "Lučić",
-    "num": 37,
+    "num": "Lučić",
     "role": "mid",
     "side": "L",
     "how": "slot",
@@ -161,7 +161,7 @@
    },
    {
     "name": "Krunić",
-    "num": 33,
+    "num": "Krunić",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -199,7 +199,7 @@
    },
    {
     "name": "Gaštarov",
-    "num": 60,
+    "num": "Gaštarov",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -237,7 +237,7 @@
    },
    {
     "name": "Bukari",
-    "num": 14,
+    "num": "Bukari",
     "role": "mid",
     "side": "R",
     "how": "slot",
@@ -275,7 +275,7 @@
    },
    {
     "name": "Händel",
-    "num": 20,
+    "num": "Händel",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -313,7 +313,7 @@
    },
    {
     "name": "Abu Fani",
-    "num": 15,
+    "num": "Abu Fani",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -351,7 +351,7 @@
    },
    {
     "name": "Arnautović",
-    "num": 7,
+    "num": "Arnautović",
     "role": "att",
     "side": "C",
     "how": "slot",
@@ -401,7 +401,7 @@
   "players": [
    {
     "name": "Evra",
-    "num": 3,
+    "num": "Evra",
     "role": "def",
     "side": "L",
     "how": "slot",
@@ -439,7 +439,7 @@
    },
    {
     "name": "Vidić",
-    "num": 15,
+    "num": "Vidić",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -477,7 +477,7 @@
    },
    {
     "name": "Ferdinand",
-    "num": 5,
+    "num": "Ferdinand",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -515,7 +515,7 @@
    },
    {
     "name": "Hargreaves",
-    "num": 4,
+    "num": "Hargreaves",
     "role": "def",
     "side": "R",
     "how": "slot",
@@ -553,7 +553,7 @@
    },
    {
     "name": "Nani",
-    "num": 17,
+    "num": "Nani",
     "role": "mid",
     "side": "L",
     "how": "slot",
@@ -591,7 +591,7 @@
    },
    {
     "name": "Carrick",
-    "num": 16,
+    "num": "Carrick",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -629,7 +629,7 @@
    },
    {
     "name": "Scholes",
-    "num": 18,
+    "num": "Scholes",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -667,7 +667,7 @@
    },
    {
     "name": "Park",
-    "num": 13,
+    "num": "Park",
     "role": "mid",
     "side": "R",
     "how": "slot",
@@ -705,7 +705,7 @@
    },
    {
     "name": "Tévez",
-    "num": 32,
+    "num": "Tévez",
     "role": "att",
     "side": "C",
     "how": "slot",
@@ -743,7 +743,7 @@
    },
    {
     "name": "Ronaldo",
-    "num": 7,
+    "num": "Ronaldo",
     "role": "att",
     "side": "C",
     "how": "slot",
@@ -794,7 +794,7 @@
   "players": [
    {
     "name": "Balde",
-    "num": 3,
+    "num": "Balde",
     "role": "def",
     "side": "L",
     "how": "slot",
@@ -832,7 +832,7 @@
    },
    {
     "name": "E. Garcia",
-    "num": 24,
+    "num": "E. Garcia",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -870,7 +870,7 @@
    },
    {
     "name": "Cubarsi",
-    "num": 5,
+    "num": "Cubarsi",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -908,7 +908,7 @@
    },
    {
     "name": "Kounde",
-    "num": 23,
+    "num": "Kounde",
     "role": "def",
     "side": "R",
     "how": "slot",
@@ -946,7 +946,7 @@
    },
    {
     "name": "Olmo",
-    "num": 20,
+    "num": "Olmo",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -984,7 +984,7 @@
    },
    {
     "name": "Bernal",
-    "num": 22,
+    "num": "Bernal",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -1022,7 +1022,7 @@
    },
    {
     "name": "F. Lopez",
-    "num": 16,
+    "num": "F. Lopez",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -1060,7 +1060,7 @@
    },
    {
     "name": "Raphinha",
-    "num": 11,
+    "num": "Raphinha",
     "role": "att",
     "side": "L",
     "how": "slot",
@@ -1098,7 +1098,7 @@
    },
    {
     "name": "F. Torres",
-    "num": 7,
+    "num": "F. Torres",
     "role": "att",
     "side": "C",
     "how": "slot",
@@ -1136,7 +1136,7 @@
    },
    {
     "name": "Yamal",
-    "num": 10,
+    "num": "Yamal",
     "role": "att",
     "side": "R",
     "how": "slot",
@@ -1191,7 +1191,7 @@
   "players": [
    {
     "name": "L. Hernandez",
-    "num": 21,
+    "num": "L. Hernandez",
     "role": "def",
     "side": "L",
     "how": "slot",
@@ -1229,7 +1229,7 @@
    },
    {
     "name": "Pacho",
-    "num": 51,
+    "num": "Pacho",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -1267,7 +1267,7 @@
    },
    {
     "name": "Marquinhos",
-    "num": 5,
+    "num": "Marquinhos",
     "role": "def",
     "side": "C",
     "how": "slot",
@@ -1305,7 +1305,7 @@
    },
    {
     "name": "Hakimi",
-    "num": 2,
+    "num": "Hakimi",
     "role": "def",
     "side": "R",
     "how": "slot",
@@ -1343,7 +1343,7 @@
    },
    {
     "name": "F. Ruiz",
-    "num": 8,
+    "num": "F. Ruiz",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -1381,7 +1381,7 @@
    },
    {
     "name": "Vitinha",
-    "num": 17,
+    "num": "Vitinha",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -1419,7 +1419,7 @@
    },
    {
     "name": "Neves",
-    "num": 87,
+    "num": "Neves",
     "role": "mid",
     "side": "C",
     "how": "slot",
@@ -1457,7 +1457,7 @@
    },
    {
     "name": "Kvaratskhelia",
-    "num": 7,
+    "num": "Kvaratskhelia",
     "role": "att",
     "side": "L",
     "how": "slot",
@@ -1495,7 +1495,7 @@
    },
    {
     "name": "Dembele",
-    "num": 10,
+    "num": "Dembele",
     "role": "att",
     "side": "C",
     "how": "slot",
@@ -1533,7 +1533,7 @@
    },
    {
     "name": "Doue",
-    "num": 14,
+    "num": "Doue",
     "role": "att",
     "side": "R",
     "how": "slot",
@@ -1567,6 +1567,398 @@
      "kick": true,
      "att": true,
      "def": true
+    }
+   }
+  ]
+ },
+ "paunovic-srb": {
+  "shape": "4-2-3-1",
+  "dates": [
+   "2026-06-05",
+   "2026-05-31",
+   "2026-03-31",
+   "2026-03-27",
+   "2025-11-16"
+  ],
+  "players": [
+   {
+    "name": "Terzić",
+    "num": "Terzić",
+    "role": "def",
+    "side": "L",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     25,
+     9
+    ],
+    "kick": [
+     "LB",
+     33,
+     9
+    ],
+    "att": [
+     "LMF",
+     25,
+     9
+    ],
+    "def": [
+     "LB",
+     33,
+     9
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 25.22222222222222,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "S. Pavlović",
+    "num": "S. Pavlović",
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     28,
+     28
+    ],
+    "kick": [
+     "CB",
+     33,
+     37
+    ],
+    "att": [
+     "CB",
+     30,
+     28
+    ],
+    "def": [
+     "CB",
+     33,
+     37
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 28.333333333333332,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Milenković",
+    "num": "Milenković",
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     33,
+     69
+    ],
+    "kick": [
+     "CB",
+     33,
+     65
+    ],
+    "att": [
+     "CB",
+     33,
+     65
+    ],
+    "def": [
+     "CB",
+     33,
+     65
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 33.0,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
+    }
+   },
+   {
+    "name": "Eraković",
+    "num": "Eraković",
+    "role": "def",
+    "side": "R",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     22,
+     75
+    ],
+    "kick": [
+     "RB",
+     33,
+     93
+    ],
+    "att": [
+     "DMF",
+     22,
+     61
+    ],
+    "def": [
+     "RB",
+     33,
+     93
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 22.11111111111111,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Dragojević",
+    "num": "Dragojević",
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     35,
+     59
+    ],
+    "kick": [
+     "DMF",
+     24,
+     28
+    ],
+    "att": [
+     "DMF",
+     24,
+     28
+    ],
+    "def": [
+     "CB",
+     35,
+     52
+    ],
+    "exact": {
+     "kick": 23.666666666666668,
+     "att": 23.666666666666668,
+     "def": 34.55555555555556
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "A. Stanković",
+    "num": "A. Stanković",
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     25,
+     51
+    ],
+    "kick": [
+     "DMF",
+     24,
+     74
+    ],
+    "att": [
+     "DMF",
+     24,
+     74
+    ],
+    "def": [
+     "DMF",
+     25,
+     51
+    ],
+    "exact": {
+     "kick": 23.666666666666668,
+     "att": 23.666666666666668,
+     "def": 25.22222222222222
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Lučić",
+    "num": "Lučić",
+    "role": "mid",
+    "side": "L",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     27,
+     21
+    ],
+    "kick": [
+     "LMF",
+     14,
+     16
+    ],
+    "att": [
+     "LMF",
+     14,
+     16
+    ],
+    "def": [
+     "CMF",
+     27,
+     21
+    ],
+    "exact": {
+     "kick": 14.333333333333334,
+     "att": 14.333333333333334,
+     "def": 26.77777777777778
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "S. Milinković-Savić",
+    "num": "S. Milinković-Savić",
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     21,
+     46
+    ],
+    "kick": [
+     "CMF",
+     14,
+     51
+    ],
+    "att": [
+     "CMF",
+     14,
+     51
+    ],
+    "def": [
+     "CMF",
+     20,
+     46
+    ],
+    "exact": {
+     "kick": 14.333333333333334,
+     "att": 14.333333333333334,
+     "def": 20.555555555555557
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Živković",
+    "num": "Živković",
+    "role": "mid",
+    "side": "R",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     5,
+     93
+    ],
+    "kick": [
+     "RMF",
+     14,
+     86
+    ],
+    "att": [
+     "RWF",
+     5,
+     93
+    ],
+    "def": [
+     "RMF",
+     14,
+     86
+    ],
+    "exact": {
+     "kick": 14.333333333333334,
+     "att": 5.0,
+     "def": 14.333333333333334
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "L. Jović",
+    "num": "L. Jović",
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     7,
+     53
+    ],
+    "kick": [
+     "CF",
+     5,
+     51
+    ],
+    "att": [
+     "CF",
+     5,
+     51
+    ],
+    "def": [
+     "CF",
+     7,
+     53
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 6.555555555555555
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
     }
    }
   ]

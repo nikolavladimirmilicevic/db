@@ -122,3 +122,26 @@ is filled with; and the pitch chosen is the one whose numbers match the eleven
 in the log. `runenrique.py` drives it for the Enrique window, ten matches, a hundred and ten readings, eleven of eleven in each.
 
 Two weaknesses of that reader came out on the Serbia window and are now fixed. A man drawn underneath two others shows too little of his outline for the circle finder at its strict setting, so the settings come in a ladder: a looser rung is climbed to only when the strict one came up short of eleven, and it may only ADD circles, never within nineteen pixels of one already accepted, which is closer than the drawing ever puts two men. And the page smooths these numbers by sub-pixel, so a white digit on a red disc is fringed in orange and violet and the ordinary grey conversion turned a 4 into a 7; the second pass now also reads each pixel's strongest channel, which collapses the fringe to white. Re-reading two of the published Enrique graphics gives the same twenty-two numbers as before, to within a twentieth of a per cent.
+
+## National-team windows
+
+Up to Paunović every window was one club, and a club keeps its shirt numbers
+all season, so the number named the man and the whole derivation counted
+numbers. A national side hands the numbers out again at every camp: inside
+this one window the 9 is Joveljić, Mitrović and Milošević, the 3 is Pavlović
+and Bukinac, the 25 is Stanković and Bukinac. So the identity is now the man
+himself. A match may carry its own `sq`, a number-to-name map that wins over
+the window's standing one, and `pick_eleven`, `build4` and `verify_plan` all
+count names. For a club window, where no match carries `sq`, the two are the
+same thing and the four published plans come out unchanged, field for field.
+
+Two more things a national team brought with it. Sofascore draws each side on
+its own half of the lineup graphic, so a side drawn on the right half has its
+lines written right to left; a club is on the same half every time and a
+country is not, so `mkkick` takes the side per graphic and the log's own lines
+are written left to right from the team's point of view. And where an
+advertisement covers the foot of the pitch it can hide a disc and put a
+brighter one of its own in its place: every graphic of one shape is the same
+drawing, so such a graphic is dropped with a line saying so rather than
+guessed at, and the verifier checks the readings come from the shape's own
+matches without demanding all of them.

@@ -2,7 +2,9 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import avgpos4 as avgpos, json, statistics as st
 U='/mnt/user-data/uploads/'
 IMG=[('2026-11-16','25ef7304'),('2026-10-04','114dba87'),('2026-10-01','1beee65d'),
-     ('2026-09-27','1af7eba0'),('2026-09-24','7afee4e8')]
+     ('2026-09-27','1af7eba0'),('2026-09-24','7afee4e8'),
+     ('2026-06-05','72f7938d'),('2026-05-31','b58bca48'),('2026-03-31','8eb3e0ec'),
+     ('2026-03-27','17997db1'),('2025-11-16','c4652048')]
 L=json.load(open('/home/claude/db/tools/match_logs.json'))['paunovic-srb']
 BASE={int(k):v for k,v in L['squad'].items()}
 by={m['d']:m for m in L['matches']}

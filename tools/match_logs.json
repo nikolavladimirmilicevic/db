@@ -2916,7 +2916,7 @@
  },
  "paunovic-srb": {
   "club": "Serbia",
-  "window": "24 Sep to 16 Nov 2026 (5 of 10)",
+  "window": "16 Nov 2025 to 16 Nov 2026",
   "squad": {
    "1": "\u0110. Petrovi\u0107",
    "2": "Nedeljkovi\u0107",
@@ -2924,7 +2924,7 @@
    "4": "Milenkovi\u0107",
    "5": "Maksimovi\u0107",
    "6": "N. Gudelj",
-   "7": "Stankovi\u0107",
+   "7": "A. Stankovi\u0107",
    "8": "L. Jovi\u0107",
    "9": "Jovelji\u0107",
    "10": "Tadi\u0107",
@@ -2959,20 +2959,20 @@
       1
      ],
      [
-      16,
+      15,
       4,
-      15
+      16
      ],
      [
-      2,
-      5,
-      22,
+      3,
       20,
-      3
+      22,
+      5,
+      2
      ],
      [
-      9,
-      8
+      8,
+      9
      ]
     ],
     "goals": [],
@@ -3031,20 +3031,20 @@
       23
      ],
      [
-      2,
-      19,
-      15,
+      17,
       3,
-      17
+      15,
+      19,
+      2
      ],
      [
-      21,
+      7,
       22,
-      7
+      21
      ],
      [
-      18,
-      10
+      10,
+      18
      ]
     ],
     "goals": [
@@ -3102,17 +3102,17 @@
       1
      ],
      [
-      2,
-      16,
-      6,
+      11,
       15,
-      11
+      6,
+      16,
+      2
      ],
      [
-      14,
-      5,
+      10,
       19,
-      10
+      5,
+      14
      ],
      [
       8
@@ -3297,6 +3297,409 @@
      "spr": 113
     },
     "note": "Marakana, the opening round. Ahead after four through \u017divkovi\u0107, beaten by Tzolis on 74 and by Douvikas in the fifth minute of added time."
+   },
+   {
+    "d": "2026-06-05",
+    "opp": "Mexico",
+    "ha": "A",
+    "comp": "Friendly",
+    "res": "1-5 L",
+    "form": "4-2-3-1",
+    "lineup": "graphic",
+    "sq": {
+     "1": "F. Stankovi\u0107",
+     "4": "Simi\u0107",
+     "6": "Dragojevi\u0107",
+     "10": "A. Stankovi\u0107",
+     "11": "Ran\u0111elovi\u0107",
+     "18": "\u0160tuli\u0107",
+     "21": "Lu\u010di\u0107",
+     "24": "P. Stani\u0107",
+     "25": "Bukinac",
+     "26": "\u0110ur\u0111evi\u0107"
+    },
+    "xi": [
+     [
+      1
+     ],
+     [
+      25,
+      4,
+      16,
+      26
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      21,
+      24,
+      11
+     ],
+     [
+      18
+     ]
+    ],
+    "goals": [
+     "19 P. Stani\u0107"
+    ],
+    "subs": [
+     "46 Zuki\u0107 for P. Stani\u0107",
+     "46 Ivanovi\u0107 for \u0160tuli\u0107",
+     "46 Birman\u010devi\u0107 for Ran\u0111elovi\u0107",
+     "61 Avdi\u0107 for Bukinac",
+     "61 N. Petrovi\u0107 for Dragojevi\u0107",
+     "75 Mimovi\u0107 for A. Stankovi\u0107",
+     "79 Nedeljkovi\u0107 for Lu\u010di\u0107"
+    ],
+    "st": {
+     "pos": 34,
+     "xg": 0.34,
+     "xga": 2.94,
+     "sh": 3,
+     "sha": 17,
+     "sot": 1,
+     "sota": 7,
+     "bc": 1,
+     "bca": 4,
+     "pas": 302,
+     "pasa": 567,
+     "acc": 254,
+     "f3": 34,
+     "f3a": 51,
+     "f3p": 41,
+     "lb": "20/40",
+     "crs": "0/1",
+     "tck": 14,
+     "itc": 11,
+     "rec": 35,
+     "clr": 19,
+     "box": 7,
+     "cor": 1,
+     "cora": 6,
+     "yel": 2,
+     "yela": 2
+    },
+    "note": "Toluca, four days before the World Cup. Stani\u0107 put Serbia ahead on 19 and they lost by four, with two own goals among them."
+   },
+   {
+    "d": "2026-05-31",
+    "opp": "Cape Verde",
+    "ha": "N",
+    "comp": "Friendly",
+    "res": "0-3 L",
+    "form": "4-2-3-1",
+    "lineup": "graphic",
+    "sq": {
+     "1": "F. Stankovi\u0107",
+     "5": "N. Petrovi\u0107",
+     "7": "Birman\u010devi\u0107",
+     "9": "J. Milo\u0161evi\u0107",
+     "10": "A. Stankovi\u0107",
+     "15": "Avdi\u0107",
+     "17": "Nedeljkovi\u0107",
+     "22": "Kostov"
+    },
+    "xi": [
+     [
+      1
+     ],
+     [
+      15,
+      3,
+      16,
+      17
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      7,
+      22,
+      14
+     ],
+     [
+      9
+     ]
+    ],
+    "goals": [],
+    "subs": [
+     "46 Lu\u010di\u0107 for N. Petrovi\u0107",
+     "46 Ran\u0111elovi\u0107 for Birman\u010devi\u0107",
+     "46 Zuki\u0107 for Kostov",
+     "46 \u0160tuli\u0107 for J. Milo\u0161evi\u0107",
+     "65 Mimovi\u0107 for Erakovi\u0107",
+     "65 \u0110ur\u0111evi\u0107 for A. Stankovi\u0107",
+     "65 Simi\u0107 for Avdi\u0107",
+     "89 A. Maksimovi\u0107 for S. Pavlovi\u0107"
+    ],
+    "st": {
+     "pos": 61,
+     "sh": 11,
+     "sha": 11,
+     "sot": 1,
+     "sota": 6,
+     "bc": 2,
+     "bca": 2,
+     "pas": 436,
+     "pasa": 276,
+     "acc": 376,
+     "f3": 60,
+     "f3a": 14,
+     "f3p": 65,
+     "lb": "27/42",
+     "crs": "5/14",
+     "tck": 11,
+     "itc": 7,
+     "rec": 36,
+     "clr": 6,
+     "box": 23,
+     "cor": 5,
+     "cora": 3,
+     "yel": 3,
+     "yela": 3
+    },
+    "note": "Lisbon. Sixty-one per cent of the ball, eleven shots each, and beaten 3-0: the clearest case in the window of holding the ball and doing nothing with it."
+   },
+   {
+    "d": "2026-03-31",
+    "opp": "Saudi Arabia",
+    "ha": "N",
+    "comp": "Friendly",
+    "res": "2-1 W",
+    "form": "4-2-3-1",
+    "lineup": "graphic",
+    "sq": {
+     "1": "Rajkovi\u0107",
+     "7": "Ga\u0107inovi\u0107",
+     "14": "Birman\u010devi\u0107",
+     "22": "Samard\u017ei\u0107",
+     "25": "A. Stankovi\u0107"
+    },
+    "xi": [
+     [
+      1
+     ],
+     [
+      17,
+      3,
+      4,
+      16
+     ],
+     [
+      22,
+      25
+     ],
+     [
+      7,
+      20,
+      14
+     ],
+     [
+      8
+     ]
+    ],
+    "goals": [
+     "66 S. Pavlovi\u0107 (Terzi\u0107)",
+     "70 Mitrovi\u0107 (Mimovi\u0107)"
+    ],
+    "subs": [
+     "46 \u0110. Petrovi\u0107 for Rajkovi\u0107",
+     "46 P. Stani\u0107 for Samard\u017ei\u0107",
+     "57 Mimovi\u0107 for Erakovi\u0107",
+     "57 Kosti\u0107 for Ga\u0107inovi\u0107",
+     "57 Mitrovi\u0107 for L. Jovi\u0107",
+     "83 N. Petrovi\u0107 for A. Stankovi\u0107",
+     "83 Luki\u0107 for S. Milinkovi\u0107-Savi\u0107"
+    ],
+    "st": {
+     "pos": 59,
+     "xg": 2.53,
+     "xga": 1.04,
+     "sh": 23,
+     "sha": 3,
+     "sot": 10,
+     "sota": 1,
+     "bc": 3,
+     "bca": 2,
+     "pas": 517,
+     "pasa": 368,
+     "acc": 444,
+     "f3": 60,
+     "f3a": 33,
+     "f3p": 71,
+     "lb": "19/33",
+     "crs": "7/30",
+     "tck": 14,
+     "itc": 9,
+     "rec": 54,
+     "clr": 6,
+     "box": 54,
+     "cor": 10,
+     "cora": 1,
+     "yel": 0,
+     "yela": 2
+    },
+    "note": "Doha. Twenty-three shots, fifty-four touches in the box and ten corners: the one match in the window Serbia ran."
+   },
+   {
+    "d": "2026-03-27",
+    "opp": "Spain",
+    "ha": "A",
+    "comp": "Friendly",
+    "res": "0-3 L",
+    "form": "4-2-3-1",
+    "lineup": "graphic",
+    "sq": {
+     "2": "Mimovi\u0107",
+     "9": "Mitrovi\u0107",
+     "14": "Birman\u010devi\u0107",
+     "25": "A. Stankovi\u0107"
+    },
+    "xi": [
+     [
+      23
+     ],
+     [
+      17,
+      3,
+      4,
+      2
+     ],
+     [
+      6,
+      25
+     ],
+     [
+      11,
+      20,
+      14
+     ],
+     [
+      9
+     ]
+    ],
+    "goals": [],
+    "subs": [
+     "60 Ga\u0107inovi\u0107 for Kosti\u0107",
+     "60 Samard\u017ei\u0107 for Birman\u010devi\u0107",
+     "60 Luki\u0107 for N. Gudelj",
+     "60 L. Jovi\u0107 for Mitrovi\u0107",
+     "76 Jovelji\u0107 for A. Stankovi\u0107",
+     "76 Bukinac for Terzi\u0107",
+     "83 Erakovi\u0107 for S. Pavlovi\u0107",
+     "83 Nedeljkovi\u0107 for Mimovi\u0107"
+    ],
+    "st": {
+     "pos": 29,
+     "xg": 0.14,
+     "xga": 2.06,
+     "sh": 2,
+     "sha": 14,
+     "sot": 2,
+     "sota": 8,
+     "bc": 0,
+     "bca": 2,
+     "pas": 315,
+     "pasa": 799,
+     "acc": 252,
+     "f3": 29,
+     "f3a": 62,
+     "f3p": 43,
+     "lb": "29/56",
+     "crs": "1/10",
+     "tck": 11,
+     "itc": 12,
+     "rec": 33,
+     "clr": 18,
+     "box": 11,
+     "cor": 1,
+     "cora": 5
+    },
+    "note": "Villarreal. Two shots in ninety minutes against the world champions, and Spain had 799 passes to 315."
+   },
+   {
+    "d": "2025-11-16",
+    "opp": "Latvia",
+    "ha": "H",
+    "comp": "World Cup qual., Gr. K, R10",
+    "res": "2-1 W",
+    "form": "4-2-3-1",
+    "lineup": "graphic",
+    "sq": {
+     "1": "Rajkovi\u0107",
+     "5": "Gruji\u0107",
+     "7": "Radonji\u0107",
+     "10": "Luki\u0107",
+     "20": "Samard\u017ei\u0107"
+    },
+    "xi": [
+     [
+      1
+     ],
+     [
+      11,
+      3,
+      4,
+      16
+     ],
+     [
+      10,
+      5
+     ],
+     [
+      7,
+      20,
+      14
+     ],
+     [
+      8
+     ]
+    ],
+    "goals": [
+     "49 Katai (\u017divkovi\u0107)",
+     "60 A. Stankovi\u0107 (\u017divkovi\u0107)"
+    ],
+    "subs": [
+     "46 Mimovi\u0107 for S. Pavlovi\u0107",
+     "46 A. Stankovi\u0107 for Luki\u0107",
+     "46 Katai for Radonji\u0107",
+     "80 J. Milo\u0161evi\u0107 for L. Jovi\u0107",
+     "85 N. Gudelj for Gruji\u0107"
+    ],
+    "st": {
+     "pos": 67,
+     "xg": 1.99,
+     "xga": 1.5,
+     "sh": 19,
+     "sha": 6,
+     "sot": 7,
+     "sota": 4,
+     "bc": 5,
+     "bca": 3,
+     "pas": 581,
+     "pasa": 292,
+     "acc": 520,
+     "f3": 65,
+     "f3a": 39,
+     "f3p": 81,
+     "lb": "20/32",
+     "crs": "9/41",
+     "tck": 12,
+     "itc": 5,
+     "rec": 49,
+     "clr": 24,
+     "box": 33,
+     "cor": 13,
+     "cora": 3,
+     "yel": 0,
+     "yela": 2,
+     "dist": 103.3,
+     "spr": 121
+    },
+    "note": "Leskovac. A goal down at the break, turned round by Katai and Stankovi\u0107 inside the first fifteen minutes of the second half, both laid on by \u017divkovi\u0107."
    }
   ]
  }
