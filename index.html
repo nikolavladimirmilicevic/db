@@ -575,7 +575,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-ranges{margin-top:10px;font-size:13px;color:var(--muted)}
 #tactics-page .tc-ranges summary{cursor:pointer;color:var(--silver);font-weight:700}
 #tactics-page .tc-ranges ul{margin:8px 0 0 18px;line-height:1.65}
-#tactics-page .tc-detail{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:14px 16px}
+#tactics-page .tc-detail{position:relative;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:14px 16px}
 #tactics-page .tc-detail-empty{border-left-color:var(--line);color:var(--muted);font-size:13.5px;line-height:1.6}
   #tactics-page .tc-detail h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;margin-bottom:2px}
 #tactics-page .tc-detail .tc-style{font-size:13px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;text-transform:none}
@@ -612,8 +612,18 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-two ul{margin:0 0 0 18px}
 #tactics-page .tc-two li{margin:7px 0;color:var(--silver);font-size:14px;line-height:1.6}
 #tactics-page .tc-src{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65}
+#tactics-page .tc-close{display:none;position:absolute;top:8px;right:10px;width:32px;height:32px;line-height:1;font-size:22px;font-weight:700;color:var(--muted);background:var(--ink-2);border:1px solid var(--line);border-radius:50%;cursor:pointer}
 @media(max-width:860px){
   #tactics-page .tc-pitches{grid-template-columns:1fr}
+  /* the movement panel rides at the foot of the screen, over the pitch */
+  #tactics-page .tc-detail.tc-detail-live{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;max-height:46vh;overflow:auto;box-shadow:0 10px 34px rgba(0,0,0,.55);padding:10px 44px 10px 13px}
+  #tactics-page .tc-detail.tc-detail-live .tc-close{display:block;top:6px;right:8px}
+  #tactics-page .tc-detail.tc-detail-live h4{font-size:15px}
+  #tactics-page .tc-detail.tc-detail-live .tc-cols{grid-template-columns:1fr;gap:5px;margin-top:7px}
+  #tactics-page .tc-detail.tc-detail-live .tc-cols div{padding:5px 10px}
+  #tactics-page .tc-detail.tc-detail-live .tc-code{margin:0;font-size:14px;line-height:1.35}
+  #tactics-page .tc-detail.tc-detail-live .tc-where{font-size:11.5px;line-height:1.4}
+  body.tc-sheet #tactics-page{padding-bottom:50vh}
   #tactics-page .tc-head{display:none}
   #tactics-page .tc-row{grid-template-columns:1fr!important;gap:8px}
   #tactics-page .tc-row .tc-lbl{display:block}
@@ -5190,8 +5200,14 @@ function draw(){
  const p=sel>=0?T.players[sel]:null;
  const box=(k,n)=>{const [l,r,c]=p[k];return `<div><small>${esc(n)}</small><span class="tc-code">${l} · ${spot(p,k)}</span><span class="tc-where">${where(r,c)}</span></div>`};
  $('#tc-detail').classList.toggle('tc-detail-empty',!p);
+ /* On a narrow screen the three pitches sit one under the other, so the panel
+    that says where a man moves would be a long way below the pitch he was
+    tapped on. There it rides at the foot of the screen instead, over the
+    pitch, and the cross puts it away. */
+ $('#tc-detail').classList.toggle('tc-detail-live',!!p);
+ document.body.classList.toggle('tc-sheet',!!p);
  $('#tc-detail').innerHTML=p
-   ?`<h4>${esc(p.n)} <span class="tc-style">· ideal playing style: ${esc(p.s)}</span></h4><div class="tc-cols">${V.map(v=>box(v[0],v[1])).join('')}</div>`
+   ?`<button class="tc-close" id="tc-close" aria-label="Close">&times;</button><h4>${esc(p.n)} <span class="tc-style">· ideal playing style: ${esc(p.s)}</span></h4><div class="tc-cols">${V.map(v=>box(v[0],v[1])).join('')}</div>`
    :'Pick a player, on a pitch above or in the table below, to read exactly where his badge goes.';
  $('#tc-phead').style=cols;
  $('#tc-phead').innerHTML=`<div>Player</div>${V.map(v=>`<div>${esc(v[1])}</div>`).join('')}`;
@@ -5269,6 +5285,7 @@ return function initTactics(){
   $('#tc-pitches').addEventListener('click',choose);
   $('#tc-pitches').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e)}});
   $('#tc-rows').addEventListener('click',choose);
+  $('#tc-detail').addEventListener('click',e=>{if(e.target.id==='tc-close'){sel=-1;draw()}});
   $('#tc-steps').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const st=load(T.id);st[id]=e.target.checked;save(T.id,st);steps()});
   $('#tc-reset').addEventListener('click',()=>{save(T.id,{});steps()});
   pick('');
