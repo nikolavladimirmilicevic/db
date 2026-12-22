@@ -250,7 +250,8 @@ rule has nothing to work from that the hand-picks do not already say better.
 
 ## The game's own spelling
 
-Read off the Attacking Instructions help screens, photographed in the game.
+Read off the Attacking and Defensive Instructions help screens, photographed
+in the game.
 Build Up is `Short-pass` and `Long-pass`, both hyphenated and both lower case
 after the hyphen; the page had `Short Pass` and `Long Ball`, and `Long Ball`
 was not a value the game offers at all. The fourth slider is `Support range`,
@@ -278,3 +279,33 @@ never contradicts it:
 - Maintain Formation: players try to hold the team's overall shape.
 - Support range: the higher the level, the more players spread out when
   looking to receive passes.
+
+The defensive side had two of its own, and one of them was the same kind of
+mistake as `Long Ball`. Containment Area offers `Centre` and `Wide`; the page
+had `Middle`, which is not in the menu, in five plans. And the style is
+`All-out Defence`, with a small o, not `All-Out Defence`. `Frontline
+Pressure`, `Pressuring` with `Aggressive` and `Conservative`, `Defensive Line`
+and `Compactness` all check out as written.
+
+What the game says the defensive settings do:
+
+- Frontline Pressure: when possession is lost, players apply pressure from the
+  front, looking to win the ball high up the pitch.
+- All-out Defence: when possession is lost, players drop back into their own
+  half and form a defensive wall.
+- Containment Area Centre: form a defensive line that cuts out all avenues for
+  forward passes, then force the opposition towards the centre, where the team
+  can defend in numbers.
+- Containment Area Wide: shepherd the opposition out wide, then defend in
+  numbers when they try to play forward passes.
+- Pressuring Aggressive: the first defender moves in and closes the attacker
+  down, trying to win the ball back.
+- Pressuring Conservative: the first defender holds the attacker up at arm's
+  length rather than moving in and risking being beaten.
+- Defensive Line: the higher the level, the further up the pitch the line sits.
+- Compactness: the higher the level, the more compact the shape when defending.
+
+Worth keeping in mind when a note is written: Containment Area Centre is not
+about having bodies in the middle, it is about cutting the forward pass and
+herding play there. Pressuring is about the FIRST defender only, not about how
+hard the whole side presses, which is what Defensive Style decides.

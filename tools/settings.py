@@ -33,8 +33,8 @@ def settings(a):
     s['Attacking Area'] = 'Centre' if a['crst'] / a['box'] < 0.9 else 'Wide'
     s['Positioning'] = 'Flexible'
     s['Support range'] = clamp(a['box'] / 5.0)
-    s['Defensive Style'] = ('Frontline Pressure' if a['clr'] < 25 else 'All-Out Defence')
-    s['Containment Area'] = 'Middle' if a['crst'] / a['box'] < 0.9 else 'Wide'
+    s['Defensive Style'] = ('Frontline Pressure' if a['clr'] < 25 else 'All-out Defence')
+    s['Containment Area'] = 'Centre' if a['crst'] / a['box'] < 0.9 else 'Wide'
     s['Pressuring'] = 'Aggressive' if a['tck'] + a['itc'] >= 18 else 'Conservative'
     s['Defensive Line'] = clamp(10 - a['clr'] / 5.0)
     s['Compactness'] = clamp(10 - (a['sha'] - 6) / 2.0)
