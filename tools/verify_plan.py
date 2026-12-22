@@ -73,6 +73,8 @@ def _line(rows):
     return (lambda r: min(40,max(1,int(round(e(r)))))), e
 _kl,_ke=_line([_krw[li] for li,n in enumerate(sizes) for _ in range(n)])
 krow=[_kl(r) for r in _krw]
+# every line between the back one and the front one is a midfield line
+for _li in range(1,nl-1): krow[_li]=min(29,max(13,krow[_li]))
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
 kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
 

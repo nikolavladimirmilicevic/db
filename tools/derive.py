@@ -66,7 +66,18 @@ def anchor_on(rows):
     exact = lambda r: TOPAT + (r - hi) * k
     return (lambda r: min(40, max(1, int(round(exact(r)))))), exact
 
-def kick_rows(dep): return [to_row(d) for d in dep]
+MFZONE = (13, 29)
+def kick_rows(dep, lay=None):
+    """The kick-off lines. Every line the drawing puts between the back one
+       and the front one belongs to the midfield, so where the proportions
+       land one of them outside the green zone it is held at the edge of it."""
+    rows = [to_row(d) for d in dep]
+    if lay is None:
+        return rows
+    out = [lay(r) for r in rows]
+    for li in range(1, len(out) - 1):
+        out[li] = min(MFZONE[1], max(MFZONE[0], out[li]))
+    return out
 def kick_cols(wid): return [to_col(w) for w in wid]
 
 def real_cols(wid, kcols):

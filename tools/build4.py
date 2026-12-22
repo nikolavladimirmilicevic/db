@@ -25,13 +25,14 @@ def build(pid, LOGS, AVG, KICK):
     perline = [n for n in sizes]
     klay, kexact = derive.anchor_on([raw[li] for li, n in enumerate(sizes)
                                      for _ in range(n)])
+    krow = derive.kick_rows(K['dep'], klay)
     S = []
     for li, n in enumerate(sizes):
         for i in range(n):
             num, cnt, last, how = out[(li + 1, i)]
             played = [d for d in dates if by[d]['xi'][li + 1][i] == num]
             S.append(dict(line=li, idx=i, num=num, name=SQ[num], how=how,
-                          kick=(klay(raw[li]), cols[li][i]),
+                          kick=(krow[li], cols[li][i]),
                           kexact=kexact(raw[li]), played=played))
     SIDE = derive.sides(sizes, [s['kick'][1] for s in S])
     for g, s in enumerate(S):
