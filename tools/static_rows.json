@@ -1,0 +1,116 @@
+{
+ "meta-4213": [
+  {
+   "pos": "CF",
+   "row": 1,
+   "col": 32
+  },
+  {
+   "pos": "CF",
+   "row": 1,
+   "col": 51
+  },
+  {
+   "pos": "CF",
+   "row": 1,
+   "col": 70
+  },
+  {
+   "pos": "AMF",
+   "row": 13,
+   "col": 42
+  },
+  {
+   "pos": "CMF",
+   "row": 20,
+   "col": 65
+  },
+  {
+   "pos": "DMF",
+   "row": 28,
+   "col": 51
+  },
+  {
+   "pos": "CB",
+   "row": 36,
+   "col": 22
+  },
+  {
+   "pos": "CB",
+   "row": 36,
+   "col": 40
+  },
+  {
+   "pos": "CB",
+   "row": 36,
+   "col": 61
+  },
+  {
+   "pos": "CB",
+   "row": 36,
+   "col": 80
+  },
+  {
+   "pos": "GK",
+   "row": 44,
+   "col": 51
+  }
+ ],
+ "diamond-4312": [
+  {
+   "pos": "CF",
+   "row": 3,
+   "col": 39
+  },
+  {
+   "pos": "CF",
+   "row": 3,
+   "col": 62
+  },
+  {
+   "pos": "AMF",
+   "row": 13,
+   "col": 51
+  },
+  {
+   "pos": "CMF",
+   "row": 21,
+   "col": 30
+  },
+  {
+   "pos": "CMF",
+   "row": 21,
+   "col": 72
+  },
+  {
+   "pos": "DMF",
+   "row": 28,
+   "col": 51
+  },
+  {
+   "pos": "CB",
+   "row": 36,
+   "col": 40
+  },
+  {
+   "pos": "CB",
+   "row": 36,
+   "col": 62
+  },
+  {
+   "pos": "LB",
+   "row": 35,
+   "col": 17
+  },
+  {
+   "pos": "RB",
+   "row": 35,
+   "col": 85
+  },
+  {
+   "pos": "GK",
+   "row": 44,
+   "col": 51
+  }
+ ]
+}

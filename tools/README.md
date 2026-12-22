@@ -25,3 +25,33 @@ overlapping duplicates, or the wrong rectangle wins and every width comes out
 squashed and shifted. Depths survive it, because both rectangles share the same
 top and bottom edge, which is why the Riera and Ferguson depths came out
 identical once the shapes were fixed.
+
+## Rebuilding every plan from nothing
+
+`mkstatic.py` turns `static.json`, the two Game Plan screens read off the
+picture, into grid positions, and `build4.py` derives the two fluid plans from
+`kickoff.json`, `match_logs.json` and the average-position files. Between them
+they regenerate all four plans with no reference to what the app already holds,
+which is how the layout is re-checked after a rule changes.
+
+The rules they follow:
+
+- Position 1 sits 14.90 per cent down the pitch and each further position is
+  worth 1.800 per cent, so position 40 falls on 85.10 and the keeper on 44.31.
+  Every one of those numbers is measured on the online meta's own screen and on
+  nothing else.
+- Where a line falls exactly between two positions, as the meta's holding line
+  does, it is read as the higher of the two.
+- In each of the two fluid shapes the most advanced man stands on 5 and the
+  second deepest on 33, and everyone else keeps his measured proportion between
+  them. A man deeper than that second one keeps his proportion as well.
+- Every kick-off line the drawing puts between the back one and the front one
+  is a midfield line, so one that lands outside 13 to 29 is held at the edge.
+- The real shape's widest men on each side are set to the kick-off's widest, and
+  the rest keep their proportion across.
+- A man whose real height is above his kick-off height changes position in the
+  shape with the ball, one below it in the shape without.
+- A man already standing on his kick-off spot never moves for another, and a
+  newcomer who cannot stand there takes the nearest free position instead.
+- A wide man who changes line keeps a wide position where the band allows one,
+  a central man a central one.
