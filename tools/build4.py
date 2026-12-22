@@ -214,6 +214,44 @@ def legalise(r, rep, pid):
                       nr, p[key][2]]
             rep.append('%-14s %-16s %s %s %d -> %s %d  (a forward needed)'
                        % (pid, lab, p['name'], old[0], old[1], p[key][0], p[key][1]))
+        # Nikola's rule: never two men on one flank position in a single
+        # shape, so no formation reads as having two left-backs or two right
+        # wingers. The flank offers three bands and they are ordered, so the
+        # higher of the pair is lifted into the band above and the deeper one
+        # dropped into the band below, whichever is the shorter move that the
+        # game still allows. Only the label and the row move; nobody crosses
+        # the pitch, because the lane is what makes him a flank player.
+        LADDER = {'L': ('LWF', 'LMF', 'LB'), 'R': ('RWF', 'RMF', 'RB')}
+        for side, chain in LADDER.items():
+            for pos in chain:
+                while True:
+                    men = [p for p in pl if p[key][0] == pos]
+                    if len(men) < 2:
+                        break
+                    men.sort(key=lambda p: p[key][1])          # highest first
+                    k = chain.index(pos)
+                    up = chain[k - 1] if k > 0 else None       # nearer the goal
+                    down = chain[k + 1] if k + 1 < len(chain) else None
+                    moves = []
+                    if up:
+                        p = men[0]
+                        moves.append((abs(p[key][1] - derive.BAND[up][1]), p, up,
+                                      derive.BAND[up][1]))
+                    if down:
+                        p = men[-1]
+                        moves.append((abs(derive.BAND[down][0] - p[key][1]), p, down,
+                                      derive.BAND[down][0]))
+                    moves = [m for m in moves if derive.legal(m[2], m[3], m[1][key][2])]
+                    if not moves:
+                        rep.append('%-14s %-16s two %s and nowhere to put the second'
+                                   % (pid, lab, pos))
+                        break
+                    _, p, newpos, newrow = min(moves)
+                    rep.append('%-14s %-16s %s %s %d -> %s %d  (two %s in one shape)'
+                               % (pid, lab, p['name'], p[key][0], p[key][1],
+                                  newpos, newrow, pos))
+                    p[key] = [newpos, newrow, p[key][2]]
+
         # The man standing on his kick-off spot was there first and never
         # moves. The one who arrives with his real position takes the nearest
         # place the game allows him: nearest counting a position up the pitch

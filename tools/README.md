@@ -496,3 +496,27 @@ not a fault in what is published.
 
 So: nothing on the page changed, and that is the finding. The claim that was
 being tested held everywhere it could be tested.
+
+## Never two men on one flank position
+
+Nikola's rule, and it is about how a formation READS, not about where the
+measurement puts people. A shape with two left midfielders in it is not a
+shape anyone would set up in the game, whatever the average positions say.
+So within each of the three shapes no flank position may be held twice:
+not two left-backs, not two right midfielders, not two wingers.
+
+Only one case existed on the whole page. Serbia in possession had Terzic
+climbing off the left touchline to row 25 and Lucic already standing at row 14,
+and both came out LMF, because the left lane offers nothing else between rows
+13 and 29.
+
+The legaliser now settles it before the badges are spaced apart. Each flank is
+a ladder, LWF above LMF above LB, and the higher of the pair is lifted into the
+band above while the deeper one is dropped into the band below, whichever is
+the shorter move the game still allows. Nobody crosses the pitch: the lane is
+what makes a man a flank player, so only his label and his row move. Lucic went
+up two rows to LWF at 12, Terzic kept LMF at 25, and his playing style stayed
+Prolific Winger, which is a winger's style either way.
+
+verify_plan.py carries the same rule, derived separately, and the check for a
+doubled flank position now runs with the others.

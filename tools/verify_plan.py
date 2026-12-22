@@ -223,6 +223,24 @@ for key in 'bad':
         L[k][key]='LWF' if s=='L' else 'RWF' if s=='R' else ('CF' if nr<=7 else 'SS')
     assert any(L[k][key] in FWD for k in OUT), 'no forward in '+key
     assert any(L[k][key] not in DEF|FWD for k in OUT), 'no midfielder in '+key
+    # never two men on one flank position: the higher of the pair goes up a
+    # band, the deeper one down, whichever is the shorter legal move
+    for chain in (('LWF','LMF','LB'), ('RWF','RMF','RB')):
+        for pos in chain:
+            while True:
+                men=[k for k in OUT if L[k][key]==pos]
+                if len(men)<2: break
+                men.sort(key=lambda k:P[k][key][0])
+                i=chain.index(pos); mv=[]
+                if i>0:
+                    k=men[0]; mv.append((abs(P[k][key][0]-BAND[chain[i-1]][1]),k,
+                                         chain[i-1],BAND[chain[i-1]][1]))
+                if i+1<len(chain):
+                    k=men[-1]; mv.append((abs(BAND[chain[i+1]][0]-P[k][key][0]),k,
+                                          chain[i+1],BAND[chain[i+1]][0]))
+                mv=[m for m in mv if ok(m[2],m[3],P[m[1]][key][1])]
+                if not mv: break
+                _,k,np_,nr=min(mv); L[k][key]=np_; P[k][key][0]=nr
 
 # 8 the man on his kick-off spot was there first and never moves; the one who
 # arrives takes the nearest place the game allows, a position up the pitch
