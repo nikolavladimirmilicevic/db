@@ -137,6 +137,18 @@ def main(write):
     for s in stale:
         print('  ', s)
 
+    # Any field a setting reads that is not on every match in the window.
+    # Averaging over whatever is present is reasonable, hiding it is not.
+    thin = []
+    for pid in DERIVED:
+        a = S.agg(logs[pid]['matches'])
+        for k, n in sorted(a['n'].items()):
+            if n < a['n_all']:
+                thin.append('%-14s %-5s on %d of %d matches' % (pid, k, n, a['n_all']))
+    print('fields a setting reads that are not on every match:', len(thin))
+    for s in thin:
+        print('  ', s)
+
     print('shape or style changed:', len(changes))
     for c in changes:
         print('  ', c)

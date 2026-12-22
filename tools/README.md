@@ -426,3 +426,33 @@ window where the badges and the figures come from exactly the same ten.
 
 apply.py checks the sentence against the data, so adding an eleventh match
 cannot quietly leave a wrong count on the page.
+
+## What the five windows actually hold
+
+Asked plainly: do we have everything for all ten matches of all five coaches?
+Measured rather than assumed.
+
+Complete everywhere: ten matches each, the starting eleven recorded for every
+one of the fifty, and the average positions read for every one of them, eleven
+men a match, 110 readings a window, 550 in all. No match is missing its shape.
+
+The match pages carry thirty statistical fields between them and not every
+page carries all thirty. Of the fifteen the fourteen settings read, one single
+gap exists in the whole page: Flick's touches in the opposition box come from
+eight of his ten, because two of those Sofascore pages do not carry the
+figure. It changes nothing. Support range is 7 on the eight and 7 on all ten,
+Containment Area is Centre either way. The note beside it now says which eight
+it is, and apply.py prints every such field on every run so the next one
+cannot hide.
+
+The gaps outside those fifteen are read-only and already handled where they
+show. The 2008 pages carry no xG, no big chances and no distance covered, so
+Ferguson's tile shows shots and clearances instead. Serbia has xG on nine of
+ten and the tile says so in words. Distance and sprints are thin for Serbia
+and Flick and are not used for anything. Red cards appear only where one was
+shown, which is what absence means there.
+
+One ratio was quietly unsound and is now fixed: Containment Area divides
+crosses attempted by touches in the box, and it was dividing an average of ten
+by an average of eight. It is taken over the matches that carry both. Flick
+goes from 0.546 to 0.451, still Centre.

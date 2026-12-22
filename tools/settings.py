@@ -17,9 +17,23 @@ def agg(matches):
         n = float(len(v))
         return (sum(int(x.split('/')[0]) for x in v) / n,
                 sum(int(x.split('/')[1]) for x in v) / n)
-    a = {k: g(k) for k in ('pos','pas','f3','f3a','box','rec','clr','sh','sha','tck','itc','cor','cora')}
+    KEYS = ('pos','pas','f3','f3a','box','rec','clr','sh','sha','tck','itc','cor','cora')
+    a = {k: g(k) for k in KEYS}
     a['lb'], a['lbt'] = frac('lb')
     a['crs'], a['crst'] = frac('crs')
+    # How many of the matches carry each field. Not every Sofascore page has
+    # every figure, and averaging over whatever happens to be there hides it:
+    # Flick's touches in the box come from eight of his ten.
+    a['n'] = {k: sum(1 for m in matches if k in m['st']) for k in KEYS + ('lb', 'crs')}
+    a['n_all'] = len(matches)
+    # A ratio of two fields is taken only over the matches that carry BOTH,
+    # or it compares an average of ten against an average of eight.
+    both = [m for m in matches if 'crs' in m['st'] and 'box' in m['st']]
+    if both:
+        a['crst_vs_box'] = (sum(int(m['st']['crs'].split('/')[1]) for m in both)
+                            / sum(m['st']['box'] for m in both))
+    else:
+        a['crst_vs_box'] = a['crst'] / a['box']
     return a
 
 
@@ -34,7 +48,7 @@ def settings(a):
     s['Positioning'] = 'Flexible'
     s['Support range'] = clamp(a['box'] / 5.0)
     s['Defensive Style'] = ('Frontline Pressure' if a['clr'] < 25 else 'All-out Defence')
-    s['Containment Area'] = 'Centre' if a['crst'] / a['box'] < 0.9 else 'Wide'
+    s['Containment Area'] = 'Centre' if a['crst_vs_box'] < 0.9 else 'Wide'
     s['Pressuring'] = 'Aggressive' if a['tck'] + a['itc'] >= 18 else 'Conservative'
     s['Defensive Line'] = clamp(10 - a['clr'] / 5.0)
     s['Compactness'] = clamp(10 - (a['sha'] - 6) / 2.0)
