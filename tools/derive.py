@@ -24,7 +24,7 @@ def legal(pos,r,c):
 # pitch: the first is 89 from your own goal and the fortieth 11, with 20.5 on
 # the halfway line. Position 1 is as high as a badge goes, and the game does
 # let a forward be pushed all the way to it.
-TOP=1; TOPDEP=89.0; STEP=2.0
+TOP=1; TOPDEP=85.1; STEP=1.8
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
 def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
 

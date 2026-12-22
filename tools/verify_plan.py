@@ -64,7 +64,7 @@ for li in range(nl):
     w=[sum(x['lines'][li+1][i][1] for x in R)/len(R) for i in range(n)]
     W.append([(w[i]+100.0-w[n-1-i])/2.0 for i in range(n)])
 # the ten in front of the keeper stretch across the grid, 35 at the back, 5 up
-to_row=lambda d: min(40,max(1,round(1+(89-d)/2.0)))
+to_row=lambda d: min(40,max(1,round(1+(85.1-d)/1.8)))
 _krw=[to_row(D[li]) for li in range(nl)]
 def _line(rows):
     hi=min(rows); sec=sorted(rows)[-2]
