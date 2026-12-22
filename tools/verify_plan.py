@@ -76,10 +76,11 @@ krow=[_kl(r) for r in _krw]
 # every line between the back one and the front one is a midfield line
 for _li in range(1,nl-1): krow[_li]=min(29,max(13,krow[_li]))
 OUT=[(li,i) for li,n in enumerate(sizes) for i in range(n)]
-kick={(li,i):(krow[li],min(101,max(1,round(1+W[li][i])))) for li,i in OUT}
+kick={(li,i):(krow[li],min(101,max(1,round(1+(W[li][i]-7.5)/0.85)))) for li,i in OUT}
 
 # 4 measurement and phases
-to_col=lambda w: min(101,max(1,round(1+w)))
+# column 1 sits on 7.5 per cent of the width and column 101 on 92.5
+to_col=lambda w: min(101,max(1,round(1+(w-7.5)/0.85)))
 meas={}; mdep={}; mwid={}
 for li,i in OUT:
     num=asg[(li+1,i)]

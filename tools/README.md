@@ -64,4 +64,10 @@ Position 3 sits 14.90 per cent of the pitch from the far goal line and
 position 35 sits 78.20, both read off the online meta's own Game Plan screen.
 One position is therefore 1.978125 per cent: position 1 falls on 10.94, 
 position 40 on 88.09, the halfway line between 20 and 21, and the keeper, who
-cannot be moved, on 42. Every other number in the app follows from those two.
+cannot be moved, on 42.
+
+Across, two Edit Position screens settle it the same way: one of them puts a
+man at each end of the grid, and both agree that column 1 sits on 7.5 per cent
+of the width and column 101 on 92.5, so a column is worth 0.85 per cent of it.
+The grid stops short of both touchlines exactly as it stops short of both goal
+lines. Every other number in the app follows from those four readings.

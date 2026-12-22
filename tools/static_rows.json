@@ -3,7 +3,7 @@
   {
    "pos": "CF",
    "row": 3,
-   "col": 32
+   "col": 29
   },
   {
    "pos": "CF",
@@ -13,17 +13,17 @@
   {
    "pos": "CF",
    "row": 3,
-   "col": 70
+   "col": 73
   },
   {
    "pos": "AMF",
    "row": 14,
-   "col": 42
+   "col": 40
   },
   {
    "pos": "CMF",
    "row": 20,
-   "col": 65
+   "col": 67
   },
   {
    "pos": "DMF",
@@ -33,22 +33,22 @@
   {
    "pos": "CB",
    "row": 35,
-   "col": 22
+   "col": 17
   },
   {
    "pos": "CB",
    "row": 35,
-   "col": 40
+   "col": 38
   },
   {
    "pos": "CB",
    "row": 35,
-   "col": 61
+   "col": 63
   },
   {
    "pos": "CB",
    "row": 35,
-   "col": 80
+   "col": 85
   },
   {
    "pos": "GK",
@@ -60,12 +60,12 @@
   {
    "pos": "CF",
    "row": 5,
-   "col": 39
+   "col": 37
   },
   {
    "pos": "CF",
    "row": 5,
-   "col": 62
+   "col": 64
   },
   {
    "pos": "AMF",
@@ -75,12 +75,12 @@
   {
    "pos": "CMF",
    "row": 21,
-   "col": 30
+   "col": 26
   },
   {
    "pos": "CMF",
    "row": 21,
-   "col": 72
+   "col": 76
   },
   {
    "pos": "DMF",
@@ -90,22 +90,22 @@
   {
    "pos": "CB",
    "row": 35,
-   "col": 40
+   "col": 38
   },
   {
    "pos": "CB",
    "row": 35,
-   "col": 62
+   "col": 64
   },
   {
    "pos": "LB",
    "row": 34,
-   "col": 17
+   "col": 11
   },
   {
    "pos": "RB",
    "row": 34,
-   "col": 85
+   "col": 91
   },
   {
    "pos": "GK",

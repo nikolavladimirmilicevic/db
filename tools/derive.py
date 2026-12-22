@@ -25,7 +25,12 @@ def legal(pos,r,c):
 # and the halfway line falls between the twentieth and the twenty-first.
 TOP=1; TOPDEP=89.05625; STEP=1.978125
 def to_row(dep): return min(ROWS,max(TOP,int(round(1+(TOPDEP-dep)/STEP))))
-def to_col(wid): return min(COLS,max(1,int(round(1+wid*(COLS-1)/100.0))))
+# Across, the grid stops short of both touchlines in the same way. Two Edit
+# Position screens, one of them with a man at each end of the grid, put column
+# 1 on 7.5 per cent of the width and column 101 on 92.5, so a column is worth
+# 0.85 per cent of it.
+LEFTW=7.5; COLW=0.85
+def to_col(wid): return min(COLS,max(1,int(round(1+(wid-LEFTW)/COLW))))
 
 # Both Sofascore graphics, the formation and the average positions, lay the
 # eleven out on the team's own half, so a player drawn a given fraction of the

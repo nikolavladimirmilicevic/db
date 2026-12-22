@@ -3,7 +3,8 @@
 A line's height on the picture is turned into a grid position with the one
 scale the whole app uses: position 3 sits 14.90 per cent down the pitch,
 position 35 sits 78.20, and each position between them is worth 1.978125 per
-cent.  A width is read the same way, one per cent of the pitch to a column."""
+cent.  Across, column 1 sits on 7.5 per cent of the width and column 101 on
+92.5, so a column is worth 0.85 per cent of it."""
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import derive
@@ -20,7 +21,9 @@ def row_of(top):
 
 
 def col_of(left):
-    return int(round(left)) + 1
+    """Column 1 sits on 7.5 per cent of the width and column 101 on 92.5, so a
+       column is worth 0.85 per cent of it."""
+    return min(101, max(1, int(round(1 + (left - 7.5) / 0.85))))
 
 
 def build(pid, src):
