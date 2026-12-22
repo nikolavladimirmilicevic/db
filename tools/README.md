@@ -55,3 +55,11 @@ The rules they follow:
   newcomer who cannot stand there takes the nearest free position instead.
 - A wide man who changes line keeps a wide position where the band allows one,
   a central man a central one.
+
+## Where the grid comes from
+
+Position 3 sits 14.90 per cent of the pitch from the far goal line and
+position 35 sits 78.20, both read off the online meta's own Game Plan screen.
+One position is therefore 1.978125 per cent: position 1 falls on 10.94, 
+position 40 on 88.09, the halfway line between 20 and 21, and the keeper, who
+cannot be moved, on 42. Every other number in the app follows from those two.

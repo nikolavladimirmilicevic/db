@@ -1,22 +1,22 @@
 """The two plans with no fluid formation, straight off their Game Plan screen.
 
 A line's height on the picture is turned into a grid position with the one
-scale the whole app uses: position 1 sits 14.90 per cent down the pitch and
-each further position is worth 1.800 per cent.  A width is read the same way,
-one per cent of the pitch to a column."""
+scale the whole app uses: position 3 sits 14.90 per cent down the pitch,
+position 35 sits 78.20, and each position between them is worth 1.978125 per
+cent.  A width is read the same way, one per cent of the pitch to a column."""
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import derive
 
-TOPPCT, STEPPCT = 14.90, 1.80
+ANCHOR_ROW, ANCHOR_PCT, STEPPCT = 3, 14.90, 1.978125
 
 
 def row_of(top):
     """Where a line falls exactly between two positions, as the meta's holding
        line does, it is read as the higher of the two."""
-    x = round((top - TOPPCT) / STEPPCT, 6)
+    x = round(ANCHOR_ROW + (top - ANCHOR_PCT) / STEPPCT, 6)
     whole = int(x // 1)
-    return whole + (1 if x - whole <= 0.5 else 2)
+    return whole + (0 if x - whole <= 0.5 else 1)
 
 
 def col_of(left):
