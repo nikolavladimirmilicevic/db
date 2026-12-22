@@ -96,7 +96,13 @@ def forwards(S, res, nlines):
 
        One forward is a centre-forward. Two are both central, and the one who
        really plays deeper of the pair is the second striker. Three put a
-       centre-forward in the middle and a winger on either side."""
+       centre-forward in the middle and a winger on either side.
+
+       The graphic draws any three-man line on the same three widths, so its
+       wingers come out just inside the lane the game keeps for a winger. The
+       name is the measurement here and the width is the schematic, so the
+       winger is moved out to the edge of his lane rather than losing the
+       name."""
     idx = [i for i, s in enumerate(S) if s['line'] == nlines - 1]
     if not idx:
         return
@@ -112,13 +118,18 @@ def forwards(S, res, nlines):
     else:
         return
     for i, name in lab.items():
-        if not derive.legal(name, *S[i]['kick']):
+        lo, hi = derive.BAND[name]
+        row = S[i]['kick'][0]
+        if not lo <= row <= hi:
             continue
-        old = res[i]['kick'][0]
-        res[i]['kick'][0] = name
+        xl, xh = derive.hzone(name)
+        col = min(xh, max(xl, S[i]['kick'][1]))
+        old = res[i]['kick'][0]; was = tuple(S[i]['kick'])
+        res[i]['kick'][0] = name; res[i]['kick'][2] = col
         for key in ('att', 'def'):
-            if tuple(res[i][key][1:]) == tuple(S[i]['kick']) and res[i][key][0] == old:
+            if tuple(res[i][key][1:]) == was and res[i][key][0] == old:
                 res[i][key][0] = name
+                res[i][key][2] = col
 
 
 def legalise(r, rep, pid):
@@ -182,7 +193,7 @@ def legalise(r, rep, pid):
 def main():
     LOGS = json.load(open('/home/claude/db/tools/match_logs.json'))
     KICK = json.load(open('/home/claude/db/tools/kickoff.json'))
-    pids = sys.argv[1:] or ['riera-a', 'ferguson-2008']
+    pids = sys.argv[1:] or ['riera-a', 'ferguson-2008', 'flick-433']
     AVG = {p: json.load(open('/home/claude/db/tools/%s_avg.json' % p)) for p in pids}
     allr, rep = {}, []
     for pid in pids:

@@ -127,7 +127,7 @@ def label(k):
                    ['DMF','CMF','CB','SS','AMF'] if all(x>=21 for x in rows) else ['CMF','AMF','DMF','SS','CF','CB'])
         else: order=(['LMF','LWF','LB','CMF','AMF','DMF','SS'] if s=='L' else ['RMF','RWF','RB','CMF','AMF','DMF','SS'])
     else:
-        if s=='C': order=['CF','SS','AMF','CMF','DMF','CB'] if all(x<=3 for x in rows) else ['SS','CF','AMF','CMF','DMF','CB']
+        if s=='C': order=['CF','SS','AMF','CMF','DMF','CB']
         else: order=(['LWF','LMF','SS','AMF','CMF'] if s=='L' else ['RWF','RMF','SS','AMF','CMF'])
     order=order+[p for p in BAND if p not in order]
     lk=next(p for p in order if ok(p,*kick[k]))
@@ -149,11 +149,19 @@ if nf in (1,2,3):
         dp=min(front,key=lambda k: mdep[k])
         fl={k:('SS' if k==dp else 'CF') for k in front}
     else: fl={front[0]:'LWF',front[1]:'CF',front[2]:'RWF'}
+    # the graphic draws any three-man line on the same three widths, so its
+    # wingers land just inside the lane the game keeps for a winger; the name
+    # is the measurement and the width is the schematic, so the winger moves
+    # out to the edge of his lane rather than losing the name
     for k,name in fl.items():
-        if not ok(name,*kick[k]): continue
+        lo,hi=BAND[name]
+        if not lo<=kick[k][0]<=hi: continue
+        xl,xh=lane(name); col=min(xh,max(xl,kick[k][1])); was=list(kick[k])
         old=L[k]['b']; L[k]['b']=name
+        kick[k]=(kick[k][0],col); P[k]['b']=[kick[k][0],col]
         for key in 'ad':
-            if P[k][key]==list(kick[k]) and L[k][key]==old: L[k][key]=name
+            if P[k][key]==was and L[k][key]==old:
+                L[k][key]=name; P[k][key]=[P[k][key][0],col]
 
 # 7 PES minimums
 DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}

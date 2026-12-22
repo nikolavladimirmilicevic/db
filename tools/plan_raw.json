@@ -780,5 +780,398 @@
     }
    }
   ]
+ },
+ "flick-433": {
+  "shape": "4-3-3",
+  "dates": [
+   "2026-03-15",
+   "2026-03-07",
+   "2026-02-28",
+   "2026-02-16",
+   "2026-02-12",
+   "2026-02-07"
+  ],
+  "players": [
+   {
+    "name": "Balde",
+    "num": 3,
+    "role": "def",
+    "side": "L",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     24,
+     15
+    ],
+    "kick": [
+     "LB",
+     33,
+     15
+    ],
+    "att": [
+     "LMF",
+     24,
+     15
+    ],
+    "def": [
+     "LB",
+     33,
+     15
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 23.666666666666668,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "E. Garcia",
+    "num": 24,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     28,
+     39
+    ],
+    "kick": [
+     "CB",
+     33,
+     39
+    ],
+    "att": [
+     "CB",
+     30,
+     39
+    ],
+    "def": [
+     "CB",
+     33,
+     39
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 28.333333333333336,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Cubarsi",
+    "num": 5,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 6,
+    "proxy": false,
+    "meas": [
+     40,
+     58
+    ],
+    "kick": [
+     "CB",
+     33,
+     63
+    ],
+    "att": [
+     "CB",
+     33,
+     63
+    ],
+    "def": [
+     "CB",
+     40,
+     58
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 33.0,
+     "def": 42.333333333333336
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Kounde",
+    "num": 23,
+    "role": "def",
+    "side": "R",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     28,
+     85
+    ],
+    "kick": [
+     "RB",
+     33,
+     87
+    ],
+    "att": [
+     "RMF",
+     28,
+     85
+    ],
+    "def": [
+     "RB",
+     33,
+     87
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 28.333333333333336,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Olmo",
+    "num": 20,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     21,
+     43
+    ],
+    "kick": [
+     "CMF",
+     19,
+     21
+    ],
+    "att": [
+     "CMF",
+     19,
+     21
+    ],
+    "def": [
+     "CMF",
+     21,
+     43
+    ],
+    "exact": {
+     "kick": 19.0,
+     "att": 19.0,
+     "def": 21.333333333333336
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Bernal",
+    "num": 22,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     33,
+     63
+    ],
+    "kick": [
+     "CMF",
+     19,
+     51
+    ],
+    "att": [
+     "CMF",
+     19,
+     51
+    ],
+    "def": [
+     "CB",
+     33,
+     63
+    ],
+    "exact": {
+     "kick": 19.0,
+     "att": 19.0,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "F. Lopez",
+    "num": 16,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     12,
+     58
+    ],
+    "kick": [
+     "AMF",
+     19,
+     81
+    ],
+    "att": [
+     "SS",
+     12,
+     58
+    ],
+    "def": [
+     "AMF",
+     19,
+     81
+    ],
+    "exact": {
+     "kick": 19.0,
+     "att": 12.0,
+     "def": 19.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Raphinha",
+    "num": 11,
+    "role": "att",
+    "side": "L",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     5,
+     28
+    ],
+    "kick": [
+     "LWF",
+     5,
+     17
+    ],
+    "att": [
+     "LWF",
+     5,
+     17
+    ],
+    "def": [
+     "LWF",
+     5,
+     17
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 5.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
+    }
+   },
+   {
+    "name": "F. Torres",
+    "num": 7,
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     7,
+     46
+    ],
+    "kick": [
+     "CF",
+     5,
+     51
+    ],
+    "att": [
+     "CF",
+     5,
+     51
+    ],
+    "def": [
+     "CF",
+     7,
+     46
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 7.333333333333334
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Yamal",
+    "num": 10,
+    "role": "att",
+    "side": "R",
+    "how": "slot",
+    "n": 5,
+    "proxy": false,
+    "meas": [
+     7,
+     87
+    ],
+    "kick": [
+     "RWF",
+     5,
+     85
+    ],
+    "att": [
+     "RWF",
+     5,
+     85
+    ],
+    "def": [
+     "SS",
+     7,
+     87
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 7.333333333333334
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   }
+  ]
  }
 }
