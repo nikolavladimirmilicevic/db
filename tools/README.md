@@ -456,3 +456,43 @@ One ratio was quietly unsound and is now fixed: Containment Area divides
 crosses attempted by touches in the box, and it was dividing an average of ten
 by an average of eight. It is taken over the matches that carry both. Flick
 goes from 0.546 to 0.451, still Centre.
+
+## Putting all fifty graphics back through the reader
+
+The page asserts a shape for fifty matches on the strength of readings taken
+over months by four different versions of the reader. Until now that assertion
+could not be re-tested except where a run script happened to exist. reread.py
+does it properly: it walks avg_sources.json, puts every graphic whose source is
+recorded back through the current reader, and compares. It writes nothing, so
+it can be left running, which matters after a background re-read once
+overwrote a window with half of one.
+
+Provenance first. The run scripts knew three sources the record did not, so
+avg_sources.json is now 41 of 50. The nine still missing are six of Ferguson's
+ten, two of Flick's and one of Riera's.
+
+Of the 41, 41 were re-read. The result splits in three.
+
+Enrique and Paunovic, 20 graphics, 220 readings: every one reproduced to 0.0.
+Those windows were read with the current reader, so they must, and they do.
+
+Riera and Flick, 17 graphics: every man found on every graphic, agreeing to
+within 1.3 points of the pitch, which is two thirds of one grid position. Both
+were read with earlier readers, so the two instruments were made to derive the
+plans side by side in a sandbox. Flick's badges came out IDENTICAL, all
+thirty-three. Riera moved three: Nakayama and Abu Fani by one column in
+possession, and Lucic by two rows. Nothing was changed on the page; the right
+conclusion is that Riera's in-possession badges carry about a position of
+reader uncertainty on those three men, and that Flick's carry none.
+
+Ferguson is the exception and it runs the other way. On 2008-04-29 the current
+reader swapped two shirt numbers, putting van der Sar at depth 39 out on the
+right touchline and Hargreaves in the goalmouth. The STORED reading has it
+right. The 2008 pages are older and smaller and avgpos4 is not safe on them,
+so the earlier reader's values stand and must not be replaced. The sandbox
+showed eight of his badges moving, including Hargreaves from a right midfielder
+to a right-back, but that is the bad graphic propagating through four matches,
+not a fault in what is published.
+
+So: nothing on the page changed, and that is the finding. The claim that was
+being tested held everywhere it could be tested.
