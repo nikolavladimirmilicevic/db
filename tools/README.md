@@ -217,3 +217,33 @@ default to; the fallback map in `pipeline.py` is only for a man who has none
 yet. And the two static plans, the online meta and Klompa, are read off Game
 Plan screens and have no window to derive anything from, so their empty stats
 and substitution notes are correct and not a gap.
+
+## Playing styles, derived
+
+Styles used to be the one thing on the page picked by hand. `styles.py`
+derives them instead, from the same three shapes as everything else, with the
+thresholds stated once and applied to every plan.
+
+What the rule reads. A centre-back: whoever stands highest with the ball
+builds, and where the pair stands level, which is usual, the one who drops
+least without it builds and the one left covering destroys. A full-back: into
+the forward band is a Full-back Finisher, up four or more is Offensive, no
+climb is Defensive. A holding midfielder: dropping four into the line is an
+Anchor Man, climbing three is Box-to-Box, travelling twenty columns is an
+Orchestrator. A central midfielder: into the attacking band and eight columns
+infield is a Creative Playmaker, a span of five is Box-to-Box, otherwise an
+Orchestrator. A wide midfielder: coming twenty-five columns inside is looked
+at before getting high, because a wide man who finishes in the middle of the
+front line is not a winger however far up he ends. A forward counts as
+deep-lying only if he drops off WITH the ball; dropping without it is what
+every forward does. The goalkeeper follows the plan's own Defensive Line.
+
+Three of these say something the hand-picked styles did not. Kounde is a
+Defensive Full-back where Balde is Offensive, because Kounde does not leave
+the line and Balde climbs five. Eraković is Defensive too, because he comes
+infield rather than up. And van der Sar is a Defensive Goalkeeper, the only
+one on the page, because Ferguson's Defensive Line is 2.
+
+The two static plans keep their hand-picked styles. They are read off a Game
+Plan screen, a man there has one position and no movement at all, and the
+rule has nothing to work from that the hand-picks do not already say better.
