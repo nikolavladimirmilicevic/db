@@ -82,6 +82,8 @@ for li in range(nl):
 to_row=lambda d: min(40,max(1,round(1+(89.05625-d)/1.978125)))
 _krw=[to_row(D[li]) for li in range(nl)]
 def _line(rows):
+    # front, left and right take the outermost man; the back takes the second
+    # deepest, so a man may stand behind the kick-off's own back line
     hi=min(rows); sec=sorted(rows)[-2]
     g=0.0 if sec<=hi else 28.0/(sec-hi)
     e=lambda r: 5+(r-hi)*g

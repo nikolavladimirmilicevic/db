@@ -59,14 +59,24 @@ TOPAT, BACKAT = 5, 33
 def anchor_on(rows):
     """The straight line that the kick-off formation fixes.
 
+       Nikola's rule, edge by edge. In front, and on the left and the right,
+       the outermost man goes where the kick-off's outermost man stands. At
+       the back he does not: there the SECOND deepest goes on the kick-off's
+       back line, 33, so one man may stand behind it. A side that leaves a
+       sweeper behind its line really does that, and pinning the deepest man
+       to the line would hide it; the second deepest is the one that says
+       where the line itself is. Everyone else falls in proportion between
+       the two ends. Across the width `real_cols` takes the outermost on each
+       side, as the rule says.
+
        It hands back both the position a reading lands on and the exact place
        it fell before rounding. Two men can round to the same position while
        one of them is really the deeper, and where the game's minimums have to
        choose between them it is the deeper one that must give way, not
        whichever happens to come first in the list."""
     hi = min(rows)
-    second = sorted(rows)[-2]
-    k = 0.0 if second <= hi else float(BACKAT - TOPAT) / (second - hi)
+    lo = sorted(rows)[-2]
+    k = 0.0 if lo <= hi else float(BACKAT - TOPAT) / (lo - hi)
     exact = lambda r: TOPAT + (r - hi) * k
     return (lambda r: min(40, max(1, int(round(exact(r)))))), exact
 

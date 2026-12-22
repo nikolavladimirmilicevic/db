@@ -172,3 +172,21 @@ or two on the width one. The other four move on both. Two advanced
 instructions move with them: Flick's and Paunović's second attacking slot goes
 from Attacking Full Backs to Hug the Touchline, because on the corrected
 reading Kounde and Eraković no longer climb with the ball.
+
+## Where the real shape is pinned, edge by edge
+
+Nikola's rule, stated edge by edge. In front, on the left and on the right,
+the outermost man of the real shape goes where the kick-off's outermost man
+stands. At the back he does not: there the SECOND deepest goes on the
+kick-off's back line, 33, and the deepest is free to stand behind it.
+Everyone else falls in proportion between the two ends.
+
+The back edge is the one that is treated differently on purpose, and it was
+tested the other way before being left as it is. Taking the true deepest man
+at the back makes the real shape fit exactly inside the kick-off's own box,
+which means nobody can ever be shown deeper than the back line: Cubarsi's drop
+to 40 behind Flick's line becomes 33, Bernal stops dropping into the back line
+at all, and in the Serbia window the compression lifts the whole measured set
+two or three positions, which flips Dragojević and Stanković from the
+defensive shape into the attacking one. A side that leaves a man behind its
+line really does that, so the second deepest is what says where the line is.
