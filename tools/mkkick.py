@@ -22,6 +22,12 @@ SRC = {
     ('2007-12-12', 'be7b14e6-image.png'),
     ('2007-11-07', '2a3489d1-image.png'),
     ('2007-10-23', '6803a728-image.png')]),
+ 'enrique-433': ('dark', [
+    ('2026-05-30', 'e3e08a1f-image.png'),
+    ('2026-05-17', '5bdeb015-image.png'),
+    ('2026-05-13', 'd66cbb81-image.png'),
+    ('2026-05-10', 'd75e11c2-image.png'),
+    ('2026-05-06', '31c666ce-image.png')]),
  'flick-433': ('dark', [
     ('2026-03-18', '3abe1df8-image.png'),
     ('2026-03-15', '667caa97-image.png'),

@@ -110,3 +110,13 @@ with the same figures get the same answer:
 
 The meta and Klompa are read off their own screens, so for those two only the
 slot and the spelling were corrected, never a value.
+
+## Reading the average-position graphic
+
+`avgpos4.py` reads the version of the graphic these screenshots show: two
+portrait pitches side by side, one team on each, every man a filled disc with
+his shirt number in it. The pitches are the two light rectangles on the dark
+page; the discs are found with a circle finder rather than by colour, because
+they come in white, navy, red and yellow and a circle is a circle whatever it
+is filled with; and the pitch chosen is the one whose numbers match the eleven
+in the log. `runenrique.py` drives it for the Enrique window.
