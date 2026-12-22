@@ -167,13 +167,18 @@ if nf in (1,2,3):
             # wherever the spot he was measured at still allows it
             elif ok(name,*P[k][key]): L[k][key]=name
 
-# a man who never stands in his own half should not carry a position whose
-# band reaches into it: CMF, LMF and RMF run from 13 to 29, which is both
-# halves, while AMF stops at the halfway line between 20 and 21
+# which halves a man stands in across the three formations decides his
+# midfield position: AMF runs 13 to 20, which is the opposition half, DMF 21
+# to 29, which is his own, and CMF, LMF and RMF the whole way from 13 to 29,
+# saying nothing about which half. The name only changes where the game allows
+# it on that spot, which keeps a wide man wide, since AMF and DMF may only
+# stand between columns 18 and 84
 for k in P:
-    if max(P[k][x][0] for x in 'bad')>20: continue
+    rows=[P[k][x][0] for x in 'bad']
+    want='AMF' if max(rows)<=20 else 'DMF' if min(rows)>20 else 'CMF'
+    src=('AMF','DMF') if want=='CMF' else ('CMF','LMF','RMF')
     for x in 'bad':
-        if L[k][x] in ('CMF','LMF','RMF') and ok('AMF',*P[k][x]): L[k][x]='AMF'
+        if L[k][x] in src and ok(want,*P[k][x]): L[k][x]=want
 
 # 7 PES minimums
 DEF={'CB','LB','RB'}; FWD={'CF','SS','LWF','RWF'}

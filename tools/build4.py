@@ -88,26 +88,40 @@ def build(pid, LOGS, AVG, KICK):
                     'held': {'kick': True, 'att': s['att'] == s['kick'],
                              'def': s['dfn'] == s['kick']}})
     forwards(S, res, len(sizes))
-    upper_half(res)
+    halves(res)
     return {'shape': shape, 'dates': dates, 'players': res}
 
 
 HALF = 20          # the halfway line falls between 20 and 21
 BOTH = ('CMF', 'LMF', 'RMF')   # the midfield positions whose band crosses it
+ONE = ('AMF', 'DMF')           # and the two that stay on one side of it
 
 
-def upper_half(res):
-    """A man who never stands in his own half should not carry a position
-       whose band reaches into it. CMF, LMF and RMF are allowed anywhere from
-       13 to 29, which is both halves; AMF stops at the halfway line. So where
-       a player is above the line in all three formations and the game lets
-       him be an attacking midfielder on that spot, that is what he is."""
+def halves(res):
+    """Which halves of the pitch a man stands in across the three formations
+       decides which midfield position describes him.
+
+       AMF is allowed from 13 to 20, which is the opposition half, and DMF
+       from 21 to 29, which is his own, while CMF, LMF and RMF run the whole
+       way from 13 to 29 and so say nothing about which half he is in. A man
+       above the halfway line in all three formations is therefore an
+       attacking midfielder, one below it in all three a defensive midfielder,
+       and one who stands in both a central midfielder.
+
+       A name is only changed where the game allows the new one on that spot,
+       which is what keeps a wide man wide: AMF and DMF may only stand between
+       columns 18 and 84, so a left or right midfielder out on the touchline
+       keeps his name whatever halves he visits."""
     for p in res:
-        if max(p[k][1] for k in ('kick', 'att', 'def')) > HALF:
-            continue
+        rows = [p[k][1] for k in ('kick', 'att', 'def')]
+        want = ('AMF' if max(rows) <= HALF else
+                'DMF' if min(rows) > HALF else 'CMF')
         for k in ('kick', 'att', 'def'):
-            if p[k][0] in BOTH and derive.legal('AMF', p[k][1], p[k][2]):
-                p[k][0] = 'AMF'
+            here = p[k][0]
+            if here not in (ONE if want == 'CMF' else BOTH):
+                continue
+            if derive.legal(want, p[k][1], p[k][2]):
+                p[k][0] = want
 
 
 def forwards(S, res, nlines):

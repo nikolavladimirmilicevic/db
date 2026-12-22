@@ -57,10 +57,14 @@ The rules they follow:
   a central man a central one.
 - A winger the front line names keeps that name in the other two formations
   wherever the spot he was measured at still allows it.
-- A man who never stands in his own half does not carry a position whose band
-  reaches into it: CMF, LMF and RMF run from 13 to 29, which is both halves,
-  while AMF stops at the halfway line, so where the game allows it on that
-  spot he is an attacking midfielder.
+- Which halves a man stands in across the three formations decides his
+  midfield position. AMF runs 13 to 20, which is the opposition half, DMF 21
+  to 29, which is his own, and CMF, LMF and RMF the whole way from 13 to 29,
+  saying nothing about which half. Above the line in all three he is an
+  attacking midfielder, below it in all three a defensive one, in both a
+  central one. The name changes only where the game allows it on that spot,
+  which keeps a wide man wide: AMF and DMF may only stand between columns 18
+  and 84.
 
 ## Where the grid comes from
 
