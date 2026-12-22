@@ -506,17 +506,27 @@ So within each of the three shapes no flank position may be held twice:
 not two left-backs, not two right midfielders, not two wingers.
 
 Only one case existed on the whole page. Serbia in possession had Terzic
-climbing off the left touchline to row 25 and Lucic already standing at row 14,
-and both came out LMF, because the left lane offers nothing else between rows
-13 and 29.
+climbing off the left touchline to row 25 and Lucic already standing at row
+14, and both came out LMF, because the left lane offers nothing else between
+rows 13 and 29.
 
-The legaliser now settles it before the badges are spaced apart. Each flank is
-a ladder, LWF above LMF above LB, and the higher of the pair is lifted into the
-band above while the deeper one is dropped into the band below, whichever is
-the shorter move the game still allows. Nobody crosses the pitch: the lane is
-what makes a man a flank player, so only his label and his row move. Lucic went
-up two rows to LWF at 12, Terzic kept LMF at 25, and his playing style stayed
-Prolific Winger, which is a winger's style either way.
+Which of the two moves is decided by the rule that was already there and
+outranks this one: the man holding the position he had at kick-off was there
+first and never moves, and the one who ARRIVES in the shape is the one who
+goes. Lucic is a left midfielder at kick-off and stays exactly where he was.
+Terzic arrives from left-back, so he is the one pulled back, down the flank
+ladder to LB at row 30. Each flank is that ladder, LWF above LMF above LB, and
+the man who has to move goes to the nearer band, up or down, whichever is the
+shorter legal step. Nobody crosses the pitch: the lane is what makes him a
+flank player, so only his label and his row move.
 
-verify_plan.py carries the same rule, derived separately, and the check for a
-doubled flank position now runs with the others.
+That left a second fault behind it. Terzic measures row 25 with the ball,
+eight positions up, which is an offensive full-back; with his badge pulled
+back to 30 the style rule read a three-row climb and called him defensive. A
+playing style says how a man plays, so it is now read off the measurement
+rather than off the badge, and the two are allowed to disagree: the badge is
+what you set on the pitch, the style is what he does. Across all seven plans
+that changes exactly one style, Terzic's, back to Offensive Full-back.
+
+verify_plan.py carries the flank rule and the kick-off precedence too, written
+separately, and the check for a doubled flank position runs with the others.

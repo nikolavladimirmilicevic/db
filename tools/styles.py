@@ -124,6 +124,20 @@ def of_plan(players, dline=6, wide=False):
     # The one who carries it out is the one who stands highest with the ball;
     # where they stand level, which is usual, it is the one who drops least
     # without it, the other being the man left covering behind.
-    cbs = [p for p in players if p['kick'][0] == 'CB']
+    # A style says how a man plays, so it is read off where he was MEASURED,
+    # not off a badge that was pulled back a few rows to keep the formation
+    # legal. Terzic is the case: he pushes from 33 to 25 with the ball, which
+    # is an offensive full-back, but his badge sits at 30 because the shape
+    # cannot hold two left midfielders. The badge is what you set on the
+    # pitch, the style is what he does, and they are allowed to differ.
+    def measured(p):
+        if 'exact' not in p:
+            return p
+        q = dict(p)
+        for k in ('kick', 'att', 'def'):
+            q[k] = [p[k][0], int(round(p['exact'][k])), p[k][2]]
+        return q
+    pl = [measured(p) for p in players]
+    cbs = [p for p in pl if p['kick'][0] == 'CB']
     builder = min(cbs, key=lambda p: (p['att'][1], p['def'][1]))['name'] if cbs else None
-    return {p['name']: style(p, dline, wide, builder) for p in players}
+    return {p['name']: style(p, dline, wide, builder) for p in pl}

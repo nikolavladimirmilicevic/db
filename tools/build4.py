@@ -242,6 +242,12 @@ def legalise(r, rep, pid):
                         moves.append((abs(derive.BAND[down][0] - p[key][1]), p, down,
                                       derive.BAND[down][0]))
                     moves = [m for m in moves if derive.legal(m[2], m[3], m[1][key][2])]
+                    # A man whose position in this shape is the one he holds
+                    # from kick-off was there first and does not move, here as
+                    # everywhere else. The one who arrives is the one who goes.
+                    arriving = [m for m in moves if not m[1]['held'][key]]
+                    if arriving:
+                        moves = arriving
                     if not moves:
                         rep.append('%-14s %-16s two %s and nowhere to put the second'
                                    % (pid, lab, pos))

@@ -239,6 +239,12 @@ for key in 'bad':
                     k=men[-1]; mv.append((abs(BAND[chain[i+1]][0]-P[k][key][0]),k,
                                           chain[i+1],BAND[chain[i+1]][0]))
                 mv=[m for m in mv if ok(m[2],m[3],P[m[1]][key][1])]
+                # the man holding his kick-off position stays; the one who
+                # arrives in this shape is the one who moves
+                held={k:(key=='b' or (att[k]==kick[k] if key=='a' else dfn[k]==kick[k]))
+                      for k in OUT}
+                arr=[m for m in mv if not held[m[1]]]
+                if arr: mv=arr
                 if not mv: break
                 _,k,np_,nr=min(mv); L[k][key]=np_; P[k][key][0]=nr
 
