@@ -95,7 +95,7 @@ with the same figures get the same answer:
 - Attacking Style: possession at 55 per cent or more.
 - Build Up: long balls under a tenth of all passes.
 - Attacking Area and Containment Area: crosses against touches in the box.
-- Support Range: touches in the opposition box, five to a notch.
+- Support range: touches in the opposition box, five to a notch.
 - Defensive Style and Defensive Line: clearances a match.
 - Pressuring: tackles and interceptions together.
 - Compactness: shots conceded a match.
@@ -247,3 +247,34 @@ one on the page, because Ferguson's Defensive Line is 2.
 The two static plans keep their hand-picked styles. They are read off a Game
 Plan screen, a man there has one position and no movement at all, and the
 rule has nothing to work from that the hand-picks do not already say better.
+
+## The game's own spelling
+
+Read off the Attacking Instructions help screens, photographed in the game.
+Build Up is `Short-pass` and `Long-pass`, both hyphenated and both lower case
+after the hyphen; the page had `Short Pass` and `Long Ball`, and `Long Ball`
+was not a value the game offers at all. The fourth slider is `Support range`,
+with a small r, not `Support Range`. The rest check out as written: Attacking
+Style, Build Up, Attacking Area, Positioning, and the values Possession Game,
+Counter Attack, Wide, Centre, Flexible and Maintain Formation.
+
+What the game says each one does, in its own words, so a note on the page
+never contradicts it:
+
+- Possession Game: players look to retain possession when there is little
+  space, and available teammates provide the necessary support.
+- Counter Attack: on the ball, players burst forward looking to get themselves
+  into threatening areas.
+- Short-pass: break the opposition down by out-passing them all the way up the
+  pitch, players keeping a certain distance to make space for passes.
+- Long-pass: a direct style of long balls to the front line; players pull
+  opponents away to make space, and once a long ball finds its target they
+  turn to supporting the attackers ahead of them.
+- Wide: the team attacks mainly from out wide, with more links and
+  combinations in the wings during build up.
+- Centre: the same through the middle.
+- Flexible: free-flowing football, players exchanging positions to cover for
+  teammates.
+- Maintain Formation: players try to hold the team's overall shape.
+- Support range: the higher the level, the more players spread out when
+  looking to receive passes.

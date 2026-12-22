@@ -29,10 +29,10 @@ def settings(a):
     clamp = lambda x: int(min(10, max(1, round(x))))
     s = {}
     s['Attacking Style'] = 'Possession Game' if a['pos'] >= 55 else 'Counter Attack'
-    s['Build Up'] = 'Short Pass' if a['lbt'] / a['pas'] * 100 < 10 else 'Long Ball'
+    s['Build Up'] = 'Short-pass' if a['lbt'] / a['pas'] * 100 < 10 else 'Long-pass'
     s['Attacking Area'] = 'Centre' if a['crst'] / a['box'] < 0.9 else 'Wide'
     s['Positioning'] = 'Flexible'
-    s['Support Range'] = clamp(a['box'] / 5.0)
+    s['Support range'] = clamp(a['box'] / 5.0)
     s['Defensive Style'] = ('Frontline Pressure' if a['clr'] < 25 else 'All-Out Defence')
     s['Containment Area'] = 'Middle' if a['crst'] / a['box'] < 0.9 else 'Wide'
     s['Pressuring'] = 'Aggressive' if a['tck'] + a['itc'] >= 18 else 'Conservative'
