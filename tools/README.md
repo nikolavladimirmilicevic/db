@@ -119,4 +119,4 @@ his shirt number in it. The pitches are the two light rectangles on the dark
 page; the discs are found with a circle finder rather than by colour, because
 they come in white, navy, red and yellow and a circle is a circle whatever it
 is filled with; and the pitch chosen is the one whose numbers match the eleven
-in the log. `runenrique.py` drives it for the Enrique window.
+in the log. `runenrique.py` drives it for the Enrique window, ten matches, a hundred and ten readings, eleven of eleven in each.

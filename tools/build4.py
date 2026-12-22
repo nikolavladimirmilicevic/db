@@ -230,7 +230,7 @@ def legalise(r, rep, pid):
 def main():
     LOGS = json.load(open('/home/claude/db/tools/match_logs.json'))
     KICK = json.load(open('/home/claude/db/tools/kickoff.json'))
-    pids = sys.argv[1:] or ['riera-a', 'ferguson-2008', 'flick-433']
+    pids = sys.argv[1:] or ['riera-a', 'ferguson-2008', 'flick-433', 'enrique-433']
     AVG = {p: json.load(open('/home/claude/db/tools/%s_avg.json' % p)) for p in pids}
     allr, rep = {}, []
     for pid in pids:

@@ -1173,5 +1173,402 @@
     }
    }
   ]
+ },
+ "enrique-433": {
+  "shape": "4-3-3",
+  "dates": [
+   "2026-05-30",
+   "2026-05-17",
+   "2026-05-13",
+   "2026-05-10",
+   "2026-05-06",
+   "2026-05-02",
+   "2026-04-28",
+   "2026-04-25",
+   "2026-04-22",
+   "2026-04-19"
+  ],
+  "players": [
+   {
+    "name": "L. Hernandez",
+    "num": 21,
+    "role": "def",
+    "side": "L",
+    "how": "slot",
+    "n": 5,
+    "proxy": false,
+    "meas": [
+     20,
+     8
+    ],
+    "kick": [
+     "LB",
+     33,
+     8
+    ],
+    "att": [
+     "LMF",
+     20,
+     8
+    ],
+    "def": [
+     "LB",
+     33,
+     8
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 20.076923076923077,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Pacho",
+    "num": 51,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 6,
+    "proxy": false,
+    "meas": [
+     35,
+     39
+    ],
+    "kick": [
+     "CB",
+     33,
+     37
+    ],
+    "att": [
+     "CB",
+     33,
+     37
+    ],
+    "def": [
+     "CB",
+     35,
+     39
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 33.0,
+     "def": 35.15384615384615
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Marquinhos",
+    "num": 5,
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 5,
+    "proxy": false,
+    "meas": [
+     33,
+     76
+    ],
+    "kick": [
+     "CB",
+     33,
+     65
+    ],
+    "att": [
+     "CB",
+     33,
+     65
+    ],
+    "def": [
+     "CB",
+     33,
+     65
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 33.0,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
+    }
+   },
+   {
+    "name": "Hakimi",
+    "num": 2,
+    "role": "def",
+    "side": "R",
+    "how": "slot",
+    "n": 5,
+    "proxy": false,
+    "meas": [
+     11,
+     94
+    ],
+    "kick": [
+     "RB",
+     33,
+     94
+    ],
+    "att": [
+     "RWF",
+     11,
+     94
+    ],
+    "def": [
+     "RB",
+     33,
+     94
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 11.461538461538462,
+     "def": 33.0
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "F. Ruiz",
+    "num": 8,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     14,
+     24
+    ],
+    "kick": [
+     "CMF",
+     20,
+     16
+    ],
+    "att": [
+     "AMF",
+     14,
+     24
+    ],
+    "def": [
+     "CMF",
+     20,
+     16
+    ],
+    "exact": {
+     "kick": 19.560000000000002,
+     "att": 13.615384615384615,
+     "def": 19.560000000000002
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Vitinha",
+    "num": 17,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     24,
+     50
+    ],
+    "kick": [
+     "CMF",
+     20,
+     51
+    ],
+    "att": [
+     "CMF",
+     20,
+     51
+    ],
+    "def": [
+     "CMF",
+     24,
+     50
+    ],
+    "exact": {
+     "kick": 19.560000000000002,
+     "att": 19.560000000000002,
+     "def": 24.384615384615383
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Neves",
+    "num": 87,
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     20,
+     65
+    ],
+    "kick": [
+     "CMF",
+     20,
+     86
+    ],
+    "att": [
+     "CMF",
+     20,
+     86
+    ],
+    "def": [
+     "CMF",
+     20,
+     86
+    ],
+    "exact": {
+     "kick": 19.560000000000002,
+     "att": 19.560000000000002,
+     "def": 19.560000000000002
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
+    }
+   },
+   {
+    "name": "Kvaratskhelia",
+    "num": 7,
+    "role": "att",
+    "side": "L",
+    "how": "slot",
+    "n": 6,
+    "proxy": false,
+    "meas": [
+     9,
+     15
+    ],
+    "kick": [
+     "LWF",
+     5,
+     16
+    ],
+    "att": [
+     "LWF",
+     5,
+     16
+    ],
+    "def": [
+     "LWF",
+     9,
+     15
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 9.307692307692307
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Dembele",
+    "num": 10,
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 6,
+    "proxy": false,
+    "meas": [
+     5,
+     65
+    ],
+    "kick": [
+     "CF",
+     5,
+     51
+    ],
+    "att": [
+     "CF",
+     5,
+     51
+    ],
+    "def": [
+     "CF",
+     5,
+     51
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 5.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
+    }
+   },
+   {
+    "name": "Doue",
+    "num": 14,
+    "role": "att",
+    "side": "R",
+    "how": "slot",
+    "n": 5,
+    "proxy": false,
+    "meas": [
+     5,
+     67
+    ],
+    "kick": [
+     "RWF",
+     5,
+     86
+    ],
+    "att": [
+     "RWF",
+     5,
+     86
+    ],
+    "def": [
+     "RWF",
+     5,
+     86
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 5.0
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": true
+    }
+   }
+  ]
  }
 }

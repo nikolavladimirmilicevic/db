@@ -2171,7 +2171,7 @@
  },
  "enrique-433": {
   "club": "Paris Saint-Germain",
-  "window": "6 May to 30 May 2026 (5 of 10)",
+  "window": "19 Apr to 30 May 2026",
   "squad": {
    "39": "Safonov",
    "89": "Marin",
@@ -2194,7 +2194,8 @@
    "7": "Kvaratskhelia",
    "10": "Dembele",
    "29": "Barcola",
-   "9": "G. Ramos"
+   "9": "G. Ramos",
+   "49": "Mbaye"
   },
   "matches": [
    {
@@ -2549,6 +2550,367 @@
      "spr": 104
     },
     "note": "Thirty-four per cent of the ball, the only match of the five under sixty, and 27 tackles. Dembele scored on three, Kane equalised in the fourth minute of added time, and the tie went through 6-5 on aggregate."
+   },
+   {
+    "d": "2026-05-02",
+    "opp": "Lorient",
+    "ha": "H",
+    "comp": "Ligue 1, Round 32",
+    "res": "2-2 D",
+    "form": "4-3-3",
+    "lineup": "graphic",
+    "xi": [
+     [
+      89
+     ],
+     [
+      21,
+      51,
+      4,
+      24
+     ],
+     [
+      27,
+      8,
+      19
+     ],
+     [
+      29,
+      14,
+      49
+     ]
+    ],
+    "goals": [
+     "6 Mbaye",
+     "62 Zaire-Emery"
+    ],
+    "subs": [
+     "61 Zaire-Emery for F. Ruiz",
+     "62 Neves for Mbaye",
+     "75 Mounguengue for Doue"
+    ],
+    "st": {
+     "pos": 68,
+     "xg": 2.42,
+     "xga": 0.95,
+     "sh": 24,
+     "sha": 5,
+     "sot": 6,
+     "sota": 3,
+     "bc": 4,
+     "bca": 3,
+     "pas": 619,
+     "pasa": 291,
+     "acc": 565,
+     "f3": 94,
+     "f3a": 31,
+     "f3p": 88,
+     "lb": "27/41",
+     "crs": "6/29",
+     "tck": 13,
+     "itc": 3,
+     "rec": 39,
+     "clr": 5,
+     "box": 37,
+     "cor": 12,
+     "cora": 2,
+     "yel": 1,
+     "yela": 1,
+     "dist": 99.0,
+     "spr": 130
+    },
+    "note": "Twenty-four shots and 2.42 xG against five and 0.95, and still only a point: Mbaye scored on six, Pagis levelled on twelve, Zaire-Emery put them ahead again and Tosin equalised four minutes after coming on. Three times off the woodwork."
+   },
+   {
+    "d": "2026-04-28",
+    "opp": "FC Bayern Munchen",
+    "ha": "H",
+    "comp": "UCL, Semifinal, 1st leg",
+    "res": "5-4 W",
+    "form": "4-3-3",
+    "lineup": "graphic",
+    "xi": [
+     [
+      39
+     ],
+     [
+      25,
+      51,
+      5,
+      2
+     ],
+     [
+      87,
+      17,
+      33
+     ],
+     [
+      7,
+      10,
+      14
+     ]
+    ],
+    "goals": [
+     "24 Kvaratskhelia (Doue)",
+     "33 Neves (Dembele)",
+     "45+5 Dembele (pen)",
+     "56 Kvaratskhelia (Hakimi)",
+     "58 Dembele (Doue)"
+    ],
+    "subs": [
+     "64 F. Ruiz for Zaire-Emery",
+     "70 Barcola for Doue",
+     "84 L. Hernandez for Mendes",
+     "84 Mayulu for Kvaratskhelia"
+    ],
+    "st": {
+     "pos": 43,
+     "xg": 1.9,
+     "xga": 3.06,
+     "sh": 12,
+     "sha": 10,
+     "sot": 5,
+     "sota": 8,
+     "bc": 2,
+     "bca": 6,
+     "pas": 371,
+     "pasa": 504,
+     "acc": 313,
+     "f3": 43,
+     "f3a": 74,
+     "f3p": 65,
+     "lb": "22/52",
+     "crs": "2/8",
+     "tck": 13,
+     "itc": 13,
+     "rec": 56,
+     "clr": 28,
+     "box": 20,
+     "cor": 2,
+     "cora": 5,
+     "yel": 3,
+     "yela": 0,
+     "dist": 119.5,
+     "spr": 119
+    },
+    "note": "Nine goals. Forty-three per cent of the ball, twelve shots to ten, and 1.90 xG against 3.06: Bayern had six big chances and PSG two, and PSG won 5-4. Dembele two and an assist, Kvaratskhelia two."
+   },
+   {
+    "d": "2026-04-25",
+    "opp": "Angers",
+    "ha": "A",
+    "comp": "Ligue 1, Round 31",
+    "res": "3-0 W",
+    "form": "4-3-3",
+    "lineup": "graphic",
+    "xi": [
+     [
+      39
+     ],
+     [
+      21,
+      51,
+      6,
+      2
+     ],
+     [
+      8,
+      4,
+      24
+     ],
+     [
+      29,
+      9,
+      19
+     ]
+    ],
+    "goals": [
+     "7 K. Lee",
+     "39 Mayulu (Beraldo)",
+     "52 Beraldo (K. Lee)"
+    ],
+    "subs": [
+     "46 Neves for F. Ruiz",
+     "46 Zaire-Emery for L. Hernandez",
+     "46 D. Fernandez for Hakimi",
+     "63 Mbaye for Barcola",
+     "72 Mendes for Mayulu"
+    ],
+    "st": {
+     "pos": 71,
+     "xg": 2.79,
+     "xga": 0.7,
+     "sh": 17,
+     "sha": 6,
+     "sot": 10,
+     "sota": 1,
+     "bc": 5,
+     "bca": 2,
+     "pas": 819,
+     "pasa": 321,
+     "acc": 767,
+     "f3": 66,
+     "f3a": 47,
+     "f3p": 84,
+     "lb": "23/37",
+     "crs": "4/11",
+     "tck": 8,
+     "itc": 4,
+     "rec": 44,
+     "clr": 22,
+     "box": 29,
+     "cor": 4,
+     "cora": 5,
+     "yel": 2,
+     "yela": 0,
+     "dist": 109.4,
+     "spr": 166
+    },
+    "note": "Seventy-one per cent of the ball, ten shots on target from seventeen, and three goals by the hour. Goncalo Ramos was sent off on 74 and they saw it out with ten. Beraldo a goal and an assist and the best man on the pitch."
+   },
+   {
+    "d": "2026-04-22",
+    "opp": "Nantes",
+    "ha": "H",
+    "comp": "Ligue 1, Round 26",
+    "res": "3-0 W",
+    "form": "4-3-3",
+    "lineup": "graphic",
+    "xi": [
+     [
+      39
+     ],
+     [
+      33,
+      6,
+      5,
+      2
+     ],
+     [
+      27,
+      4,
+      87
+     ],
+     [
+      7,
+      10,
+      14
+     ]
+    ],
+    "goals": [
+     "13 Kvaratskhelia (pen)",
+     "37 Doue (Hakimi)",
+     "50 Kvaratskhelia (Dembele)"
+    ],
+    "subs": [
+     "60 Mayulu for Zaire-Emery",
+     "60 L. Hernandez for Hakimi",
+     "60 F. Ruiz for Neves",
+     "65 Mbaye for Kvaratskhelia",
+     "65 Barcola for Dembele"
+    ],
+    "st": {
+     "pos": 70,
+     "xg": 2.16,
+     "xga": 0.9,
+     "sh": 14,
+     "sha": 11,
+     "sot": 6,
+     "sota": 4,
+     "bc": 2,
+     "bca": 0,
+     "pas": 732,
+     "pasa": 303,
+     "acc": 664,
+     "f3": 70,
+     "f3a": 29,
+     "f3p": 74,
+     "lb": "29/45",
+     "crs": "3/14",
+     "tck": 14,
+     "itc": 9,
+     "rec": 57,
+     "clr": 16,
+     "box": 37,
+     "cor": 7,
+     "cora": 6,
+     "yel": 2,
+     "yela": 1,
+     "dist": 109.3,
+     "spr": 187
+    },
+    "note": "Kvaratskhelia two and a 9.4 rating, the highest any PSG player takes in this window. Seventy per cent of the ball, 37 touches in the Nantes box, and Nantes with eleven shots but not one big chance."
+   },
+   {
+    "d": "2026-04-19",
+    "opp": "Olympique Lyonnais",
+    "ha": "H",
+    "comp": "Ligue 1, Round 30",
+    "res": "1-2 L",
+    "form": "4-3-3",
+    "lineup": "graphic",
+    "xi": [
+     [
+      39
+     ],
+     [
+      21,
+      51,
+      6,
+      2
+     ],
+     [
+      17,
+      4,
+      24
+     ],
+     [
+      29,
+      9,
+      14
+     ]
+    ],
+    "goals": [
+     "90+4 Kvaratskhelia (F. Ruiz)"
+    ],
+    "subs": [
+     "39 Zaire-Emery for Vitinha",
+     "59 Kvaratskhelia for Doue",
+     "59 Dembele for G. Ramos",
+     "59 K. Lee for Mayulu",
+     "72 F. Ruiz for Barcola"
+    ],
+    "st": {
+     "pos": 77,
+     "xg": 3.1,
+     "xga": 0.61,
+     "sh": 23,
+     "sha": 6,
+     "sot": 6,
+     "sota": 5,
+     "bc": 5,
+     "bca": 3,
+     "pas": 793,
+     "pasa": 245,
+     "acc": 734,
+     "f3": 105,
+     "f3a": 28,
+     "f3p": 85,
+     "lb": "24/33",
+     "crs": "10/37",
+     "tck": 12,
+     "itc": 2,
+     "rec": 46,
+     "clr": 11,
+     "box": 51,
+     "cor": 13,
+     "cora": 5,
+     "yel": 5,
+     "yela": 1,
+     "dist": 104.5,
+     "spr": 166
+    },
+    "note": "The heaviest beating of the window and the most one-sided match in it. Seventy-seven per cent of the ball, 105 final-third entries against 28, 3.10 xG against 0.61, and lost 2-1: Endrick and Moreira scored inside eighteen minutes and that was that."
    }
   ]
  }
