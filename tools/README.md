@@ -160,9 +160,15 @@ the match he actually played.
 
 So every reading is now taken against its own match's outfield mean, the
 keeper excluded, before the matches are averaged, and the window's own mean is
-added back so the scale is unchanged. Width is left alone, since a side does
-not drift sideways the way it drifts up and down the pitch. Riera's plan comes
-out of this unchanged; Ferguson, Flick, Enrique and Paunović each move, and
-two advanced instructions change with them, Flick's and Paunović's second
-attacking slot going from Attacking Full Backs to Hug the Touchline because
-Kounde and Eraković no longer climb with the ball.
+added back so the scale is unchanged. This is done in both dimensions.
+Sideways the drift is smaller, a standard deviation of one to three points
+against four to eight up and down the pitch, but it is not nothing: Ferguson's
+side has matches with a mean width of 43.6 and matches with 53.6, which is a
+whole match spent attacking down one flank, and whatever is done along one
+dimension is done along the other.
+
+Riera's plan comes through the depth correction untouched and moves a column
+or two on the width one. The other four move on both. Two advanced
+instructions move with them: Flick's and Paunović's second attacking slot goes
+from Attacking Full Backs to Hug the Touchline, because on the corrected
+reading Kounde and Eraković no longer climb with the ball.

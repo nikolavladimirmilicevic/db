@@ -47,11 +47,13 @@ def build(pid, LOGS, AVG, KICK):
     # back, which leaves the scale where it was. Width is left alone: a side
     # does not drift sideways the way it drifts up and down the pitch.
     gkname = {d: derive2.name_in(LOGS[pid], by[d], by[d]['xi'][0][0]) for d in dates}
-    MDEP = {}
+    MDEP, MWID = {}, {}
     for d in dates:
-        v = [x['dep'] for x in AVG[pid] if x['d'] == d and x['name'] != gkname[d]]
-        MDEP[d] = sum(v) / len(v)
+        men = [x for x in AVG[pid] if x['d'] == d and x['name'] != gkname[d]]
+        MDEP[d] = sum(x['dep'] for x in men) / len(men)
+        MWID[d] = sum(x['wid'] for x in men) / len(men)
     GLOB = sum(MDEP.values()) / len(MDEP)
+    GLOBW = sum(MWID.values()) / len(MWID)
 
     SIDE = derive.sides(sizes, [s['kick'][1] for s in S])
     for g, s in enumerate(S):
@@ -65,7 +67,7 @@ def build(pid, LOGS, AVG, KICK):
             s['proxy'] = True
         s['n'] = len(a)
         s['mdep'] = (sum(x['dep'] - MDEP[x['d']] for x in a) / len(a) + GLOB) if a else None
-        s['mwid'] = sum(x['wid'] for x in a) / len(a) if a else None
+        s['mwid'] = (sum(x['wid'] - MWID[x['d']] for x in a) / len(a) + GLOBW) if a else None
     # the average positions are slid as one set, so every gap the graphic drew
     # between the eleven survives the move
     # the real shape is laid out on its own reading, and across the width it

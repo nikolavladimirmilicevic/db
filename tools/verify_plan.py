@@ -100,9 +100,11 @@ to_col=lambda w: min(101,max(1,round(1+(w-7.5)/0.85)))
 # averaged, so that how high the side stood that day does not pass for where
 # he stands in the shape; the window's own mean is added back afterwards.
 _gk={d: who(d, by[d]['xi'][0][0]) for d in dates}
-MATCHDEP={d: (lambda v: sum(v)/len(v))([x['dep'] for x in AVG
-                                        if x['d']==d and x['name']!=_gk[d]]) for d in dates}
+_men={d: [x for x in AVG if x['d']==d and x['name']!=_gk[d]] for d in dates}
+MATCHDEP={d: sum(x['dep'] for x in v)/len(v) for d,v in _men.items()}
+MATCHWID={d: sum(x['wid'] for x in v)/len(v) for d,v in _men.items()}
 GLOBDEP=sum(MATCHDEP.values())/len(MATCHDEP)
+GLOBWID=sum(MATCHWID.values())/len(MATCHWID)
 meas={}; mdep={}; mwid={}
 for li,i in OUT:
     num=asg[(li+1,i)]
@@ -110,7 +112,7 @@ for li,i in OUT:
     src=mine if mine else [(d,who(d, by[d]['xi'][li+1][i])) for d in dates]
     a=[x for x in AVG for d,nn in src if x['d']==d and x['name']==nn]
     mdep[(li,i)]=sum(x['dep']-MATCHDEP[x['d']] for x in a)/len(a)+GLOBDEP
-    mwid[(li,i)]=sum(x['wid'] for x in a)/len(a)
+    mwid[(li,i)]=sum(x['wid']-MATCHWID[x['d']] for x in a)/len(a)+GLOBWID
     meas[(li,i)]=(None, to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
 # the real shape on its own reading, stretched across onto the kick-off's
 # own widest men
