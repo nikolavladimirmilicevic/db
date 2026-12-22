@@ -145,3 +145,24 @@ brighter one of its own in its place: every graphic of one shape is the same
 drawing, so such a graphic is dropped with a line saying so rather than
 guessed at, and the verifier checks the readings come from the shape's own
 matches without demanding all of them.
+
+## Reading a man against his own match
+
+An average-position graphic is one match's picture of the shape, and how high
+a side stands as a whole changes with the opponent: on this page the mean
+outfield depth of one side runs from 37 per cent of the pitch in Munich to 60
+in Doha. Where the eleven is settled every man is averaged over much the same
+matches and that difference cancels itself out, which is why it went unnoticed
+through four club windows. Where it is not settled it does not cancel: in the
+Serbia window Dragojević had one match and it was a deep one, and he came out
+the deepest man in the real shape although he was only the sixth deepest in
+the match he actually played.
+
+So every reading is now taken against its own match's outfield mean, the
+keeper excluded, before the matches are averaged, and the window's own mean is
+added back so the scale is unchanged. Width is left alone, since a side does
+not drift sideways the way it drifts up and down the pitch. Riera's plan comes
+out of this unchanged; Ferguson, Flick, Enrique and Paunović each move, and
+two advanced instructions change with them, Flick's and Paunović's second
+attacking slot going from Attacking Full Backs to Hug the Touchline because
+Kounde and Eraković no longer climb with the ball.

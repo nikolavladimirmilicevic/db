@@ -35,6 +35,24 @@ def build(pid, LOGS, AVG, KICK):
             S.append(dict(line=li, idx=i, num=num, name=SQ[num], how=how,
                           kick=(krow[li], cols[li][i]),
                           kexact=kexact(raw[li]), played=played))
+    # Each graphic is one match's picture of the shape, and how high the side
+    # stood as a whole changes with the opponent: on this page the mean
+    # outfield depth of one side runs from 37 per cent of the pitch in Munich
+    # to 60 in Doha. Where the eleven is settled every man is averaged over
+    # much the same matches and that difference cancels itself out. Where it
+    # is not, a man whose only match was a deep one comes out deeper than a
+    # man who played the high ones, which is the match talking and not the
+    # shape. So every reading is taken against its own match's outfield mean
+    # before the matches are averaged, and the window's own mean is added
+    # back, which leaves the scale where it was. Width is left alone: a side
+    # does not drift sideways the way it drifts up and down the pitch.
+    gkname = {d: derive2.name_in(LOGS[pid], by[d], by[d]['xi'][0][0]) for d in dates}
+    MDEP = {}
+    for d in dates:
+        v = [x['dep'] for x in AVG[pid] if x['d'] == d and x['name'] != gkname[d]]
+        MDEP[d] = sum(v) / len(v)
+    GLOB = sum(MDEP.values()) / len(MDEP)
+
     SIDE = derive.sides(sizes, [s['kick'][1] for s in S])
     for g, s in enumerate(S):
         s['role'], s['side'] = SIDE[g]
@@ -46,7 +64,7 @@ def build(pid, LOGS, AVG, KICK):
             a = [x for x in AVG[pid] for d, num in who if x['d'] == d and x['name'] == num]
             s['proxy'] = True
         s['n'] = len(a)
-        s['mdep'] = sum(x['dep'] for x in a) / len(a) if a else None
+        s['mdep'] = (sum(x['dep'] - MDEP[x['d']] for x in a) / len(a) + GLOB) if a else None
         s['mwid'] = sum(x['wid'] for x in a) / len(a) if a else None
     # the average positions are slid as one set, so every gap the graphic drew
     # between the eleven survives the move
