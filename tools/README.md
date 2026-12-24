@@ -640,3 +640,33 @@ apply.py reports any such choice decided by less than a position, but only
 where the rule actually had to pull somebody back; a tie between two
 centre-backs who are both already on the line is not a fragile choice, it is
 just a tie.
+
+## Two readings of the same page
+
+The tactics page was carrying two jobs at once: the values to type into PES,
+and the evidence behind every one of them. With a pad in your hands only the
+first matters, and the second was burying it, so the page now has a picker at
+the top and opens on Just what to set. The choice is kept on the device.
+
+Lean hides what explains rather than instructs: the summary paragraph, the
+five statistic tiles, the long notes under each setting, the how-to-play list,
+the substitutions, the explanatory paragraphs under each heading, the position
+ranges and the source line. What is left is the three pitches, the zone check,
+the placement table and the checklist. On Serbia that takes the page from
+6296 pixels to 3499, a cut of forty-four per cent, with nothing removed from
+the file: the other reading is one select away.
+
+Three real duplications were cut outright rather than hidden.
+
+The Line-up step listed the eleven names, which the Positions step and the
+placement table both already carry; it is gone. The Positions step used to
+repeat all eleven spots in its note, where the table states them properly; it
+now points at the table. And the source line ended by repeating the date that
+the byline gives two lines above it.
+
+Two more were reshaped. In the placement table a shape that never leaves the
+kick-off said its position in full three times across the row, and now says
+unchanged; and the grid reading under each cell is the precise form of the
+sentence above it, so lean keeps the sentence. In the fluid steps the players
+who move were in the note, which lean hides, so the names moved into the value
+where they belong and the full man-by-man distances stayed in the note.

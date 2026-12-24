@@ -608,6 +608,28 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-chk .v{color:var(--cyan-2);font-weight:800}
 #tactics-page .tc-chk small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px}
 #tactics-page .tc-chk.done>span{opacity:.5}
+/* Lean view. The page carries two things at once: the values to enter in the
+   game, and the evidence behind them. Only the first is needed with a pad in
+   your hands, so by default everything that explains rather than instructs is
+   folded away and the picker brings it back. */
+#tactics-page.tc-lean .tc-sub,
+#tactics-page.tc-lean #tc-summary,
+#tactics-page.tc-lean #tc-stats,
+#tactics-page.tc-lean .tc-ranges,
+#tactics-page.tc-lean .tc-legend span:last-child,
+#tactics-page.tc-lean .tc-chk small,
+#tactics-page.tc-lean .tc-two,
+#tactics-page.tc-lean .tc-src{display:none}
+#tactics-page.tc-lean .tc-chk{padding:7px 0}
+/* In the table the grid reading is the precise form of the sentence above it,
+   so the lean view keeps the sentence and drops the numbers; and a shape that
+   never left the kick-off says so in one word. */
+#tactics-page .tc-dash{display:none}
+#tactics-page.tc-lean .tc-rows .tc-where{display:none}
+#tactics-page.tc-lean .tc-rows .tc-same .tc-code,
+#tactics-page.tc-lean .tc-rows .tc-same .tc-where{display:none}
+#tactics-page.tc-lean .tc-rows .tc-same .tc-dash{display:block;color:var(--muted);font-size:13px;opacity:.75}
+#tactics-page .tc-mode select{min-width:15.5rem}
 #tactics-page .tc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 #tactics-page .tc-two ul{margin:0 0 0 18px}
 #tactics-page .tc-two li{margin:7px 0;color:var(--silver);font-size:14px;line-height:1.6}
@@ -1059,6 +1081,13 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <div class="tc-pick">
       <label for="tc-plan">Game plan</label>
       <select id="tc-plan"></select>
+    </div>
+    <div class="tc-pick tc-mode">
+      <label for="tc-lean">Show</label>
+      <select id="tc-lean">
+        <option value="1">Just what to set</option>
+        <option value="0">Everything, with the reasoning</option>
+      </select>
     </div>
   </div>
   <p class="tc-empty" id="tc-empty">Pick a game plan above to see: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
@@ -6791,20 +6820,28 @@ function draw(){
    :'Pick a player, on a pitch above or in the table below, to read exactly where his badge goes.';
  $('#tc-phead').style=cols;
  $('#tc-phead').innerHTML=`<div>Player</div>${V.map(v=>`<div>${esc(v[1])}</div>`).join('')}`;
- $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}</div>${V.map(([k,n])=>{const [l,r,c]=p[k];return `<div><span class="tc-lbl">${esc(n)}</span><span class="tc-code">${l} · ${spot(p,k)}</span><span class="tc-where">${where(r,c)}</span></div>`}).join('')}</div>`).join('');
+ $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}</div>${V.map(([k,n])=>{const [l,r,c]=p[k];
+  /* A shape that has not changed from kick-off is said once, not spelled out
+     three times across the row. */
+  const same=k!=='b'&&p[k].join()===p.b.join();
+  return `<div${same?' class="tc-same"':''}><span class="tc-lbl">${esc(n)}</span><span class="tc-code">${l} · ${spot(p,k)}</span><span class="tc-where">${where(r,c)}</span><span class="tc-dash">unchanged</span></div>`}).join('')}</div>`).join('');
 }
 
 function steps(){
  const st=load(T.id), at=v=>`${v[0]} ${code(v[1],v[2])}`;
  const moves=k=>T.players.filter(p=>p.b.join()!==p[k].join()).map(p=>`${p.n}: ${shift(p.b,p[k])}`).join('; ');
+ const who=k=>{const m=T.players.filter(p=>p.b.join()!==p[k].join()).map(p=>p.n);
+   return m.length?`Move ${m.join(', ')}`:'Nobody moves'};
  const G=[['Formation','Preset Tactics › Change Formation',[
    ['f1','Formation preset',T.preset,'One of the 14 PES 21 presets; start from it, then drag players to their spots.'],
-   ['f2','Line-up',T.players.map(p=>p.n).join(', '),'Put each player in his slot.'],
-   ['f3','Positions','Drag each player to his spot',T.players.map(p=>`${p.n}: ${at(p.b)}`).join('; ')]]]];
+   ['f3','Positions','Drag each player to the spot in the table above','The eleven spots are listed man by man in Exact placement, so they are not repeated here.']]]];
  if(T.fluid)G.push(['Fluid formation','Preset Tactics › Fluid Formation',[
    ['l0','Fluid Formation','ON','Kick-off uses the formation above; the other two switch in automatically.'],
-   ['l1','When in Possession','Move these players',moves('a')||'No moves'],
-   ['l2','When out of Possession','Move these players',moves('d')||'No moves'],
+   /* Who moves is the instruction and belongs in the value, where the lean
+      view keeps it; how far each one goes is in the table above, so the long
+      form sits in the note. */
+   ['l1','When in Possession',who('a'),moves('a')||'No moves'],
+   ['l2','When out of Possession',who('d'),moves('d')||'No moves'],
    ['l3','Check the limits','PES caps each move','If PES stops a drag, leave the player as close to the target spot as it allows.']]]);
  G.push(['Attacking','Preset Tactics › Attacking Instructions',T.att.map((r,i)=>['a'+i,...r])],
   ['Defending','Preset Tactics › Defensive Instructions',T.def.map((r,i)=>['d'+i,...r])],
@@ -6824,7 +6861,7 @@ function render(){
  $('#tc-subs-box').style.display=T.subs.length?'':'none';
  $('#tc-subs').innerHTML=T.subs.map(s=>`<li>${esc(s)}</li>`).join('');
  $('#tc-play').innerHTML=T.play.map(s=>`<li>${esc(s)}</li>`).join('');
- $('#tc-src').textContent=(T.source?'Source: '+T.window+' '+T.source:'Data: '+T.window+' Positions come from Sofascore average positions and line-ups; the shape without the ball is inferred from the pressing numbers.')+(T.updated?' Game plan last worked out '+T.updated+'.':'');
+ $('#tc-src').textContent=(T.source?'Source: '+T.window+' '+T.source:'Data: '+T.window+' Positions come from Sofascore average positions and line-ups; the shape without the ball is inferred from the pressing numbers.');
  draw(); steps();
 }
 
@@ -6861,6 +6898,14 @@ return function initTactics(){
   });
   $('#tc-plan').innerHTML='<option value="">Pick a game plan\u2026</option>'+sorted.map(t=>`<option value="${t.id}">${esc(optLabel(t))}</option>`).join('');
   $('#tc-plan').addEventListener('change',e=>pick(e.target.value));
+  /* Lean by default: with a pad in your hands you want the values, not the
+     working behind them. The choice is remembered on this device. */
+  const page=document.getElementById('tactics-page'), mode=$('#tc-lean');
+  const setLean=v=>{page.classList.toggle('tc-lean',v!=='0');
+    try{localStorage.setItem('tc-lean',v)}catch(e){}};
+  let saved='1'; try{saved=localStorage.getItem('tc-lean')||'1'}catch(e){}
+  mode.value=saved; setLean(saved);
+  mode.addEventListener('change',e=>setLean(e.target.value));
   const choose=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;draw()};
   $('#tc-pitches').addEventListener('click',choose);
   $('#tc-pitches').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e)}});
