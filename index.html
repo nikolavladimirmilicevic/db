@@ -1752,7 +1752,14 @@ function xiPitchHtml(XR, dot){
 }
 function xiArrange(list, line, cmp, centerOut){
   const L=[], C=[], R=[];
-  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line); p.pes=d||null;
+  /* Which side a man plays on is his own, and does not stop being true
+     because the eleven picked him in another line. Cucurella is in the list
+     as a left midfielder; picked among the defenders, the lookup asked for a
+     defensive position, got nothing back because LMF is not one, and stood
+     him in the middle of the back four as a plain centre back. The line is
+     asked first, since a man who has a position in his own line should be
+     read by it, and then the question is asked again without it. */
+  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line) || pesPos(p.name, null); p.pes=d||null;
     const s=d?(PES_SIDE[d]||0):0; (s<0?L:(s>0?R:C)).push(p); });
   return L.reverse().concat(centerOut(C), R);
 }

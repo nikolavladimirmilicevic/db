@@ -813,6 +813,33 @@ async function checkEleven(ctx) {
        r.worst <= 0, r.worst + 'px over');
   }
 
+  /* Which side a man plays on is his own, and does not stop being true
+     because the eleven picked him in another line. The lookup used to ask
+     only for a position belonging to the line he was picked in, so a left
+     midfielder among the defenders came back empty and stood in the middle
+     of the back four as a plain centre back. */
+  const across = await pg.evaluate(() => {
+    loadPesPositions();
+    const mk = (n, slot) => ({ name: n, slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = [mk('Vanja', 'GK'),
+      mk('Cucurella', 'DF'), mk('Pavlović', 'DF'), mk('Milenković', 'DF'), mk('Veljković', 'DF'),
+      mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
+      mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || '?'));
+    const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+    const him = [...document.querySelectorAll('.xi-player')]
+      .find(e => e.querySelector('.xi-nm').textContent === 'Cucurella');
+    const b = him.getBoundingClientRect();
+    return { inList: pesPos('Cucurella', null), byLine: pesPos('Cucurella', 'DF'),
+             at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100),
+             says: him.getAttribute('title') };
+  });
+  ok('the list is asked again without the line it was picked in',
+     across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));
+  ok('so a left midfielder among the defenders is drawn on the left',
+     across.at <= 14 && across.says === 'LMF', across.at + '% ' + across.says);
+
   /* The PES position list holds only the positions that are not the plain
      middle of their line, so a man it does not mention is a centre back, a
      centre midfielder, a centre forward or a keeper. The pitch has to say

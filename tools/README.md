@@ -1292,18 +1292,26 @@ that list holds only the positions that are not the plain middle of their
 line: in six and a half thousand names there is not one CB, CMF, CF or GK.
 A man the list does not mention is the plain middle of his own line, so a
 defender who is not in it is a centre back with no side to him, and his place
-across the line is then decided by points alone.
+across the line is then decided by points alone. The pitch calls him by the
+position the list implies rather than by the line he was picked in, which is
+checked both ways: an unnamed man comes out GK, CB, CMF or CF, and the list
+is read back to confirm it names none of those four.
 
-The pitch used to label such a man DF, which is not a position the game has
-and hides the one thing worth knowing: that the game has him in the middle
-rather than out on a flank. He is now called by the position the list implies
-for him, in the tooltip and on the badge when there is no rating to show.
-Checked both ways: an unnamed man comes out GK, CB, CMF or CF by his line,
-and the list itself is read back to confirm it names none of those four.
+The lookup also used to ask only for a position belonging to the line the
+eleven picked him in. Cucurella is in the list as a left midfielder; picked
+among the defenders, the lookup asked for a defensive position, got nothing
+back because LMF is not one, and stood him in the middle of the back four as
+a plain centre back. Which side a man plays on is his own and does not stop
+being true because he was picked in another line, so the line is asked first
+and then the question is asked again without it. He stands on the left now
+and his badge says LMF.
 
-So if two men who both play out wide in real life stand next to each other in
-the middle of a line, the answer is in the list rather than in the drawing:
-neither is in it. Adding a name to it is a data change, not a layout one.
+Two things still worth knowing about the matching. A name is looked up as a
+first initial and a surname, so a surname on its own does not match: the list
+has A HAKIMI, and "Hakimi" alone comes back empty. And a man the list has
+never heard of looks exactly like a man it deliberately leaves out, because
+both come back empty. Adding a name is a data change, not a layout one.
+
 
 88 site checks, 14 data checks.
 
@@ -1334,4 +1342,4 @@ All three are checked, and all three were proved by planting them back:
 the button comes back live and says "Select at least two competitors", the
 three cells come back as dashes, and the card stays at a question mark.
 
-97 site checks, 14 data checks.
+99 site checks, 14 data checks.
