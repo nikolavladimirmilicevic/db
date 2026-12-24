@@ -591,3 +591,31 @@ entirely.
 
 verify_plan.py was rewritten to the same model, separately, and agrees on all
 five.
+
+## Everything from scratch again, on the new model, 24 Dec 2026
+
+Run straight after the anchoring was removed, because a model that cannot be
+rebuilt is not a model. Every step was re-run and every output came back
+identical to what is published: kickoff.json from mkkick, plan_raw.json from
+build4 with 0 illegal positions and 0 collisions, static_rows.json from
+mkstatic, and apply reporting 0 shapes, 0 styles and 0 setting values changed
+across all seven plans. verify_plan, rewritten separately to the same model,
+agrees on all five.
+
+The 41 graphics with a recorded source went back through the reader at the
+same time. Enrique and Paunovic, 20 graphics and 220 readings, reproduced to
+0.0 again. Riera, Ferguson and Flick came back inside 1.3 points of the pitch,
+two thirds of a grid position, which is the two readers disagreeing and not
+the data moving; the one exception is still 2008-04-29, where the current
+reader swaps van der Sar and Hargreaves and the stored reading is the correct
+one.
+
+What the new model costs is honesty about the badges, and that is now written
+on the page. Ten badges sit away from the measurement, and nine of the ten
+have the same cause: with the ball the centre-backs measure in MIDFIELD, rows
+23 to 27, and the game refuses a formation with fewer than two defenders, so
+two of them are held on the last line. Riera's Gudelj and Veljkovic, Flick's
+Eric Garcia and Cubarsi, Enrique's Marquinhos, Serbia's Pavlovic and Terzic,
+Ferguson's Hargreaves. Every one of those plans now says so in its own words.
+The tenth is Doue, whose badge sits twelve columns from where he stands
+because two badges cannot be that close.
