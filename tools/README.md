@@ -1115,3 +1115,28 @@ every screen size because an SVG scales the problem with everything else.
 
 A check now fails on any badge covering another, proved by turning the
 shrinking off: flick-433 has a pair that overlaps without it.
+
+## Two new things on the tactics page
+
+**Coming from another game plan.** Setting a plan up from nothing is the long
+job; coming off another one is the common job, and most of it usually stays.
+Pick the plan already in the game and the page says what changes and nothing
+else: Paunovic to Enrique is nine things, with seven already right. Each line
+is the old value struck through and the new one beside it, so it can be worked
+down with a pad in hand.
+
+Between two plans for the same side it goes man by man, naming anyone whose
+badge moves and where it moves to, and anyone whose playing style changes.
+Between two different sides every name is new, and listing eleven of those is
+padding, so it says once that it is a different side altogether. That cut the
+Serbia-to-PSG list from nineteen lines to nine.
+
+**A link to one plan.** #tactics/riera-a opens that plan, and picking a plan
+writes it into the address, so a link sent to somebody lands where it was
+meant to instead of on whatever they happened to open last.
+
+Both are checked: the link lands, the address follows the picker, the list
+produces lines and a count, and the picker never offers the plan you are
+already looking at.
+
+48 site checks, 14 data checks.

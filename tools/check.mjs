@@ -408,6 +408,30 @@ async function checkTactics(ctx) {
     if (hit.length) { over += hit.length; worst = `${id}: ${hit.length} pairs`; }
   }
   ok('no position badge covers another', over === 0, worst);
+
+  /* a link sent to somebody has to land on the plan it names */
+  await pg.goto(ctx.base + '#tactics/flick-433');
+  await pg.waitForTimeout(1200);
+  ok('a link to one plan opens that plan',
+     (await pg.evaluate(() => document.getElementById('tc-plan').value)) === 'flick-433');
+  await pg.selectOption('#tc-plan', 'enrique-433');
+  await pg.waitForTimeout(400);
+  ok('picking a plan puts it in the address',
+     (await pg.evaluate(() => location.hash)) === '#tactics/enrique-433');
+
+  /* and the list of what changes between two plans */
+  const d = await pg.evaluate(async () => {
+    const from = document.getElementById('tc-from');
+    from.value = 'paunovic-srb';
+    from.dispatchEvent(new Event('change'));
+    await new Promise(r => setTimeout(r, 300));
+    const box = document.getElementById('tc-diff');
+    return { lines: box.querySelectorAll('.tc-diffline').length,
+             head: (box.querySelector('.tc-diffcount') || {}).textContent || '',
+             offersSelf: [...from.options].some(o => o.value === 'enrique-433') };
+  });
+  ok('the switch list says what changes', d.lines > 0 && /to change/.test(d.head), d.head);
+  ok('the switch list never offers the plan you are on', !d.offersSelf);
   await pg.close();
 }
 
