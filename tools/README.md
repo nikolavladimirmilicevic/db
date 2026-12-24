@@ -1014,3 +1014,29 @@ report now draws them itself.
 The lesson is the one from the badge count and the verifier pattern earlier:
 a check that cannot fail is worse than no check, because it is also a claim
 that something was tested.
+
+## Making the checks prove their own premises
+
+A check that runs against a page which never opened passes while looking at
+nothing. That is how Team of the Season stayed broken under a green tick, so
+every page visit now has to prove itself: each page names an element that must
+be on screen once it is open, and the visit fails if that element never
+appeared. Demonstrated by crippling showDraws, which turns one quiet pass into
+"the draws page actually opens: #draw-page never appeared".
+
+The draws page then turned out to have four panels of which only the first had
+ever been looked at. All four are opened now and each is asked whether it says
+anything at all. The first measurement of that was itself too weak: it counted
+the words on the whole page rather than in the panel, so an empty panel would
+have passed on its neighbours' text. It measures the panel.
+
+What the sweep found: pressing Draw Tournament with nothing loaded answered
+"No unplayed ad hoc tournaments to draw", two lines under a panel that had
+just said the tournaments could not be loaded. Two messages contradicting each
+other on one screen. It says which it is now, and a check fails on any draw
+button that claims the league is empty when nothing loaded.
+
+Nothing throws when the buttons are pressed with no data, which is worth
+knowing and is now asserted rather than assumed.
+
+40 site checks, 14 data checks.

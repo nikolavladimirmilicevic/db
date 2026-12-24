@@ -3605,7 +3605,13 @@ function renderTournPool(){
 }
 function drawTourn(){
   const res=document.getElementById("tournResult"); if(!res) return;
-  if(!TOURN_POOL.length){ res.innerHTML=`<div class="ord-empty">No unplayed ad hoc tournaments to draw.</div>`; return; }
+  /* The panel above says the tournaments could not be loaded; this used to
+     answer, two lines below it, that there are none to draw. */
+  if(!TOURN_POOL.length){
+    res.innerHTML=`<div class="ord-empty">${TOURN_STATE==="ok"
+      ? "No unplayed ad hoc tournaments to draw."
+      : "The tournaments did not load, so there is nothing to draw from yet."}</div>`;
+    return; }
   const pick=TOURN_POOL[rndInt(TOURN_POOL.length)];
   res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">We play</div><div class="tourn-pick">${pick}</div>`;
 }

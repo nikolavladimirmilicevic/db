@@ -27,16 +27,34 @@ const PW = process.env.PLAYWRIGHT_PATH || '/opt/npm-tools/node_modules/playwrigh
 const { chromium } = await import(PW);
 
 const WIDTHS = [[1180, 1400, 'desktop'], [390, 844, 'phone']];
+/* Each page says which element must be on screen once it is open. A check
+   that runs against a page that never appeared passes while looking at
+   nothing, which is how Team of the Season stayed broken under a green
+   tick, so every visit is now made to prove itself. */
 const PAGES = [
   /* clearing the hash does not fire a hashchange when it was already empty,
      so the router has to be asked directly or home stays hidden and every
      check on it quietly passes */
-  ['home', () => { location.hash = ''; if (typeof routeSeason === 'function') routeSeason(); }],
-  ['season', () => showSeason(2026)],
-  ['draws', () => showDraws()],
-  ['tactics', () => showTactics()],
-  ['player', () => showPlayer('Mili')],
+  ['home', () => { location.hash = ''; if (typeof routeSeason === 'function') routeSeason(); }, '#home'],
+  ['season', () => showSeason(2026), '#season-page'],
+  ['draws', () => showDraws(), '#draw-page'],
+  ['tactics', () => showTactics(), '#tactics-page'],
+  ['player', () => showPlayer('Mili'), '#player-page'],
 ];
+
+/* open a page and refuse to go on if it did not actually open */
+async function open(pg, entry) {
+  const [name, fn, sel] = entry;
+  await pg.evaluate(fn).catch(() => {});
+  await pg.waitForTimeout(400);
+  const shown = await pg.evaluate(s => {
+    const e = document.querySelector(s);
+    return !!e && !e.hidden && getComputedStyle(e).display !== 'none'
+      && e.getBoundingClientRect().height > 50;
+  }, sel);
+  if (!shown) ok(`the ${name} page actually opens`, false, `${sel} never appeared`);
+  return shown;
+}
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.png': 'image/png',
@@ -80,10 +98,7 @@ async function checkPage(ctx) {
   pg.on('pageerror', e => errs.push(String(e).slice(0, 120)));
   await pg.goto(ctx.base);
   await pg.waitForTimeout(4500);
-  for (const [name, fn] of PAGES) {
-    await pg.evaluate(fn).catch(() => {});
-    await pg.waitForTimeout(250);
-  }
+  for (const entry of PAGES) await open(pg, entry);
   ok('no uncaught error on any page', errs.length === 0, errs[0] || '');
   await pg.close();
 }
@@ -95,9 +110,9 @@ async function checkLayout(ctx) {
     const pg = await ctx.newPage({ viewport: { width: w, height: h } });
     await pg.goto(ctx.base);
     await pg.waitForTimeout(4200);
-    for (const [name, fn] of PAGES) {
-      await pg.evaluate(fn).catch(() => {});
-      await pg.waitForTimeout(250);
+    for (const entry of PAGES) {
+      const [name] = entry;
+      await open(pg, entry);
       const r = await pg.evaluate(W => {
         const esc = [];
         document.querySelectorAll('body *').forEach(e => {
@@ -190,6 +205,8 @@ async function checkStates(ctx) {
   const draw = await pg.evaluate(() => ['orderSelect', 'tournPool']
     .map(i => (document.querySelector('#' + i + ' .comp-loading') || {}).textContent || ''));
   ok('the draws page admits the failure', draw.every(t => /could not load/i.test(t)));
+
+
   /* and a retry must ask again without throwing the page away */
   let navs = 0;
   pg.on('framenavigated', () => navs++);
@@ -204,6 +221,47 @@ async function checkStates(ctx) {
   });
   await pg.waitForTimeout(600);
   ok('a retry asks again in place', clicked && navs === before);
+
+  /* The draws page has four panels and only the first was ever looked at.
+     Each one is opened and asked the same question: does it say anything at
+     all, or is it another heading over nothing. */
+  const panels = await pg.evaluate(async () => {
+    const out = [];
+    const tabs = [...document.querySelectorAll('.draw-tab')];
+    for (const tb of tabs) {
+      tb.click();
+      await new Promise(r => setTimeout(r, 350));
+      const name = tb.dataset.panel;
+      /* the panel itself, not the page around it: measuring the page would
+         let an empty panel pass on its neighbours' words */
+      const pane = document.getElementById('panel-' + name);
+      out.push({ name,
+        open: !!pane && !pane.hidden,
+        words: pane ? (pane.innerText || '').trim().length : -1 });
+    }
+    return out;
+  });
+  ok('every draws panel opens and says something',
+     panels.length === 4 && panels.every(p => p.open && p.words > 20),
+     panels.map(p => `${p.name}:${p.words}`).join(' '));
+
+  /* Pressing a draw button with nothing to draw must neither throw nor
+     contradict the panel it sits in. */
+  const pressed = await pg.evaluate(async () => {
+    const out = [];
+    for (const [tab, btn] of [['order', 'ordDraw'], ['pairs', 'pairDraw'], ['tourn', 'tournDraw']]) {
+      const tb = document.querySelector(`.draw-tab[data-panel="${tab}"]`);
+      if (tb) tb.click();
+      await new Promise(r => setTimeout(r, 250));
+      const b = document.getElementById(btn);
+      if (b && !b.disabled) b.click();
+      await new Promise(r => setTimeout(r, 300));
+      out.push((document.getElementById('panel-' + tab).innerText || '').toLowerCase());
+    }
+    return out;
+  });
+  ok('no draw button claims the league is empty when nothing loaded',
+     pressed.every(txt => !/no unplayed/.test(txt)));
 
   /* The ones above were found one at a time by looking. This finds the rest
      on its own: every container the code fills, checked for being left as a
@@ -223,9 +281,9 @@ async function checkStates(ctx) {
   ])].filter(id => new RegExp('id="' + id + '"').test(src));
 
   const holes = [];
-  for (const [name, fn] of PAGES) {
-    await pg.evaluate(fn).catch(() => {});
-    await pg.waitForTimeout(500);
+  for (const entry of PAGES) {
+    const [name] = entry;
+    await open(pg, entry);
     const found = await pg.evaluate(fills => {
       return fills.filter(id => {
         const e = document.getElementById(id);
