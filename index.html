@@ -517,13 +517,12 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .xi-mk .xi-sixT{left:38%;right:38%;top:1.6%;height:5.6%;border-top:0}
 .xi-mk .xi-sixB{left:38%;right:38%;bottom:1.6%;height:5.6%;border-bottom:0}
 .xi-line{position:absolute;left:0;right:0;height:0;transform:translateY(-50%);z-index:1}
+/* The deepest line has the least room under it, and a name long enough to
+   wrap onto a second line was the one thing that could still push past the
+   goal line. Down there a name stays on one line; it is the keeper, he
+   stands in the middle, and there is half a pitch either side of him. */
+.xi-pitch>.xi-line:last-child .xi-nm{white-space:nowrap}
 .xi-player{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;cursor:default;text-align:center}
-/* The keeper stands at the end of the first stripe, where the game puts him
-   and where he cannot be moved, and his name hung off the bottom of the
-   pitch and was cut in half by it: one pixel of room on a wide screen and
-   seven pixels short of it on a phone. His name goes above his shirt
-   instead, which leaves him exactly where the game has him. */
-.xi-player.xi-up .xi-nm{position:absolute;bottom:100%;margin-bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .xi-dot{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px;box-shadow:0 3px 12px rgba(6,4,20,.45)}
 .xi-by{display:flex;align-items:center;justify-content:center;gap:4px;font-family:'Nunito',sans-serif;font-size:9.5px;color:var(--muted);margin-top:3px}
 .xi-by-kit{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
@@ -1693,7 +1692,11 @@ function xiRows(xi, cmp){
 /* The PES Game Plan pitch: 11 grass stripes counted from your own goal line.
    The keeper badge cannot be moved and sits at the end of stripe 1; the
    defence starts at the end of stripe 2. Depths below are % up the pitch. */
-const XI_TOP=94, XI_BOT=8;
+/* Every name hangs under its own badge, the keeper's with the rest: his sat
+   above his shirt for a while so that he could stand on his goal line, and
+   one man labelled the other way round reads as a mistake. He comes up by
+   exactly the room his name needs and no more. */
+const XI_TOP=94, XI_BOT=12;
 const XI_MARKS='<div class="xi-mk"><i class="xi-out"></i><i class="xi-half"></i><i class="xi-circ"></i><i class="xi-boxT"></i><i class="xi-boxB"></i><i class="xi-sixT"></i><i class="xi-sixB"></i></div>';
 /* Where a man stands across the pitch.
    A line used to be a flex row spread evenly over a width that grew with the
@@ -1743,9 +1746,8 @@ function xiSpread(row){
 function xiPitchHtml(XR, dot){
   return `<div class="xi-pitch">${XI_MARKS}` + XR.rows.map((r,i)=>{
     const at = xiSpread(r);
-    const up = XR.depths[i] < 14 ? ' xi-up' : '';
     return `<div class="xi-line" style="top:${(100-XR.depths[i]).toFixed(1)}%">${
-      r.map((p,j)=>dot(p).replace('class="xi-player', `style="left:${at[j].toFixed(1)}%" class="xi-player${up}`)).join("")}</div>`;
+      r.map((p,j)=>dot(p).replace('class="xi-player', `style="left:${at[j].toFixed(1)}%" class="xi-player`)).join("")}</div>`;
   }).join("") + `</div>`;
 }
 function xiArrange(list, line, cmp, centerOut){

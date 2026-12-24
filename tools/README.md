@@ -1244,10 +1244,21 @@ team standing in the wrong half of its own shape. A four-line shape now has
 three gaps of 28.7 and a five-line shape four of 21.5, so an extra line makes
 every gap smaller rather than squeezing one of them.
 
-The ends are set by the room a badge and its name need. The keeper's name used
-to hang off the bottom of the pitch and be cut in half by it, with one pixel
-of room on a wide screen and seven pixels short of it on a phone; his name
-goes above his shirt now, which is what lets him stand as deep as he does.
+The ends are set by the room a badge and its name need. Every name hangs
+under its own badge, the keeper's with the rest. His used to hang off the
+bottom of the pitch and be cut in half by it, so for a while it sat above his
+shirt instead: that solved the clipping and left one man of eleven labelled
+the other way round, which reads as a mistake rather than as a decision. He
+comes up by exactly the room his name needs and no more, three per cent of
+the pitch, and still stands inside his six-yard box. A name long enough to
+wrap onto a second line was the one thing that could still push past the goal
+line, so on the deepest line a name stays on one line; he is in the middle,
+with half a pitch either side of him.
+
+The harness that feeds shapes to these checks was reading the two ends of the
+pitch off its own copy of the formula, and drifted the moment the real one
+changed. It gets them out of xiRows now, through a shape with two lines in
+it, so it cannot say one thing while the page does another.
 
 Checked on a wide screen and a phone, over six shapes fed in by hand, since
 the real eleven comes off a sheet this harness cannot reach and a hand-fed
@@ -1255,7 +1266,8 @@ shape covers lines a season may not produce for months: no two names overlap,
 nobody is drawn off the pitch, every line is the same width either side of
 the middle, a flank man stands at the end of his line, a line held on both
 flanks reaches both touchlines, the lines are evenly spaced up the pitch with
-the attack at the top and the keeper at the bottom, a centre
+the attack at the top and the keeper at the bottom, every name hangs under
+its own badge and a name long enough to wrap still stays on the pitch, a centre
 man never stands on the touchline, a centre man in a line with wingers stays
 inside them, and the keeper stands in his goal. Proved by planting the old
 even spread, which fails three of them.
@@ -1322,4 +1334,4 @@ All three are checked, and all three were proved by planting them back:
 the button comes back live and says "Select at least two competitors", the
 three cells come back as dashes, and the card stays at a question mark.
 
-93 site checks, 14 data checks.
+97 site checks, 14 data checks.

@@ -664,8 +664,13 @@ async function checkEleven(ctx) {
       const mk = pes => ({ name: NM[i++ % NM.length], slot: LINE[pes], pes,
                            g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7.8 });
       const rows = lines.map(l => l.map(mk));
+      /* the two ends come out of xiRows itself, through a shape with only
+         two lines in it, so this harness cannot drift from the page */
+      const ends = xiRows(['GK', 'DF', 'DF'].map(s => ({ name: 'E' + Math.random(), slot: s,
+        g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 })), () => 0).depths;
+      const TOP = ends[0], BOT = ends[ends.length - 1];
       const n = rows.length;
-      const depths = rows.map((r, k) => n < 2 ? 50 : 94 - 86 * k / (n - 1));
+      const depths = rows.map((r, k) => n < 2 ? 50 : TOP - (TOP - BOT) * k / (n - 1));
       host.innerHTML = xiPitchHtml({ rows, depths, formation: '' }, p => xiDotHtml(p, false, ''));
       const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
       const men = [...document.querySelectorAll('.xi-player')].map(e => {
@@ -773,8 +778,40 @@ async function checkEleven(ctx) {
   ok('the lines are evenly spaced up the pitch',
      depth.gaps.every(g => Math.abs(g - depth.gaps[0]) < 0.6), depth.gaps.join(' / '));
   ok('the attack stands at the top of the pitch', depth.d[0] >= 88, String(depth.d[0]));
+  /* as deep as his own name allows: it hangs under his shirt like everyone
+     else's, and the pitch has to hold it */
   ok('and the keeper at the bottom of it',
-     depth.d[depth.d.length - 1] <= 10, String(depth.d[depth.d.length - 1]));
+     depth.d[depth.d.length - 1] <= 13, String(depth.d[depth.d.length - 1]));
+
+  /* Every name hangs under its own badge. The keeper's sat above his shirt
+     for a while so that he could stand on his goal line, and one man
+     labelled the other way round reads as a mistake; he comes up by exactly
+     the room his name needs instead. A name long enough to wrap was the one
+     thing that could still push a badge past the goal line, so the deepest
+     line keeps its name on one line. */
+  for (const [w, h, tag] of [[1180, 1400, 'desktop'], [390, 844, 'phone']]) {
+    await pg.setViewportSize({ width: w, height: h });
+    const r = await pg.evaluate(() => {
+      const NM = ['Đorđević Petrović', 'Terzić', 'Pavlović', 'Milenković', 'Živković',
+                  'Gudelj', 'Lučić', 'Ilić', 'Kostić', 'Mitrović', 'Tadić'];
+      let i = 0;
+      const mk = slot => ({ name: NM[i++], slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7.8 });
+      const xi = ['GK'].concat(Array(4).fill('DF'), Array(4).fill('MF'), Array(2).fill('FW')).map(mk);
+      const XR = xiRows(xi, () => 0);
+      document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false, ''));
+      const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+      const men = [...document.querySelectorAll('.xi-player')].map(e => {
+        const n = e.querySelector('.xi-nm').getBoundingClientRect();
+        const d = e.querySelector('.xi-dot').getBoundingClientRect();
+        return { under: n.top > d.top, over: Math.round(Math.max(n.bottom - pit.bottom,
+                 pit.left - n.left, n.right - pit.right, pit.top - d.top)) };
+      });
+      return { under: men.every(m => m.under), worst: Math.max(...men.map(m => m.over)) };
+    });
+    ok(`${tag}: every name hangs under its own badge`, r.under);
+    ok(`${tag}: and a name long enough to wrap still stays on the pitch`,
+       r.worst <= 0, r.worst + 'px over');
+  }
 
   /* The PES position list holds only the positions that are not the plain
      middle of their line, so a man it does not mention is a centre back, a
