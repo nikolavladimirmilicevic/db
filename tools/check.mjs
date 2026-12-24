@@ -665,9 +665,38 @@ async function checkEleven(ctx) {
     ok(`${tag}: nobody is drawn off the pitch`,
        all.every(([, v]) => v.off === 0),
        (all.find(([, v]) => v.off) || [''])[0]);
-    ok(`${tag}: a flank position stands on the flank`,
-       all.every(([, v]) => v.wide.every(x => x <= 16 || x >= 84)),
-       JSON.stringify(all.map(([k, v]) => k + ':' + v.wide.join('/'))));
+    /* Whatever a line is made of, it is the same width either side of the
+       halfway line. Two tries at this hung a line off to one side: first by
+       giving it a width counted off its central men only, then by stretching
+       one end of it out to a touchline the other end had no man for. */
+    const mirror = await pg.evaluate(() => {
+      const mk = pes => ({ name: 'X', slot: 'DF', pes, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+      const out = {};
+      [['LB','CB','CB','CB'], ['CB','CB','CB','RB'], ['LB','CB','CB','RB'],
+       ['LWF','CF'], ['LMF','CMF','CMF'], ['CMF','CMF','CMF'],
+       ['LMF','CMF','DMF','CMF','RMF'], ['CB','CB','CB']].forEach(l => {
+        out[l.join('-')] = xiSpread(l.map(mk)).map(x => Math.round(x * 10) / 10);
+      });
+      return out;
+    });
+    const off = Object.entries(mirror).filter(([, v]) =>
+      v.some((x, i) => Math.abs(x + v[v.length - 1 - i] - 100) > 0.6));
+    ok(`${tag}: every line is the same width either side of the middle`,
+       off.length === 0, off.map(([k, v]) => k + ':' + v.join('/')).join(' '));
+    /* A flank man is the outermost man of his line on his side. How far out
+       that is depends on the width the line is given, so this is an order
+       and not a number: the point is that nobody stands outside him. */
+    const ends = Object.entries(mirror).filter(([k, v]) => {
+      const pos = k.split('-');
+      return pos.some((p, i) =>
+        (/^L/.test(p) && v.some((x, j) => j !== i && x < v[i])) ||
+        (/^R/.test(p) && v.some((x, j) => j !== i && x > v[i])));
+    });
+    ok(`${tag}: a flank man stands at the end of his line`,
+       ends.length === 0, ends.map(([k, v]) => k + ':' + v.join('/')).join(' '));
+    ok(`${tag}: a line held on both flanks reaches both touchlines`,
+       mirror['LB-CB-CB-RB'][0] <= 12 && mirror['LB-CB-CB-RB'][3] >= 88,
+       mirror['LB-CB-CB-RB'].join('/'));
     ok(`${tag}: the keeper stands in his goal`, all.every(([, v]) => v.gk.every(x => x > 44 && x < 56)));
     /* A midfield three is three central midfielders, not a winger on each
        side of one: the old layout spread every line over a width that grew

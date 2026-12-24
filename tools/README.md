@@ -1209,22 +1209,31 @@ were on the touchlines, a full back in a back three stood no wider than a
 centre back, and a front two sat in the middle of the pitch with the wings
 empty.
 
-A line is spread evenly across a width that depends on how many men are in
-it: two at a third and two thirds, three inside the width of the centre
-circle, four and five across the whole pitch the way a back four and a
-five-man midfield stand. Then each end of the line is pulled out to its
-touchline if the man standing there plays on that side.
+Every line is the same width either side of the halfway line, whoever happens
+to be in it. The width depends on how many men are in the line: two at a
+third and two thirds, three inside the width of the centre circle, four and
+five across the whole pitch the way a back four and a five-man midfield
+stand. A line reaches both touchlines when both of its ends are held by men
+who play out there; otherwise it takes the width its size is given, with the
+outermost man on each side standing at the end of it.
 
-The width comes from the size of the line and not from how many men in it
-play centrally. That mattered the moment an eleven turned up with a left back
-and no right back: counting only the central men made the line narrow on the
-side nobody held, the right of the pitch was left empty and the back four
-looked like a back three that had lost somebody. A line of four is a line of
-four wherever its men happen to be listed, and nobody is called a right back
-by standing there: the badge carries his rating and the tooltip his position.
-A 4-3-3 draws as one: wingers on the line, a striker in the middle, three
-central midfielders inside the centre circle's width, full backs out and
-centre backs in.
+That rule is the third attempt, and the two before it both hung a line off to
+one side. The first counted the width off the men in the line who play
+centrally, so a back four with a left back and no right back was given the
+narrow width of three and the right of the pitch stood empty. The second kept
+the width honest but stretched one end of the line out to its touchline when
+a man there played on that side, which moved the middle of the line off the
+middle of the pitch wherever only one flank was held: a left winger and a
+centre forward came out at 11 and 68. The width is symmetric now and the
+checks read it straight out of the function, so neither can come back
+unnoticed.
+
+The cost, stated plainly: a lone flank man is the outermost man of his line
+rather than pinned to the paint. A left winger with nobody on the right
+stands at 32 in a front two and 22 in a midfield three. A line that is the
+same on both sides is worth more than one man standing on the touchline.
+Nobody is called a right back by standing on the right either: the badge
+carries his rating and the tooltip his position.
 
 The keeper stands at the end of the first stripe, where the game puts him and
 where he cannot be moved, and his name hung off the bottom of the pitch and
@@ -1235,7 +1244,9 @@ him exactly where the game has him.
 Checked on a wide screen and a phone, over six shapes fed in by hand, since
 the real eleven comes off a sheet this harness cannot reach and a hand-fed
 shape covers lines a season may not produce for months: no two names overlap,
-nobody is drawn off the pitch, a flank position stands on the flank, a centre
+nobody is drawn off the pitch, every line is the same width either side of
+the middle, a flank man stands at the end of his line, a line held on both
+flanks reaches both touchlines, a centre
 man never stands on the touchline, a centre man in a line with wingers stays
 inside them, and the keeper stands in his goal. Proved by planting the old
 even spread, which fails three of them.
@@ -1251,4 +1262,4 @@ And three of the messages the standings table shows spanned nine columns in
 an eight-column table, which added a phantom ninth and widened the table
 under every one of them.
 
-79 site checks, 14 data checks.
+83 site checks, 14 data checks.

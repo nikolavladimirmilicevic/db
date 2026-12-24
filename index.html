@@ -1695,13 +1695,18 @@ function xiSpread(row){
   const n = row.length;
   if(n < 2) return [50];
   const order = row.map((p, i) => i).sort((a, b) => (side(row[a]) - side(row[b])) || (a - b));
-  const H = XI_HALF[Math.min(n, XI_HALF.length) - 1] || 0;
-  /* Each end of the line is either a man whose position puts him on that
-     touchline, or the edge of the width this many men are given. */
-  const A = side(row[order[0]])   < 0 ? XI_EDGE       : 50 - H;
-  const B = side(row[order[n-1]]) > 0 ? 100 - XI_EDGE : 50 + H;
+  /* The width is always the same on both sides of the halfway line, whoever
+     happens to be in the line. Pulling one end out to its touchline because
+     a left back stood there, and leaving the other where the width put it,
+     was the second way of hanging the whole line off to one side: first by
+     counting only the central men, then by stretching one end of it. A line
+     reaches both touchlines when both of its ends are held by men who play
+     out there, and otherwise takes the width its size is given, with its
+     outermost man on each side standing at the end of it. */
+  const both = side(row[order[0]]) < 0 && side(row[order[n-1]]) > 0;
+  const W = both ? 50 - XI_EDGE : (XI_HALF[Math.min(n, XI_HALF.length) - 1] || 0);
   const at = [];
-  order.forEach((idx, k) => { at[idx] = A + (B - A) * k / (n - 1); });
+  order.forEach((idx, k) => { at[idx] = 50 - W + (2 * W * k) / (n - 1); });
   return at;
 }
 function xiPitchHtml(XR, dot){
