@@ -1167,3 +1167,35 @@ walks in when flicked to, arms again when flicked away, and walks in every
 time you flick back. Four failure modes were proved by planting them.
 
 57 site checks, 14 data checks.
+
+## Two things off the tactics page
+
+**The career table.** It had two columns with the whole width of the page
+between them: a year on the left, a finishing place on the right, and five
+hundred pixels of nothing in the middle that the eye had to cross on every
+row. The gap now carries the field he finished in: one slot for every man who
+played that season, his own lit up, gold for a win and bronze for a third.
+A third of eight and a third of four stop looking like the same result, and
+reading down the column gives the career its shape without a word of
+explanation. The table is capped at 760 pixels so the three sit together.
+The ladder is hidden from screen readers, which get "3rd of 8" in the Finish
+cell instead.
+
+Checked: every season draws its field, exactly one rung is lit, it is the
+place the row claims, and the field is never smaller than the place. Proved
+by planting an off-by-one.
+
+**One failure, said once.** A season comes off a single sheet, so when that
+sheet cannot be reached every section fails at the same moment for the same
+reason. The page said so six times over, with six Try again buttons that all
+did the one thing, which made a single outage look like six and left the
+reader hunting for which button was his. It now says it once, at the top,
+with one button, and puts the sections it cannot fill away: the page went
+from 2291 pixels of repeated apology to 1300. The retry brings them back with
+their loading cells, and a season that loads hides the banner.
+
+Checked: the failure is admitted once at the top, there is one Try again and
+not six, and no section is left open with nothing in it. Both proved by
+planting them.
+
+63 site checks, 14 data checks.

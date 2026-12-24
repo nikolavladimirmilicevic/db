@@ -307,6 +307,17 @@ table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
 .loading-cell{padding:30px;text-align:center;color:var(--muted);font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.06em}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--cyan-2);color:#0d1030;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;padding:11px 18px;border-radius:0 0 10px 10px;text-decoration:none;transition:top .16s ease}
 .skip-link:focus{top:0;outline:2px solid #fff;outline-offset:2px}
+/* One failure, said once. A season comes off a single sheet, so when that
+   sheet cannot be reached every section on the page fails at the same moment
+   and for the same reason; saying so six times over, with six Try again
+   buttons that all do the one thing, made a single outage look like six and
+   left the reader hunting for which button was his. The page says it once,
+   at the top, and puts the empty sections away until there is something to
+   put in them. */
+.sp-fail{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 4px;padding:18px 20px;
+ border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--surface)}
+.sp-fail p{margin:0;color:var(--silver);font-size:14.5px}
+.sp-fail .retry-live{margin-left:0}
 .retry-live{display:inline-block;margin-left:8px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--cyan-2);font:inherit;letter-spacing:.06em;padding:5px 13px;cursor:pointer}
 .retry-live:hover{border-color:var(--cyan-2);background:rgba(34,211,238,.07)}
 .retry-live[disabled]{opacity:.55;cursor:default}
@@ -360,6 +371,23 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .pp-trophies .none{color:var(--muted);font-style:italic;font-size:14px}
 .share-btn{background:transparent;border:1px solid var(--line);color:var(--silver);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;padding:9px 18px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s;margin-top:16px}
 .share-btn:hover{border-color:var(--cyan);color:var(--cyan-2)}
+/* The career table had two columns and the whole width of the page between
+   them: a year on the left, a finishing place on the right, and five hundred
+   pixels of nothing in the middle that the eye has to cross on every row.
+   The gap now carries the field he finished in. One slot for every man who
+   played that season, his own lit up, so a third of eight and a third of
+   four stop looking like the same result, and reading down the column gives
+   the career its shape without a word of explanation. */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#pp-career-card{max-width:760px}
+.pp-ladder{padding:0 10px!important;width:100%}
+.pp-rung{display:flex;align-items:center;gap:3px;min-width:90px}
+.pp-rung i{flex:1 1 0;height:4px;border-radius:3px;background:rgba(170,160,220,.2)}
+.pp-rung i.on{height:9px;background:var(--silver);box-shadow:0 0 0 1px rgba(10,8,26,.55)}
+.pp-rung i.on.p1{background:var(--gold)}
+.pp-rung i.on.p2{background:#cfd6e6}
+.pp-rung i.on.p3{background:#d08a4e}
+@media(max-width:560px){.pp-rung{min-width:54px;gap:2px}.pp-rung i{height:3px}.pp-rung i.on{height:8px}}
 .pp-career-fin{font-weight:800}
 .fin-1{color:var(--cyan-2)}.fin-2{color:var(--purple-2)}
 .pl-1{color:#f5c518;background:rgba(245,197,24,.12)}
@@ -967,6 +995,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
       </div>
     </div>
   </div>
+  <div class="wrap"><div class="sp-fail" id="sp-fail" hidden></div></div>
   <section class="wrap" id="sec-standings">
     <div class="sec-head">
     <div class="idx">01 / FINAL TABLE</div>
@@ -1037,9 +1066,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   <section class="wrap">
     <div class="sec-head"><div class="idx">01 / CAREER</div><div class="sec-title"><h2>Career</h2><p>Every season and where they finished.</p></div></div>
-    <div class="table-card">
+    <div class="table-card" id="pp-career-card">
       <table>
-        <thead><tr><th class="name">Season</th><th>Finish</th></tr></thead>
+        <thead><tr><th class="name">Season</th><th class="pp-ladder"><span class="vh">Field</span></th><th>Finish</th></tr></thead>
         <tbody id="pp-career"></tbody>
       </table>
     </div>
@@ -2507,7 +2536,7 @@ function softRetry(){
   const sp=document.getElementById("season-page");
   if(sp && !sp.hidden){
     const y=parseInt(document.getElementById("sp-title").textContent,10);
-    if(y){ delete _seasonCache[y];
+    if(y){ delete _seasonCache[y]; seasonOK(y);
       ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown"].forEach(id=>{
         const e=document.getElementById(id); if(e) e.innerHTML=`<div class="loading-cell">Loading&hellip;</div>`;});
       loadSeason(y).catch(()=>{}); }
@@ -2586,22 +2615,32 @@ const _seasonCache = {};
 /* The season page had no failure state at all: four of its five sections
    stayed blank under their headings for as long as the page was open, and
    the fifth said there had been no performances. */
+const SP_SECTIONS = ["sec-standings","sec-scorers","sec-tots","sec-tourns","sec-scoring"];
+const SP_BODIES = ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown","sp-legacy"];
+function seasonSections(show, year){
+  const legacy = !!LEGACY_GID[year];
+  SP_SECTIONS.forEach(id => { const e = document.getElementById(id); if(e) e.hidden = legacy || !show; });
+  const l = document.getElementById("sec-legacy"); if(l) l.hidden = !legacy || !show;
+}
 function seasonFailed(year){
-  const msg = `<div class="loading-cell">Could not load season ${year}. ${RETRY}</div>`;
-  const put = (id, html) => { const e = document.getElementById(id); if(e) e.innerHTML = html; };
-  put("sp-standings", `<tr><td colspan="9" class="lc-cell"><div class="loading-cell">Could not load season ${year}. ${RETRY}</div></td></tr>`);
-  ["sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown"].forEach(id => put(id, msg));
+  const b = document.getElementById("sp-fail");
+  if(b){ b.hidden = false; b.innerHTML = `<p>Could not load season ${year}.</p>${RETRY}`; }
+  seasonSections(false, year);
+  SP_BODIES.forEach(id => { const e = document.getElementById(id); if(e) e.innerHTML = ""; });
   const c = document.getElementById("sp-champ"); if(c) c.textContent = "-";
   setSpPots(null);
+}
+function seasonOK(year){
+  const b = document.getElementById("sp-fail"); if(b){ b.hidden = true; b.innerHTML = ""; }
+  seasonSections(true, year);
 }
 async function loadSeason(year){
   if(LEGACY_GID[year]){
     try{
       const res = await fetch(csvUrl(LEGACY_GID[year]), {mode:"cors"});
-      if(res.ok){ renderSheetTable(await res.text(), "sp-legacy"); return; }
+      if(res.ok){ seasonOK(year); renderSheetTable(await res.text(), "sp-legacy"); return; }
     }catch(e){}
-    const e2=document.getElementById("sp-legacy");
-    if(e2) e2.innerHTML=`<div class="loading-cell">Could not load season ${year}. ${RETRY}</div>`;
+    seasonFailed(year);
     return;
   }
   const gids = SEASON_GIDS[year]; if(!gids) return;
@@ -2628,6 +2667,7 @@ async function loadSeason(year){
        without asking again. Nothing loaded is not the same as nothing
        happened. */
     if(!got){ seasonFailed(year); return; }
+    seasonOK(year);
     _seasonCache[year] = data;
   }
   const playedTourns = (data.tournaments||[]).filter(t=>!t.upcoming);
@@ -2660,16 +2700,31 @@ function renderPlayer(nick){
   const sq = (typeof SQUAD!=="undefined") ? SQUAD.find(p=>p.nick===nick) : null;
   document.getElementById("pp-role").textContent = sq ? sq.title : "";
   const fin = p => p===1?"pl-1":p===2?"pl-2":p===3?"pl-3":"pl-x";
+  /* How many men were in the league that season, so that a place can be read
+     against the field it was won in rather than on its own. */
+  const field = (VECNA.seasons||[]).map((yr,i)=>{
+    let n=0, mx=0;
+    (VECNA.rows||[]).forEach(r=>{const v=r.places[i]; if(v!=null){n++; if(v>mx)mx=v;}});
+    return Math.max(n,mx);
+  });
+  const rung = (p,i) => {
+    const n = field[i]||0;
+    if(n<2) return '';
+    const cls = p===1?'p1':p===2?'p2':p===3?'p3':'';
+    let s='';
+    for(let k=1;k<=n;k++) s += k===p ? `<i class="on ${cls}"></i>` : '<i></i>';
+    return `<span class="pp-rung" aria-hidden="true">${s}</span>`;
+  };
   let titles=0, podiums=0, seasons=0, best=null; const rowsHtml=[];
   if(row){
     (VECNA.seasons||[]).forEach((yr,i)=>{
       const p=row.places[i]; if(p==null) return;
       seasons++; if(p===1)titles++; if(p<=3)podiums++; if(best==null||p<best)best=p;
       const season = (SEASON_GIDS[yr]||LEGACY_GID[yr]) ? `<a href="#season-${yr}" class="nm-link"><span class="nm">${yr}</span></a>` : `<span class="nm">${yr}</span>`;
-      rowsHtml.push(`<tr><td class="name-cell">${season}</td><td>${(p>=1&&p<=3)?`<span class="rk rk-${p}">${p}</span>`:`<span class="pp-career-fin ${fin(p)}">${ordinal(p)}</span>`}</td></tr>`);
+      rowsHtml.push(`<tr><td class="name-cell">${season}</td><td class="pp-ladder">${rung(p,i)}</td><td>${(p>=1&&p<=3)?`<span class="rk rk-${p}">${p}</span>`:`<span class="pp-career-fin ${fin(p)}">${ordinal(p)}</span>`}${field[i]>1?`<span class="vh"> of ${field[i]}</span>`:''}</td></tr>`);
     });
   }
-  document.getElementById("pp-career").innerHTML = rowsHtml.length ? rowsHtml.join("") : `<tr><td colspan="2" class="lc-cell"><div class="loading-cell">No career data.</div></td></tr>`;
+  document.getElementById("pp-career").innerHTML = rowsHtml.length ? rowsHtml.join("") : `<tr><td colspan="3" class="lc-cell"><div class="loading-cell">No career data.</div></td></tr>`;
   const cur = (LAST_STANDINGS||[]).find(r=>r.nick===nick);
   const inCur = CURRENT_PTS[nick]!=null;
   const card=(lab,val)=>`<div class="sp-card"><div class="lab">${lab}</div><div class="val">${val}</div></div>`;
@@ -2781,8 +2836,7 @@ function showSeason(year){
   document.getElementById("sp-year").textContent = "Season " + year;
   document.getElementById("sp-title").textContent = year;
   window.scrollTo(0,0);
-  ["sec-standings","sec-scorers","sec-tots","sec-tourns","sec-scoring"].forEach(id=>document.getElementById(id).hidden = legacy);
-  document.getElementById("sec-legacy").hidden = !legacy;
+  seasonOK(year);
   ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring","sp-legacy"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
   const h = HONOURS.find(x=>x.yr == year);
   document.getElementById("sp-champ").textContent = (h && h.champ && h.champ!=="?") ? h.champ : "-";

@@ -100,6 +100,26 @@ async function checkPage(ctx) {
   await pg.waitForTimeout(4500);
   for (const entry of PAGES) await open(pg, entry);
   ok('no uncaught error on any page', errs.length === 0, errs[0] || '');
+
+  /* The career table draws the field a man finished in: one rung for every
+     man who played that season, his own lit. The picture has to agree with
+     the number in the Finish cell beside it, or it is worse than nothing. */
+  await pg.goto(ctx.base + '#player-Mili');
+  await pg.waitForTimeout(2200);
+  const career = await pg.evaluate(() => [...document.querySelectorAll('#pp-career tr')].map(tr => {
+    const rung = tr.querySelector('.pp-rung');
+    const fin = tr.querySelector('.rk, .pp-career-fin');
+    if (!rung || !fin) return null;
+    const slots = [...rung.children];
+    const lit = slots.filter(s => s.classList.contains('on'));
+    return { n: slots.length, at: slots.indexOf(lit[0]) + 1, lit: lit.length,
+             says: parseInt(fin.textContent, 10) };
+  }).filter(Boolean));
+  ok('every season in the career draws its field', career.length > 0, career.length + ' seasons');
+  ok('exactly one rung is lit in each', career.every(r => r.lit === 1));
+  ok('and it is the place the row claims', career.every(r => r.at === r.says),
+     (career.find(r => r.at !== r.says) || {}).says + '');
+  ok('the field is never smaller than the place', career.every(r => r.n >= r.says));
   await pg.close();
 }
 
@@ -211,10 +231,22 @@ async function checkStates(ctx) {
   }
   await pg.evaluate(() => showSeason(2026));
   await pg.waitForTimeout(4600);
-  const seas = await pg.evaluate(() => ['sp-standings', 'sp-scorers', 'sp-tourns', 'sp-tots', 'sp-scoring']
-    .map(i => (document.getElementById(i) || {}).innerText || ''));
-  ok('every season section admits the failure',
-     seas.every(t => /could not load/i.test(t)));
+  /* A season comes off one sheet, so one outage is one failure: the page
+     says it once at the top with one Try again, and puts the sections it
+     cannot fill away rather than repeating the same message in each. */
+  const seas = await pg.evaluate(() => {
+    const b = document.getElementById('sp-fail');
+    return {
+      says: b && !b.hidden ? b.innerText : '',
+      buttons: [...document.querySelectorAll('#season-page .retry-live')].filter(x => x.offsetParent).length,
+      open: ['sec-standings', 'sec-scorers', 'sec-tots', 'sec-tourns', 'sec-scoring']
+        .filter(i => { const e = document.getElementById(i); return e && !e.hidden; }).length,
+    };
+  });
+  ok('the season admits the failure once, at the top',
+     /could not load/i.test(seas.says) && /try again/i.test(seas.says), seas.says.slice(0, 48));
+  ok('with one Try again and not six', seas.buttons === 1, seas.buttons + ' buttons');
+  ok('and the sections it cannot fill are put away', seas.open === 0, seas.open + ' left open');
   await pg.evaluate(() => showDraws());
   await pg.waitForTimeout(4200);
   const draw = await pg.evaluate(() => ['orderSelect', 'tournPool']
