@@ -1070,3 +1070,22 @@ tabbed to, :focus-visible is styled, and Escape closes the lightbox. The one
 thing missing is a skip link, which is still missing.
 
 41 site checks, 14 data checks.
+
+## A way past the navigation
+
+The one thing the keyboard walk found missing. Five thousand pixels of page
+sit behind a header full of links, and reaching the table meant tabbing
+through every one of them, on every page, every time. There is a skip link
+now: out of sight at minus sixty pixels, sliding to the top on focus in the
+site's own cyan with a white outline, the very first thing a Tab reaches.
+
+Checking it taught a small lesson of its own. The first version focused the
+link and read its position in the same breath, and failed: the link slides in
+over 160 milliseconds and was still off screen when measured. A check that
+fails for a reason that has nothing to do with the thing it is checking is as
+bad as one that cannot fail at all. It waits for the slide now.
+
+While there: no link on the site opens a new tab without noopener, which is
+an old hole and is now asserted rather than hoped for.
+
+43 site checks, 14 data checks.

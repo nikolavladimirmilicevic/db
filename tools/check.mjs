@@ -162,6 +162,9 @@ async function checkA11y(ctx) {
       hiddenWithControl: [...document.querySelectorAll('svg[aria-hidden="true"]')]
         .filter(e => e.querySelector('[role="button"],a,button')).length,
       og: ['og:image', 'og:url'].filter(p => !document.querySelector(`meta[property="${p}"]`)),
+      /* a new tab handed the opener is an old and avoidable hole */
+      blankNoRel: [...document.querySelectorAll('a[target="_blank"]')]
+        .filter(a => !/noopener|noreferrer/.test(a.rel || '')).length,
     };
   });
   ok('html has a language', !!r.lang, r.lang);
@@ -172,6 +175,18 @@ async function checkA11y(ctx) {
   ok('every icon is marked', r.svgBare === 0);
   ok('no decorative drawing hides a control', r.hiddenWithControl === 0);
   ok('the link carries a picture when shared', r.og.length === 0, r.og.join(', '));
+  /* focused separately, because it slides into view and reading the rect in
+     the same breath catches it still off screen */
+  const skip = await (async () => {
+    const a = await pg.$('.skip-link');
+    if (!a) return 'missing';
+    await a.focus();
+    await pg.waitForTimeout(400);
+    const top = await pg.evaluate(() => Math.round(document.querySelector('.skip-link').getBoundingClientRect().top));
+    return top >= 0 ? '' : `stays off screen at ${top}`;
+  })();
+  ok('a keyboard can skip the navigation', skip === '', skip);
+  ok('no new-tab link hands over the opener', r.blankNoRel === 0, String(r.blankNoRel));
   await pg.close();
 }
 
