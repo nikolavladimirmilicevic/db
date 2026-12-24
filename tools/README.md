@@ -821,3 +821,26 @@ What survived the audit: the all-time table falls back to the figures held in
 the page, which is deliberate; "the table fills up once the first tournament
 is played" is only shown after a successful fetch returned an empty table, so
 it is true; and "No career data" comes from a list that ships with the page.
+
+## One look for having nothing to show
+
+The site is now honest in a dozen places where it used to be silent or wrong,
+and all twelve of them looked like a page that had failed to finish loading:
+a line of grey text, sometimes centred, sometimes stranded on the left,
+sometimes a bare button hanging off the end of a sentence.
+
+They share one treatment now. A mark, the sentence, the way out, stacked and
+centred with the same spacing wherever it lands. The mark is a ring that turns
+while something is still coming and stops, with a line struck through it, once
+there is a retry to offer: a visitor can tell waiting from stopped without
+reading a word.
+
+Three details were in the way. A table cell cannot be a flex box, so the
+standings messages now carry the panel inside the cell instead of on it. In a
+grid or a flex container the block was shrinking to its text and sitting off
+to one side, so it claims the whole row. And the global reduced-motion rule
+already stops the ring from turning, which leaves a static mark rather than
+nothing.
+
+While there, the ad hoc block was left as a heading, a rule and empty space
+when its tab did not answer. It says what happened now, like the rest.

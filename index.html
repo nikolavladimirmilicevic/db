@@ -302,8 +302,24 @@ table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
 .sb-star{color:var(--cyan-2);vertical-align:-1px;margin-right:5px}
 .loading-cell{padding:30px;text-align:center;color:var(--muted);font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.06em}
 .retry-live{display:inline-block;margin-left:8px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--cyan-2);font:inherit;letter-spacing:.06em;padding:5px 13px;cursor:pointer}
-.retry-live:hover{border-color:var(--cyan-2)}
+.retry-live:hover{border-color:var(--cyan-2);background:rgba(34,211,238,.07)}
 .retry-live[disabled]{opacity:.55;cursor:default}
+/* Nothing to show is a state the site is now honest about everywhere, so it
+   should look designed rather than like a page that failed to finish. One
+   treatment, used wherever a list comes back empty: a quiet panel, a mark
+   that says which of the two it is, the sentence, and the way out. */
+/* It has to claim the whole row wherever it lands, or in a grid or a flex
+   container it shrinks to its text and sits off to one side looking stranded
+   rather than placed. */
+.loading-cell,#draw-page .comp-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:26px 20px;width:100%;grid-column:1/-1;box-sizing:border-box;text-align:center;color:var(--muted);font-family:'Nunito',sans-serif;font-size:13.5px;line-height:1.5;letter-spacing:.05em;font-style:normal}
+.loading-cell::before,#draw-page .comp-loading::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--cyan-2);opacity:.85;animation:ec-turn 1.1s linear infinite}
+@keyframes ec-turn{to{transform:rotate(1turn)}}
+/* a message carrying a way out is a dead end, not a wait: stop the spinner */
+.loading-cell:has(.retry-live)::before,#draw-page .comp-loading:has(.retry-live)::before{animation:none;border-color:var(--line);border-top-color:var(--line);position:relative}
+.loading-cell:has(.retry-live)::after,#draw-page .comp-loading:has(.retry-live)::after{content:"";position:absolute;width:12px;height:2px;border-radius:2px;background:var(--line);transform:translateY(-32px) rotate(-45deg)}
+.loading-cell:has(.retry-live),#draw-page .comp-loading:has(.retry-live){position:relative}
+.loading-cell .retry-live{margin-left:0}
+.lc-cell{padding:0}
 .see-all{display:block;margin:22px auto 0;padding:10px 26px;background:transparent;border:1px solid var(--line);color:var(--cyan-2);font-family:'Nunito',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.02em;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
 .see-all:hover{border-color:var(--cyan);background:rgba(0,184,232,.08)}
 .perf.collapsed tbody tr:nth-child(n+6){display:none}
@@ -2200,7 +2216,7 @@ async function tryLiveTable(){
   if(!base.length){
     renderStandings([]);
     document.getElementById("standings").innerHTML =
-      `<tr><td colspan="9" class="loading-cell">The table fills up once the first tournament of the season is played.</td></tr>`;
+      `<tr><td colspan="9" class="lc-cell"><div class="loading-cell">The table fills up once the first tournament of the season is played.</div></td></tr>`;
     CURRENT_PTS = {}; computeKitColors(); renderSquad(); renderRecords();
     if(window.drawsDataChanged) window.drawsDataChanged();
     return;
@@ -2410,7 +2426,7 @@ async function tryLivePOTS(){
 }
 
 /* placeholders while the sheet loads; the sample only appears if live never answers */
-document.getElementById("standings").innerHTML     = `<tr><td colspan="8" class="loading-cell">Loading&hellip;</td></tr>`;
+document.getElementById("standings").innerHTML     = `<tr><td colspan="8" class="lc-cell"><div class="loading-cell">Loading&hellip;</div></td></tr>`;
 document.getElementById("scorers").innerHTML       = `<div class="loading-cell">Loading&hellip;</div>`;
 document.getElementById("tourns").innerHTML        = `<div class="loading-cell">Loading&hellip;</div>`;
 document.getElementById("alltime-table").innerHTML = `<tbody><tr><td class="loading-cell">Loading&hellip;</td></tr></tbody>`;
@@ -2438,7 +2454,7 @@ function reportLiveFailures(){
   const fail = (id,msg)=>{ const el=document.getElementById(id); if(el) el.innerHTML=`<div class="loading-cell">${msg}</div>`; };
   if(still("standings") && !LIVE_OK.standings){
     const el=document.getElementById("standings");
-    if(el) el.innerHTML=`<tr><td colspan="9" class="loading-cell">Could not load the table. ${RETRY}</td></tr>`;
+    if(el) el.innerHTML=`<tr><td colspan="9" class="lc-cell"><div class="loading-cell">Could not load the table. ${RETRY}</div></td></tr>`;
   }
   if(still("scorers") && !LIVE_OK.scorers){
     fail("scorers",`Could not load performances. ${RETRY}`);
@@ -2466,7 +2482,7 @@ function softRetry(){
   BUST = String(Date.now());
   for(const k of Object.keys(LIVE_OK)) delete LIVE_OK[k];
   const put=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
-  put("standings",`<tr><td colspan="9" class="loading-cell">Loading&hellip;</td></tr>`);
+  put("standings",`<tr><td colspan="9" class="lc-cell"><div class="loading-cell">Loading&hellip;</div></td></tr>`);
   put("scorers",`<div class="loading-cell">Loading&hellip;</div>`);
   put("tourns",`<div class="loading-cell">Loading&hellip;</div>`);
   put("race-chart",`<div class="loading-cell">Loading&hellip;</div>`);
@@ -2504,7 +2520,11 @@ async function loadAdHoc(){
       document.getElementById("adhoc-month").textContent = label;
     }
     renderSheetTable(text, "adhoc-table", {totalRow:true});
+    return;
   }catch(e){}
+  /* left as a heading with a rule and nothing under it when the tab did not
+     answer, which looks like a section somebody forgot to finish */
+  el.innerHTML = `<div class="loading-cell">Could not load this month's mini tournaments. ${RETRY}</div>`;
 }
 
 /* ---------- gallery: auto-read the /pics folder from the repo ---------- */
@@ -2561,7 +2581,7 @@ const _seasonCache = {};
 function seasonFailed(year){
   const msg = `<div class="loading-cell">Could not load season ${year}. ${RETRY}</div>`;
   const put = (id, html) => { const e = document.getElementById(id); if(e) e.innerHTML = html; };
-  put("sp-standings", `<tr><td colspan="9" class="loading-cell">Could not load season ${year}. ${RETRY}</td></tr>`);
+  put("sp-standings", `<tr><td colspan="9" class="lc-cell"><div class="loading-cell">Could not load season ${year}. ${RETRY}</div></td></tr>`);
   ["sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown"].forEach(id => put(id, msg));
   const c = document.getElementById("sp-champ"); if(c) c.textContent = "-";
   setSpPots(null);
@@ -2641,7 +2661,7 @@ function renderPlayer(nick){
       rowsHtml.push(`<tr><td class="name-cell">${season}</td><td>${(p>=1&&p<=3)?`<span class="rk rk-${p}">${p}</span>`:`<span class="pp-career-fin ${fin(p)}">${ordinal(p)}</span>`}</td></tr>`);
     });
   }
-  document.getElementById("pp-career").innerHTML = rowsHtml.length ? rowsHtml.join("") : `<tr><td colspan="2" class="loading-cell">No career data.</td></tr>`;
+  document.getElementById("pp-career").innerHTML = rowsHtml.length ? rowsHtml.join("") : `<tr><td colspan="2" class="lc-cell"><div class="loading-cell">No career data.</div></td></tr>`;
   const cur = (LAST_STANDINGS||[]).find(r=>r.nick===nick);
   const inCur = CURRENT_PTS[nick]!=null;
   const card=(lab,val)=>`<div class="sp-card"><div class="lab">${lab}</div><div class="val">${val}</div></div>`;
