@@ -385,6 +385,29 @@ async function checkTactics(ctx) {
   ok('no flank position is held twice', flankBad === 0);
   ok('every pitch carries eleven men', countBad === 0, `${slots} badges drawn`);
   ok('the tactics page throws nothing', errs.length === 0, errs[0] || '');
+
+  /* No badge may sit on top of another: two men at the game's own minimum
+     distance have less pitch between them than a badge used to want. */
+  let over = 0, worst = '';
+  for (const id of ids) {
+    await pg.selectOption('#tc-plan', id);
+    await pg.waitForTimeout(220);
+    const hit = await pg.evaluate(() => {
+      const bad = [];
+      document.querySelectorAll('#tc-pitches svg').forEach(svg => {
+        const rects = [...svg.querySelectorAll('.tc-pl rect:not([stroke])')];
+        for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+          const a = rects[i].getBoundingClientRect(), b = rects[j].getBoundingClientRect();
+          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ox > 0.5 && oy > 0.5) bad.push(Math.round(ox));
+        }
+      });
+      return bad;
+    });
+    if (hit.length) { over += hit.length; worst = `${id}: ${hit.length} pairs`; }
+  }
+  ok('no position badge covers another', over === 0, worst);
   await pg.close();
 }
 

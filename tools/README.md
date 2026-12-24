@@ -1089,3 +1089,29 @@ While there: no link on the site opens a new tab without noopener, which is
 an old hole and is now asserted rather than hoped for.
 
 43 site checks, 14 data checks.
+
+## One shape on the screen, and badges that do not cover each other
+
+Nikola, on the phone: flicking between the three formations showed a sliver
+of the next pitch, or the edge of its zone strip. I had set that deliberately,
+88 per cent of the width, so it would be obvious there was another one. He
+wants the shape he is looking at and nothing else, which is the right call for
+something you read while holding a pad. Each pitch takes the full width now,
+the gap between them is gone, the snap is to the start and stops on every one,
+and the scrollbar is hidden. Measured at all three stops: 342 pixels of the
+current pitch visible, 0 and 0 of the other two.
+
+That cleaner frame showed up something underneath. The position badge was one
+fixed width whatever it said, so CF took exactly as much room as DMF, and two
+men standing at the game's own minimum of thirteen columns have only about
+nine units of pitch between their centres while the badge wanted thirteen.
+They overlapped, and Serbia in possession read DMFDMF and LBCB.
+
+The badge is the position, so it does not move: it is cut to the length of its
+own label, and where a pair still will not fit, both shrink by exactly as much
+as it takes, with a floor where the text is still readable. Only the crowded
+pair shrinks, which also makes the crowding visible, and it is the same at
+every screen size because an SVG scales the problem with everything else.
+
+A check now fails on any badge covering another, proved by turning the
+shrinking off: flick-433 has a pair that overlaps without it.
