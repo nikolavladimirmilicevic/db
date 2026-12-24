@@ -1116,37 +1116,45 @@ every screen size because an SVG scales the problem with everything else.
 A check now fails on any badge covering another, proved by turning the
 shrinking off: flick-433 has a pair that overlaps without it.
 
-## Watching it move
+## A name against its badge, and the eleven arriving
 
-The three pitches say where the eleven stand in each shape and leave the
-journey between them to the reader. The tactics page now also draws the same
-reading as the thing it describes: one pitch, and the eleven carried from the
-kick-off into the shape with the ball, into the shape without it, and back,
-on a loop. "Watch it move" turns it on, and the three shapes below it hold it
-wherever you want to look.
+Two things on the tactics page, one a fix and one new.
 
-The move is a transform on the whole group, so the badge, the name under it
-and the gold ring on the selected man travel together, and a man tapped
-mid-journey keeps his ring and keeps moving. The badge is relettered when it
-lands rather than when it sets off, because a man is not yet a midfielder
-while he is still walking out of defence; so while they travel the caption
-names both ends of the journey and settles on the new shape at the same
-moment the letters do.
+**The name.** A name used to be dropped a line at a time until it was clear of
+the other names, and a hairline was run down from the badge to say whose it
+was. A name that far from its badge needs a line to explain itself, which is
+the admission that it is in the wrong place; and the test looked only at other
+names, so a dropped name could still land across somebody else's badge. The
+room under the badge is now only the first place tried. Taken, the name goes
+beside the badge, right or left, level with it, which is as close as it can
+sit. Only when both sides are taken does it go above, or drop. It is tested
+against every badge on the pitch as well as the names already placed, and
+nothing is joined by a line any more, because nothing ends up far enough away
+to need one.
 
-Two things in the drawing had to be generalised for it. The badge shrink and
-the line a name drops to were both worked out for the one shape being drawn;
-now they are worked out across every shape the badge will take, so nothing
-collides anywhere in the loop. And a pair that will not fit shrinks by the
-same amount, which left a full-width DMF standing between two cut-down ones
-reading as a mistake rather than as room: everyone within about three
-positions now takes the smallest size among them. That shows in the three
-static pitches too.
+**The arrival.** A shape that is not the kick-off is a set of moves away from
+it, and the page drew the destination with a dashed line back to where each
+man started. The move is the thing being described, so the second and third
+pitches now make it: each is laid out with its eleven still standing in the
+kick-off shape, and the first time it comes onto the screen they walk down
+their own dashed lines into position, reletter themselves on arrival, and
+stop. The relettering waits for the arrival because a man is not yet a
+midfielder while he is still walking out of defence.
 
-Anyone whose device asks for less motion gets the shapes without the travel.
+It happens once per pitch. Tapping about inside a plan does not set it off
+again, and nor does scrolling back to a pitch that has already done it; a plan
+you have just turned to has not been seen yet, so its two pitches walk in
+again. On a phone, where the three pitches are one row you flick through, a
+pitch you have not reached yet waits where it is until you look at it. Anyone
+whose device asks for less motion gets the shapes as they are. There is no
+button: the pitch does it when it is looked at, which is the only moment it
+is worth doing.
 
-Checked: one pitch while it runs, the eleven actually travel, tapping a shape
-holds it there, the caption names both ends mid-flight and one shape on
-landing, and turning it off gives the three pitches back. Both failure modes
-were proved by planting them.
+Checked: no name lands on a badge or another name across all seven plans, no
+name is joined to its badge by a line, the kick-off pitch stands still while
+the other two walk their men in, everybody has arrived a second later,
+they are relettered on arrival, they do not walk in again after a tap, and on
+a phone a pitch you have not reached waits and then walks in once flicked to.
+The two name checks were proved by planting both faults.
 
-50 site checks, 14 data checks.
+53 site checks, 14 data checks.

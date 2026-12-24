@@ -391,7 +391,7 @@ async function checkTactics(ctx) {
   let over = 0, worst = '';
   for (const id of ids) {
     await pg.selectOption('#tc-plan', id);
-    await pg.waitForTimeout(220);
+    await pg.waitForTimeout(1400);               // let the walk-in finish
     const hit = await pg.evaluate(() => {
       const bad = [];
       document.querySelectorAll('#tc-pitches svg').forEach(svg => {
@@ -409,44 +409,79 @@ async function checkTactics(ctx) {
   }
   ok('no position badge covers another', over === 0, worst);
 
-  /* the eleven on the move: one pitch, and the men actually travel */
-  await pg.selectOption('#tc-plan', 'riera-a');
-  await pg.waitForTimeout(400);
-  await pg.click('#tc-motion');
-  await pg.waitForTimeout(500);
-  const spots = () => pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-pl')]
-    .map(g => (g.style.transform || '') + '|' + g.querySelector('text').textContent));
-  const one = await pg.evaluate(() => document.querySelectorAll('#tc-pitches svg').length);
-  const a0 = await spots();
-  await pg.waitForTimeout(2500);
-  const a1 = await spots();
-  ok('watching it move leaves one pitch', one === 1, one + ' pitches');
-  ok('the eleven travel between the shapes',
-     a0.filter((s, i) => s !== a1[i]).length > 0,
-     a0.filter((s, i) => s !== a1[i]).length + ' changed');
-  /* the caption names both ends while they travel, and one when they land,
-     so it never claims a shape the badges have not been relettered into */
-  await pg.click('#tc-phase .tc-dot[data-p="0"]');
-  await pg.waitForTimeout(1300);
-  await pg.click('#tc-phase .tc-dot[data-p="1"]');
-  await pg.waitForTimeout(250);
-  const mid = await pg.evaluate(() => document.querySelector('#tc-pitches .tc-cap b').textContent);
-  await pg.waitForTimeout(1200);
-  const land = await pg.evaluate(() => document.querySelector('#tc-pitches .tc-cap b').textContent);
-  ok('the caption names both ends while they travel', /\u2192/.test(mid), mid);
-  ok('and one shape once they land', land === 'In possession', land);
+  /* A name has to sit against its own badge, and on nothing else. It used to
+     drop a line at a time with a hairline drawn down to it, which cleared the
+     other names but not the other badges, and a name that far from its badge
+     needs a line to say whose it is. Now it goes under the badge, or beside
+     it, and this is the check that nothing lands on anything. */
+  let nameHit = 0, nameWorst = '';
+  for (const id of ids) {
+    await pg.selectOption('#tc-plan', id);
+    await pg.waitForTimeout(1400);
+    const bad = await pg.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('#tc-pitches .tc-fig').forEach(f => {
+        const items = [];
+        f.querySelectorAll('.tc-pl').forEach(g => {
+          const r = g.querySelector('rect:not([stroke])'), ts = g.querySelectorAll('text');
+          if (r) items.push({ t: 'badge', r: r.getBoundingClientRect(), s: ts[0] ? ts[0].textContent : '' });
+          if (ts[1]) items.push({ t: 'name', r: ts[1].getBoundingClientRect(), s: ts[1].textContent });
+        });
+        for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+          if (items[i].t === 'badge' && items[j].t === 'badge') continue;   // has its own check
+          const a = items[i].r, b = items[j].r;
+          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ox > 1 && oy > 1) out.push(items[i].s + ' / ' + items[j].s);
+        }
+      });
+      return out;
+    });
+    if (bad.length) { nameHit += bad.length; nameWorst = id + ': ' + bad[0]; }
+  }
+  ok('no name lands on a badge or another name', nameHit === 0, nameWorst);
+  ok('no name is joined to its badge by a line',
+     (await pg.evaluate(() => document.querySelectorAll('#tc-pitches .tc-pl line').length)) === 0);
 
-  await pg.click('#tc-phase .tc-dot[data-p="0"]');
+  /* The second and third pitches lay their eleven out in the kick-off shape
+     and walk them into position the first time they come onto the screen. */
+  await pg.setViewportSize({ width: 1180, height: 1400 });
+  await pg.selectOption('#tc-plan', 'paunovic-srb');
+  await pg.waitForTimeout(250);
+  const OUT = g => { const m = getComputedStyle(g).transform;
+    return !!m && m !== 'none' && !/matrix\(1, 0, 0, 1, 0, 0\)/.test(m); };
+  const moving = await pg.evaluate(t => [...document.querySelectorAll('#tc-pitches .tc-fig')]
+    .map(f => [...f.querySelectorAll('.tc-pl')].filter(eval('(' + t + ')')).length), OUT.toString());
   await pg.waitForTimeout(1400);
-  const h1 = await spots();
-  await pg.waitForTimeout(2600);
-  const h2 = await spots();
-  ok('tapping a shape holds it there', h1.join() === h2.join());
-  await pg.click('#tc-motion');
-  await pg.waitForTimeout(400);
-  ok('turning it off gives the three pitches back',
-     (await pg.evaluate(() => document.querySelectorAll('#tc-pitches svg').length)) === 3
-     && (await pg.evaluate(() => document.getElementById('tc-phase').hidden)));
+  const stillMoving = await pg.evaluate(t => [...document.querySelectorAll('#tc-pitches .tc-pl')]
+    .filter(eval('(' + t + ')')).length, OUT.toString());
+  ok('the kick-off pitch stands still', moving[0] === 0);
+  ok('the other two walk their men in', moving[1] > 0 && moving[2] > 0, moving.join(' / '));
+  ok('and everybody has arrived a second later', stillMoving === 0, stillMoving + ' still out');
+  const lab = await pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-fig')]
+    .map(f => [...f.querySelectorAll('.tc-pl')].map(g => g.querySelector('text').textContent).join(' ')));
+  ok('they are relettered on arrival', lab[1] !== lab[0], lab[1] === lab[0] ? 'same as the kick-off' : 'ok');
+  await pg.click('#tc-pitches .tc-fig[data-key="a"] .tc-pl rect');
+  await pg.waitForTimeout(250);
+  const replay = await pg.evaluate(t => [...document.querySelectorAll('#tc-pitches .tc-pl')]
+    .filter(eval('(' + t + ')')).length, OUT.toString());
+  ok('and they do not walk in again', replay === 0, replay + ' walked again');
+
+  /* On a phone the three pitches are one row you flick through, so a pitch
+     you have not reached yet waits where it is until you look at it. */
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.selectOption('#tc-plan', 'flick-433');
+  await pg.waitForTimeout(1700);
+  const held = () => pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-fig')]
+    .map(f => [...f.querySelectorAll('.tc-pl')].some(g => !!g.style.transform)));
+  const first = await held();
+  await pg.evaluate(() => { const b = document.getElementById('tc-pitches'); b.scrollLeft = b.clientWidth * 2; });
+  await pg.waitForTimeout(1700);
+  const third = await held();
+  ok('on a phone a pitch you have not reached waits',
+     first[0] === false && first[2] === true, JSON.stringify(first));
+  ok('and walks its men in once it is flicked to', third[2] === false, JSON.stringify(third));
+  await pg.setViewportSize({ width: 1180, height: 1400 });
   await pg.close();
 }
 
