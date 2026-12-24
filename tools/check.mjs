@@ -201,6 +201,32 @@ async function checkStates(ctx) {
   });
   await pg.waitForTimeout(600);
   ok('a retry asks again in place', clicked && navs === before);
+
+  /* The ones above were found one at a time by looking. This finds the rest
+     on its own: every container the code fills, checked for being left as a
+     hole with nothing in it, on the page it belongs to. A block with no words
+     tells the visitor nothing at all, which is the fault this whole group is
+     about. */
+  const holes = [];
+  for (const [name, fn] of PAGES) {
+    await pg.evaluate(fn).catch(() => {});
+    await pg.waitForTimeout(500);
+    const found = await pg.evaluate(() => {
+      const fills = ['alltime-table', 'honours', 'latest', 'pp-career', 'pp-season',
+        'pp-stats', 'race-chart', 'scorers', 'sp-standings', 'sp-scorers', 'sp-tourns',
+        'sp-tots', 'sp-scoring', 'squad-grid', 'standings', 'tourns', 'adhoc-table'];
+      return fills.filter(id => {
+        const e = document.getElementById(id);
+        if (!e) return false;
+        const r = e.getBoundingClientRect();
+        if (!(r.width > 0 || e.offsetParent)) return false;   /* on a hidden page */
+        if ((e.innerText || '').trim()) return false;
+        return !e.querySelector('img,svg,canvas');            /* a picture is content */
+      });
+    });
+    found.forEach(id => holes.push(`${name}/${id}`));
+  }
+  ok('no container is left as a silent hole', holes.length === 0, holes.join(', '));
   await pg.close();
 }
 

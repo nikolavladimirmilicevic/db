@@ -2739,8 +2739,18 @@ function renderPlayer(nick){
     + clubArr.map(c=>{ const fins=c.g.map((n,i)=> n?(i<3?`${n}\u00d7<span class="rk rk-${i+1}">${i+1}</span>`:`${n}\u00d7${clubOrd[i]}`):"").filter(Boolean).join(" \u00b7 ")||"\u2014";
         return `<tr><td class="name-cell"><span class="nm">${c.c}</span></td><td class="pts">${nf(c.pts)}</td><td>${c.n}</td><td class="club-fins">${fins}</td></tr>`; }).join("")
     + `</tbody></table></div>`;
+  /* Empty here had two causes and one silence: a player who has not turned
+     out this season, and a sheet that never answered. The block simply
+     vanished, leaving the page ending on the trophy cabinet. */
+  if(!seasonHtml){
+    const loaded = typeof LIVE_OK!=="undefined" && (LIVE_OK.scorers || LIVE_OK.tourns);
+    seasonHtml = `<div class="perf-head">This season</div><div class="loading-cell">`
+      + (loaded ? `${esc0(nick)} has not played a tournament this season yet.`
+                : `Could not load this season. ${RETRY}`) + `</div>`;
+  }
   document.getElementById("pp-season").innerHTML = seasonHtml;
 }
+function esc0(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function sharePlayer(btn){
   const nick=(document.getElementById("pp-nick")||{}).textContent||"";
   const url=location.href;
