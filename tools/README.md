@@ -1360,3 +1360,29 @@ the button comes back live and says "Select at least two competitors", the
 three cells come back as dashes, and the card stays at a question mark.
 
 101 site checks, 14 data checks.
+
+## A wheel that turns says something is coming
+
+The spinner was what every one of these cells had by default, and the two
+kinds that are not a wait had to take it off again: a message carrying a
+Try again button stopped it and drew a crossed circle instead. Nothing
+stopped it for the third kind, the settled and perfectly ordinary answer.
+So "Nothing is scheduled yet. The next tournaments appear here" sat under a
+wheel turning for as long as the page was open, promising something that was
+never going to arrive, and so did "No performances yet this season", "The
+table fills up once the first tournament is played", "No unplayed ad hoc
+tournaments in the pool" and "No career data".
+
+A cell has to ask for the wheel now, by saying it is waiting. A cell with a
+way out of it still gets the crossed circle, and a cell that is simply
+telling you something gets no mark at all. The default is the safe one, so a
+message added later cannot spin by accident.
+
+Checked from both ends. Every page is swept in the state it is in and
+nothing may spin unless its words begin with Loading. The other direction
+cannot be swept for, because once a page has settled nothing says it is
+loading any more, so it is read out of the page source: all twelve cells
+whose words begin with Loading carry the class that turns the wheel on, and
+no other cell carries it. Both were proved by planting them.
+
+105 site checks, 14 data checks.

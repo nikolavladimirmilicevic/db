@@ -330,10 +330,17 @@ table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
    container it shrinks to its text and sits off to one side looking stranded
    rather than placed. */
 .loading-cell,#draw-page .comp-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:26px 20px;width:100%;grid-column:1/-1;box-sizing:border-box;text-align:center;color:var(--muted);font-family:'Nunito',sans-serif;font-size:13.5px;line-height:1.5;letter-spacing:.05em;font-style:normal}
-.loading-cell::before,#draw-page .comp-loading::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--cyan-2);opacity:.85;animation:ec-turn 1.1s linear infinite}
+/* The spinner used to be what every one of these cells had, and the two
+   that are not a wait had to take it off again. So a cell saying there is
+   nothing scheduled yet, which is a settled and perfectly ordinary answer,
+   sat under a wheel turning for as long as the page was open, promising
+   something that was never going to arrive. A cell has to ask for the wheel
+   now, by saying it is waiting; a cell with a way out of it still gets the
+   crossed circle, and a cell that is simply telling you something gets no
+   mark at all. */
+.loading-cell.wait::before,#draw-page .comp-loading.wait::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--cyan-2);opacity:.85;animation:ec-turn 1.1s linear infinite}
 @keyframes ec-turn{to{transform:rotate(1turn)}}
-/* a message carrying a way out is a dead end, not a wait: stop the spinner */
-.loading-cell:has(.retry-live)::before,#draw-page .comp-loading:has(.retry-live)::before{animation:none;border-color:var(--line);border-top-color:var(--line);position:relative}
+.loading-cell:has(.retry-live)::before,#draw-page .comp-loading:has(.retry-live)::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);opacity:.85;animation:none;border-top-color:var(--line);position:relative}
 .loading-cell:has(.retry-live)::after,#draw-page .comp-loading:has(.retry-live)::after{content:"";position:absolute;width:12px;height:2px;border-radius:2px;background:var(--line);transform:translateY(-32px) rotate(-45deg)}
 .loading-cell:has(.retry-live),#draw-page .comp-loading:has(.retry-live){position:relative}
 .loading-cell .retry-live{margin-left:0}
@@ -2563,15 +2570,15 @@ async function tryLivePOTS(){
 }
 
 /* placeholders while the sheet loads; the sample only appears if live never answers */
-document.getElementById("standings").innerHTML     = `<tr><td colspan="8" class="lc-cell"><div class="loading-cell">Loading&hellip;</div></td></tr>`;
-document.getElementById("scorers").innerHTML       = `<div class="loading-cell">Loading&hellip;</div>`;
-document.getElementById("tourns").innerHTML        = `<div class="loading-cell">Loading&hellip;</div>`;
-document.getElementById("alltime-table").innerHTML = `<tbody><tr><td class="loading-cell">Loading&hellip;</td></tr></tbody>`;
+document.getElementById("standings").innerHTML     = `<tr><td colspan="8" class="lc-cell"><div class="loading-cell wait">Loading&hellip;</div></td></tr>`;
+document.getElementById("scorers").innerHTML       = `<div class="loading-cell wait">Loading&hellip;</div>`;
+document.getElementById("tourns").innerHTML        = `<div class="loading-cell wait">Loading&hellip;</div>`;
+document.getElementById("alltime-table").innerHTML = `<tbody><tr><td class="loading-cell wait">Loading&hellip;</td></tr></tbody>`;
 /* Team of the Season is worked out from the tournaments rather than fetched,
    so nothing wrote to it until they arrived: its heading stood over an empty
    space for as long as the fetch took, and over four seconds of it when the
    fetch failed, while every section around it said Loading. */
-{ const e=document.getElementById("tots-pitch"); if(e) e.innerHTML = `<div class="loading-cell">Loading&hellip;</div>`; }
+{ const e=document.getElementById("tots-pitch"); if(e) e.innerHTML = `<div class="loading-cell wait">Loading&hellip;</div>`; }
 renderSquad();
 learnNicks(HONOURS.map(h=>h.champ));
 learnNicks((typeof SQUAD!=="undefined" ? SQUAD.map(p=>p.nick) : []));
@@ -2634,10 +2641,10 @@ function softRetry(){
   BUST = String(Date.now());
   for(const k of Object.keys(LIVE_OK)) delete LIVE_OK[k];
   const put=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
-  put("standings",`<tr><td colspan="8" class="lc-cell"><div class="loading-cell">Loading&hellip;</div></td></tr>`);
-  put("scorers",`<div class="loading-cell">Loading&hellip;</div>`);
-  put("tourns",`<div class="loading-cell">Loading&hellip;</div>`);
-  put("race-chart",`<div class="loading-cell">Loading&hellip;</div>`);
+  put("standings",`<tr><td colspan="8" class="lc-cell"><div class="loading-cell wait">Loading&hellip;</div></td></tr>`);
+  put("scorers",`<div class="loading-cell wait">Loading&hellip;</div>`);
+  put("tourns",`<div class="loading-cell wait">Loading&hellip;</div>`);
+  put("race-chart",`<div class="loading-cell wait">Loading&hellip;</div>`);
   tryLiveTable().catch(()=>{});
   tryLiveScorers().catch(()=>{});
   tryLiveTournaments().catch(()=>{});
@@ -2649,7 +2656,7 @@ function softRetry(){
     const y=parseInt(document.getElementById("sp-title").textContent,10);
     if(y){ delete _seasonCache[y]; seasonOK(y);
       ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown"].forEach(id=>{
-        const e=document.getElementById(id); if(e) e.innerHTML=`<div class="loading-cell">Loading&hellip;</div>`;});
+        const e=document.getElementById(id); if(e) e.innerHTML=`<div class="loading-cell wait">Loading&hellip;</div>`;});
       loadSeason(y).catch(()=>{}); }
   }
   setTimeout(reportLiveFailures, 3500);
@@ -3896,7 +3903,7 @@ function drawArm(id, ready, why){
 }
 function renderCompChips(id, sel, onToggle){
   const c=document.getElementById(id); if(!c) return;
-  if(ACTIVE_STATE==="loading"){ c.innerHTML=`<div class="comp-loading">Loading competitors\u2026</div>`; return; }
+  if(ACTIVE_STATE==="loading"){ c.innerHTML=`<div class="comp-loading wait">Loading competitors\u2026</div>`; return; }
   /* The state only ever went from loading to ok, so when the sheet was down
      this said Loading competitors for as long as the page was open and the
      line below could never be reached. */
@@ -3949,7 +3956,7 @@ function renderTournPool(){
   const c=document.getElementById("tournPool"); if(!c) return;
   drawArm("tournDraw", TOURN_POOL.length>0, TOURN_STATE==="ok"
     ? "No unplayed ad hoc tournaments in the pool" : "The tournaments did not load yet");
-  if(TOURN_STATE==="loading"){ c.innerHTML=`<div class="comp-loading">Loading tournaments\u2026</div>`; return; }
+  if(TOURN_STATE==="loading"){ c.innerHTML=`<div class="comp-loading wait">Loading tournaments\u2026</div>`; return; }
   if(TOURN_STATE==="error"){ c.innerHTML=`<div class="comp-loading">Could not load the tournaments. ${typeof RETRY!=="undefined"?RETRY:""}</div>`; return; }
   if(!TOURN_POOL.length){ c.innerHTML=`<div class="comp-loading">No unplayed ad hoc tournaments in the pool.</div>`; return; }
   c.innerHTML=`<div class="prev-lab">In the pool (${TOURN_POOL.length})</div>`+TOURN_POOL.map(n=>`<div class="prev-row"><span class="tpool-dot"></span><span class="prev-name">${n}</span></div>`).join("");

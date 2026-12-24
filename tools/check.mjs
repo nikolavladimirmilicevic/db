@@ -229,6 +229,52 @@ async function checkStates(ctx) {
        /could not load/i.test(text) && /try again/i.test(text),
        text.slice(0, 46));
   }
+  /* A wheel turning says something is on its way. The spinner used to be
+     what every one of these cells had by default, so a cell saying there is
+     nothing scheduled yet, which is a settled and perfectly ordinary answer,
+     sat under a wheel turning for as long as the page was open. Nothing may
+     spin unless it says it is loading, and anything that says it is loading
+     must spin. Every page is swept, in the state each one is in. */
+  const spin = [];
+  for (const entry of PAGES) {
+    await open(pg, entry);
+    await pg.waitForTimeout(500);
+    const r = await pg.evaluate(() => [...document.querySelectorAll('.loading-cell, .comp-loading')]
+      .filter(e => e.offsetParent || e.closest('table'))
+      .map(e => {
+        const b = getComputedStyle(e, '::before');
+        return { txt: (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40),
+                 spins: b.content !== 'none' && b.animationName !== 'none' };
+      }));
+    spin.push(...r);
+  }
+  /* and one that is genuinely empty rather than broken */
+  spin.push(...await pg.evaluate(() => {
+    const el = document.getElementById('upcoming');
+    el.innerHTML = '<div class="loading-cell">Nothing is scheduled yet.</div>';
+    const b = getComputedStyle(el.querySelector('.loading-cell'), '::before');
+    return [{ txt: 'Nothing is scheduled yet.', spins: b.content !== 'none' && b.animationName !== 'none' }];
+  }));
+  const wrongSpin = spin.filter(c => c.spins && !/^loading/i.test(c.txt));
+  const wrongStill = spin.filter(c => !c.spins && /^loading/i.test(c.txt));
+  ok('nothing spins unless it says it is loading',
+     wrongSpin.length === 0, wrongSpin.map(c => c.txt).join(' | '));
+  /* The other direction cannot be swept for, because by the time a page has
+     settled nothing says it is loading any more. It is read out of the page
+     source instead: every cell whose words begin with Loading has to carry
+     the class that turns the wheel on, and nothing else may carry it. */
+  const src2 = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const cells = [...src2.matchAll(/class="((?:loading-cell|comp-loading)[^"]*)">\s*([^<$`]{0,30})/g)]
+    .map(m => ({ cls: m[1], txt: m[2].trim() }));
+  const says = c => /^loading/i.test(c.txt);
+  const missing = cells.filter(c => says(c) && !/\bwait\b/.test(c.cls));
+  const spare = cells.filter(c => !says(c) && /\bwait\b/.test(c.cls));
+  ok('every cell that says it is loading asks for the wheel',
+     missing.length === 0 && cells.filter(says).length >= 8,
+     missing.map(c => c.txt).join(' | ') || cells.filter(says).length + ' of them');
+  ok('and no other cell asks for it', spare.length === 0, spare.map(c => c.txt).join(' | '));
+  ok('the sweep actually saw some of these cells', spin.length >= 6, spin.length + ' cells');
+
   /* The three cells at the top of the page are the first thing anybody sees
      and they sat at a dash whatever happened, which reads as nobody has
      scored yet rather than as the sheet never answered. */
