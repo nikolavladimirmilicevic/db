@@ -2448,6 +2448,14 @@ function reportLiveFailures(){
   if(still("tourns") && !LIVE_OK.tourns) fail("tourns",`Could not load tournaments. ${RETRY}`);
   renderRace();
   if(still("alltime-table")){ renderAllTime(VECNA); }
+  /* The latest-result block is only ever filled once tournaments arrive, so
+     when they do not it was left as an empty hole under the heading. */
+  const lat=document.getElementById("latest");
+  if(lat && !lat.innerHTML.trim()){
+    lat.innerHTML = LIVE_OK.tourns
+      ? `<div class="loading-cell">The first result of the season appears here.</div>`
+      : `<div class="loading-cell">Could not load the latest result. ${RETRY}</div>`;
+  }
 }
 setTimeout(reportLiveFailures, 3500);
 
@@ -2468,6 +2476,14 @@ function softRetry(){
   tryLiveVecna().catch(()=>{});
   tryLivePOTS().catch(()=>{});
   if(typeof window.drawsRetrying === "function") window.drawsRetrying();
+  const sp=document.getElementById("season-page");
+  if(sp && !sp.hidden){
+    const y=parseInt(document.getElementById("sp-title").textContent,10);
+    if(y){ delete _seasonCache[y];
+      ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown"].forEach(id=>{
+        const e=document.getElementById(id); if(e) e.innerHTML=`<div class="loading-cell">Loading&hellip;</div>`;});
+      loadSeason(y).catch(()=>{}); }
+  }
   setTimeout(reportLiveFailures, 3500);
 }
 
@@ -2539,22 +2555,37 @@ function classifyTab(text){
   return "scoring";
 }
 const _seasonCache = {};
+/* The season page had no failure state at all: four of its five sections
+   stayed blank under their headings for as long as the page was open, and
+   the fifth said there had been no performances. */
+function seasonFailed(year){
+  const msg = `<div class="loading-cell">Could not load season ${year}. ${RETRY}</div>`;
+  const put = (id, html) => { const e = document.getElementById(id); if(e) e.innerHTML = html; };
+  put("sp-standings", `<tr><td colspan="9" class="loading-cell">Could not load season ${year}. ${RETRY}</td></tr>`);
+  ["sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown"].forEach(id => put(id, msg));
+  const c = document.getElementById("sp-champ"); if(c) c.textContent = "-";
+  setSpPots(null);
+}
 async function loadSeason(year){
   if(LEGACY_GID[year]){
     try{
       const res = await fetch(csvUrl(LEGACY_GID[year]), {mode:"cors"});
-      if(res.ok) renderSheetTable(await res.text(), "sp-legacy");
+      if(res.ok){ renderSheetTable(await res.text(), "sp-legacy"); return; }
     }catch(e){}
+    const e2=document.getElementById("sp-legacy");
+    if(e2) e2.innerHTML=`<div class="loading-cell">Could not load season ${year}. ${RETRY}</div>`;
     return;
   }
   const gids = SEASON_GIDS[year]; if(!gids) return;
   let data = _seasonCache[year];
   if(!data){
     data = { standings:[], scorers:[], tournaments:[], rawStandings:"", rawScoring:"" };
+    let got = 0;
     await Promise.all(gids.map(async gid => {
       try{
         const res = await fetch(csvUrl(gid), {mode:"cors"});
         if(!res.ok) return;
+        got++;
         const text = await res.text();
         const kind = classifyTab(text);
         if(kind==="standings"){       data.standings = parse26ta(text); data.rawStandings = text; data.standingsGid = gid; }
@@ -2563,6 +2594,12 @@ async function loadSeason(year){
         else if(kind==="scoring")     data.rawScoring  = text;
       }catch(e){}
     }));
+    /* A season whose tabs never answered was being rendered as an empty
+       season and then CACHED, so the page claimed there had been no
+       performances and a retry would have served the same emptiness back
+       without asking again. Nothing loaded is not the same as nothing
+       happened. */
+    if(!got){ seasonFailed(year); return; }
     _seasonCache[year] = data;
   }
   const playedTourns = (data.tournaments||[]).filter(t=>!t.upcoming);

@@ -792,3 +792,32 @@ And its tournament pool reported "no unplayed ad hoc tournaments in the pool"
 when nothing had loaded, which is the same lie the race chart was telling: a
 statement about the calendar standing in for a failed request. It only counts
 as loaded when it loaded.
+
+## Every empty state on the site, audited
+
+Having found the same fault four times by accident, I went looking for it
+properly: every message the site shows when a list comes back empty, checked
+against what it would be shown for. The fault is always the same shape, a
+sentence about the league standing in for a request that failed, and the
+visitor cannot tell the difference.
+
+The season page was the worst of it, and it had no failure handling at all.
+With its sheet unreachable, four of its five sections stayed blank under their
+headings for as long as the page was open, and the fifth said there had been
+no performances that season. Worse, loadSeason CACHED that emptiness, so even
+a working retry would have served the same nothing back without asking again.
+It now counts what actually arrived, caches only a real answer, and names the
+failure in all five sections with a retry. The legacy-season branch had the
+same hole and is covered too.
+
+The latest-result block on the home page was only ever filled once tournaments
+arrived, so when they did not it was an empty hole under its heading. It says
+which of the two it is now.
+
+The draws page said Loading competitors forever, and its tournament pool
+claimed there were no unplayed tournaments. Both fixed in the previous pass.
+
+What survived the audit: the all-time table falls back to the figures held in
+the page, which is deliberate; "the table fills up once the first tournament
+is played" is only shown after a successful fetch returned an empty table, so
+it is true; and "No career data" comes from a list that ships with the page.
