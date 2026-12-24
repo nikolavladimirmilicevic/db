@@ -1,0 +1,332 @@
+/* Every check the site has, in one command.
+
+   These grew one at a time as throwaway scripts in a scratch folder, which
+   meant each new session reinvented them and nothing was ever run as a set.
+   They live here now and run together:
+
+     node tools/check.mjs            everything
+     node tools/check.mjs tactics    one group
+
+   Groups: page, layout, a11y, states, offline, tactics.
+
+   It needs playwright. On this machine that is /opt/npm-tools; set
+   PLAYWRIGHT_PATH to point somewhere else.
+
+   Nothing here writes to the repo. The site is served from a throwaway local
+   server rather than opened as a file, because a service worker will not run
+   on file:// and the offline check is the whole point of having one. */
+
+import { createServer } from 'http';
+import { readFileSync, existsSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+const PW = process.env.PLAYWRIGHT_PATH || '/opt/npm-tools/node_modules/playwright/index.mjs';
+const { chromium } = await import(PW);
+
+const WIDTHS = [[1180, 1400, 'desktop'], [390, 844, 'phone']];
+const PAGES = [
+  ['home', () => { location.hash = ''; }],
+  ['season', () => showSeason(2026)],
+  ['draws', () => showDraws()],
+  ['tactics', () => showTactics()],
+  ['player', () => showPlayer('Mili')],
+];
+const TYPES = {
+  '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.txt': 'text/plain',
+};
+
+let fails = 0, checks = 0;
+const ok = (name, good, detail = '') => {
+  checks++; if (!good) fails++;
+  console.log(`${good ? '  ok  ' : '  FAIL'}  ${name}${detail ? '  ' + detail : ''}`);
+};
+const group = n => console.log(`\n${n}`);
+
+function serve(port) {
+  const s = createServer((rq, rs) => {
+    let p = rq.url.split('?')[0];
+    if (p === '/') p = '/index.html';
+    const f = join(ROOT, p);
+    if (!existsSync(f) || !f.startsWith(ROOT)) { rs.writeHead(404); return rs.end(); }
+    rs.writeHead(200, {
+      'content-type': TYPES[p.slice(p.lastIndexOf('.'))] || 'application/octet-stream',
+      'cache-control': 'no-store',
+    });
+    rs.end(readFileSync(f));
+  });
+  return new Promise(r => s.listen(port, () => r(s)));
+}
+
+/* ---- page: does every script block parse, and does anything throw ---- */
+async function checkPage(ctx) {
+  group('page');
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const blocks = html.match(/<script>[\s\S]*?<\/script>/g) || [];
+  let bad = 0;
+  for (const b of blocks) {
+    try { new Function(b.slice(8, -9)); } catch (e) { bad++; }
+  }
+  ok('every script block parses', bad === 0, `${blocks.length} blocks`);
+  const pg = await ctx.newPage();
+  const errs = [];
+  pg.on('pageerror', e => errs.push(String(e).slice(0, 120)));
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(4500);
+  for (const [name, fn] of PAGES) {
+    await pg.evaluate(fn).catch(() => {});
+    await pg.waitForTimeout(250);
+  }
+  ok('no uncaught error on any page', errs.length === 0, errs[0] || '');
+  await pg.close();
+}
+
+/* ---- layout: nothing escapes the viewport that is not meant to ---- */
+async function checkLayout(ctx) {
+  group('layout');
+  for (const [w, h, label] of WIDTHS) {
+    const pg = await ctx.newPage({ viewport: { width: w, height: h } });
+    await pg.goto(ctx.base);
+    await pg.waitForTimeout(4200);
+    for (const [name, fn] of PAGES) {
+      await pg.evaluate(fn).catch(() => {});
+      await pg.waitForTimeout(250);
+      const r = await pg.evaluate(W => {
+        const esc = [];
+        document.querySelectorAll('body *').forEach(e => {
+          const c = getComputedStyle(e);
+          if (c.display === 'none' || c.visibility === 'hidden') return;
+          const x = e.getBoundingClientRect();
+          if (!(x.width > 0 && x.right > W + 2)) return;
+          /* a box that scrolls sideways on purpose is not an escape */
+          let p = e.parentElement;
+          while (p && p !== document.body) {
+            if (/auto|scroll|hidden/.test(getComputedStyle(p).overflowX)) return;
+            p = p.parentElement;
+          }
+          esc.push(e.id || (typeof e.className === 'string' ? e.className : e.tagName));
+        });
+        return { doc: document.documentElement.scrollWidth, esc: [...new Set(esc)].slice(0, 3) };
+      }, w);
+      ok(`${label} ${name}: stays inside ${w}px`, r.doc <= w && r.esc.length === 0,
+         r.esc.join(', '));
+    }
+    await pg.close();
+  }
+}
+
+/* ---- a11y: can every control be named out loud ---- */
+async function checkA11y(ctx) {
+  group('accessibility');
+  const pg = await ctx.newPage();
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(4200);
+  const r = await pg.evaluate(() => {
+    const vis = e => { const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden'; };
+    const name = e => (e.getAttribute('aria-label') || e.textContent || e.title || '').trim();
+    const hs = [...document.querySelectorAll('h1,h2,h3,h4')].filter(vis);
+    return {
+      lang: document.documentElement.lang,
+      h1: document.querySelectorAll('h1').length,
+      firstHeading: hs[0] ? hs[0].tagName : '',
+      imgNoAlt: [...document.querySelectorAll('img')].filter(e => !e.hasAttribute('alt')).length,
+      btnNoName: [...document.querySelectorAll('button')].filter(e => !name(e)).length,
+      ctlNoLabel: [...document.querySelectorAll('select,input')].filter(e => vis(e)
+        && !e.getAttribute('aria-label')
+        && !(e.id && document.querySelector(`label[for="${e.id}"]`))).length,
+      svgBare: [...document.querySelectorAll('svg')].filter(e => !e.getAttribute('aria-hidden')
+        && !e.getAttribute('role') && !e.getAttribute('aria-label')).length,
+      /* a decorative drawing must never swallow a control */
+      hiddenWithControl: [...document.querySelectorAll('svg[aria-hidden="true"]')]
+        .filter(e => e.querySelector('[role="button"],a,button')).length,
+      og: ['og:image', 'og:url'].filter(p => !document.querySelector(`meta[property="${p}"]`)),
+    };
+  });
+  ok('html has a language', !!r.lang, r.lang);
+  ok('exactly one h1, and it comes first', r.h1 === 1 && r.firstHeading === 'H1');
+  ok('every image has alt text', r.imgNoAlt === 0);
+  ok('every button has a name', r.btnNoName === 0);
+  ok('every control has a label', r.ctlNoLabel === 0);
+  ok('every icon is marked', r.svgBare === 0);
+  ok('no decorative drawing hides a control', r.hiddenWithControl === 0);
+  ok('the link carries a picture when shared', r.og.length === 0, r.og.join(', '));
+  await pg.close();
+}
+
+/* ---- states: nothing claims the league is empty when the sheet is down ---- */
+async function checkStates(ctx) {
+  group('empty states');
+  const pg = await ctx.newPage();
+  /* the sheet is unreachable here anyway, but say so out loud */
+  await pg.route('**docs.google.com**', r => r.abort());
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(4600);
+  const home = await pg.evaluate(() => {
+    const ids = ['latest', 'standings', 'scorers', 'tourns', 'race-chart', 'adhoc-table'];
+    const o = {};
+    ids.forEach(i => { const e = document.getElementById(i); o[i] = e ? e.innerText.trim() : ''; });
+    return o;
+  });
+  for (const [id, text] of Object.entries(home)) {
+    ok(`home #${id} admits the failure`,
+       /could not load/i.test(text) && /try again/i.test(text),
+       text.slice(0, 46));
+  }
+  await pg.evaluate(() => showSeason(2026));
+  await pg.waitForTimeout(4600);
+  const seas = await pg.evaluate(() => ['sp-standings', 'sp-scorers', 'sp-tourns', 'sp-tots', 'sp-scoring']
+    .map(i => (document.getElementById(i) || {}).innerText || ''));
+  ok('every season section admits the failure',
+     seas.every(t => /could not load/i.test(t)));
+  await pg.evaluate(() => showDraws());
+  await pg.waitForTimeout(4200);
+  const draw = await pg.evaluate(() => ['orderSelect', 'tournPool']
+    .map(i => (document.querySelector('#' + i + ' .comp-loading') || {}).textContent || ''));
+  ok('the draws page admits the failure', draw.every(t => /could not load/i.test(t)));
+  /* and a retry must ask again without throwing the page away */
+  let navs = 0;
+  pg.on('framenavigated', () => navs++);
+  const before = navs;
+  /* the first one in the document may well be on a page that is hidden */
+  const clicked = await pg.evaluate(() => {
+    const b = [...document.querySelectorAll('.retry-live')]
+      .find(e => e.getBoundingClientRect().width > 0);
+    if (!b) return false;
+    b.click();
+    return true;
+  });
+  await pg.waitForTimeout(600);
+  ok('a retry asks again in place', clicked && navs === before);
+  await pg.close();
+}
+
+/* ---- offline: the installed app opens, and never serves a stale page ---- */
+async function checkOffline(ctx) {
+  group('offline');
+  const c = await ctx.browser.newContext();
+  const pg = await c.newPage();
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(3000);
+  const active = await pg.evaluate(async () =>
+    !!(await navigator.serviceWorker.getRegistration())?.active);
+  ok('the service worker takes over', active);
+  await c.setOffline(true);
+  let opened = true;
+  try { await pg.reload({ waitUntil: 'domcontentloaded', timeout: 15000 }); }
+  catch (e) { opened = false; }
+  const hero = opened && await pg.evaluate(() => !!document.querySelector('.hero-logo'));
+  ok('it opens with no network at all', opened && hero);
+  await c.setOffline(false);
+  /* the counterpart: a published change must still arrive at once */
+  ctx.marker = 'CHECK-MARKER-' + Date.now();
+  ctx.swap = true;
+  await pg.reload({ waitUntil: 'domcontentloaded' });
+  await pg.waitForTimeout(400);
+  ok('a published change is not served stale', (await pg.title()).includes(ctx.marker));
+  ctx.swap = false;
+  await c.close();
+}
+
+/* ---- tactics: the grid rules the game itself imposes ---- */
+async function checkTactics(ctx) {
+  group('tactics');
+  const pg = await ctx.newPage({ viewport: { width: 1280, height: 1000 } });
+  const errs = [];
+  pg.on('pageerror', e => errs.push(String(e).slice(0, 120)));
+  await pg.goto(ctx.base);
+  await pg.evaluate(() => showTactics());
+  await pg.waitForTimeout(500);
+  const ids = await pg.evaluate(() =>
+    [...document.querySelectorAll('#tc-plan option')].map(o => o.value).filter(Boolean));
+  ok('every plan is listed', ids.length >= 7, `${ids.length} plans`);
+  let zoneBad = 0, flankBad = 0, countBad = 0, slots = 0;
+  for (const id of ids) {
+    await pg.selectOption('#tc-plan', id);
+    await pg.waitForTimeout(220);
+    const r = await pg.evaluate(() => {
+      const chk = document.getElementById('tc-check').innerText;
+      const rows = [...document.querySelectorAll('.tc-pl')];
+      const F = ['LB', 'RB', 'LMF', 'RMF', 'LWF', 'RWF'];
+      const byShape = [{}, {}, {}];
+      document.querySelectorAll('#tc-rows>div').forEach(row => {
+        [...row.querySelectorAll('.tc-code')].forEach((c, i) => {
+          const pos = c.textContent.split(' ')[0];
+          if (i < 3) (byShape[i][pos] = byShape[i][pos] || []).push(1);
+        });
+      });
+      const doubled = byShape.some(s => F.some(p => (s[p] || []).length > 1));
+      const fluid = document.querySelectorAll('.tc-fig').length;
+      return { passed: /passed/i.test(chk), n: rows.length, doubled, fluid };
+    });
+    if (!r.passed) zoneBad++;
+    if (r.doubled) flankBad++;
+    /* eleven men on every pitch the plan draws: three for a fluid formation,
+       one for the two read off a Game Plan screen */
+    if (r.n !== r.fluid * 11) countBad++;
+    slots += r.n;
+  }
+  ok('the zone check passes for every plan', zoneBad === 0, `${zoneBad} failing`);
+  ok('no flank position is held twice', flankBad === 0);
+  ok('every pitch carries eleven men', countBad === 0, `${slots} badges drawn`);
+  ok('the tactics page throws nothing', errs.length === 0, errs[0] || '');
+  await pg.close();
+}
+
+/* ------------------------------------------------------------------ */
+const want = process.argv.slice(2).filter(a => !a.startsWith('-'));
+const run = {
+  page: checkPage, layout: checkLayout, a11y: checkA11y,
+  states: checkStates, offline: checkOffline, tactics: checkTactics,
+};
+const chosen = want.length ? want : Object.keys(run);
+
+const ctx0 = { swap: false, marker: '' };
+const srv = await (async () => {
+  const s = createServer((rq, rs) => {
+    let p = rq.url.split('?')[0];
+    if (p === '/') p = '/index.html';
+    const f = join(ROOT, p);
+    if (!existsSync(f) || !f.startsWith(ROOT)) { rs.writeHead(404); return rs.end(); }
+    let body = readFileSync(f);
+    /* the staleness check needs a changed page without touching the repo */
+    if (ctx0.swap && p === '/index.html') {
+      body = Buffer.from(String(body).replace('<title>Deaf Boys League</title>',
+        `<title>${ctx0.marker}</title>`));
+    }
+    rs.writeHead(200, {
+      'content-type': TYPES[p.slice(p.lastIndexOf('.'))] || 'application/octet-stream',
+      'cache-control': 'no-store',
+    });
+    rs.end(body);
+  });
+  return new Promise(r => s.listen(8077, () => r(s)));
+})();
+
+const browser = await chromium.launch();
+const base = 'http://localhost:8077/';
+const context = await browser.newContext();
+const ctx = {
+  browser, base,
+  newPage: async opts => {
+    const c = opts ? await browser.newContext(opts) : context;
+    const p = await c.newPage();
+    p.on('close', () => { if (opts) c.close().catch(() => {}); });
+    return p;
+  },
+  get swap() { return ctx0.swap; }, set swap(v) { ctx0.swap = v; },
+  get marker() { return ctx0.marker; }, set marker(v) { ctx0.marker = v; },
+};
+
+for (const name of chosen) {
+  if (!run[name]) { console.log(`no such group: ${name}`); continue; }
+  await run[name](ctx);
+}
+
+await browser.close();
+srv.close();
+console.log(`\n${checks} checks, ${fails} failing`);
+process.exit(fails ? 1 : 0);

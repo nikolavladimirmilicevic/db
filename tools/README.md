@@ -899,3 +899,35 @@ Both halves were measured rather than assumed, against a local server:
 The manifest gained an id, a language, categories, the share card as its
 screenshot, and two shortcuts, to the game plans and to the draws, both
 pointing at routes the page actually has.
+
+## The checks live in the repo now
+
+Every check in this file grew as a throwaway script in a scratch folder, which
+meant each session reinvented them, none of them were ever run as a set, and
+nothing stopped one from quietly rotting. They are two commands now.
+
+    node tools/check.mjs        the site as a visitor meets it
+    python3 -I tools/check_data.py   what is written into it
+
+check.mjs serves the repo from a throwaway local server rather than opening
+the file, because a service worker will not run on file:// and the offline
+check is the reason for having one. Six groups, and any can be run alone:
+page (every script block parses, nothing throws on any of the five pages),
+layout (nothing escapes 1180 or 390, with boxes that scroll sideways on
+purpose excluded), a11y (one h1 and it comes first, every button named, every
+control labelled, every icon marked, no decorative drawing swallowing a
+control, a picture when the link is shared), states (every block admits a
+failure instead of claiming the league is empty, and a retry asks again
+without reloading), offline (the worker takes over, the page opens with the
+network cut, and a published change is NOT served stale), tactics (the zone
+check passes for all seven, no flank position held twice, eleven men on every
+pitch drawn).
+
+check_data.py covers the other half: the fourteen settings against the rules,
+every playing style, every badge against the derivation, ten matches and a
+hundred and ten readings a window, the sentence in each window about how many
+matches its shape rests on, every field and eleven rows in every plan, and
+verify_plan run as a separate re-derivation rather than reimplemented.
+
+Both write nothing. Together: 37 checks and 12, all passing at the time of
+writing.
