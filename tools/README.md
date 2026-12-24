@@ -844,3 +844,29 @@ nothing.
 
 While there, the ad hoc block was left as a heading, a rule and empty space
 when its tab did not answer. It says what happened now, like the rest.
+
+## What the site says about itself, and to a screen reader
+
+Two kinds of thing nobody had looked at.
+
+Shared in a chat, the link carried no picture, only a line of text, which for
+a league whose results get passed around on a phone is the one place the site
+is seen most. There is now a card, 1200 by 630, built from the site's own
+assets: the photograph behind the hero, washed in the page's ink with the same
+cyan glow it has, the logo over it and the line about ten seasons underneath.
+og:url, og:site_name, image dimensions and alt text, and the Twitter tags go
+with it, so the preview is a picture and not a sentence.
+
+And the page had no h1 at all. Every heading on it was an h2 or lower, which
+leaves anyone moving by headings with no top of the page to land on. The logo
+IS the title, so it is wrapped in one now.
+
+Six Show-all buttons were announced as nothing but "button", and three selects
+had no label at all: the tournament player filter and both head-to-head
+pickers. All nine have names now. Twelve decorative icons were being read out
+as images beside the words they illustrate; they are marked as decoration, and
+the pitch drawings that carry a real label were left alone, as were the player
+badges inside them, which are controls.
+
+Audit after: no unnamed button, no unlabelled control, no unmarked icon, h1
+first.
