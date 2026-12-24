@@ -1199,3 +1199,51 @@ not six, and no section is left open with nothing in it. Both proved by
 planting them.
 
 63 site checks, 14 data checks.
+
+## Where the ideal eleven stands
+
+A line on the Team of the Season pitch was a flex row spread evenly over a
+width that grew with the number of men in it. Nobody stood where his position
+says he belongs: three central midfielders were spread until the outer two
+were on the touchlines, a full back in a back three stood no wider than a
+centre back, and a front two sat in the middle of the pitch with the wings
+empty.
+
+A man is placed by the position he plays now. Anyone whose PES position has a
+side to it goes out to the touchline at 11 per cent, and the rest spread
+about the middle by a width that grows with how many of them there are: one
+in the centre, two at a third and two thirds, four across most of the pitch
+the way a back four stands, and narrower again when there is a man out on
+each flank to leave room for. Where that would put two names on top of each
+other the line falls back to an even spread over the full width, because a
+name that cannot be read is worse than a shape that is only roughly right.
+A 4-3-3 now draws as one: wingers on the line, a striker in the middle, three
+central midfielders inside the centre circle's width, full backs out and
+centre backs in.
+
+The keeper stands at the end of the first stripe, where the game puts him and
+where he cannot be moved, and his name hung off the bottom of the pitch and
+was cut in half by it: one pixel of room on a wide screen and seven pixels
+short of it on a phone. His name goes above his shirt instead, which leaves
+him exactly where the game has him.
+
+Checked on a wide screen and a phone, over five shapes fed in by hand, since
+the real eleven comes off a sheet this harness cannot reach and a hand-fed
+shape covers lines a season may not produce for months: no two names overlap,
+nobody is drawn off the pitch, a flank position stands on the flank, a centre
+man never stands on the touchline, a centre man in a line with wingers stays
+inside them, and the keeper stands in his goal. Proved by planting the old
+even spread, which fails three of them.
+
+## Two smaller things
+
+Team of the Season is worked out from the tournaments rather than fetched, so
+nothing wrote to it until they arrived: its heading stood over an empty space
+for as long as the fetch took, and for four seconds of it when the fetch
+failed, while every section around it said Loading. It says Loading too now.
+
+And three of the messages the standings table shows spanned nine columns in
+an eight-column table, which added a phantom ninth and widened the table
+under every one of them.
+
+75 site checks, 14 data checks.

@@ -589,9 +589,104 @@ async function checkCode(ctx) {
 
 /* ------------------------------------------------------------------ */
 const want = process.argv.slice(2).filter(a => !a.startsWith('-'));
+
+/* ---- the ideal eleven: where a man stands across the pitch ---- */
+/* The eleven is worked out from the season's tournaments, which come off a
+   sheet this harness cannot reach, so the shapes are fed in here by hand.
+   That is the better test anyway: it covers the lines a real season may not
+   produce for months, and it gives the same answer every time. */
+const XI_SHAPES = {
+  '4-4-2': [['LWF', 'CF'], ['LMF', 'CMF', 'CMF', 'RMF'], ['LB', 'CB', 'CB', 'RB'], ['GK']],
+  '4-3-3': [['LWF', 'CF', 'RWF'], ['CMF', 'CMF', 'DMF'], ['LB', 'CB', 'CB', 'RB'], ['GK']],
+  '3-5-2': [['CF', 'SS'], ['LMF', 'CMF', 'DMF', 'CMF', 'RMF'], ['CB', 'CB', 'CB'], ['GK']],
+  'all centre': [['CF', 'SS'], ['CMF', 'CMF', 'CMF', 'AMF'], ['CB', 'CB', 'CB', 'CB'], ['GK']],
+  'one winger': [['CF', 'SS'], ['LMF', 'CMF', 'CMF'], ['LB', 'CB', 'CB', 'RB'], ['GK']],
+};
+const WIDE_L = ['LB', 'LMF', 'LWF'], WIDE_R = ['RB', 'RMF', 'RWF'];
+
+async function checkEleven(ctx) {
+  group('ideal eleven');
+  const pg = await ctx.newPage();
+  const errs = [];
+  pg.on('pageerror', e => errs.push(String(e).slice(0, 120)));
+  const measure = async (shapes, wideL, wideR) => pg.evaluate(([SH, WL, WR]) => {
+    const LINE = { GK: 'GK', CB: 'DF', LB: 'DF', RB: 'DF', DMF: 'MF', CMF: 'MF', LMF: 'MF',
+                   RMF: 'MF', AMF: 'MF', LWF: 'FW', RWF: 'FW', SS: 'FW', CF: 'FW' };
+    const NM = ['Kostić', 'Mitrović', 'Tadić', 'Gudelj', 'Lučić', 'Ilić',
+                'Terzić', 'Pavlović', 'Milenković', 'Živković', 'Vanja'];
+    const host = document.getElementById('tots-pitch');
+    const out = {};
+    for (const [name, lines] of Object.entries(SH)) {
+      let i = 0;
+      const mk = pes => ({ name: NM[i++ % NM.length], slot: LINE[pes], pes,
+                           g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7.8 });
+      const rows = lines.map(l => l.map(mk));
+      const depths = [83, 62, 24, 9.1].slice(0, rows.length);
+      host.innerHTML = xiPitchHtml({ rows, depths, formation: '' }, p => xiDotHtml(p, false, ''));
+      const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+      const men = [...document.querySelectorAll('.xi-player')].map(e => {
+        const b = e.getBoundingClientRect(), n = e.querySelector('.xi-nm').getBoundingClientRect();
+        return { pes: e.dataset.pes, box: b, name: n,
+                 at: ((b.left + b.width / 2) - pit.left) / pit.width * 100 };
+      });
+      /* the pes is not on the element, so read the order back off the shape */
+      let k = 0;
+      lines.forEach(l => l.forEach(pes => { if (men[k]) men[k].pes = pes; k++; }));
+      let overlap = 0;
+      for (let a = 0; a < men.length; a++) for (let b = a + 1; b < men.length; b++) {
+        const A = men[a].name, B = men[b].name;
+        if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 1 &&
+            Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 1) overlap++;
+      }
+      const off = men.filter(m => m.box.left < pit.left - 2 || m.box.right > pit.right + 2 ||
+                                  m.name.bottom > pit.bottom + 1 || m.box.top < pit.top - 2).length;
+      out[name] = {
+        overlap, off,
+        wide: men.filter(m => WL.includes(m.pes)).map(m => Math.round(m.at))
+          .concat(men.filter(m => WR.includes(m.pes)).map(m => Math.round(m.at))),
+        middle: men.filter(m => m.pes !== 'GK' && !WL.includes(m.pes) && !WR.includes(m.pes))
+          .map(m => Math.round(m.at)),
+        gk: men.filter(m => m.pes === 'GK').map(m => Math.round(m.at)),
+      };
+    }
+    return out;
+  }, [shapes, wideL, wideR]);
+
+  for (const [w, h, tag] of [[1180, 1400, 'desktop'], [390, 844, 'phone']]) {
+    await pg.setViewportSize({ width: w, height: h });
+    await pg.goto(ctx.base);
+    await pg.waitForTimeout(w > 800 ? 1200 : 1200);
+    const r = await measure(XI_SHAPES, WIDE_L, WIDE_R);
+    const all = Object.entries(r);
+    ok(`${tag}: no two names on the eleven overlap`,
+       all.every(([, v]) => v.overlap === 0),
+       (all.find(([, v]) => v.overlap) || [''])[0]);
+    ok(`${tag}: nobody is drawn off the pitch`,
+       all.every(([, v]) => v.off === 0),
+       (all.find(([, v]) => v.off) || [''])[0]);
+    ok(`${tag}: a flank position stands on the flank`,
+       all.every(([, v]) => v.wide.every(x => x <= 16 || x >= 84)),
+       JSON.stringify(all.map(([k, v]) => k + ':' + v.wide.join('/'))));
+    ok(`${tag}: the keeper stands in his goal`, all.every(([, v]) => v.gk.every(x => x > 44 && x < 56)));
+    /* the old layout spread a line evenly over a width that grew with the
+       number of men in it, so three central midfielders ended up on the
+       touchlines. A man with no side to his position never goes out there. */
+    ok(`${tag}: a centre man never stands on the touchline`,
+       all.every(([, v]) => v.middle.every(x => x >= 15 && x <= 85)),
+       JSON.stringify(all.map(([k, v]) => k + ':' + v.middle.join('/'))));
+  }
+  /* a line with a flank in it keeps the rest of it off the touchline */
+  const r = await measure({ wing: XI_SHAPES['4-4-2'] }, WIDE_L, WIDE_R);
+  ok('a centre man in a line with wingers stays inside them',
+     r.wing.middle.every(x => x > 20 && x < 80), r.wing.middle.join('/'));
+  ok('the ideal eleven throws nothing', errs.length === 0, errs[0] || '');
+  await pg.close();
+}
+
 const run = {
   page: checkPage, code: checkCode, layout: checkLayout, a11y: checkA11y,
   states: checkStates, offline: checkOffline, tactics: checkTactics,
+  eleven: checkEleven,
 };
 const chosen = want.length ? want : Object.keys(run);
 
