@@ -625,6 +625,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
    so the lean view keeps the sentence and drops the numbers; and a shape that
    never left the kick-off says so in one word. */
 #tactics-page .tc-dash{display:none}
+#tactics-page .tc-sty{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
 #tactics-page.tc-lean .tc-rows .tc-where{display:none}
 #tactics-page.tc-lean .tc-rows .tc-same .tc-code,
 #tactics-page.tc-lean .tc-rows .tc-same .tc-where{display:none}
@@ -6807,7 +6808,11 @@ function draw(){
  $('#tc-pitches').className='tc-pitches'+(V.length>1?'':' tc-one');
  $('#tc-pitches').innerHTML=V.map(v=>pitch(...v)).join('');
  const p=sel>=0?T.players[sel]:null;
- const box=(k,n)=>{const [l,r,c]=p[k];return `<div><small>${esc(n)}</small><span class="tc-code">${l} · ${spot(p,k)}</span><span class="tc-where">${where(r,c)}</span></div>`};
+ /* The panel is the precise reading, so it keeps the grid numbers the lean
+    table drops. A shape that never left the kick-off does not repeat them:
+    the line above it already says it has not moved. */
+ const box=(k,n)=>{const [l,r,c]=p[k], same=k!=='b'&&p[k].join()===p.b.join();
+   return `<div><small>${esc(n)}</small><span class="tc-code">${l} · ${spot(p,k)}</span>${same?'':`<span class="tc-where">${where(r,c)}</span>`}</div>`};
  $('#tc-detail').classList.toggle('tc-detail-empty',!p);
  /* On a narrow screen the three pitches sit one under the other, so the panel
     that says where a man moves would be a long way below the pitch he was
@@ -6820,7 +6825,7 @@ function draw(){
    :'Pick a player, on a pitch above or in the table below, to read exactly where his badge goes.';
  $('#tc-phead').style=cols;
  $('#tc-phead').innerHTML=`<div>Player</div>${V.map(v=>`<div>${esc(v[1])}</div>`).join('')}`;
- $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}</div>${V.map(([k,n])=>{const [l,r,c]=p[k];
+ $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}<span class="tc-sty">${esc(p.s)}</span></div>${V.map(([k,n])=>{const [l,r,c]=p[k];
   /* A shape that has not changed from kick-off is said once, not spelled out
      three times across the row. */
   const same=k!=='b'&&p[k].join()===p.b.join();
@@ -6846,7 +6851,12 @@ function steps(){
  G.push(['Attacking','Preset Tactics › Attacking Instructions',T.att.map((r,i)=>['a'+i,...r])],
   ['Defending','Preset Tactics › Defensive Instructions',T.def.map((r,i)=>['d'+i,...r])],
   ['Advanced instructions','Preset Tactics › Advanced Instructions (max 2 + 2)',T.adv.length?T.adv.map((r,i)=>['x'+i,...r]):[['x0','Advanced instructions','None set','The source shows none; leave them all off.']]],
-  ['Squad','Who fits each slot',T.players.map((p,i)=>['s'+i,p.b[0]+' '+p.n,p.s,i?'':'The ideal playing style for each slot, if you ever field someone else there.'])]);
+  /* The eleven playing styles used to be listed here man by man, which is a
+     third copy of them: they are under every name in the table above and in
+     the panel that opens when a player is tapped. One line is enough. */
+  ['Squad','Who fits each slot',[['s0','Playing styles',
+    T.players.length+' to set, one per man',
+    'Each is printed under the player\'s name in the table above, and in the panel that opens when you tap him. It is the ideal style for the slot, if you ever field someone else there.']]]);
  let all=0,done=0;
  $('#tc-steps').innerHTML=G.map(([h,sub,items])=>`<div class="tc-step"><h4>${esc(h)}<span>${esc(sub)}</span></h4>${items.map(([id,k,v,why])=>{all++;const c=!!st[id];if(c)done++;return `<label class="tc-chk${c?' done':''}"><input type="checkbox" data-id="${id}"${c?' checked':''}><span><b>${esc(k)}:</b> <span class="v">${esc(v)}</span><small>${esc(why)}</small></span></label>`}).join('')}</div>`).join('');
  $('#tc-progbar').style.width=(all?done/all*100:0)+'%';

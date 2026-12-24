@@ -670,3 +670,25 @@ unchanged; and the grid reading under each cell is the precise form of the
 sentence above it, so lean keeps the sentence. In the fluid steps the players
 who move were in the note, which lean hides, so the names moved into the value
 where they belong and the full man-by-man distances stayed in the note.
+
+## One place for each fact about a player
+
+Tapping a man on a pitch opens a panel with his playing style and his three
+placements, which the page was then printing twice more: once in the placement
+table and once as eleven rows of styles at the foot of the checklist. Three
+copies of the same eleven facts.
+
+The table is now the one place a player's facts live, because it is the only
+one that shows all eleven at once, which is what you want while entering a
+formation. His playing style sits under his name there. The checklist keeps a
+single line saying there are eleven styles to set and where to read them,
+which takes it from 31 items to 21.
+
+The panel earns its place by being the precise reading: it keeps the grid
+numbers, position 25 of 40 and column 72 of 101, which the lean table drops in
+favour of the sentence. Inside the panel a shape that never left the kick-off
+no longer prints those numbers either, since the line above it has just said
+it did not move.
+
+Lean is now 3254 pixels on Serbia against the 6296 it started at, a cut of
+forty-eight per cent, with every word still one select away.
