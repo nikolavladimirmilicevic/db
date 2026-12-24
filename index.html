@@ -87,6 +87,7 @@ nav a:hover{color:var(--cyan-2)}
 
 .sb-ic{display:inline-flex;width:12px;height:12px;margin-right:5px;vertical-align:-1px;opacity:.85}
 .sb-ic svg{width:100%;height:100%;display:block}
+.sb-off{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em;opacity:.8}
 .sb-ic-leader{color:#f5c518}
 .sb-ic-scorer{color:var(--cyan-2)}
 .sb-ic-assist{color:var(--purple-2)}
@@ -770,6 +771,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #draw-page .oball.min{background:var(--gold);color:#22160a}
 #draw-page .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
 #draw-page .sub{margin:10px 0 0;color:var(--muted);max-width:52ch;font-size:15px;line-height:1.5}
+#draw-page .draw-btn[disabled]{opacity:.42;cursor:not-allowed;filter:grayscale(.55);box-shadow:none;transform:none}
 #draw-page .draw-btn{font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:14px;color:#22160a;cursor:pointer;
   background:linear-gradient(180deg,var(--gold),var(--gold-2));border:none;border-radius:12px;padding:15px 24px;
   box-shadow:0 12px 26px -10px rgba(245,197,24,.5);transition:transform .12s,box-shadow .2s;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
@@ -1389,7 +1391,19 @@ function tr(text){
 
 /* ---------- render ---------- */
 const nf = n => n.toLocaleString('en-US');
-function setLeader(s){ if(s[0]) document.getElementById("sb-leader").innerHTML = `${s[0].nick} <small>${nf(s[0].pts)}</small>`; }
+function setLeader(s){
+  if(!s[0]) return;
+  document.getElementById("sb-leader").innerHTML = `${s[0].nick} <small>${nf(s[0].pts)}</small>`;
+  /* The card for the season being played carried a question mark against
+     Leader, authored into the data because nobody knew the answer when it
+     was written. The table two sections above knows it, so the card asks the
+     table rather than the author. A completed year keeps its champion. */
+  const cur = (typeof HONOURS!=="undefined" ? HONOURS : []).find(h=>h.current);
+  if(cur && cur.champ !== s[0].nick){
+    cur.champ = s[0].nick;
+    if(typeof renderHonours === "function") renderHonours();
+  }
+}
 function setupCollapse(el, count, btn, limit){
   limit = limit || 5;
   if(!el || !btn) return;
@@ -2567,11 +2581,17 @@ function reportLiveFailures(){
     const el=document.getElementById("standings");
     if(el) el.innerHTML=`<tr><td colspan="8" class="lc-cell"><div class="loading-cell">Could not load the table. ${RETRY}</div></td></tr>`;
   }
+  /* The three cells at the top of the page are the first thing anybody sees,
+     and they sat at a dash beside a pulsing LIVE dot whatever happened: a
+     dash reads as nobody has scored yet, not as the sheet never answered.
+     They say which it is now. */
+  const SB_OFF = '<span class="sb-off">not loaded</span>';
   if(still("scorers") && !LIVE_OK.scorers){
     fail("scorers",`Could not load performances. ${RETRY}`);
     const sb1=document.getElementById("sb-scorer"), sb2=document.getElementById("sb-assist");
-    if(sb1) sb1.innerHTML="\u2014"; if(sb2) sb2.innerHTML="\u2014";
+    if(sb1) sb1.innerHTML=SB_OFF; if(sb2) sb2.innerHTML=SB_OFF;
   }
+  if(!LIVE_OK.standings){ const sl=document.getElementById("sb-leader"); if(sl) sl.innerHTML=SB_OFF; }
   if(still("tourns") && !LIVE_OK.tourns) fail("tourns",`Could not load tournaments. ${RETRY}`);
   renderRace();
   if(still("alltime-table")){ renderAllTime(VECNA); }
@@ -3848,6 +3868,15 @@ function rndId(len){ const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; let o=""; f
 function ordShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rndInt(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 // competitors come from the table the site already loaded
 let ACTIVE=[], ACTIVE_STATE="loading";
+/* A draw button with nothing to draw from was a live gold button that did
+   nothing a reader could see. It is turned off while its pool is empty, with
+   the reason on it, and the panel above it already says what went wrong. */
+function drawArm(id, ready, why){
+  const b=document.getElementById(id); if(!b) return;
+  b.disabled=!ready;
+  b.setAttribute('aria-disabled', ready?'false':'true');
+  if(ready) b.removeAttribute('title'); else b.title=why;
+}
 function renderCompChips(id, sel, onToggle){
   const c=document.getElementById(id); if(!c) return;
   if(ACTIVE_STATE==="loading"){ c.innerHTML=`<div class="comp-loading">Loading competitors\u2026</div>`; return; }
@@ -3862,6 +3891,7 @@ function renderCompChips(id, sel, onToggle){
 const orderSel=new Set();
 function refreshOrder(){
   renderCompChips("orderSelect", orderSel, refreshOrder);
+  drawArm("ordDraw", ACTIVE.length>0, "The competitors did not load yet");
   const chosen=ACTIVE.filter(n=>orderSel.has(n));
   const prev=document.getElementById("orderPreview");
   if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Order &amp; lottery balls</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span><span class="prev-name">${n}</span><span class="ord-balls">${i+1} ${i+1===1?"ball":"balls"}</span></div>`).join("")) : "";
@@ -3869,6 +3899,10 @@ function refreshOrder(){
 function drawOrder(){
   const comps=ACTIVE.filter(n=>orderSel.has(n));
   const res=document.getElementById("ordResult"); if(!res) return;
+  /* With nobody loaded, telling the reader to select two of them blames him
+     for an outage and asks for something he cannot do. The panel above says
+     what went wrong; this says the same thing rather than contradicting it. */
+  if(!ACTIVE.length){ res.innerHTML=`<div class="ord-empty">The competitors did not load, so there is nobody to draw.</div>`; return; }
   if(comps.length<2){ res.innerHTML=`<div class="ord-empty">Select at least two competitors.</div>`; return; }
   const K=comps.length,total=K*(K+1)/2, pool=ordShuffle(Array.from({length:total},(_,i)=>i+1));
   let idx=0; const draws=comps.map((name,i)=>{ const count=i+1; const balls=pool.slice(idx,idx+count).sort((a,b)=>a-b); idx+=count; return {name,count,balls,min:Math.min.apply(null,balls)}; });
@@ -3879,6 +3913,7 @@ function drawOrder(){
 const pairsSel=new Set();
 function refreshPairs(){
   renderCompChips("pairsSelect", pairsSel, refreshPairs);
+  drawArm("pairDraw", ACTIVE.length>0, "The competitors did not load yet");
   const chosen=ACTIVE.filter(n=>pairsSel.has(n));
   const prev=document.getElementById("pairsPreview");
   if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Pots</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span><span class="prev-name">${n}</span><span class="ord-pot ${i<2?"p1":"p2"}">Pot ${i<2?1:2}</span></div>`).join("")+(chosen.length!==4?`<div class="prev-note">Pick exactly four competitors.</div>`:"")) : "";
@@ -3886,6 +3921,7 @@ function refreshPairs(){
 function drawPairs(){
   const chosen=ACTIVE.filter(n=>pairsSel.has(n));
   const res=document.getElementById("pairResult"); if(!res) return;
+  if(!ACTIVE.length){ res.innerHTML=`<div class="ord-empty">The competitors did not load, so there is nobody to draw.</div>`; return; }
   if(chosen.length!==4){ res.innerHTML=`<div class="ord-empty">Select exactly four competitors.</div>`; return; }
   const pot1=[chosen[0],chosen[1]], pot2=ordShuffle([chosen[2],chosen[3]]);
   const pairs=[[pot1[0],pot2[0]],[pot1[1],pot2[1]]];
@@ -3894,6 +3930,8 @@ function drawPairs(){
 let TOURN_POOL=[], TOURN_STATE="loading";
 function renderTournPool(){
   const c=document.getElementById("tournPool"); if(!c) return;
+  drawArm("tournDraw", TOURN_POOL.length>0, TOURN_STATE==="ok"
+    ? "No unplayed ad hoc tournaments in the pool" : "The tournaments did not load yet");
   if(TOURN_STATE==="loading"){ c.innerHTML=`<div class="comp-loading">Loading tournaments\u2026</div>`; return; }
   if(TOURN_STATE==="error"){ c.innerHTML=`<div class="comp-loading">Could not load the tournaments. ${typeof RETRY!=="undefined"?RETRY:""}</div>`; return; }
   if(!TOURN_POOL.length){ c.innerHTML=`<div class="comp-loading">No unplayed ad hoc tournaments in the pool.</div>`; return; }

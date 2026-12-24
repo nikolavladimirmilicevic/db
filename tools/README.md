@@ -1294,3 +1294,32 @@ the middle of a line, the answer is in the list rather than in the drawing:
 neither is in it. Adding a name to it is a data change, not a layout one.
 
 88 site checks, 14 data checks.
+
+## Three dead ends on the home and draw pages
+
+**A gold button that did nothing.** The draw page keeps Draw order, Draw
+pairs and Draw tournament live whatever state its pool is in, so with the
+sheet down a reader pressed a big gold button and nothing he could see
+happened. Worse, pressing it answered "Select at least two competitors",
+which blames him for an outage and asks for something he cannot do: there
+were no competitors to select. The three draws that need the sheet are
+turned off while their pool is empty, with the reason on the button, and the
+panel above already says what went wrong. Pressing one anyway now blames the
+sheet. The group draw needs no sheet and stays live.
+
+**The first thing anybody sees.** Leader, Top Scorer and Top Assists sit at
+the top of the home page beside a pulsing LIVE dot, and they sat at a dash
+whatever happened. A dash reads as nobody has scored yet, not as the sheet
+never answered. They say "not loaded" when that is what happened.
+
+**A question mark the page could answer itself.** The History card for the
+season being played carried a question mark against Leader, written into the
+data because nobody knew the answer when it was written. The table two
+sections above knows it. The card asks the table now, and a completed year
+keeps its champion.
+
+All three are checked, and all three were proved by planting them back:
+the button comes back live and says "Select at least two competitors", the
+three cells come back as dashes, and the card stays at a question mark.
+
+93 site checks, 14 data checks.

@@ -229,6 +229,27 @@ async function checkStates(ctx) {
        /could not load/i.test(text) && /try again/i.test(text),
        text.slice(0, 46));
   }
+  /* The three cells at the top of the page are the first thing anybody sees
+     and they sat at a dash whatever happened, which reads as nobody has
+     scored yet rather than as the sheet never answered. */
+  const hero = await pg.evaluate(() => ['sb-leader', 'sb-scorer', 'sb-assist']
+    .map(i => ((document.getElementById(i) || {}).innerText || '').trim()));
+  ok('the top of the page admits the failure too',
+     hero.every(v => /not loaded/i.test(v)), JSON.stringify(hero));
+
+  /* and the card for the season being played takes its leader from the
+     table rather than from a question mark written into the data */
+  const live = await pg.evaluate(() => {
+    const card = () => { const y = [...document.querySelectorAll('#honours .year')]
+      .find(e => e.classList.contains('live')); return y ? y.innerText.replace(/\n+/g, ' ') : ''; };
+    const before = card();
+    setLeader([{ nick: 'Nino', pts: 1234 }]);
+    return { before, after: card() };
+  });
+  ok('the card for this season takes its leader from the table',
+     /\?/.test(live.before) && /Nino/.test(live.after) && !/\?/.test(live.after),
+     live.before + '  ->  ' + live.after);
+
   await pg.evaluate(() => showSeason(2026));
   await pg.waitForTimeout(4600);
   /* A season comes off one sheet, so one outage is one failure: the page
@@ -252,6 +273,27 @@ async function checkStates(ctx) {
   const draw = await pg.evaluate(() => ['orderSelect', 'tournPool']
     .map(i => (document.querySelector('#' + i + ' .comp-loading') || {}).textContent || ''));
   ok('the draws page admits the failure', draw.every(t => /could not load/i.test(t)));
+
+  /* A draw button with nothing to draw from was a live gold button that did
+     nothing a reader could see, and pressing it answered "Select at least
+     two competitors", which blames him for an outage and asks for something
+     he cannot do. The three draws that need the sheet are turned off while
+     their pool is empty; the group draw needs no sheet and stays on. */
+  const buttons = await pg.evaluate(() => {
+    const st = i => { const b = document.getElementById(i); return b ? !!b.disabled : null; };
+    return { ord: st('ordDraw'), pair: st('pairDraw'), tourn: st('tournDraw'), group: st('drawBtn') };
+  });
+  ok('a draw with nothing to draw from is turned off',
+     buttons.ord === true && buttons.pair === true && buttons.tourn === true,
+     JSON.stringify(buttons));
+  ok('and the draw that needs no sheet stays on', buttons.group === false);
+  const said = await pg.evaluate(() => {
+    const b = document.getElementById('ordDraw');
+    b.disabled = false; b.click();
+    return (document.getElementById('ordResult') || {}).innerText || '';
+  });
+  ok('and pressing it anyway blames the sheet, not the reader',
+     /did not load/i.test(said) && !/select at least/i.test(said), said.slice(0, 54));
 
 
   /* and a retry must ask again without throwing the page away */
