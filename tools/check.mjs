@@ -601,6 +601,7 @@ const XI_SHAPES = {
   '3-5-2': [['CF', 'SS'], ['LMF', 'CMF', 'DMF', 'CMF', 'RMF'], ['CB', 'CB', 'CB'], ['GK']],
   'all centre': [['CF', 'SS'], ['CMF', 'CMF', 'CMF', 'AMF'], ['CB', 'CB', 'CB', 'CB'], ['GK']],
   'one winger': [['CF', 'SS'], ['LMF', 'CMF', 'CMF'], ['LB', 'CB', 'CB', 'RB'], ['GK']],
+  'no right back': [['CF', 'SS'], ['LMF', 'CMF', 'CMF', 'RMF'], ['LB', 'CB', 'CB', 'CB'], ['GK']],
 };
 const WIDE_L = ['LB', 'LMF', 'LWF'], WIDE_R = ['RB', 'RMF', 'RWF'];
 
@@ -668,12 +669,23 @@ async function checkEleven(ctx) {
        all.every(([, v]) => v.wide.every(x => x <= 16 || x >= 84)),
        JSON.stringify(all.map(([k, v]) => k + ':' + v.wide.join('/'))));
     ok(`${tag}: the keeper stands in his goal`, all.every(([, v]) => v.gk.every(x => x > 44 && x < 56)));
-    /* the old layout spread a line evenly over a width that grew with the
-       number of men in it, so three central midfielders ended up on the
-       touchlines. A man with no side to his position never goes out there. */
-    ok(`${tag}: a centre man never stands on the touchline`,
-       all.every(([, v]) => v.middle.every(x => x >= 15 && x <= 85)),
-       JSON.stringify(all.map(([k, v]) => k + ':' + v.middle.join('/'))));
+    /* A midfield three is three central midfielders, not a winger on each
+       side of one: the old layout spread every line over a width that grew
+       with the number of men in it and put the outer two on the touchlines. */
+    const three = await pg.evaluate(() => {
+      const mk = pes => ({ name: 'X', slot: 'MF', pes, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+      const sp = n => xiSpread(Array.from({length: n}, () => mk('CMF'))).map(x => Math.round(x));
+      return { two: sp(2), three: sp(3), four: sp(4) };
+    });
+    ok(`${tag}: a midfield three keeps off the touchlines`,
+       three.three[0] >= 20 && three.three[2] <= 80, three.three.join('/'));
+    ok(`${tag}: and a pair stays near the middle`,
+       three.two[0] >= 28 && three.two[1] <= 72, three.two.join('/'));
+    /* and a line of four is a line of four even when nobody in it is a right
+       back, which is what left the right of the pitch empty */
+    ok(`${tag}: a back four spans the pitch with no right back`,
+       Math.max(...r['no right back'].wide.concat(r['no right back'].middle)) >= 84,
+       JSON.stringify(r['no right back'].middle));
   }
   /* a line with a flank in it keeps the rest of it off the touchline */
   const r = await measure({ wing: XI_SHAPES['4-4-2'] }, WIDE_L, WIDE_R);

@@ -1209,15 +1209,20 @@ were on the touchlines, a full back in a back three stood no wider than a
 centre back, and a front two sat in the middle of the pitch with the wings
 empty.
 
-A man is placed by the position he plays now. Anyone whose PES position has a
-side to it goes out to the touchline at 11 per cent, and the rest spread
-about the middle by a width that grows with how many of them there are: one
-in the centre, two at a third and two thirds, four across most of the pitch
-the way a back four stands, and narrower again when there is a man out on
-each flank to leave room for. Where that would put two names on top of each
-other the line falls back to an even spread over the full width, because a
-name that cannot be read is worse than a shape that is only roughly right.
-A 4-3-3 now draws as one: wingers on the line, a striker in the middle, three
+A line is spread evenly across a width that depends on how many men are in
+it: two at a third and two thirds, three inside the width of the centre
+circle, four and five across the whole pitch the way a back four and a
+five-man midfield stand. Then each end of the line is pulled out to its
+touchline if the man standing there plays on that side.
+
+The width comes from the size of the line and not from how many men in it
+play centrally. That mattered the moment an eleven turned up with a left back
+and no right back: counting only the central men made the line narrow on the
+side nobody held, the right of the pitch was left empty and the back four
+looked like a back three that had lost somebody. A line of four is a line of
+four wherever its men happen to be listed, and nobody is called a right back
+by standing there: the badge carries his rating and the tooltip his position.
+A 4-3-3 draws as one: wingers on the line, a striker in the middle, three
 central midfielders inside the centre circle's width, full backs out and
 centre backs in.
 
@@ -1227,7 +1232,7 @@ was cut in half by it: one pixel of room on a wide screen and seven pixels
 short of it on a phone. His name goes above his shirt instead, which leaves
 him exactly where the game has him.
 
-Checked on a wide screen and a phone, over five shapes fed in by hand, since
+Checked on a wide screen and a phone, over six shapes fed in by hand, since
 the real eleven comes off a sheet this harness cannot reach and a hand-fed
 shape covers lines a season may not produce for months: no two names overlap,
 nobody is drawn off the pitch, a flank position stands on the flank, a centre
@@ -1246,4 +1251,4 @@ And three of the messages the standings table shows spanned nine columns in
 an eight-column table, which added a phantom ninth and widened the table
 under every one of them.
 
-75 site checks, 14 data checks.
+79 site checks, 14 data checks.

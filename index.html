@@ -1677,24 +1677,31 @@ const XI_MARKS='<div class="xi-mk"><i class="xi-out"></i><i class="xi-half"></i>
    top of each other the line falls back to an even spread over the full
    width, because a name that cannot be read is worse than a shape that is
    only roughly right. */
-const XI_HALF_WIDE = [0, 13, 21, 26, 30];   /* with a man out on a flank */
-const XI_HALF_ONLY = [0, 18, 28, 34, 38];   /* nobody out there */
-const XI_EDGE = 11, XI_MINGAP = 15.5;
+/* A line is spread evenly across a width that depends on how many men are
+   in it: two at a third and two thirds, three inside the width of the centre
+   circle, four and five across the whole pitch the way a back four and a
+   five-man midfield stand. Then anyone whose PES position has a side to it is
+   pulled out onto his own touchline.
+   The width comes from the size of the line and not from how many men in it
+   play centrally, because an eleven with a left back and no right back left
+   the right of the pitch empty and the back four looking like a back three
+   that had lost somebody. Nobody is called a right back by standing there:
+   the badge carries his rating and the tooltip his position. A line of four
+   is a line of four wherever its men happen to be listed. */
+const XI_HALF = [0, 18, 28, 39, 39, 41, 42];
+const XI_EDGE = 11;
 function xiSpread(row){
-  const at = new Array(row.length);
-  const L = [], C = [], R = [];
-  row.forEach((p, i) => { const s = (p.pes && PES_SIDE[p.pes]) || 0; (s < 0 ? L : s > 0 ? R : C).push(i); });
-  L.forEach((i, k) => { at[i] = XI_EDGE + k * 9; });
-  R.forEach((i, k) => { at[i] = 100 - XI_EDGE - (R.length - 1 - k) * 9; });
-  const tab = (L.length || R.length) ? XI_HALF_WIDE : XI_HALF_ONLY;
-  const h = tab[Math.min(C.length, tab.length) - 1] || 0;
-  C.forEach((i, k) => { at[i] = C.length === 1 ? 50 : 50 - h + (2 * h * k) / (C.length - 1); });
-  const sorted = at.slice().sort((a, b) => a - b);
-  const tight = sorted.some((v, i) => i && v - sorted[i - 1] < XI_MINGAP);
-  if (tight && row.length > 1) {
-    const span = 100 - 2 * XI_EDGE - 1;
-    row.forEach((p, i) => { at[i] = XI_EDGE + 0.5 + (span * i) / (row.length - 1); });
-  }
+  const side = p => (p.pes && PES_SIDE[p.pes]) || 0;
+  const n = row.length;
+  if(n < 2) return [50];
+  const order = row.map((p, i) => i).sort((a, b) => (side(row[a]) - side(row[b])) || (a - b));
+  const H = XI_HALF[Math.min(n, XI_HALF.length) - 1] || 0;
+  /* Each end of the line is either a man whose position puts him on that
+     touchline, or the edge of the width this many men are given. */
+  const A = side(row[order[0]])   < 0 ? XI_EDGE       : 50 - H;
+  const B = side(row[order[n-1]]) > 0 ? 100 - XI_EDGE : 50 + H;
+  const at = [];
+  order.forEach((idx, k) => { at[idx] = A + (B - A) * k / (n - 1); });
   return at;
 }
 function xiPitchHtml(XR, dot){
