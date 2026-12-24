@@ -429,9 +429,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .dr{font-family:'Nunito',sans-serif;font-size:13px;color:var(--silver)}
 .dr .dvs{color:var(--muted);margin:0 8px;font-size:11px}
 .dr .pm{font-weight:800}
-.dr .pm-1{color:#f5c518}
-.dr .pm-2{color:#dfe3ef}
-.dr .pm-3{color:#d8a26a}
 .dr .pm-x{color:var(--muted)}
 .dr .w-a{color:var(--cyan-2);font-weight:700}
 .dr .w-b{color:var(--purple-2);font-weight:700}
@@ -1447,7 +1444,6 @@ function hslToRgb(h,s,l){
   let r,g,b; if(s===0){ r=g=b=l; } else { const q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q; r=hue2(p,q,h+1/3); g=hue2(p,q,h); b=hue2(p,q,h-1/3); }
   return `rgb(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)})`;
 }
-function plCls(p){ return (p>=1&&p<=3)?("pm-"+p):"pm-x"; }
 function isCompetitor(n){ const k=(n||"").trim(); if(!k) return false;
   if((typeof KNOWN_NICKS!=="undefined") && KNOWN_NICKS.size) return KNOWN_NICKS.has(k);
   return false; }
@@ -1458,15 +1454,6 @@ function slink(yr, label){ const y=parseInt(yr,10); const txt=label==null?yr:lab
   return (SEASON_GIDS[y]||LEGACY_GID[y]) ? `<a href="#season-${y}" class="nm-link inline-link">${txt}</a>` : `${txt}`; }
 function rankMark(p){ const n=parseInt(p,10); return (n>=1&&n<=3)?`<span class="rk rk-${n}">${n}</span>`:`${p==null?"":p}`; }
 function hueDist(a,b){ const d=Math.abs(a-b)%360; return Math.min(d,360-d); }
-function nearestFreeHue(base, used, gap){
-  if(!used.some(u=>hueDist(u,base)<gap)) return base;
-  for(let d=6; d<=180; d+=6){
-    for(const c of [(base+d)%360, (base-d+360)%360]){
-      if(!used.some(u=>hueDist(u,c)<gap)) return c;
-    }
-  }
-  return base;
-}
 /* kit colours: 1st blue, 2nd red, 3rd yellow, 4th green by current standing,
    each tuned to the shade of that colour found in the competitor's photo */
 /* hue, minimum saturation, lightness band: keeps each colour recognisable */

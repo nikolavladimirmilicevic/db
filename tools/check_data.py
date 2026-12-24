@@ -161,6 +161,16 @@ def main():
             doomed.append(sel)
     ok('no rule that can never apply', not doomed, '; '.join(doomed[:3]))
 
+    # And the other direction: code nothing can reach. A function whose name
+    # appears once in the whole file is its own declaration and nothing else.
+    js = ''.join(re.findall(r'<script>(.*?)</script>', t, re.S))
+    fns = set(re.findall(r'\bfunction\s+([A-Za-z_$][\w$]*)\s*\(', js))
+    fns |= set(re.findall(r'\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*'
+                          r'(?:async\s*)?(?:function\b|\([^)]*\)\s*=>)', js))
+    orphan = [n for n in sorted(fns)
+              if len(re.findall(r'\b' + re.escape(n) + r'\b', t)) <= 1]
+    ok('no function nothing can call', not orphan, ', '.join(orphan[:4]))
+
     print('\nan independent re-derivation')
     for pid in DERIVED:
         r = subprocess.run([sys.executable, '-I', os.path.join(D, 'verify_plan.py'), pid],

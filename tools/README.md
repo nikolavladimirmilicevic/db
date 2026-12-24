@@ -963,3 +963,26 @@ planted dead rule. Its first version passed the planted rule too, because a
 one-letter stem followed by a quote matches somewhere in half a megabyte of
 anything; a joined class now has to be a stem plus at most two characters, or
 a stem ending in a hyphen.
+
+## Code nothing can reach
+
+The same question asked of the JavaScript: of 170 functions, two are mentioned
+exactly once in the whole file, which is their own declaration.
+
+nearestFreeHue, nine lines of the kit-colour machinery, and plCls, one line
+that returned pm-1, pm-2 or pm-3. plCls was the only thing in the site that
+could ever produce those three classes, so removing it killed three stylesheet
+rules at the same time, .dr .pm-1 and its pair. pm-x survives: it is written
+out in the head-to-head duels.
+
+Those three rules were taken out by hand rather than by the check, and the
+reason is worth keeping. The check only condemns a rule when EVERY class in
+EVERY part of its selector is unreachable. .dr .pm-1 has a live class in it,
+so it is spared. Condemning a rule as soon as ANY of its classes is
+unreachable would be logically correct and would have caught these, but it
+turns one wrong answer about reachability into a deleted live rule, and the
+first version of that reachability test was wrong. Conservative at the gate,
+by hand where the proof is in front of me.
+
+Rendered before and after: zero differing pixels out of seven million, again.
+check_data.py now also fails on any function nothing can call.
