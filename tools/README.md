@@ -1235,18 +1235,27 @@ same on both sides is worth more than one man standing on the touchline.
 Nobody is called a right back by standing on the right either: the badge
 carries his rating and the tooltip his position.
 
-The keeper stands at the end of the first stripe, where the game puts him and
-where he cannot be moved, and his name hung off the bottom of the pitch and
-was cut in half by it: one pixel of room on a wide screen and seven pixels
-short of it on a phone. His name goes above his shirt instead, which leaves
-him exactly where the game has him.
+Up the pitch, the attack goes as high as it goes, the keeper as deep, and
+whatever lines a formation has are laid out between them at equal distances.
+The depths used to be four fixed numbers which left the attack short of the
+box and made the gap from midfield to defence almost twice the one from the
+attack to midfield: 21, 38 and 15 for a four-line shape, which reads as a
+team standing in the wrong half of its own shape. A four-line shape now has
+three gaps of 28.7 and a five-line shape four of 21.5, so an extra line makes
+every gap smaller rather than squeezing one of them.
+
+The ends are set by the room a badge and its name need. The keeper's name used
+to hang off the bottom of the pitch and be cut in half by it, with one pixel
+of room on a wide screen and seven pixels short of it on a phone; his name
+goes above his shirt now, which is what lets him stand as deep as he does.
 
 Checked on a wide screen and a phone, over six shapes fed in by hand, since
 the real eleven comes off a sheet this harness cannot reach and a hand-fed
 shape covers lines a season may not produce for months: no two names overlap,
 nobody is drawn off the pitch, every line is the same width either side of
 the middle, a flank man stands at the end of his line, a line held on both
-flanks reaches both touchlines, a centre
+flanks reaches both touchlines, the lines are evenly spaced up the pitch with
+the attack at the top and the keeper at the bottom, a centre
 man never stands on the touchline, a centre man in a line with wingers stays
 inside them, and the keeper stands in his goal. Proved by planting the old
 even spread, which fails three of them.
@@ -1262,4 +1271,4 @@ And three of the messages the standings table shows spanned nine columns in
 an eight-column table, which added a phantom ninth and widened the table
 under every one of them.
 
-83 site checks, 14 data checks.
+86 site checks, 14 data checks.

@@ -1653,16 +1653,25 @@ function xiRows(xi, cmp){
   else if(C.length && D.length)        mfBands=[C, D];
   else                                 mfBands=[A.concat(C, D)];
   mfBands = mfBands.filter(r=>r.length).map(r=>band(r,"MF"));
-  const mfD = mfBands.length>1 ? [62,38] : [50];
-  const parts = [{r:fw,d:83}].concat(mfBands.map((r,i)=>({r,d:mfD[i]})), [{r:df,d:24},{r:gk,d:XI_GK}]).filter(o=>o.r.length);
-  const rows = parts.map(o=>o.r), depths = parts.map(o=>o.d);
+  /* Up the pitch: the attack as high as it goes, the keeper as deep, and the
+     lines between them evenly spaced. The depths used to be fixed numbers
+     that left the attack short of the box and a gap between midfield and
+     defence almost twice the one between the attack and midfield, which read
+     as a team standing in the wrong half of its own shape. The ends are set
+     by how much room a badge and the name under it need, and whatever lines
+     a formation has are laid out between them at equal distances, so a
+     fourth line makes every gap smaller rather than squeezing one of them. */
+  const parts = [fw].concat(mfBands, [df], [gk]).filter(r=>r.length);
+  const rows = parts;
+  const depths = parts.map((r,i)=> parts.length<2 ? 50
+    : XI_TOP - (XI_TOP - XI_BOT) * i / (parts.length - 1));
   const formation = [df.length].concat(mfBands.map(r=>r.length).reverse(), [fw.length]).filter(n=>n>0).join("-");
   return { rows, depths, formation };
 }
 /* The PES Game Plan pitch: 11 grass stripes counted from your own goal line.
    The keeper badge cannot be moved and sits at the end of stripe 1; the
    defence starts at the end of stripe 2. Depths below are % up the pitch. */
-const XI_SH=100/11, XI_GK=Math.round(XI_SH*10)/10, XI_DF_MIN=2*XI_SH;
+const XI_TOP=94, XI_BOT=8;
 const XI_MARKS='<div class="xi-mk"><i class="xi-out"></i><i class="xi-half"></i><i class="xi-circ"></i><i class="xi-boxT"></i><i class="xi-boxB"></i><i class="xi-sixT"></i><i class="xi-sixB"></i></div>';
 /* Where a man stands across the pitch.
    A line used to be a flex row spread evenly over a width that grew with the

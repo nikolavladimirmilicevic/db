@@ -622,7 +622,8 @@ async function checkEleven(ctx) {
       const mk = pes => ({ name: NM[i++ % NM.length], slot: LINE[pes], pes,
                            g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7.8 });
       const rows = lines.map(l => l.map(mk));
-      const depths = [83, 62, 24, 9.1].slice(0, rows.length);
+      const n = rows.length;
+      const depths = rows.map((r, k) => n < 2 ? 50 : 94 - 86 * k / (n - 1));
       host.innerHTML = xiPitchHtml({ rows, depths, formation: '' }, p => xiDotHtml(p, false, ''));
       const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
       const men = [...document.querySelectorAll('.xi-player')].map(e => {
@@ -716,6 +717,23 @@ async function checkEleven(ctx) {
        Math.max(...r['no right back'].wide.concat(r['no right back'].middle)) >= 84,
        JSON.stringify(r['no right back'].middle));
   }
+  /* Up the pitch: the attack as high as it goes, the keeper as deep, and
+     equal distances between whatever lines a formation has. The depths used
+     to be fixed numbers with the gap from midfield to defence almost twice
+     the one from the attack to midfield. These come out of xiRows itself. */
+  const depth = await pg.evaluate(() => {
+    const mk = slot => ({ name: 'Nobody' + Math.random(), slot, g: [0,0,0,0,0,0,0,0],
+                          apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = ['GK'].concat(Array(4).fill('DF'), Array(4).fill('MF'), Array(2).fill('FW')).map(mk);
+    const d = xiRows(xi, () => 0).depths;
+    return { d, gaps: d.slice(1).map((v, i) => Math.round((d[i] - v) * 10) / 10) };
+  });
+  ok('the lines are evenly spaced up the pitch',
+     depth.gaps.every(g => Math.abs(g - depth.gaps[0]) < 0.6), depth.gaps.join(' / '));
+  ok('the attack stands at the top of the pitch', depth.d[0] >= 88, String(depth.d[0]));
+  ok('and the keeper at the bottom of it',
+     depth.d[depth.d.length - 1] <= 10, String(depth.d[depth.d.length - 1]));
+
   /* a line with a flank in it keeps the rest of it off the touchline */
   const r = await measure({ wing: XI_SHAPES['4-4-2'] }, WIDE_L, WIDE_R);
   ok('a centre man in a line with wingers stays inside them',
