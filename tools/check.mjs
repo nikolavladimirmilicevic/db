@@ -734,6 +734,30 @@ async function checkEleven(ctx) {
   ok('and the keeper at the bottom of it',
      depth.d[depth.d.length - 1] <= 10, String(depth.d[depth.d.length - 1]));
 
+  /* The PES position list holds only the positions that are not the plain
+     middle of their line, so a man it does not mention is a centre back, a
+     centre midfielder, a centre forward or a keeper. The pitch has to say
+     that, not the line he was picked in. */
+  const named = await pg.evaluate(() => {
+    const mk = slot => ({ name: 'Nobody' + Math.random(), slot, club: '', pes: null,
+                          g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 0 });
+    return ['GK', 'DF', 'MF', 'FW'].map(s => {
+      const d = document.createElement('div');
+      d.innerHTML = xiDotHtml(mk(s), false, (window.PES_PLAIN || {})[s] || s);
+      return d.querySelector('.xi-dot').textContent.trim();
+    });
+  });
+  ok('a man the position list does not name is called by his plain position',
+     named.join(',') === 'GK,CB,CMF,CF', named.join(','));
+  const listed = await pg.evaluate(() => {
+    loadPesPositions();
+    const seen = {};
+    Object.keys(PES_POS).forEach(k => { seen[PES_POSN[PES_POS[k]]] = 1; });
+    return Object.keys(seen).sort();
+  });
+  ok('and the list itself names no plain position',
+     !listed.some(p => ['GK', 'CB', 'CMF', 'CF'].includes(p)), listed.join(' '));
+
   /* a line with a flank in it keeps the rest of it off the touchline */
   const r = await measure({ wing: XI_SHAPES['4-4-2'] }, WIDE_L, WIDE_R);
   ok('a centre man in a line with wingers stays inside them',

@@ -1615,6 +1615,14 @@ const PES_POS_DATA = "2|A ABDALLAH,A ABEID,A ABLET,A ADILKHANOV,A AL OBAID,A ANA
 const PES_POSN = ["GK","CB","LB","RB","DMF","CMF","LMF","RMF","AMF","LWF","RWF","SS","CF"];
 const PES_LINE = {GK:"GK",CB:"DF",LB:"DF",RB:"DF",DMF:"MF",CMF:"MF",LMF:"MF",RMF:"MF",AMF:"MF",LWF:"FW",RWF:"FW",SS:"FW",CF:"FW"};
 const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
+/* The list of PES positions only holds the ones that are not the plain
+   middle of their line: there is not a single CB, CMF, CF or GK in its six
+   and a half thousand names, because a man the list does not mention is the
+   plain middle of his own line. So a defender who is not in it is a centre
+   back, and the pitch used to label him DF, which reads as a position the
+   game does not have and hides the one thing worth knowing: that the game
+   has him in the middle rather than out on a flank. */
+const PES_PLAIN = {GK:"GK", DF:"CB", MF:"CMF", FW:"CF"};
 let PES_POS = null;
 function pesName(s){ return String(s||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/['’\-.]/g," ").replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
@@ -1794,7 +1802,7 @@ function xiDotHtml(p, isCap, tip){
   const kit=clubKit(p.club||"");
   const rt = p.rating ? String(Math.round(p.rating*10)/10) : "";
   const style=`background:${kit.bg};color:${kit.fg};box-shadow:0 3px 12px rgba(6,4,20,.45),inset 0 0 0 2px ${kit.ring}`;
-  return `<div class="xi-player xi-${p.slot}" title="${tip}"><div class="xi-dot${rt?" has-rt":""}" style="${style}">${rt||p.slot}${isCap?'<span class="xi-cap">C</span>':''}</div><div class="xi-nm">${p.name}</div></div>`;
+  return `<div class="xi-player xi-${p.slot}" title="${tip}"><div class="xi-dot${rt?" has-rt":""}" style="${style}">${rt||p.pes||PES_PLAIN[p.slot]||p.slot}${isCap?'<span class="xi-cap">C</span>':''}</div><div class="xi-nm">${p.name}</div></div>`;
 }
 let TOURN_FILTER = {cat:"all", player:"all"};
 function buildTOTS(TOURS, SCORERS, elId){
@@ -1842,7 +1850,7 @@ function buildTOTS(TOURS, SCORERS, elId){
   const capKey=xi.length?nn([...xi].sort(cmp)[0].name):"";
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", "); const isCap=nn(p.name)===capKey;
     p.club=bestClubOf(p.cl);
-    const tip=`${isCap?"(C) ":""}${p.pes||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
+    const tip=`${isCap?"(C) ":""}${p.pes||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
 }
@@ -2844,7 +2852,7 @@ function renderPlayer(nick){
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", ");
     const isCap = nn(p.name)===capKey;
     p.club=bestClubOf(p.cl);
-    const tip=`${isCap?"(C) ":""}${p.pes||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
+    const tip=`${isCap?"(C) ":""}${p.pes||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   let seasonHtml="";
   if(xi.length) seasonHtml += `<div class="perf-head">Winning Eleven <span>best XI by points won, finishes and performances \u00b7 ${formation}</span></div>`

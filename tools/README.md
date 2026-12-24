@@ -1272,3 +1272,25 @@ an eight-column table, which added a phantom ninth and widened the table
 under every one of them.
 
 86 site checks, 14 data checks.
+
+## What the position list does and does not hold
+
+The side a man is drawn on comes from the PES position list in the page, and
+that list holds only the positions that are not the plain middle of their
+line: in six and a half thousand names there is not one CB, CMF, CF or GK.
+A man the list does not mention is the plain middle of his own line, so a
+defender who is not in it is a centre back with no side to him, and his place
+across the line is then decided by points alone.
+
+The pitch used to label such a man DF, which is not a position the game has
+and hides the one thing worth knowing: that the game has him in the middle
+rather than out on a flank. He is now called by the position the list implies
+for him, in the tooltip and on the badge when there is no rating to show.
+Checked both ways: an unnamed man comes out GK, CB, CMF or CF by his line,
+and the list itself is read back to confirm it names none of those four.
+
+So if two men who both play out wide in real life stand next to each other in
+the middle of a line, the answer is in the list rather than in the drawing:
+neither is in it. Adding a name to it is a data change, not a layout one.
+
+88 site checks, 14 data checks.
