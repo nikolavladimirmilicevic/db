@@ -986,3 +986,31 @@ by hand where the proof is in front of me.
 
 Rendered before and after: zero differing pixels out of seven million, again.
 check_data.py now also fails on any function nothing can call.
+
+## The hole check had a hole in it
+
+Team of the Season sat under its heading with nothing beneath it, on the home
+page, in plain sight, and the check written the day before to find exactly
+that had passed. Two reasons, and both were in the check.
+
+The list of containers was written by hand, and tots-pitch was not on it. It
+is read out of the page now: every id the code fills, by innerHTML, by
+textContent, through put or fail, as a render target or through a local, kept
+only if the markup really has an element with that id. Sixty-one of them
+instead of seventeen.
+
+Worse, the home page was never actually being looked at. The check visits the
+five pages in turn and asked for home by clearing the hash, but the hash was
+already empty, no hashchange fires, the router never runs and home stays
+hidden behind whichever page came last. Everything on it was skipped as
+off-screen, which is to say every home check after the first was passing
+because it was looking at nothing. It asks the router directly now.
+
+With both fixed it found tots-pitch and upcoming, and neither is written by
+the thing I had just added: both are drawn only when the tournaments arrive,
+so when they do not, nothing had ever put a word in either. The failure
+report now draws them itself.
+
+The lesson is the one from the badge count and the verifier pattern earlier:
+a check that cannot fail is worse than no check, because it is also a claim
+that something was tested.

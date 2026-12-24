@@ -1699,7 +1699,15 @@ let TOURN_FILTER = {cat:"all", player:"all"};
 function buildTOTS(TOURS, SCORERS, elId){
   const el=document.getElementById(elId); if(!el) return;
   loadPesPositions();
-  if(!TOURS || !TOURS.length){ el.innerHTML=""; return; }
+  /* Emptying it left a heading with nothing under it, and no way to tell a
+     season nobody has played yet from a sheet that never answered. */
+  if(!TOURS || !TOURS.length){
+    const loaded = typeof LIVE_OK!=="undefined" ? !!LIVE_OK.tourns : false;
+    el.innerHTML = `<div class="loading-cell">` + (loaded
+      ? `The eleven is picked once the first tournament of the season is played.`
+      : `Could not load the tournaments, so there is no eleven to pick. ${RETRY}`) + `</div>`;
+    return;
+  }
   const nn=str=>(str||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
   const POS={}, RAT={};
   TOURS.forEach(t=>(t.allBest||[].concat(...t.teams.map(tm=>tm.best||[]))).forEach(b=>{ if(!b||!b.name||!b.pos) return; const k=nn(b.name); if(!POS[k]) POS[k]=b.pos; const rr=parseFloat(b.rating); if(!isNaN(rr)&&(RAT[k]==null||rr>RAT[k])) RAT[k]=rr; }));
@@ -1750,7 +1758,13 @@ function starRow(v){ const n=ratNum(v); if(n==null) return "";
 function renderUpcoming(){
   const el=document.getElementById("upcoming"); if(!el) return;
   const list=(UPCOMING_TOURNAMENTS||[]).filter(t=>t.date && String(t.date).trim()).sort((a,b)=> tournKey(a.date)-tournKey(b.date) || a.idx-b.idx);
-  if(!list.length){ el.innerHTML=""; return; }
+  if(!list.length){
+    const loaded = typeof LIVE_OK!=="undefined" ? !!LIVE_OK.tourns : false;
+    el.innerHTML = `<div class="loading-cell">` + (loaded
+      ? `Nothing is scheduled yet. The next tournaments appear here with every team on offer.`
+      : `Could not load what is coming up. ${RETRY}`) + `</div>`;
+    return;
+  }
   const catName=c=>({M:"Monthly",Q:"Quarterly",D:"Ad hoc",Y:"Annual"}[c]||"");
   const num=ratNum;
   el.innerHTML = `<div class="perf-head">Upcoming <span>teams available in the next tournaments, with every star and rating for your pick</span></div>`
@@ -2449,6 +2463,10 @@ function reportLiveFailures(){
   if(still("alltime-table")){ renderAllTime(VECNA); }
   /* The latest-result block is only ever filled once tournaments arrive, so
      when they do not it was left as an empty hole under the heading. */
+  /* These two are only ever drawn when the tournaments arrive, so when they
+     do not, nothing had ever written a word into either. */
+  if(typeof computeTOTS === "function") computeTOTS();
+  if(typeof renderUpcoming === "function") renderUpcoming();
   const lat=document.getElementById("latest");
   if(lat && !lat.innerHTML.trim()){
     lat.innerHTML = LIVE_OK.tourns

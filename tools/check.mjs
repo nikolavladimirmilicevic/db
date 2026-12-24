@@ -28,7 +28,10 @@ const { chromium } = await import(PW);
 
 const WIDTHS = [[1180, 1400, 'desktop'], [390, 844, 'phone']];
 const PAGES = [
-  ['home', () => { location.hash = ''; }],
+  /* clearing the hash does not fire a hashchange when it was already empty,
+     so the router has to be asked directly or home stays hidden and every
+     check on it quietly passes */
+  ['home', () => { location.hash = ''; if (typeof routeSeason === 'function') routeSeason(); }],
   ['season', () => showSeason(2026)],
   ['draws', () => showDraws()],
   ['tactics', () => showTactics()],
@@ -207,23 +210,33 @@ async function checkStates(ctx) {
      hole with nothing in it, on the page it belongs to. A block with no words
      tells the visitor nothing at all, which is the fault this whole group is
      about. */
+  /* The list of containers is read out of the page rather than written here,
+     because a hand-kept list is the thing that lets the next hole through:
+     Team of the Season was missed for exactly that reason. */
+  const src = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const FILLED = [...new Set([
+    ...[...src.matchAll(/getElementById\("([a-z0-9-]+)"\)\s*\.(?:innerHTML|textContent)/g)].map(m => m[1]),
+    ...[...src.matchAll(/\b(?:put|fail)\("([a-z0-9-]+)"/g)].map(m => m[1]),
+    ...[...src.matchAll(/,\s*"([a-z0-9-]+)"\s*(?:,\s*\{[^)]*\})?\)/g)].map(m => m[1]),
+    /* some are filled through a local, const el = getElementById("latest") */
+    ...[...src.matchAll(/getElementById\("([a-z0-9-]+)"\)/g)].map(m => m[1]),
+  ])].filter(id => new RegExp('id="' + id + '"').test(src));
+
   const holes = [];
   for (const [name, fn] of PAGES) {
     await pg.evaluate(fn).catch(() => {});
     await pg.waitForTimeout(500);
-    const found = await pg.evaluate(() => {
-      const fills = ['alltime-table', 'honours', 'latest', 'pp-career', 'pp-season',
-        'pp-stats', 'race-chart', 'scorers', 'sp-standings', 'sp-scorers', 'sp-tourns',
-        'sp-tots', 'sp-scoring', 'squad-grid', 'standings', 'tourns', 'adhoc-table'];
+    const found = await pg.evaluate(fills => {
       return fills.filter(id => {
         const e = document.getElementById(id);
         if (!e) return false;
         const r = e.getBoundingClientRect();
+        if (e.hidden || getComputedStyle(e).display === 'none') return false;
         if (!(r.width > 0 || e.offsetParent)) return false;   /* on a hidden page */
         if ((e.innerText || '').trim()) return false;
         return !e.querySelector('img,svg,canvas');            /* a picture is content */
       });
-    });
+    }, FILLED);
     found.forEach(id => holes.push(`${name}/${id}`));
   }
   ok('no container is left as a silent hole', holes.length === 0, holes.join(', '));
