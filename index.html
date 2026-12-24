@@ -619,6 +619,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page.tc-lean .tc-legend span:last-child,
 #tactics-page.tc-lean .tc-chk small,
 #tactics-page.tc-lean .tc-two,
+#tactics-page.tc-lean #tc-place,
 #tactics-page.tc-lean .tc-src{display:none}
 #tactics-page.tc-lean .tc-chk{padding:7px 0}
 /* In the table the grid reading is the precise form of the sentence above it,
@@ -1124,10 +1125,12 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </details>
   <div class="tc-detail" id="tc-detail"></div>
 
+  <div id="tc-place">
   <h3 class="tc-h">Exact placement for every player</h3>
   <p class="tc-sub">Each spot is where the middle of the badge sits, read as stripe plus side line. Stripe: count the grass bands up from your own goal line (1 to 11), then use the bottom, just below middle, just above middle or top quarter of that band. Zone edges sit exactly on the middles of stripes 4, 6, 8 and 9, so below and above middle matter there. Side: the touchline, the penalty box lines and the six-yard box lines are the vertical guides.</p>
   <div class="tc-head" id="tc-phead"></div>
   <div class="tc-rows" id="tc-rows"></div>
+  </div>
 
   <h3 class="tc-h">Everything to set in PES 21</h3>
   <div class="tc-bar">
@@ -6822,7 +6825,7 @@ function draw(){
  document.body.classList.toggle('tc-sheet',!!p);
  $('#tc-detail').innerHTML=p
    ?`<button class="tc-close" id="tc-close" aria-label="Close">&times;</button><h4>${esc(p.n)} <span class="tc-style">· ideal playing style: ${esc(p.s)}</span></h4><div class="tc-cols">${V.map(v=>box(v[0],v[1])).join('')}</div>`
-   :'Pick a player, on a pitch above or in the table below, to read exactly where his badge goes.';
+   :'Tap a player on a pitch above to read his playing style and exactly where his badge goes in all three shapes.';
  $('#tc-phead').style=cols;
  $('#tc-phead').innerHTML=`<div>Player</div>${V.map(v=>`<div>${esc(v[1])}</div>`).join('')}`;
  $('#tc-rows').innerHTML=T.players.map((p,i)=>`<div class="tc-row${i===sel?' sel':''}" data-i="${i}" style="${cols}"><div class="tc-nm">${esc(p.n)}<span class="tc-sty">${esc(p.s)}</span></div>${V.map(([k,n])=>{const [l,r,c]=p[k];
@@ -6839,7 +6842,7 @@ function steps(){
    return m.length?`Move ${m.join(', ')}`:'Nobody moves'};
  const G=[['Formation','Preset Tactics › Change Formation',[
    ['f1','Formation preset',T.preset,'One of the 14 PES 21 presets; start from it, then drag players to their spots.'],
-   ['f3','Positions','Drag each player to the spot in the table above','The eleven spots are listed man by man in Exact placement, so they are not repeated here.']]]];
+   ['f3','Positions','Drag each player to the spot the pitches show','Tap any man on a pitch above to read exactly how far his badge goes, in stripes and in grid positions. The spots are not repeated here.']]]];
  if(T.fluid)G.push(['Fluid formation','Preset Tactics › Fluid Formation',[
    ['l0','Fluid Formation','ON','Kick-off uses the formation above; the other two switch in automatically.'],
    /* Who moves is the instruction and belongs in the value, where the lean
@@ -6854,9 +6857,13 @@ function steps(){
   /* The eleven playing styles used to be listed here man by man, which is a
      third copy of them: they are under every name in the table above and in
      the panel that opens when a player is tapped. One line is enough. */
-  ['Squad','Who fits each slot',[['s0','Playing styles',
-    T.players.length+' to set, one per man',
-    'Each is printed under the player\'s name in the table above, and in the panel that opens when you tap him. It is the ideal style for the slot, if you ever field someone else there.']]]);
+  /* All eleven styles on one wrapped line. They used to be eleven rows of
+     their own, which is a second copy of what the panel shows when a man is
+     tapped; as a thing to set they belong here, and as a list they fit in a
+     sentence. */
+  ['Squad','One playing style per man',[['s0','Playing styles',
+    T.players.map(p=>`${p.n} ${p.s}`).join(' · '),
+    'The ideal style for each slot, if you ever field someone else there. The same style shows in the panel that opens when you tap a player on a pitch.']]]);
  let all=0,done=0;
  $('#tc-steps').innerHTML=G.map(([h,sub,items])=>`<div class="tc-step"><h4>${esc(h)}<span>${esc(sub)}</span></h4>${items.map(([id,k,v,why])=>{all++;const c=!!st[id];if(c)done++;return `<label class="tc-chk${c?' done':''}"><input type="checkbox" data-id="${id}"${c?' checked':''}><span><b>${esc(k)}:</b> <span class="v">${esc(v)}</span><small>${esc(why)}</small></span></label>`}).join('')}</div>`).join('');
  $('#tc-progbar').style.width=(all?done/all*100:0)+'%';

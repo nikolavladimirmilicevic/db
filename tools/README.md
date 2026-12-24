@@ -692,3 +692,24 @@ it did not move.
 
 Lean is now 3254 pixels on Serbia against the 6296 it started at, a cut of
 forty-eight per cent, with every word still one select away.
+
+## The placement table is not needed to set a formation
+
+Asked, and the answer is no. Tapping a man on a pitch opens a panel with his
+playing style and his three placements, in stripes and in grid positions, so
+the table below was an eleven-fold copy of it and the largest block on the
+lean page.
+
+It is gone from the lean view and still there in full. What only it carried
+has moved: the eleven playing styles are now a single wrapped line in the
+checklist, where they belong, since setting them is a step and reading them is
+a glance. The Positions step points at the pitches rather than at a table that
+may not be on screen, and the panel's prompt says to tap a man on a pitch.
+
+The trade is real and worth naming: entering eleven positions from the panel
+is eleven taps where the table was one list. The pitches carry the shape, the
+panel carries the exact reading of whichever man you are unsure about, and the
+table is one select away for anyone who wants to read straight down it.
+
+Lean is 2348 pixels on Serbia against the 6296 this page began the day at, a
+cut of sixty-three per cent, and 21 things to tick instead of 31.
