@@ -1136,25 +1136,34 @@ to need one.
 it, and the page drew the destination with a dashed line back to where each
 man started. The move is the thing being described, so the second and third
 pitches now make it: each is laid out with its eleven still standing in the
-kick-off shape, and the first time it comes onto the screen they walk down
-their own dashed lines into position, reletter themselves on arrival, and
-stop. The relettering waits for the arrival because a man is not yet a
-midfielder while he is still walking out of defence.
+kick-off shape, and when it comes onto the screen the men walk down their own
+dashed lines into position, reletter themselves on arrival, and stop. The
+relettering waits for the arrival because a man is not yet a midfielder while
+he is still walking out of defence.
 
-It happens once per pitch. Tapping about inside a plan does not set it off
-again, and nor does scrolling back to a pitch that has already done it; a plan
-you have just turned to has not been seen yet, so its two pitches walk in
-again. On a phone, where the three pitches are one row you flick through, a
-pitch you have not reached yet waits where it is until you look at it. Anyone
-whose device asks for less motion gets the shapes as they are. There is no
-button: the pitch does it when it is looked at, which is the only moment it
-is worth doing.
+On a phone the three pitches are one row you flick through, and a pitch does
+it every time it is flicked back to: it is re-armed the moment it is wholly
+off the side of the row. A pitch is measured against the row and not against
+the window, because the row is narrower than the screen and cuts off what
+hangs over its edge; taking the window for the answer said the next pitch was
+partly in view when nothing of it could be seen, and it never re-armed. On a
+wide screen all three are in view at once and there is nothing to flick, so
+they walk in when the plan is chosen.
+
+Tapping a man, on any screen and anywhere on the page, sends that one back to
+his kick-off spot and walks him in again on both of the other pitches, with
+the gold ring travelling with him. Ten men standing still while one walks is
+the clearest way to say what he does, and it can be asked for as many times
+as it takes. Anyone whose device asks for less motion gets the shapes as they
+are. There is no button for any of this: the pitch does it when it is looked
+at, which is the only moment it is worth doing.
 
 Checked: no name lands on a badge or another name across all seven plans, no
 name is joined to its badge by a line, the kick-off pitch stands still while
-the other two walk their men in, everybody has arrived a second later,
-they are relettered on arrival, they do not walk in again after a tap, and on
-a phone a pitch you have not reached waits and then walks in once flicked to.
-The two name checks were proved by planting both faults.
+the other two walk their men in, everybody has arrived a second later, they
+are relettered on arrival, tapping a man walks that one and nobody else and
+everything settles again, and on a phone a pitch you have not reached waits,
+walks in when flicked to, arms again when flicked away, and walks in every
+time you flick back. Four failure modes were proved by planting them.
 
-53 site checks, 14 data checks.
+57 site checks, 14 data checks.

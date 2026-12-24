@@ -461,26 +461,48 @@ async function checkTactics(ctx) {
   const lab = await pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-fig')]
     .map(f => [...f.querySelectorAll('.tc-pl')].map(g => g.querySelector('text').textContent).join(' ')));
   ok('they are relettered on arrival', lab[1] !== lab[0], lab[1] === lab[0] ? 'same as the kick-off' : 'ok');
-  await pg.click('#tc-pitches .tc-fig[data-key="a"] .tc-pl rect');
-  await pg.waitForTimeout(250);
-  const replay = await pg.evaluate(t => [...document.querySelectorAll('#tc-pitches .tc-pl')]
-    .filter(eval('(' + t + ')')).length, OUT.toString());
-  ok('and they do not walk in again', replay === 0, replay + ' walked again');
+  /* Tapping a man sends that one back to his kick-off spot and walks him in
+     again, and leaves the other ten where they are. */
+  const whoWalks = async i => {
+    await pg.click(`#tc-pitches .tc-fig[data-key="b"] .tc-pl[data-i="${i}"] rect`);
+    await pg.waitForTimeout(240);
+    const w = await pg.evaluate(t => [...document.querySelectorAll('#tc-pitches .tc-fig')].map(f =>
+      [...f.querySelectorAll('.tc-pl')].filter(eval('(' + t + ')'))
+        .map(g => g.getAttribute('aria-label').split(',')[0])), OUT.toString());
+    await pg.waitForTimeout(1200);
+    return w;
+  };
+  const w4 = await whoWalks(4), w7 = await whoWalks(7);
+  const flat = a => a.flat();
+  ok('tapping a man walks that one and nobody else',
+     flat(w4).length === 1 && flat(w7).length === 1 && flat(w4)[0] !== flat(w7)[0],
+     flat(w4).concat(flat(w7)).join(' then '));
+  ok('and the kick-off pitch he was tapped on stays put',
+     w4[0].length === 0 && w7[0].length === 0);
+  ok('and everything settles again',
+     (await pg.evaluate(t => [...document.querySelectorAll('#tc-pitches .tc-pl')]
+        .filter(eval('(' + t + ')')).length, OUT.toString())) === 0);
 
   /* On a phone the three pitches are one row you flick through, so a pitch
-     you have not reached yet waits where it is until you look at it. */
+     waits until it is reached and does it again every time it is flicked
+     back to. */
   await pg.setViewportSize({ width: 390, height: 844 });
   await pg.selectOption('#tc-plan', 'flick-433');
-  await pg.waitForTimeout(1700);
+  await pg.waitForTimeout(1800);
   const held = () => pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-fig')]
     .map(f => [...f.querySelectorAll('.tc-pl')].some(g => !!g.style.transform)));
+  const flick = async n => { await pg.evaluate(i => {
+      const b = document.getElementById('tc-pitches'); b.scrollLeft = b.clientWidth * i; }, n);
+    await pg.waitForTimeout(1600); };
   const first = await held();
-  await pg.evaluate(() => { const b = document.getElementById('tc-pitches'); b.scrollLeft = b.clientWidth * 2; });
-  await pg.waitForTimeout(1700);
-  const third = await held();
+  await flick(1); const seen = await held();
+  await flick(0); const rearmed = await held();
+  await flick(1); const again = await held();
   ok('on a phone a pitch you have not reached waits',
-     first[0] === false && first[2] === true, JSON.stringify(first));
-  ok('and walks its men in once it is flicked to', third[2] === false, JSON.stringify(third));
+     first[0] === false && first[1] === true && first[2] === true, JSON.stringify(first));
+  ok('and walks its men in once it is flicked to', seen[1] === false, JSON.stringify(seen));
+  ok('flicking away arms it again', rearmed[1] === true, JSON.stringify(rearmed));
+  ok('and it walks them in every time you flick back', again[1] === false, JSON.stringify(again));
   await pg.setViewportSize({ width: 1180, height: 1400 });
   await pg.close();
 }

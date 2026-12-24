@@ -3324,15 +3324,22 @@ function pitch(key,name,sub){
    A shape that is not the kick-off is a set of moves away from it, and the
    page drew the destination with a dashed line back to where each man
    started. The move itself is the thing being described, so the second and
-   third pitches now make it: each one is laid out with its eleven still
-   standing in the kick-off shape, and the first time it comes onto the
-   screen they walk down their own dashed lines into position, reletter
-   themselves on arrival, and stop. It happens once per pitch. Scrolling back
-   to it does not set it off again, because an animation that repeats every
-   time it is looked at is a distraction rather than a reading, and anyone
-   whose device asks for less motion gets the shapes as they are. */
-const INTRO=new Set();
-let PEND=[], introOn=false;
+   third pitches make it: they are laid out with their eleven still standing
+   in the kick-off shape, and when one comes onto the screen the men walk
+   down their own dashed lines into position, reletter themselves on arrival,
+   and stop.
+   On a phone the three pitches are one row you flick through, so a pitch
+   does it every time it is flicked back to: it is re-armed the moment it is
+   wholly off the side of the screen, which is a thing that only happens
+   there. On a wide screen all three are in view at once and there is nothing
+   to flick, so they walk in once when the plan is chosen.
+   Tapping a man anywhere on the page sends that one back to his kick-off
+   spot and walks him in again, on both of the other pitches, with the gold
+   ring travelling with him. Ten men standing still while one walks is the
+   clearest way to say what he does, and the page can be asked for it as
+   many times as it takes. Anyone whose device asks for less motion gets the
+   shapes as they are. */
+let PEND=[], introOn=false, ANIM=null;
 const introReduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function introLetters(g,which){
   const l=g.dataset[which]; if(!l) return;
@@ -3343,39 +3350,55 @@ function introLetters(g,which){
   box.setAttribute('x',(cx-w/2).toFixed(2)); box.setAttribute('width',w.toFixed(2));
   lab.textContent=l; lab.setAttribute('fill',ROLE(l));
 }
+function introArm(f,only){
+  let n=0;
+  f.querySelectorAll('.tc-pl').forEach(g=>{
+    if(only!=null&&+g.dataset.i!==only) return;
+    if(!g.dataset.dx) return;
+    g.style.transform='translate('+g.dataset.dx+'px,'+g.dataset.dy+'px)';
+    introLetters(g,'l0'); n++;
+  });
+  f._armed=n>0;
+}
 function introPlay(f){
-  const k=T.id+':'+f.dataset.key;
-  if(INTRO.has(k)) return;
-  INTRO.add(k); PEND=PEND.filter(x=>x!==f);
-  f.classList.add('tc-run');
+  if(!f._armed||f._run) return;
+  f._armed=false; f._run=true;
+  const walking=[...f.querySelectorAll('.tc-pl')].filter(g=>g.style.transform);
   requestAnimationFrame(()=>{
-    f.querySelectorAll('.tc-pl').forEach(g=>{ if(g.dataset.dx) g.style.transform=''; });
+    f.classList.add('tc-run');
+    walking.forEach(g=>{g.style.transform='';});
     setTimeout(()=>{
-      f.querySelectorAll('.tc-pl').forEach(g=>introLetters(g,'l1'));
-      f.classList.remove('tc-run');
+      walking.forEach(g=>introLetters(g,'l1'));
+      f.classList.remove('tc-run'); f._run=false;
     },940);
   });
 }
 function introSweep(){
-  if(!PEND.length) return;
-  [...PEND].forEach(f=>{
+  /* A pitch is measured against the row it sits in and not against the
+     window, because on a phone the row is narrower than the screen and cuts
+     off what hangs over its edge: the next pitch is a hand's width outside
+     the row and still inside the window, and taking the window for the
+     answer said it was partly in view when nothing of it could be seen. */
+  const row=document.getElementById('tc-pitches');
+  if(!row) return;
+  const cb=row.getBoundingClientRect();
+  const L=Math.max(0,cb.left), R=Math.min(innerWidth,cb.right);
+  PEND.forEach(f=>{
     const r=f.getBoundingClientRect();
-    const w=Math.min(r.right,innerWidth)-Math.max(r.left,0);
+    const w=Math.min(r.right,R)-Math.max(r.left,L);
     const h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
-    if(w>r.width*0.6 && h>Math.min(r.height,innerHeight)*0.3) introPlay(f);
+    if(f._armed){ if(w>r.width*0.6&&h>Math.min(r.height,innerHeight)*0.3) introPlay(f); }
+    else if(!f._run&&w<=0) introArm(f);
   });
 }
-function introArm(){
+function introStart(what){
   PEND=[];
   if(introReduced()) return;
   document.querySelectorAll('#tc-pitches .tc-fig').forEach(f=>{
-    if(f.dataset.key==='b'||INTRO.has(T.id+':'+f.dataset.key)) return;
-    f.querySelectorAll('.tc-pl').forEach(g=>{
-      if(!g.dataset.dx) return;
-      g.style.transform='translate('+g.dataset.dx+'px,'+g.dataset.dy+'px)';
-      introLetters(g,'l0');
-    });
+    if(f.dataset.key==='b') return;
     PEND.push(f);
+    if(what&&what.all) introArm(f);
+    else if(what&&what.one!=null) introArm(f,what.one);
   });
   if(!PEND.length) return;
   if(!introOn){
@@ -3399,7 +3422,7 @@ function draw(){
  $('#tc-fhead').textContent=V.length>1?'Three formations, side by side':'Formation';
  $('#tc-pitches').className='tc-pitches'+(V.length>1?'':' tc-one');
  $('#tc-pitches').innerHTML=V.map(v=>pitch(...v)).join('');
- introArm();
+ introStart(ANIM); ANIM=null;
  const p=sel>=0?T.players[sel]:null;
  /* The panel is the precise reading, so it keeps the grid numbers the lean
     table drops. A shape that never left the kick-off does not repeat them:
@@ -3475,9 +3498,8 @@ function render(){
 const BODY=['#tc-by','#tc-summary','#tc-stats','#tc-body'];
 const pick=id=>{
   /* A plan you have just turned to has not been seen yet, so its second and
-     third pitches walk their men in again. Tapping about inside one plan does
-     not, which is what INTRO remembers. */
-  if(!T||T.id!==id) INTRO.clear();
+     third pitches walk their men in. */
+  if(!T||T.id!==id) ANIM={all:true};
   T=PLANS.find(t=>t.id===id)||null;
   $('#tc-plan').value=T?T.id:'';
   $('#tc-empty').hidden=!!T;
@@ -3516,7 +3538,7 @@ return function initTactics(){
   let saved='1'; try{saved=localStorage.getItem('tc-lean')||'1'}catch(e){}
   mode.value=saved; setLean(saved);
   mode.addEventListener('change',e=>setLean(e.target.value));
-  const choose=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;draw()};
+  const choose=e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;ANIM={one:sel};draw()};
   $('#tc-pitches').addEventListener('click',choose);
   $('#tc-pitches').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e)}});
   $('#tc-rows').addEventListener('click',choose);
