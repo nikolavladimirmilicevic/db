@@ -835,6 +835,33 @@ async function checkEleven(ctx) {
              at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100),
              says: him.getAttribute('title') };
   });
+  /* Five hundred of the men in the list are under one name only, with no
+     initial, so every form of theirs that carries one used to miss. And the
+     whole list is read back in the form a sheet would write it. */
+  const forms = await pg.evaluate(() => {
+    loadPesPositions();
+    return ['Cucurella', 'M. Cucurella', 'Marc Cucurella', 'Cucurella M.']
+      .map(f => pesPos(f, null));
+  });
+  ok('a man the list holds under one name is found with an initial too',
+     forms.every(f => f === 'LMF'), JSON.stringify(forms));
+  const bulk = await pg.evaluate(() => {
+    loadPesPositions();
+    const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
+    let n = 0, bad = 0, first = '';
+    Object.keys(PES_POS).forEach(k => {
+      const want = PES_POSN[PES_POS[k]];
+      const disp = k.indexOf(' ') > 0
+        ? k.split(' ')[0] + '. ' + k.split(' ').slice(1).map(cap).join(' ')
+        : cap(k);
+      n++;
+      if (pesPos(disp, null) !== want) { bad++; if (!first) first = disp + ' -> ' + pesPos(disp, null); }
+    });
+    return { n, bad, first };
+  });
+  ok('and every name in the list is found in the form a sheet would write it',
+     bulk.bad === 0, `${bulk.n - bulk.bad}/${bulk.n} ${bulk.first}`);
+
   ok('the list is asked again without the line it was picked in',
      across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));
   ok('so a left midfielder among the defenders is drawn on the left',

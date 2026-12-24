@@ -1651,8 +1651,16 @@ function pesPos(name, line){
   if(!PES_POS) return null;
   const t=pesName(name).split(" ").filter(Boolean);
   if(!t.length) return null;
+  /* A name is looked up as an initial and a surname, either way round. But
+     five hundred of the men in the list are under one name only, with no
+     initial at all: Cucurella is one of them, and every form with an initial
+     in front of it missed him. A name that does not match either of those
+     two is tried again with its first and then its last token dropped, which
+     is what turns "M. Cucurella" into the CUCURELLA the list holds. A single
+     letter left over is not looked up, since no entry is one letter long. */
+  const drop = [t.slice(1).join(" "), t.slice(0,-1).join(" ")].filter(s=>s.length>2);
   const keys = t.length===1 ? [t[0]]
-    : [ t[0][0]+" "+t.slice(1).join(" "), t[t.length-1][0]+" "+t.slice(0,-1).join(" ") ];
+    : [ t[0][0]+" "+t.slice(1).join(" "), t[t.length-1][0]+" "+t.slice(0,-1).join(" ") ].concat(drop);
   for(let i=0;i<keys.length;i++){ const v=PES_POS[keys[i]];
     if(v!=null){ const p=PES_POSN[v]; if(!line || PES_LINE[p]===line) return p; } }
   return null;

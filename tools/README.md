@@ -1306,11 +1306,28 @@ being true because he was picked in another line, so the line is asked first
 and then the question is asked again without it. He stands on the left now
 and his badge says LMF.
 
-Two things still worth knowing about the matching. A name is looked up as a
-first initial and a surname, so a surname on its own does not match: the list
-has A HAKIMI, and "Hakimi" alone comes back empty. And a man the list has
-never heard of looks exactly like a man it deliberately leaves out, because
-both come back empty. Adding a name is a data change, not a layout one.
+A name is looked up as an initial and a surname, either way round. But five
+hundred and five of the six and a half thousand men in the list are under one
+name only, with no initial at all, and Cucurella is one of them: every form
+of his that carried an initial missed, so he kept coming out as a plain
+centre back even after the line filter was fixed. A name that matches neither
+of the two initialled forms is now tried again with its first and then its
+last token dropped, which turns "M. Cucurella" into the CUCURELLA the list
+holds. A single letter left over is not looked up, since no entry is one
+letter long.
+
+The whole list is read back as a check, in the form a sheet would write each
+name: all 6,734 come back with the position they are stored under, 6,229
+initialled and 505 one-name.
+
+One gap is left, in the other direction. A surname on its own still does not
+match an entry that has an initial: the list has A HAKIMI, and "Hakimi"
+alone comes back empty. Closing that needs a surname index and a rule for
+what to do when two men share one, and it would guess wrong whenever a man
+the list leaves out shares a surname with one it holds. And a man the list
+has never heard of still looks exactly like a man it deliberately leaves out,
+because both come back empty. Adding a name is a data change, not a layout
+one.
 
 
 88 site checks, 14 data checks.
@@ -1342,4 +1359,4 @@ All three are checked, and all three were proved by planting them back:
 the button comes back live and says "Select at least two competitors", the
 three cells come back as dashes, and the card stays at a question mark.
 
-99 site checks, 14 data checks.
+101 site checks, 14 data checks.
