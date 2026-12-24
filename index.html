@@ -638,7 +638,16 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-src{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65}
 #tactics-page .tc-close{display:none;position:absolute;top:8px;right:10px;width:32px;height:32px;line-height:1;font-size:22px;font-weight:700;color:var(--muted);background:var(--ink-2);border:1px solid var(--line);border-radius:50%;cursor:pointer}
 @media(max-width:860px){
-  #tactics-page .tc-pitches{grid-template-columns:1fr}
+  /* Side by side is the whole point of three pitches, and stacking them put
+     1300 pixels between the first and the third, which is no comparison at
+     all. On a phone they become one row you flick through, each snapping to
+     the screen, so the next shape is a thumb away instead of a scroll away.
+     It also takes roughly 900 pixels off the page. */
+  #tactics-page .tc-pitches{grid-template-columns:none;grid-auto-flow:column;
+    grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;padding-bottom:4px}
+  #tactics-page .tc-pitches>.tc-fig{scroll-snap-align:center}
+  #tactics-page .tc-pitches.tc-one{grid-auto-columns:100%}
   /* the movement panel rides at the foot of the screen, over the pitch */
   #tactics-page .tc-detail.tc-detail-live{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;max-height:46vh;overflow:auto;box-shadow:0 10px 34px rgba(0,0,0,.55);padding:10px 44px 10px 13px}
   #tactics-page .tc-detail.tc-detail-live .tc-close{display:block;top:6px;right:8px}
@@ -6796,8 +6805,22 @@ function pitch(key,name,sub){
  for(const [lo,hi,col] of [[1,12,'var(--tc-fw)'],[13,29,'var(--tc-mf)'],[30,40,'var(--tc-df)']])
   s+=`<rect x="${W+1.2}" y="${Y(lo)-1}" width="1.8" height="${Y(hi)-Y(lo)+2}" fill="${col}" opacity=".9"/>`;
  s+=`<rect x="${W+1.2}" y="${Y(ROWS)+1.6}" width="1.8" height="${100-Y(ROWS)-1.6}" fill="var(--tc-gk)" opacity=".9"/>`;
- T.players.forEach((p,i)=>{const [l,r,c]=p[key],on=i===sel,cx=X(c),cy=Y(r),col=ROLE(l);
-  s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-7.5}" y="${cy-2.7}" width="15" height="9.6" rx="1" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${cx-6.53}" y="${cy-1.81}" width="13.06" height="3.62" rx=".45" fill="#17132e"/><text x="${cx}" y="${cy+.95}" text-anchor="middle" font-size="2.7" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text><text x="${cx}" y="${cy+4.74}" text-anchor="middle" font-size="2.7" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".52" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
+ /* Names are laid out before anything is drawn, because two men standing
+    within the game's own minimum distance still have names wider than the
+    gap between them, and the page was printing them straight through each
+    other: A. Stankovicojevic, on every screen size, because an SVG scales
+    the collision along with everything else. Each name starts on its own
+    line under the badge and drops a line at a time until it is clear of the
+    ones already placed. Nobody is moved across, so a name stays over its
+    own man. */
+ const LH=3.6, half=p=>p.n.length*.75+.5, place=[];
+ T.players.forEach((p,i)=>{const [,r,c]=p[key],cx=X(c);let ny=Y(r)+4.74;
+  for(let guard=0;guard<6;guard++){
+   const hit=place.some(o=>Math.abs(o.ny-ny)<LH-.4&&Math.abs(o.cx-cx)<half(o.p)+half(p));
+   if(!hit)break; ny+=LH;}
+  place.push({cx,ny,p});});
+ T.players.forEach((p,i)=>{const [l,r,c]=p[key],on=i===sel,cx=X(c),cy=Y(r),col=ROLE(l),ny=place[i].ny;
+  s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-7.5}" y="${cy-2.7}" width="15" height="9.6" rx="1" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${cx-6.53}" y="${cy-1.81}" width="13.06" height="3.62" rx=".45" fill="#17132e"/><text x="${cx}" y="${cy+.95}" text-anchor="middle" font-size="2.7" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text>${ny>cy+5.2?`<line x1="${cx}" y1="${cy+2.2}" x2="${cx}" y2="${ny-2.1}" stroke="#fff" stroke-width=".25" opacity=".5"/>`:''}<text x="${cx}" y="${ny}" text-anchor="middle" font-size="2.7" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".52" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
  return `<figure class="tc-fig"><figcaption class="tc-cap"><b>${esc(name)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="-2 -3 90 108" role="img" aria-label="${esc(name)} formation">${s}</svg></figure>`;
 }
 

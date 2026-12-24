@@ -713,3 +713,27 @@ table is one select away for anyone who wants to read straight down it.
 
 Lean is 2348 pixels on Serbia against the 6296 this page began the day at, a
 cut of sixty-three per cent, and 21 things to tick instead of 31.
+
+## The page on the device it is used on
+
+The tactics page had never been looked at on a phone, which is where someone
+holding a pad reads it. Two things were wrong, and one of them was wrong
+everywhere.
+
+Names were printed through each other. Serbia in possession rendered
+A. Stankovicojevic, because Dragojevic and Stankovic stand thirteen columns
+apart, which is the game's own minimum distance, and thirteen columns is
+narrower than either name. An SVG scales a collision along with everything
+else, so this was on every screen, not just the small one. Names are now laid
+out before anything is drawn: each starts on its own line under its badge and
+drops a line at a time until it clears the names already placed, with a hair
+line back to the badge when it has moved. Nobody is shifted sideways, so a
+name always sits over its own man.
+
+And three pitches stacked vertically put 1300 pixels between the first and
+the third, which is not side by side in any useful sense. On a phone they are
+now one row that snaps as you flick through it, the next shape a thumb away
+instead of a scroll away, with the edge of the next pitch showing so it is
+clear there is one. The desktop layout is untouched.
+
+Serbia on a 390-pixel screen goes from 3880 pixels to 2929.
