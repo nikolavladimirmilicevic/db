@@ -373,10 +373,58 @@ async function checkTactics(ctx) {
   await pg.close();
 }
 
+/* ---- code: what only a parser can see ---- */
+async function checkCode(ctx) {
+  group('code');
+  let acorn;
+  try { acorn = await import('/opt/npm-tools/node_modules/acorn/dist/acorn.mjs'); }
+  catch (e) {
+    try { acorn = await import('acorn'); }
+    catch (e2) { ok('a parser is available', false, 'install acorn to run this group'); return; }
+  }
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const dupes = [];
+  for (const src of blocks) {
+    let tree;
+    try { tree = acorn.parse(src, { ecmaVersion: 'latest' }); }
+    catch (e) { ok('every script block parses as a program', false, e.message.slice(0, 70)); continue; }
+    /* One pass per scope: a function declared twice where the same scope can
+       see both means the later body silently replaces the earlier, and every
+       call in the file goes to one of them. Counting braces instead of
+       parsing accused three honest pairs that live in scopes of their own. */
+    const scan = (body, where) => {
+      const here = new Map();
+      const walk = (node, top) => {
+        if (!node || typeof node.type !== 'string') return;
+        if (node.type === 'FunctionDeclaration' && node.id && top) {
+          const n = node.id.name;
+          if (here.has(n)) dupes.push(n);
+          here.set(n, true);
+        }
+        const nested = ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'];
+        for (const k of Object.keys(node)) {
+          const v = node[k];
+          const list = Array.isArray(v) ? v : [v];
+          for (const c of list) {
+            if (!c || typeof c.type !== 'string') continue;
+            if (nested.includes(c.type)) { scan(c.body && c.body.body ? c.body.body : [], n => n); walk(c, false); }
+            else walk(c, top);
+          }
+        }
+      };
+      for (const st of body) walk(st, true);
+    };
+    scan(tree.body, 'top');
+  }
+  ok('no function is declared twice where both can be seen',
+     dupes.length === 0, [...new Set(dupes)].slice(0, 4).join(', '));
+}
+
 /* ------------------------------------------------------------------ */
 const want = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const run = {
-  page: checkPage, layout: checkLayout, a11y: checkA11y,
+  page: checkPage, code: checkCode, layout: checkLayout, a11y: checkA11y,
   states: checkStates, offline: checkOffline, tactics: checkTactics,
 };
 const chosen = want.length ? want : Object.keys(run);

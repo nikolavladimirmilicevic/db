@@ -1040,3 +1040,33 @@ Nothing throws when the buttons are pressed with no data, which is worth
 knowing and is now asserted rather than assumed.
 
 40 site checks, 14 data checks.
+
+## Two lightboxes, one of which could never open
+
+Walking the site with a keyboard turned up something else entirely. The page
+declared openLightbox and closeLightbox TWICE, in the same scope, the later
+pair silently replacing the earlier. The dead pair worked on a div with
+id="lightbox" that sat in the markup doing nothing, because nothing could ever
+open it; the live pair works on id="img-lightbox". A click listener was
+attached to the dead element and a second identical Escape handler sat beside
+the first.
+
+Gone: the element, the two shadowed functions, the listener, the duplicate
+Escape handler and the three stylesheet rules that dressed an element which no
+longer exists. 802 bytes, and the page renders identically, zero differing
+pixels out of seven million.
+
+The check that would have caught it taught its own lesson. Counting braces to
+decide whether two declarations share a scope accused three innocent pairs,
+shuffle, render and draw, which live in scopes of their own; the browser
+settled it in one question, by reporting which implementation is actually on
+window. So the check uses a real parser now, acorn, walking each script block
+and comparing declarations only within the scope that can see both. Proved by
+planting a duplicate: it names it.
+
+What the keyboard walk found otherwise: all 33 player badges on the tactics
+pitches are reachable and focusable, every element with a button role can be
+tabbed to, :focus-visible is styled, and Escape closes the lightbox. The one
+thing missing is a skip link, which is still missing.
+
+41 site checks, 14 data checks.

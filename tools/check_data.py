@@ -171,6 +171,16 @@ def main():
               if len(re.findall(r'\b' + re.escape(n) + r'\b', t)) <= 1]
     ok('no function nothing can call', not orphan, ', '.join(orphan[:4]))
 
+    # Two functions of one name in one scope is checked by check.mjs, with
+    # a real parser: counting braces here called three innocent pairs guilty
+    # because it could not see that they sit in scopes of their own.
+
+    # An id written into the markup more than once: getElementById returns the
+    # first, so the rest are unreachable by every normal means.
+    ids = re.findall(r'\sid="([A-Za-z][\w-]*)"', t)
+    dupe = sorted(set(i for i in ids if ids.count(i) > 1))
+    ok('no id is used twice in the markup', not dupe, ', '.join(dupe[:4]))
+
     print('\nan independent re-derivation')
     for pid in DERIVED:
         r = subprocess.run([sys.executable, '-I', os.path.join(D, 'verify_plan.py'), pid],
