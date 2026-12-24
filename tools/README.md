@@ -764,3 +764,31 @@ sheet again in place: it moves the cache-buster on, clears the success flags,
 puts the loading cells back, re-runs the five loaders and re-arms the report.
 Measured: no navigation, sixteen fresh requests, scroll position kept. The
 header icon still does the full reload, which is what it is for.
+
+## A broad pass over the whole site
+
+Four things, found by measuring the file and by opening every page at 1180 and
+390 pixels.
+
+Sixty-four kilobytes were being shipped to produce one date. The page carried
+the full match logs for all five derived plans, every statistic of every one
+of the fifty matches, and the only thing any of it was used for was labelling
+and ordering the dropdown by each coach's most recent match. The logs live in
+tools/match_logs.json, where the pipeline reads them; the page now carries the
+five dates. index.html goes from 504 KB to 442 KB, and the dropdown is
+character for character what it was.
+
+showSeason() called with nothing, or with a year the site has no sheet for,
+printed "Season undefined" over an empty page. Routing guards against it, but
+the function is global and did not guard itself. It now falls back to the
+current season.
+
+The draws page said "Loading competitors" for as long as the page was open
+when the sheet was down, because its state only ever moved from loading to ok
+and the failure line beneath it could never be reached. It now gives up after
+3.8 seconds and says so, with a Try again that puts it back to waiting.
+
+And its tournament pool reported "no unplayed ad hoc tournaments in the pool"
+when nothing had loaded, which is the same lie the race chart was telling: a
+statement about the calendar standing in for a failed request. It only counts
+as loaded when it loaded.
