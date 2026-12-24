@@ -737,3 +737,30 @@ instead of a scroll away, with the edge of the next pitch showing so it is
 clear there is one. The desktop layout is untouched.
 
 Serbia on a 390-pixel screen goes from 3880 pixels to 2929.
+
+## When the sheet does not answer
+
+The league tables come from a published Google Sheet, and this workspace
+cannot reach docs.google.com, which turned out to be the best possible test
+rig: it shows exactly what a visitor sees when they are offline or the sheet
+is down.
+
+The site already refused to invent data, which is right. Three things around
+that were not.
+
+The race chart said the chart appears once tournaments are played. That is a
+statement about the season and it was being shown when the truth was that
+nothing had loaded. A visitor would read it as the season not having started.
+It now distinguishes the two cases.
+
+Every failure said to try the refresh button, which is a small icon in the
+header, several screens up on a phone. Each message now carries its own Try
+again, and one listener on the document picks up buttons written into
+messages long after the page was built.
+
+And the retry was reloading the entire document, half a megabyte, to re-fetch
+a few CSV files, losing the reader's place on the page. Try again now asks the
+sheet again in place: it moves the cache-buster on, clears the success flags,
+puts the loading cells back, re-runs the five loaders and re-arms the report.
+Measured: no navigation, sixteen fresh requests, scroll position kept. The
+header icon still does the full reload, which is what it is for.
