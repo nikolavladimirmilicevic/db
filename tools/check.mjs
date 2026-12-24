@@ -408,6 +408,45 @@ async function checkTactics(ctx) {
     if (hit.length) { over += hit.length; worst = `${id}: ${hit.length} pairs`; }
   }
   ok('no position badge covers another', over === 0, worst);
+
+  /* the eleven on the move: one pitch, and the men actually travel */
+  await pg.selectOption('#tc-plan', 'riera-a');
+  await pg.waitForTimeout(400);
+  await pg.click('#tc-motion');
+  await pg.waitForTimeout(500);
+  const spots = () => pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-pl')]
+    .map(g => (g.style.transform || '') + '|' + g.querySelector('text').textContent));
+  const one = await pg.evaluate(() => document.querySelectorAll('#tc-pitches svg').length);
+  const a0 = await spots();
+  await pg.waitForTimeout(2500);
+  const a1 = await spots();
+  ok('watching it move leaves one pitch', one === 1, one + ' pitches');
+  ok('the eleven travel between the shapes',
+     a0.filter((s, i) => s !== a1[i]).length > 0,
+     a0.filter((s, i) => s !== a1[i]).length + ' changed');
+  /* the caption names both ends while they travel, and one when they land,
+     so it never claims a shape the badges have not been relettered into */
+  await pg.click('#tc-phase .tc-dot[data-p="0"]');
+  await pg.waitForTimeout(1300);
+  await pg.click('#tc-phase .tc-dot[data-p="1"]');
+  await pg.waitForTimeout(250);
+  const mid = await pg.evaluate(() => document.querySelector('#tc-pitches .tc-cap b').textContent);
+  await pg.waitForTimeout(1200);
+  const land = await pg.evaluate(() => document.querySelector('#tc-pitches .tc-cap b').textContent);
+  ok('the caption names both ends while they travel', /\u2192/.test(mid), mid);
+  ok('and one shape once they land', land === 'In possession', land);
+
+  await pg.click('#tc-phase .tc-dot[data-p="0"]');
+  await pg.waitForTimeout(1400);
+  const h1 = await spots();
+  await pg.waitForTimeout(2600);
+  const h2 = await spots();
+  ok('tapping a shape holds it there', h1.join() === h2.join());
+  await pg.click('#tc-motion');
+  await pg.waitForTimeout(400);
+  ok('turning it off gives the three pitches back',
+     (await pg.evaluate(() => document.querySelectorAll('#tc-pitches svg').length)) === 3
+     && (await pg.evaluate(() => document.getElementById('tc-phase').hidden)));
   await pg.close();
 }
 

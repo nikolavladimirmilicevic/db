@@ -1115,3 +1115,38 @@ every screen size because an SVG scales the problem with everything else.
 
 A check now fails on any badge covering another, proved by turning the
 shrinking off: flick-433 has a pair that overlaps without it.
+
+## Watching it move
+
+The three pitches say where the eleven stand in each shape and leave the
+journey between them to the reader. The tactics page now also draws the same
+reading as the thing it describes: one pitch, and the eleven carried from the
+kick-off into the shape with the ball, into the shape without it, and back,
+on a loop. "Watch it move" turns it on, and the three shapes below it hold it
+wherever you want to look.
+
+The move is a transform on the whole group, so the badge, the name under it
+and the gold ring on the selected man travel together, and a man tapped
+mid-journey keeps his ring and keeps moving. The badge is relettered when it
+lands rather than when it sets off, because a man is not yet a midfielder
+while he is still walking out of defence; so while they travel the caption
+names both ends of the journey and settles on the new shape at the same
+moment the letters do.
+
+Two things in the drawing had to be generalised for it. The badge shrink and
+the line a name drops to were both worked out for the one shape being drawn;
+now they are worked out across every shape the badge will take, so nothing
+collides anywhere in the loop. And a pair that will not fit shrinks by the
+same amount, which left a full-width DMF standing between two cut-down ones
+reading as a mistake rather than as room: everyone within about three
+positions now takes the smallest size among them. That shows in the three
+static pitches too.
+
+Anyone whose device asks for less motion gets the shapes without the travel.
+
+Checked: one pitch while it runs, the eleven actually travel, tapping a shape
+holds it there, the caption names both ends mid-flight and one shape on
+landing, and turning it off gives the three pitches back. Both failure modes
+were proved by planting them.
+
+50 site checks, 14 data checks.

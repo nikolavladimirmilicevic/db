@@ -616,6 +616,25 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-prog{height:8px;background:var(--ink-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:1;min-width:150px;max-width:380px}
 #tactics-page .tc-prog div{height:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold));width:0;transition:width .3s}
 #tactics-page .tc-progtxt{font-size:12.5px;color:var(--muted);font-weight:700}
+/* The three shapes are three pictures, and the move between them is left to
+   the reader. One pitch that carries the eleven from kick-off into the shape
+   with the ball and back shows the same thing in the form it actually takes.
+   The move is a transform on the group, so the badge, its name and the gold
+   ring on the selected man all travel together. */
+#tactics-page .tc-fhrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#tactics-page .tc-fhrow .tc-h{margin-bottom:0}
+#tactics-page .tc-motion-btn{margin-bottom:6px}
+#tactics-page .tc-motion-btn[aria-pressed="true"]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+@media(min-width:861px){#tactics-page .tc-pitches.tc-motion{grid-template-columns:minmax(0,520px)}}
+#tc-pitches.tc-motion .tc-pl{transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+#tactics-page .tc-phase{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+#tactics-page .tc-dot{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;letter-spacing:.02em;
+ color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px;min-height:32px;cursor:pointer}
+#tactics-page .tc-dot:hover{color:var(--white)}
+#tactics-page .tc-dot[aria-pressed="true"]{color:var(--ink);background:var(--silver);border-color:var(--silver)}
+#tactics-page .tc-phase em{color:var(--muted);font-size:12.5px;font-style:normal}
+@media (prefers-reduced-motion:reduce){#tc-pitches.tc-motion .tc-pl{transition:none}}
+@media (max-width:760px){#tactics-page .tc-fhrow{align-items:center}#tactics-page .tc-motion-btn{margin-bottom:0}}
 #tactics-page .tc-btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--silver);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer}
 #tactics-page .tc-btn:hover{color:var(--white);border-color:rgba(170,160,220,.34)}
 #tactics-page .tc-steps{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
@@ -1127,9 +1146,10 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="tc-stats" id="tc-stats" hidden></div>
 
   <div id="tc-body" hidden>
-  <h3 class="tc-h" id="tc-fhead">Formations</h3>
+  <div class="tc-fhrow"><h3 class="tc-h" id="tc-fhead">Formations</h3><button type="button" class="tc-btn tc-motion-btn" id="tc-motion" aria-pressed="false" hidden>Watch it move</button></div>
   <p class="tc-sub">Drawn on the grid the game actually offers: 40 positions up the pitch and 101 across it, with the opponent’s goal at the top. The numbers down the left are the positions where one band of the pitch ends and the next begins. Tap a player to read exactly how far from the edges his badge goes, and how far it moves in the other two formations.</p>
   <div class="tc-pitches" id="tc-pitches"></div>
+  <div class="tc-phase" id="tc-phase" hidden></div>
   <p class="tc-legend">
     <span><i style="background:var(--tc-df)"></i>Defender</span>
     <span><i style="background:var(--tc-mf)"></i>Midfielder</span>
@@ -3201,7 +3221,8 @@ const load=id=>{try{return JSON.parse(localStorage.getItem(KEY(id))||'{}')}catch
 const save=(id,v)=>{try{localStorage.setItem(KEY(id),JSON.stringify(v))}catch(e){}};
 const VIEWS=()=>T.fluid?[['b','Kick-off',T.preset],['a','In possession','fluid formation'],['d','Out of possession','fluid formation']]:[['b','Formation',T.preset]];
 
-function pitch(key,name,sub){
+function pitch(key,name,sub,allKeys){
+ const KEYS=allKeys||[key];
  /* The pitch is the eleven grass stripes the game mows and nothing over them.
     The grid is laid where the game puts it, measured on the one Game Plan
     screen of the online meta and on nothing else. Its forwards stand on
@@ -3252,38 +3273,121 @@ function pitch(key,name,sub){
  const bwOf = l => Math.max(8.4, l.length * 3.1 + 3.6);
  const bScale = [];
  T.players.forEach((p, i) => {
-   const [l, r, c] = p[key];
    let f = 1;
-   T.players.forEach((q, j) => {
-     if (i === j) return;
-     const [l2, r2, c2] = q[key];
-     if (Math.abs(Y(r) - Y(r2)) > 3.4) return;          // not on the same line
-     const space = Math.abs(X(c) - X(c2)) - 0.7;         // a hair of air
-     const need = (bwOf(l) + bwOf(l2)) / 2;
-     if (need > space) f = Math.min(f, space / need);
+   KEYS.forEach(k => {
+     const [l, r, c] = p[k];
+     T.players.forEach((q, j) => {
+       if (i === j) return;
+       const [l2, r2, c2] = q[k];
+       if (Math.abs(Y(r) - Y(r2)) > 3.4) return;        // not on the same line
+       const space = Math.abs(X(c) - X(c2)) - 0.7;       // a hair of air
+       const need = (bwOf(l) + bwOf(l2)) / 2;
+       if (need > space) f = Math.min(f, space / need);
+     });
    });
    bScale[i] = Math.max(0.62, f);
  });
- const LH=3.6, half=p=>p.n.length*.75+.5, place=[];
- T.players.forEach((p,i)=>{const [,r,c]=p[key],cx=X(c);let ny=Y(r)+4.74;
+ /* A pair that will not fit shrinks by the same amount, because the cut is
+    worked out between the two of them. A third man standing on the same line
+    who happens to clear everybody kept his full size, and a full-width DMF
+    beside two cut-down ones read as a mistake rather than as room. Everyone within
+    about three positions of him now takes the smallest size among them. */
+ const bLine = bScale.slice();
+ T.players.forEach((p, i) => {
+   KEYS.forEach(k => {
+     const r = Y(p[k][1]);
+     T.players.forEach((q, j) => {
+       if (Math.abs(r - Y(q[k][1])) <= 6.5) bLine[i] = Math.min(bLine[i], bScale[j]);
+     });
+   });
+ });
+ for (let i = 0; i < bLine.length; i++) bScale[i] = bLine[i];
+ /* The name rides a fixed distance under its own badge, so the line it is
+    given has to be clear of the others in every shape the badge will take,
+    not just the one being drawn. */
+ const LH=3.6, half=p=>p.n.length*.75+.5, done=[], off=[];
+ T.players.forEach((p,i)=>{let o=4.74;
   for(let guard=0;guard<6;guard++){
-   const hit=place.some(o=>Math.abs(o.ny-ny)<LH-.4&&Math.abs(o.cx-cx)<half(o.p)+half(p));
-   if(!hit)break; ny+=LH;}
-  place.push({cx,ny,p});});
- T.players.forEach((p,i)=>{const [l,r,c]=p[key],on=i===sel,cx=X(c),cy=Y(r),col=ROLE(l),ny=place[i].ny,bf=bScale[i],bw=bwOf(l)*bf;
-  s+=`<g class="tc-pl" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-7.5}" y="${cy-2.7}" width="15" height="9.6" rx="1" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${(cx-bw/2).toFixed(2)}" y="${(cy-1.81*bf).toFixed(2)}" width="${bw.toFixed(2)}" height="${(3.62*bf).toFixed(2)}" rx=".45" fill="#17132e"/><text x="${cx}" y="${(cy+.95*bf).toFixed(2)}" text-anchor="middle" font-size="${(2.7*bf).toFixed(2)}" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text>${ny>cy+5.2?`<line x1="${cx}" y1="${cy+2.2}" x2="${cx}" y2="${ny-2.1}" stroke="#fff" stroke-width=".25" opacity=".5"/>`:''}<text x="${cx}" y="${ny}" text-anchor="middle" font-size="2.7" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".52" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
+   const hit=done.some(q=>KEYS.some(k=>
+     Math.abs((Y(p[k][1])+o)-(Y(q.p[k][1])+q.o))<LH-.4 &&
+     Math.abs(X(p[k][2])-X(q.p[k][2]))<half(q.p)+half(p)));
+   if(!hit)break; o+=LH;}
+  done.push({p,o}); off[i]=o;});
+ T.players.forEach((p,i)=>{const [l,r,c]=p[key],on=i===sel,cx=X(c),cy=Y(r),col=ROLE(l),ny=cy+off[i],bf=bScale[i],bw=bwOf(l)*bf;
+  s+=`<g class="tc-pl" data-i="${i}" data-bf="${bf.toFixed(3)}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${l}, ${code(r,c)}">${on?`<rect x="${cx-7.5}" y="${cy-2.7}" width="15" height="9.6" rx="1" fill="none" stroke="var(--gold)" stroke-width=".7"/>`:''}<rect x="${(cx-bw/2).toFixed(2)}" y="${(cy-1.81*bf).toFixed(2)}" width="${bw.toFixed(2)}" height="${(3.62*bf).toFixed(2)}" rx=".45" fill="#17132e"/><text x="${cx}" y="${(cy+.95*bf).toFixed(2)}" text-anchor="middle" font-size="${(2.7*bf).toFixed(2)}" font-weight="800" fill="${col}" font-family="Nunito,sans-serif">${l}</text>${ny>cy+5.2?`<line x1="${cx}" y1="${cy+2.2}" x2="${cx}" y2="${ny-2.1}" stroke="#fff" stroke-width=".25" opacity=".5"/>`:''}<text x="${cx}" y="${ny}" text-anchor="middle" font-size="2.7" font-weight="800" fill="#fff" stroke="#10220c" stroke-width=".52" paint-order="stroke" font-family="Nunito,sans-serif">${esc(p.n)}</text></g>`});
  return `<figure class="tc-fig"><figcaption class="tc-cap"><b>${esc(name)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="-2 -3 90 108" role="img" aria-label="${esc(name)} formation">${s}</svg></figure>`;
 }
 
+/* Watching it move.
+   The three pitches say where the eleven stand in each shape and leave the
+   journey between them to the reader. This is the same reading drawn as the
+   thing it describes: one pitch, and the eleven carried from the kick-off
+   into the shape with the ball, into the shape without it, and back. The
+   move is a transform on the whole group, so the badge, the name under it
+   and the gold ring on the selected man travel together, and the badge is
+   relettered at the end of each leg because a man who starts as a centre
+   back arrives as a midfielder. Anyone whose device asks for less motion
+   gets the shapes without the travel and steps through them himself. */
+const PHASES=[['b','Kick-off'],['a','In possession'],['d','Out of possession']];
+let MOTION=false, mPhase=0, mTimer=null, mLabel=null, mHeld=false;
+const mReduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const mW=83, mX=c=>(7.5+(c-1)*.85)/100*mW, mY=r=>r>ROWS?92.9:8.965625+1.978125*r;
+function mStop(){ if(mTimer){clearInterval(mTimer);mTimer=null;} }
+function mStart(){ mStop(); if(!mReduced()&&!mHeld) mTimer=setInterval(()=>mShow(mPhase+1),2200); }
+function mLetters(key){
+  document.querySelectorAll('#tc-pitches .tc-pl').forEach(el=>{
+    const p=T.players[+el.dataset.i]; if(!p) return;
+    const l=p[key][0], bf=+el.dataset.bf||1, bw=Math.max(8.4,l.length*3.1+3.6)*bf, cx=mX(p.b[2]);
+    const box=el.querySelector('rect[fill="#17132e"]'), lab=el.querySelector('text');
+    if(box){ box.setAttribute('x',(cx-bw/2).toFixed(2)); box.setAttribute('width',bw.toFixed(2)); }
+    if(lab){ lab.textContent=l; lab.setAttribute('fill',ROLE(l)); }
+  });
+}
+function mApply(instant,prev){
+  const box=document.getElementById('tc-pitches'), key=PHASES[mPhase][0];
+  if(!box) return;
+  if(instant) box.classList.remove('tc-motion');
+  box.querySelectorAll('.tc-pl').forEach(el=>{
+    const p=T.players[+el.dataset.i]; if(!p) return;
+    el.style.transform='translate('+(mX(p[key][2])-mX(p.b[2])).toFixed(2)+'px,'
+                                   +(mY(p[key][1])-mY(p.b[1])).toFixed(2)+'px)';
+  });
+  if(instant){ void box.offsetWidth; box.classList.add('tc-motion'); }
+  /* The badge is relettered when it lands, not when it sets off, because a
+     man is not yet a midfielder while he is still walking out of defence.
+     So while they travel the caption names both ends of the journey and
+     settles on the new shape at the same moment the letters do. */
+  const cap=box.querySelector('.tc-cap b'), name=PHASES[mPhase][1];
+  const travelling=!instant&&!mReduced()&&prev!=null&&prev!==mPhase;
+  if(cap) cap.textContent=travelling?PHASES[prev][1]+' \u2192 '+name:name;
+  clearTimeout(mLabel);
+  if(travelling) mLabel=setTimeout(()=>{mLetters(key); if(cap) cap.textContent=name;},880);
+  else mLetters(key);
+}
+function mShow(n){ const prev=mPhase; mPhase=(n+PHASES.length)%PHASES.length; mApply(false,prev); mRow(); }
+function mRow(){
+  const el=document.getElementById('tc-phase'); if(!el) return;
+  el.hidden=!(MOTION&&T.fluid);
+  if(el.hidden){ el.innerHTML=''; return; }
+  el.innerHTML=PHASES.map((ph,i)=>'<button type="button" class="tc-dot" data-p="'+i+'" aria-pressed="'+(i===mPhase)+'">'+ph[1]+'</button>').join('')
+    +(mReduced()?'<em>Your device asks for less motion, so the shapes change without the travel.</em>'
+      :mTimer?'<em>Tap a shape to hold it there.</em>'
+             :'<button type="button" class="tc-dot" data-p="play">Set it going again</button>');
+}
+
 function draw(){
- const V=VIEWS(), cols=`grid-template-columns:120px repeat(${V.length},minmax(0,1fr))`;
+ const moving=MOTION&&T.fluid;
+ const V=moving?[['b','Kick-off',T.preset]]:VIEWS(), cols=`grid-template-columns:120px repeat(${V.length},minmax(0,1fr))`;
  const iss=check(T);
  $('#tc-check').innerHTML=iss.length
    ? `<b class="bad">Zone check: ${iss.length} problem${iss.length>1?'s':''}</b><br>${iss.map(esc).join('<br>')}`
    : '<b class="ok">Zone check passed:</b> every player stands inside the band and the lane his position allows, and no two of them are closer than the game permits.';
- $('#tc-fhead').textContent=V.length>1?'Three formations, side by side':'Formation';
- $('#tc-pitches').className='tc-pitches'+(V.length>1?'':' tc-one');
- $('#tc-pitches').innerHTML=V.map(v=>pitch(...v)).join('');
+ $('#tc-fhead').textContent=moving?'The eleven on the move':(V.length>1?'Three formations, side by side':'Formation');
+ $('#tc-motion').hidden=!T.fluid;
+ $('#tc-pitches').className='tc-pitches'+(V.length>1?'':' tc-one')+(moving?' tc-motion':'');
+ $('#tc-pitches').innerHTML=V.map(v=>pitch(...v,moving?['b','a','d']:null)).join('');
+ if(moving){ mApply(true); } else { mStop(); }
+ mRow();
  const p=sel>=0?T.players[sel]:null;
  /* The panel is the precise reading, so it keeps the grid numbers the lean
     table drops. A shape that never left the kick-off does not repeat them:
@@ -3403,6 +3507,20 @@ return function initTactics(){
   $('#tc-detail').addEventListener('click',e=>{if(e.target.id==='tc-close'){sel=-1;draw()}});
   $('#tc-steps').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const st=load(T.id);st[id]=e.target.checked;save(T.id,st);steps()});
   $('#tc-reset').addEventListener('click',()=>{save(T.id,{});steps()});
+  $('#tc-motion').addEventListener('click',()=>{
+    MOTION=!MOTION; mHeld=false; mPhase=0; mStop();
+    const b=$('#tc-motion');
+    b.setAttribute('aria-pressed',MOTION?'true':'false');
+    b.textContent=MOTION?'Show the three':'Watch it move';
+    draw();
+    if(MOTION) mStart();
+    mRow();
+  });
+  $('#tc-phase').addEventListener('click',e=>{
+    const b=e.target.closest('.tc-dot'); if(!b) return;
+    if(b.dataset.p==='play'){ mHeld=false; mStart(); mRow(); return; }
+    const prev=mPhase; mHeld=true; mStop(); mPhase=+b.dataset.p; mApply(false,prev); mRow();
+  });
   pick('');
 };
 })();
