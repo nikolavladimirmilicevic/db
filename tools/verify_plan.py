@@ -116,15 +116,14 @@ for li,i in OUT:
     mdep[(li,i)]=sum(x['dep']-MATCHDEP[x['d']] for x in a)/len(a)+GLOBDEP
     mwid[(li,i)]=sum(x['wid']-MATCHWID[x['d']] for x in a)/len(a)+GLOBWID
     meas[(li,i)]=(None, to_col(sum(x['wid'] for x in a)/len(a)), len(a), bool(mine))
-# the real shape on its own reading, stretched across onto the kick-off's
-# own widest men
+# The average-positions graphic covers the whole pitch, so every man goes
+# exactly where it drew him, translated into the proportions of the PES
+# pitch: no anchoring onto the kick-off's outermost men and no stretching
+# across onto its widest. Only the kick-off itself is still pinned.
 _mrw={k:to_row(mdep[k]) for k in OUT}
-_ml,_me=_line([_mrw[k] for k in OUT])
-_kc=[kick[k][1] for k in OUT]
-_ws=[mwid[k] for k in OUT]; _lo,_hi2=min(_ws),max(_ws); _a,_b2=min(_kc),max(_kc)
-_cg=0.0 if _hi2<=_lo else float(_b2-_a)/(_hi2-_lo)
+_mex={k: 1+(89.05625-mdep[k])/1.978125 for k in OUT}
 for k in OUT:
-    meas[k]=(_ml(_mrw[k]), min(101,max(1,int(round(_a+(mwid[k]-_lo)*_cg)))))+meas[k][2:]
+    meas[k]=(_mrw[k], to_col(mwid[k]))+meas[k][2:]
 att={}; dfn={}
 for k in OUT:
     K=kick[k]; M=meas[k][:2]
@@ -133,7 +132,7 @@ for k in OUT:
     else: att[k],dfn[k]=K,M
 EX={}
 for _nm,_d in (('b',kick),('a',att),('d',dfn)):
-    for k in OUT: EX[(_nm,k)]=(_ke(_krw[k[0]]) if _d[k]==kick[k] else _me(_mrw[k]))
+    for k in OUT: EX[(_nm,k)]=(_ke(_krw[k[0]]) if _d[k]==kick[k] else _mex[k])
 
 # 5 wide or central, by lanes
 role=lambda li:'def' if li==0 else ('att' if li==nl-1 else 'mid')

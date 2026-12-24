@@ -68,15 +68,20 @@ def build(pid, LOGS, AVG, KICK):
         s['n'] = len(a)
         s['mdep'] = (sum(x['dep'] - MDEP[x['d']] for x in a) / len(a) + GLOB) if a else None
         s['mwid'] = (sum(x['wid'] - MWID[x['d']] for x in a) / len(a) + GLOBW) if a else None
-    # the average positions are slid as one set, so every gap the graphic drew
-    # between the eleven survives the move
-    # the real shape is laid out on its own reading, and across the width it
-    # is stretched onto the kick-off's own widest men
-    lay, exact = derive.anchor_on([derive.to_row(s['mdep']) for s in S])
-    rc = derive.real_cols([s['mwid'] for s in S], [s['kick'][1] for s in S])
+    # The kick-off graphic draws one half of the pitch, so it is pinned: its
+    # first and last lines go on the game's own first and last lines and the
+    # widths come straight off it. The average-positions graphic is a whole
+    # pitch, so it needs none of that. Every man goes exactly where Sofascore
+    # drew him, up and across, in the proportions of the PES pitch and nothing
+    # else: no anchoring onto the kick-off's outermost men, no stretching to
+    # its widest. What the shape loses by not being pinned, it gains in being
+    # true, and where the result leaves the game short of its two defenders or
+    # its forward, the minimum vertical move is made later, to the deepest two
+    # and the highest one, and to nobody else.
     for g, s in enumerate(S):
-        s['meas'] = (lay(derive.to_row(s['mdep'])), rc[g])
-        s['mexact'] = exact(derive.to_row(s['mdep']))
+        s['meas'] = (derive.to_row(s['mdep']), derive.to_col(s['mwid']))
+        s['mexact'] = (1 + (derive.TOPDEP - s['mdep']) / derive.STEP
+                       if s['mdep'] is not None else None)
         Kk, M = s['kick'], s['meas']
         if M[0] is None or M[0] == Kk[0]:
             s['att'] = s['dfn'] = Kk

@@ -16,8 +16,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     31,
-     20
+     23,
+     27
     ],
     "kick": [
      "CB",
@@ -25,9 +25,9 @@
      16
     ],
     "att": [
-     "CB",
-     31,
-     20
+     "DMF",
+     23,
+     24
     ],
     "def": [
      "CB",
@@ -36,12 +36,12 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 31.25,
+     "att": 23.177356503422864,
      "def": 33.0
     },
     "cols": {
      "kick": 16,
-     "att": 20,
+     "att": 27,
      "def": 16
     },
     "held": {
@@ -59,8 +59,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     36,
-     53
+     26,
+     56
     ],
     "kick": [
      "CB",
@@ -69,28 +69,28 @@
     ],
     "att": [
      "CB",
-     33,
-     51
+     30,
+     56
     ],
     "def": [
      "CB",
-     36,
-     53
+     33,
+     51
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
-     "def": 36.5
+     "att": 26.17514481305951,
+     "def": 33.0
     },
     "cols": {
      "kick": 51,
-     "att": 51,
-     "def": 53
+     "att": 56,
+     "def": 51
     },
     "held": {
      "kick": true,
-     "att": true,
-     "def": false
+     "att": false,
+     "def": true
     }
    },
    {
@@ -102,7 +102,7 @@
     "n": 3,
     "proxy": true,
     "meas": [
-     33,
+     24,
      75
     ],
     "kick": [
@@ -112,8 +112,8 @@
     ],
     "att": [
      "CB",
-     33,
-     86
+     30,
+     75
     ],
     "def": [
      "CB",
@@ -122,17 +122,17 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
+     "att": 24.316482359136394,
      "def": 33.0
     },
     "cols": {
      "kick": 86,
-     "att": 86,
+     "att": 75,
      "def": 86
     },
     "held": {
      "kick": true,
-     "att": true,
+     "att": false,
      "def": true
     }
    },
@@ -145,8 +145,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     16,
-     9
+     14,
+     18
     ],
     "kick": [
      "LMF",
@@ -154,9 +154,9 @@
      9
     ],
     "att": [
-     "LMF",
-     16,
-     9
+     "CMF",
+     14,
+     15
     ],
     "def": [
      "LMF",
@@ -165,12 +165,12 @@
     ],
     "exact": {
      "kick": 22.733333333333334,
-     "att": 15.5,
+     "att": 13.587467087941025,
      "def": 22.733333333333334
     },
     "cols": {
      "kick": 9,
-     "att": 9,
+     "att": 18,
      "def": 9
     },
     "held": {
@@ -188,8 +188,8 @@
     "n": 3,
     "proxy": false,
     "meas": [
-     31,
-     43
+     23,
+     47
     ],
     "kick": [
      "DMF",
@@ -202,24 +202,24 @@
      37
     ],
     "def": [
-     "CB",
-     31,
-     43
+     "DMF",
+     23,
+     37
     ],
     "exact": {
      "kick": 22.733333333333334,
      "att": 22.733333333333334,
-     "def": 31.25
+     "def": 22.733333333333334
     },
     "cols": {
      "kick": 37,
      "att": 37,
-     "def": 43
+     "def": 37
     },
     "held": {
      "kick": true,
      "att": true,
-     "def": false
+     "def": true
     }
    },
    {
@@ -231,32 +231,32 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     21,
-     64
+     17,
+     65
     ],
     "kick": [
-     "DMF",
+     "CMF",
      23,
      65
     ],
     "att": [
-     "DMF",
-     21,
-     64
+     "CMF",
+     17,
+     65
     ],
     "def": [
-     "DMF",
+     "CMF",
      23,
      65
     ],
     "exact": {
      "kick": 22.733333333333334,
-     "att": 20.75,
+     "att": 17.22727751448131,
      "def": 22.733333333333334
     },
     "cols": {
      "kick": 65,
-     "att": 64,
+     "att": 65,
      "def": 65
     },
     "held": {
@@ -274,8 +274,8 @@
     "n": 1,
     "proxy": false,
     "meas": [
-     5,
-     93
+     8,
+     90
     ],
     "kick": [
      "RMF",
@@ -284,8 +284,8 @@
     ],
     "att": [
      "RWF",
-     5,
-     93
+     8,
+     90
     ],
     "def": [
      "RMF",
@@ -294,12 +294,12 @@
     ],
     "exact": {
      "kick": 22.733333333333334,
-     "att": 5.0,
+     "att": 7.556503422854141,
      "def": 22.733333333333334
     },
     "cols": {
      "kick": 93,
-     "att": 93,
+     "att": 90,
      "def": 93
     },
     "held": {
@@ -317,8 +317,8 @@
     "n": 1,
     "proxy": false,
     "meas": [
-     19,
-     64
+     16,
+     65
     ],
     "kick": [
      "AMF",
@@ -332,18 +332,18 @@
     ],
     "def": [
      "AMF",
-     18,
-     64
+     16,
+     61
     ],
     "exact": {
      "kick": 13.4,
      "att": 13.4,
-     "def": 19.0
+     "def": 15.84718272775146
     },
     "cols": {
      "kick": 28,
      "att": 28,
-     "def": 64
+     "def": 65
     },
     "held": {
      "kick": true,
@@ -361,7 +361,7 @@
     "proxy": false,
     "meas": [
      12,
-     28
+     34
     ],
     "kick": [
      "AMF",
@@ -370,8 +370,8 @@
     ],
     "att": [
      "SS",
-     8,
-     28
+     12,
+     41
     ],
     "def": [
      "AMF",
@@ -380,12 +380,12 @@
     ],
     "exact": {
      "kick": 13.4,
-     "att": 12.0,
+     "att": 11.85350184307531,
      "def": 13.4
     },
     "cols": {
      "kick": 74,
-     "att": 28,
+     "att": 34,
      "def": 74
     },
     "held": {
@@ -403,8 +403,8 @@
     "n": 1,
     "proxy": false,
     "meas": [
-     10,
-     49
+     11,
+     53
     ],
     "kick": [
      "CF",
@@ -418,18 +418,18 @@
     ],
     "def": [
      "SS",
-     10,
-     49
+     11,
+     53
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 10.25
+     "def": 10.589678778304378
     },
     "cols": {
      "kick": 51,
      "att": 51,
-     "def": 49
+     "def": 53
     },
     "held": {
      "kick": true,
@@ -458,7 +458,7 @@
     "n": 3,
     "proxy": false,
     "meas": [
-     21,
+     23,
      9
     ],
     "kick": [
@@ -468,7 +468,7 @@
     ],
     "att": [
      "LMF",
-     21,
+     23,
      9
     ],
     "def": [
@@ -478,7 +478,7 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 20.555555555555557,
+     "att": 22.702496050552924,
      "def": 33.0
     },
     "cols": {
@@ -501,451 +501,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     36,
+     33,
      35
-    ],
-    "kick": [
-     "CB",
-     33,
-     37
-    ],
-    "att": [
-     "CB",
-     33,
-     37
-    ],
-    "def": [
-     "CB",
-     36,
-     35
-    ],
-    "exact": {
-     "kick": 33.0,
-     "att": 33.0,
-     "def": 36.111111111111114
-    },
-    "cols": {
-     "kick": 37,
-     "att": 37,
-     "def": 35
-    },
-    "held": {
-     "kick": true,
-     "att": true,
-     "def": false
-    }
-   },
-   {
-    "name": "Ferdinand",
-    "num": "Ferdinand",
-    "role": "def",
-    "side": "C",
-    "how": "slot",
-    "n": 2,
-    "proxy": false,
-    "meas": [
-     33,
-     63
-    ],
-    "kick": [
-     "CB",
-     33,
-     65
-    ],
-    "att": [
-     "CB",
-     33,
-     65
-    ],
-    "def": [
-     "CB",
-     33,
-     65
-    ],
-    "exact": {
-     "kick": 33.0,
-     "att": 33.0,
-     "def": 33.0
-    },
-    "cols": {
-     "kick": 65,
-     "att": 65,
-     "def": 65
-    },
-    "held": {
-     "kick": true,
-     "att": true,
-     "def": true
-    }
-   },
-   {
-    "name": "Hargreaves",
-    "num": "Hargreaves",
-    "role": "def",
-    "side": "R",
-    "how": "slot",
-    "n": 2,
-    "proxy": false,
-    "meas": [
-     22,
-     93
-    ],
-    "kick": [
-     "RB",
-     33,
-     93
-    ],
-    "att": [
-     "RMF",
-     22,
-     93
-    ],
-    "def": [
-     "RB",
-     33,
-     93
-    ],
-    "exact": {
-     "kick": 33.0,
-     "att": 22.11111111111111,
-     "def": 33.0
-    },
-    "cols": {
-     "kick": 93,
-     "att": 93,
-     "def": 93
-    },
-    "held": {
-     "kick": true,
-     "att": false,
-     "def": true
-    }
-   },
-   {
-    "name": "Nani",
-    "num": "Nani",
-    "role": "mid",
-    "side": "L",
-    "how": "slot",
-    "n": 3,
-    "proxy": false,
-    "meas": [
-     5,
-     46
-    ],
-    "kick": [
-     "LMF",
-     18,
-     9
-    ],
-    "att": [
-     "SS",
-     5,
-     46
-    ],
-    "def": [
-     "LMF",
-     18,
-     9
-    ],
-    "exact": {
-     "kick": 18.44,
-     "att": 5.0,
-     "def": 18.44
-    },
-    "cols": {
-     "kick": 9,
-     "att": 46,
-     "def": 9
-    },
-    "held": {
-     "kick": true,
-     "att": false,
-     "def": true
-    }
-   },
-   {
-    "name": "Carrick",
-    "num": "Carrick",
-    "role": "mid",
-    "side": "C",
-    "how": "slot",
-    "n": 2,
-    "proxy": false,
-    "meas": [
-     22,
-     42
-    ],
-    "kick": [
-     "CMF",
-     18,
-     37
-    ],
-    "att": [
-     "CMF",
-     18,
-     37
-    ],
-    "def": [
-     "CMF",
-     22,
-     42
-    ],
-    "exact": {
-     "kick": 18.44,
-     "att": 18.44,
-     "def": 22.11111111111111
-    },
-    "cols": {
-     "kick": 37,
-     "att": 37,
-     "def": 42
-    },
-    "held": {
-     "kick": true,
-     "att": true,
-     "def": false
-    }
-   },
-   {
-    "name": "Scholes",
-    "num": "Scholes",
-    "role": "mid",
-    "side": "C",
-    "how": "slot",
-    "n": 1,
-    "proxy": false,
-    "meas": [
-     19,
-     36
-    ],
-    "kick": [
-     "AMF",
-     18,
-     65
-    ],
-    "att": [
-     "AMF",
-     18,
-     65
-    ],
-    "def": [
-     "AMF",
-     17,
-     36
-    ],
-    "exact": {
-     "kick": 18.44,
-     "att": 18.44,
-     "def": 19.0
-    },
-    "cols": {
-     "kick": 65,
-     "att": 65,
-     "def": 36
-    },
-    "held": {
-     "kick": true,
-     "att": true,
-     "def": false
-    }
-   },
-   {
-    "name": "Park",
-    "num": "Park",
-    "role": "mid",
-    "side": "R",
-    "how": "slot",
-    "n": 1,
-    "proxy": false,
-    "meas": [
-     13,
-     41
-    ],
-    "kick": [
-     "RMF",
-     18,
-     93
-    ],
-    "att": [
-     "AMF",
-     13,
-     41
-    ],
-    "def": [
-     "RMF",
-     18,
-     93
-    ],
-    "exact": {
-     "kick": 18.44,
-     "att": 12.777777777777779,
-     "def": 18.44
-    },
-    "cols": {
-     "kick": 93,
-     "att": 41,
-     "def": 93
-    },
-    "held": {
-     "kick": true,
-     "att": false,
-     "def": true
-    }
-   },
-   {
-    "name": "Tévez",
-    "num": "Tévez",
-    "role": "att",
-    "side": "C",
-    "how": "slot",
-    "n": 4,
-    "proxy": false,
-    "meas": [
-     8,
-     46
-    ],
-    "kick": [
-     "SS",
-     5,
-     28
-    ],
-    "att": [
-     "SS",
-     5,
-     28
-    ],
-    "def": [
-     "SS",
-     8,
-     46
-    ],
-    "exact": {
-     "kick": 5.0,
-     "att": 5.0,
-     "def": 8.11111111111111
-    },
-    "cols": {
-     "kick": 28,
-     "att": 28,
-     "def": 46
-    },
-    "held": {
-     "kick": true,
-     "att": true,
-     "def": false
-    }
-   },
-   {
-    "name": "Ronaldo",
-    "num": "Ronaldo",
-    "role": "att",
-    "side": "C",
-    "how": "slot",
-    "n": 2,
-    "proxy": false,
-    "meas": [
-     5,
-     32
-    ],
-    "kick": [
-     "CF",
-     5,
-     74
-    ],
-    "att": [
-     "CF",
-     5,
-     74
-    ],
-    "def": [
-     "CF",
-     5,
-     74
-    ],
-    "exact": {
-     "kick": 5.0,
-     "att": 5.0,
-     "def": 5.0
-    },
-    "cols": {
-     "kick": 74,
-     "att": 74,
-     "def": 74
-    },
-    "held": {
-     "kick": true,
-     "att": true,
-     "def": true
-    }
-   }
-  ]
- },
- "flick-433": {
-  "shape": "4-3-3",
-  "dates": [
-   "2026-03-15",
-   "2026-03-07",
-   "2026-02-28",
-   "2026-02-16",
-   "2026-02-12",
-   "2026-02-07"
-  ],
-  "players": [
-   {
-    "name": "Balde",
-    "num": "Balde",
-    "role": "def",
-    "side": "L",
-    "how": "slot",
-    "n": 3,
-    "proxy": false,
-    "meas": [
-     28,
-     9
-    ],
-    "kick": [
-     "LB",
-     33,
-     9
-    ],
-    "att": [
-     "LMF",
-     28,
-     9
-    ],
-    "def": [
-     "LB",
-     33,
-     9
-    ],
-    "exact": {
-     "kick": 33.0,
-     "att": 27.90909090909091,
-     "def": 33.0
-    },
-    "cols": {
-     "kick": 9,
-     "att": 9,
-     "def": 9
-    },
-    "held": {
-     "kick": true,
-     "att": false,
-     "def": true
-    }
-   },
-   {
-    "name": "E. Garcia",
-    "num": "E. Garcia",
-    "role": "def",
-    "side": "C",
-    "how": "slot",
-    "n": 4,
-    "proxy": false,
-    "meas": [
-     33,
-     38
     ],
     "kick": [
      "CB",
@@ -979,16 +536,16 @@
     }
    },
    {
-    "name": "Cubarsi",
-    "num": "Cubarsi",
+    "name": "Ferdinand",
+    "num": "Ferdinand",
     "role": "def",
     "side": "C",
     "how": "slot",
-    "n": 6,
+    "n": 2,
     "proxy": false,
     "meas": [
-     40,
-     60
+     31,
+     64
     ],
     "kick": [
      "CB",
@@ -997,23 +554,152 @@
     ],
     "att": [
      "CB",
-     33,
-     65
+     31,
+     64
     ],
     "def": [
      "CB",
-     40,
-     60
+     33,
+     65
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
-     "def": 40.63636363636363
+     "att": 31.349573459715643,
+     "def": 33.0
     },
     "cols": {
      "kick": 65,
-     "att": 65,
-     "def": 60
+     "att": 64,
+     "def": 65
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Hargreaves",
+    "num": "Hargreaves",
+    "role": "def",
+    "side": "R",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     24,
+     95
+    ],
+    "kick": [
+     "RB",
+     33,
+     93
+    ],
+    "att": [
+     "RB",
+     30,
+     95
+    ],
+    "def": [
+     "RB",
+     33,
+     93
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 24.28227488151659,
+     "def": 33.0
+    },
+    "cols": {
+     "kick": 93,
+     "att": 95,
+     "def": 93
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Nani",
+    "num": "Nani",
+    "role": "mid",
+    "side": "L",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     13,
+     47
+    ],
+    "kick": [
+     "LMF",
+     18,
+     9
+    ],
+    "att": [
+     "AMF",
+     13,
+     47
+    ],
+    "def": [
+     "LMF",
+     18,
+     9
+    ],
+    "exact": {
+     "kick": 18.44,
+     "att": 13.395703001579781,
+     "def": 18.44
+    },
+    "cols": {
+     "kick": 9,
+     "att": 47,
+     "def": 9
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Carrick",
+    "num": "Carrick",
+    "role": "mid",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     24,
+     43
+    ],
+    "kick": [
+     "CMF",
+     18,
+     37
+    ],
+    "att": [
+     "CMF",
+     18,
+     37
+    ],
+    "def": [
+     "CMF",
+     24,
+     43
+    ],
+    "exact": {
+     "kick": 18.44,
+     "att": 18.44,
+     "def": 23.743886255924174
+    },
+    "cols": {
+     "kick": 37,
+     "att": 37,
+     "def": 43
     },
     "held": {
      "kick": true,
@@ -1022,36 +708,79 @@
     }
    },
    {
-    "name": "Kounde",
-    "num": "Kounde",
-    "role": "def",
-    "side": "R",
+    "name": "Scholes",
+    "num": "Scholes",
+    "role": "mid",
+    "side": "C",
     "how": "slot",
-    "n": 4,
+    "n": 1,
     "proxy": false,
     "meas": [
-     33,
-     91
+     22,
+     37
     ],
     "kick": [
-     "RB",
-     33,
+     "CMF",
+     18,
+     65
+    ],
+    "att": [
+     "CMF",
+     18,
+     65
+    ],
+    "def": [
+     "CMF",
+     22,
+     30
+    ],
+    "exact": {
+     "kick": 18.44,
+     "att": 18.44,
+     "def": 22.323349131121645
+    },
+    "cols": {
+     "kick": 65,
+     "att": 65,
+     "def": 37
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Park",
+    "num": "Park",
+    "role": "mid",
+    "side": "R",
+    "how": "slot",
+    "n": 1,
+    "proxy": false,
+    "meas": [
+     18,
+     42
+    ],
+    "kick": [
+     "RMF",
+     18,
      93
     ],
     "att": [
-     "RB",
-     33,
+     "RMF",
+     18,
      93
     ],
     "def": [
-     "RB",
-     33,
+     "RMF",
+     18,
      93
     ],
     "exact": {
-     "kick": 33.0,
-     "att": 33.0,
-     "def": 33.0
+     "kick": 18.44,
+     "att": 18.44,
+     "def": 18.44
     },
     "cols": {
      "kick": 93,
@@ -1065,6 +794,277 @@
     }
    },
    {
+    "name": "Tévez",
+    "num": "Tévez",
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     15,
+     47
+    ],
+    "kick": [
+     "SS",
+     5,
+     28
+    ],
+    "att": [
+     "SS",
+     5,
+     28
+    ],
+    "def": [
+     "AMF",
+     15,
+     47
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 15.417819905213273
+    },
+    "cols": {
+     "kick": 28,
+     "att": 28,
+     "def": 47
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   },
+   {
+    "name": "Ronaldo",
+    "num": "Ronaldo",
+    "role": "att",
+    "side": "C",
+    "how": "slot",
+    "n": 2,
+    "proxy": false,
+    "meas": [
+     13,
+     32
+    ],
+    "kick": [
+     "CF",
+     5,
+     74
+    ],
+    "att": [
+     "CF",
+     5,
+     74
+    ],
+    "def": [
+     "SS",
+     12,
+     32
+    ],
+    "exact": {
+     "kick": 5.0,
+     "att": 5.0,
+     "def": 13.008973143759876
+    },
+    "cols": {
+     "kick": 74,
+     "att": 74,
+     "def": 32
+    },
+    "held": {
+     "kick": true,
+     "att": true,
+     "def": false
+    }
+   }
+  ]
+ },
+ "flick-433": {
+  "shape": "4-3-3",
+  "dates": [
+   "2026-03-15",
+   "2026-03-07",
+   "2026-02-28",
+   "2026-02-16",
+   "2026-02-12",
+   "2026-02-07"
+  ],
+  "players": [
+   {
+    "name": "Balde",
+    "num": "Balde",
+    "role": "def",
+    "side": "L",
+    "how": "slot",
+    "n": 3,
+    "proxy": false,
+    "meas": [
+     21,
+     11
+    ],
+    "kick": [
+     "LB",
+     33,
+     9
+    ],
+    "att": [
+     "LMF",
+     21,
+     11
+    ],
+    "def": [
+     "LB",
+     33,
+     9
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 20.78451816745656,
+     "def": 33.0
+    },
+    "cols": {
+     "kick": 9,
+     "att": 11,
+     "def": 9
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "E. Garcia",
+    "num": "E. Garcia",
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     23,
+     38
+    ],
+    "kick": [
+     "CB",
+     33,
+     37
+    ],
+    "att": [
+     "CB",
+     30,
+     38
+    ],
+    "def": [
+     "CB",
+     33,
+     37
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 22.76155871511322,
+     "def": 33.0
+    },
+    "cols": {
+     "kick": 37,
+     "att": 38,
+     "def": 37
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Cubarsi",
+    "num": "Cubarsi",
+    "role": "def",
+    "side": "C",
+    "how": "slot",
+    "n": 6,
+    "proxy": false,
+    "meas": [
+     26,
+     59
+    ],
+    "kick": [
+     "CB",
+     33,
+     65
+    ],
+    "att": [
+     "CB",
+     30,
+     59
+    ],
+    "def": [
+     "CB",
+     33,
+     65
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 26.38915218536072,
+     "def": 33.0
+    },
+    "cols": {
+     "kick": 65,
+     "att": 59,
+     "def": 65
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
+    "name": "Kounde",
+    "num": "Kounde",
+    "role": "def",
+    "side": "R",
+    "how": "slot",
+    "n": 4,
+    "proxy": false,
+    "meas": [
+     23,
+     88
+    ],
+    "kick": [
+     "RB",
+     33,
+     93
+    ],
+    "att": [
+     "RMF",
+     23,
+     88
+    ],
+    "def": [
+     "RB",
+     33,
+     93
+    ],
+    "exact": {
+     "kick": 33.0,
+     "att": 22.635176408636127,
+     "def": 33.0
+    },
+    "cols": {
+     "kick": 93,
+     "att": 88,
+     "def": 93
+    },
+    "held": {
+     "kick": true,
+     "att": false,
+     "def": true
+    }
+   },
+   {
     "name": "Olmo",
     "num": "Olmo",
     "role": "mid",
@@ -1073,7 +1073,7 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     23,
+     19,
      44
     ],
     "kick": [
@@ -1082,29 +1082,29 @@
      16
     ],
     "att": [
+     "AMF",
+     19,
+     38
+    ],
+    "def": [
      "CMF",
      20,
      16
     ],
-    "def": [
-     "CMF",
-     23,
-     44
-    ],
     "exact": {
      "kick": 19.560000000000002,
-     "att": 19.560000000000002,
-     "def": 22.818181818181817
+     "att": 18.909426013691423,
+     "def": 19.560000000000002
     },
     "cols": {
      "kick": 16,
-     "att": 16,
-     "def": 44
+     "att": 44,
+     "def": 16
     },
     "held": {
      "kick": true,
-     "att": true,
-     "def": false
+     "att": false,
+     "def": true
     }
    },
    {
@@ -1116,8 +1116,8 @@
     "n": 3,
     "proxy": false,
     "meas": [
-     30,
-     65
+     22,
+     64
     ],
     "kick": [
      "CMF",
@@ -1130,19 +1130,19 @@
      51
     ],
     "def": [
-     "CB",
-     30,
-     65
+     "CMF",
+     22,
+     64
     ],
     "exact": {
      "kick": 19.560000000000002,
      "att": 19.560000000000002,
-     "def": 30.454545454545453
+     "def": 21.547867298578204
     },
     "cols": {
      "kick": 51,
      "att": 51,
-     "def": 65
+     "def": 64
     },
     "held": {
      "kick": true,
@@ -1159,8 +1159,8 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     15,
-     60
+     16,
+     59
     ],
     "kick": [
      "CMF",
@@ -1170,7 +1170,7 @@
     "att": [
      "AMF",
      15,
-     60
+     59
     ],
     "def": [
      "CMF",
@@ -1179,12 +1179,12 @@
     ],
     "exact": {
      "kick": 19.560000000000002,
-     "att": 15.181818181818182,
+     "att": 15.987467087941026,
      "def": 19.560000000000002
     },
     "cols": {
      "kick": 86,
-     "att": 60,
+     "att": 59,
      "def": 86
     },
     "held": {
@@ -1202,8 +1202,8 @@
     "n": 3,
     "proxy": false,
     "meas": [
-     5,
-     25
+     12,
+     26
     ],
     "kick": [
      "LWF",
@@ -1216,24 +1216,24 @@
      16
     ],
     "def": [
-     "LWF",
-     5,
-     16
+     "SS",
+     12,
+     26
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 5.0
+     "def": 12.19052132701422
     },
     "cols": {
      "kick": 16,
      "att": 16,
-     "def": 16
+     "def": 26
     },
     "held": {
      "kick": true,
      "att": true,
-     "def": true
+     "def": false
     }
    },
    {
@@ -1245,7 +1245,7 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     8,
+     13,
      44
     ],
     "kick": [
@@ -1259,14 +1259,14 @@
      51
     ],
     "def": [
-     "SS",
-     8,
+     "AMF",
+     13,
      44
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 7.545454545454545
+     "def": 13.06929963138494
     },
     "cols": {
      "kick": 51,
@@ -1288,8 +1288,8 @@
     "n": 5,
     "proxy": false,
     "meas": [
-     8,
-     93
+     13,
+     90
     ],
     "kick": [
      "RWF",
@@ -1302,19 +1302,19 @@
      86
     ],
     "def": [
-     "RWF",
-     8,
-     93
+     "RMF",
+     13,
+     90
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 7.545454545454545
+     "def": 12.940389678778308
     },
     "cols": {
      "kick": 86,
      "att": 86,
-     "def": 93
+     "def": 90
     },
     "held": {
      "kick": true,
@@ -1348,8 +1348,8 @@
     "n": 5,
     "proxy": false,
     "meas": [
-     26,
-     8
+     23,
+     15
     ],
     "kick": [
      "LB",
@@ -1358,8 +1358,8 @@
     ],
     "att": [
      "LMF",
-     26,
-     8
+     23,
+     15
     ],
     "def": [
      "LB",
@@ -1368,12 +1368,12 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 25.533333333333335,
+     "att": 22.84151658767773,
      "def": 33.0
     },
     "cols": {
      "kick": 8,
-     "att": 8,
+     "att": 15,
      "def": 8
     },
     "held": {
@@ -1391,8 +1391,8 @@
     "n": 6,
     "proxy": false,
     "meas": [
-     35,
-     40
+     28,
+     43
     ],
     "kick": [
      "CB",
@@ -1401,28 +1401,28 @@
     ],
     "att": [
      "CB",
-     33,
-     37
+     30,
+     43
     ],
     "def": [
      "CB",
-     35,
-     40
+     33,
+     37
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
-     "def": 34.86666666666667
+     "att": 28.410258030542398,
+     "def": 33.0
     },
     "cols": {
      "kick": 37,
-     "att": 37,
-     "def": 40
+     "att": 43,
+     "def": 37
     },
     "held": {
      "kick": true,
-     "att": true,
-     "def": false
+     "att": false,
+     "def": true
     }
    },
    {
@@ -1434,8 +1434,8 @@
     "n": 5,
     "proxy": false,
     "meas": [
-     33,
-     75
+     27,
+     74
     ],
     "kick": [
      "CB",
@@ -1444,8 +1444,8 @@
     ],
     "att": [
      "CB",
-     33,
-     65
+     30,
+     74
     ],
     "def": [
      "CB",
@@ -1454,17 +1454,17 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
+     "att": 26.83317535545024,
      "def": 33.0
     },
     "cols": {
      "kick": 65,
-     "att": 65,
+     "att": 74,
      "def": 65
     },
     "held": {
      "kick": true,
-     "att": true,
+     "att": false,
      "def": true
     }
    },
@@ -1477,8 +1477,8 @@
     "n": 5,
     "proxy": false,
     "meas": [
-     16,
-     94
+     18,
+     90
     ],
     "kick": [
      "RB",
@@ -1488,7 +1488,7 @@
     "att": [
      "RMF",
      15,
-     94
+     90
     ],
     "def": [
      "RB",
@@ -1497,12 +1497,12 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 16.2,
+     "att": 17.807456556082155,
      "def": 33.0
     },
     "cols": {
      "kick": 94,
-     "att": 94,
+     "att": 90,
      "def": 94
     },
     "held": {
@@ -1520,8 +1520,8 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     18,
-     24
+     19,
+     29
     ],
     "kick": [
      "CMF",
@@ -1530,8 +1530,8 @@
     ],
     "att": [
      "AMF",
-     18,
-     24
+     19,
+     29
     ],
     "def": [
      "CMF",
@@ -1540,12 +1540,12 @@
     ],
     "exact": {
      "kick": 19.560000000000002,
-     "att": 18.066666666666666,
+     "att": 18.647646129541872,
      "def": 19.560000000000002
     },
     "cols": {
      "kick": 16,
-     "att": 24,
+     "att": 29,
      "def": 16
     },
     "held": {
@@ -1563,8 +1563,8 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     22,
-     50
+     21,
+     51
     ],
     "kick": [
      "CMF",
@@ -1578,18 +1578,18 @@
     ],
     "def": [
      "CMF",
-     22,
-     50
+     21,
+     51
     ],
     "exact": {
      "kick": 19.560000000000002,
      "att": 19.560000000000002,
-     "def": 21.8
+     "def": 20.610363349131127
     },
     "cols": {
      "kick": 51,
      "att": 51,
-     "def": 50
+     "def": 51
     },
     "held": {
      "kick": true,
@@ -1606,8 +1606,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     22,
-     62
+     21,
+     63
     ],
     "kick": [
      "CMF",
@@ -1621,18 +1621,18 @@
     ],
     "def": [
      "CMF",
-     22,
-     63
+     21,
+     64
     ],
     "exact": {
      "kick": 19.560000000000002,
      "att": 19.560000000000002,
-     "def": 21.8
+     "def": 21.425529225908377
     },
     "cols": {
      "kick": 86,
      "att": 86,
-     "def": 62
+     "def": 63
     },
     "held": {
      "kick": true,
@@ -1649,8 +1649,8 @@
     "n": 6,
     "proxy": false,
     "meas": [
-     9,
-     14
+     14,
+     20
     ],
     "kick": [
      "LWF",
@@ -1663,19 +1663,19 @@
      16
     ],
     "def": [
-     "LWF",
-     9,
-     14
+     "AMF",
+     14,
+     20
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 8.733333333333334
+     "def": 14.077661927330178
     },
     "cols": {
      "kick": 16,
      "att": 16,
-     "def": 14
+     "def": 20
     },
     "held": {
      "kick": true,
@@ -1692,8 +1692,8 @@
     "n": 6,
     "proxy": false,
     "meas": [
-     5,
-     65
+     12,
+     64
     ],
     "kick": [
      "CF",
@@ -1706,24 +1706,24 @@
      51
     ],
     "def": [
-     "CF",
-     5,
-     51
+     "SS",
+     12,
+     64
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 5.0
+     "def": 11.83648235913639
     },
     "cols": {
      "kick": 51,
      "att": 51,
-     "def": 51
+     "def": 64
     },
     "held": {
      "kick": true,
      "att": true,
-     "def": true
+     "def": false
     }
    },
    {
@@ -1735,7 +1735,7 @@
     "n": 5,
     "proxy": false,
     "meas": [
-     9,
+     14,
      65
     ],
     "kick": [
@@ -1749,14 +1749,14 @@
      86
     ],
     "def": [
-     "SS",
-     9,
-     65
+     "AMF",
+     14,
+     77
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 8.733333333333334
+     "def": 14.134281200631918
     },
     "cols": {
      "kick": 86,
@@ -1790,8 +1790,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     25,
-     9
+     23,
+     10
     ],
     "kick": [
      "LB",
@@ -1801,7 +1801,7 @@
     "att": [
      "LB",
      30,
-     9
+     10
     ],
     "def": [
      "LB",
@@ -1810,12 +1810,12 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 25.0,
+     "att": 22.700473933649295,
      "def": 33.0
     },
     "cols": {
      "kick": 9,
-     "att": 9,
+     "att": 10,
      "def": 9
     },
     "held": {
@@ -1833,8 +1833,8 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     33,
-     28
+     27,
+     27
     ],
     "kick": [
      "CB",
@@ -1843,8 +1843,8 @@
     ],
     "att": [
      "CB",
-     33,
-     37
+     30,
+     27
     ],
     "def": [
      "CB",
@@ -1853,17 +1853,17 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
+     "att": 26.86729857819906,
      "def": 33.0
     },
     "cols": {
      "kick": 37,
-     "att": 37,
+     "att": 27,
      "def": 37
     },
     "held": {
      "kick": true,
-     "att": true,
+     "att": false,
      "def": true
     }
    },
@@ -1876,8 +1876,8 @@
     "n": 3,
     "proxy": false,
     "meas": [
-     37,
-     71
+     29,
+     67
     ],
     "kick": [
      "CB",
@@ -1886,28 +1886,28 @@
     ],
     "att": [
      "CB",
-     33,
-     65
+     30,
+     67
     ],
     "def": [
      "CB",
-     37,
-     71
+     33,
+     65
     ],
     "exact": {
      "kick": 33.0,
-     "att": 33.0,
-     "def": 37.0
+     "att": 29.482991047919963,
+     "def": 33.0
     },
     "cols": {
      "kick": 65,
-     "att": 65,
-     "def": 71
+     "att": 67,
+     "def": 65
     },
     "held": {
      "kick": true,
-     "att": true,
-     "def": false
+     "att": false,
+     "def": true
     }
    },
    {
@@ -1919,8 +1919,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     31,
-     77
+     26,
+     72
     ],
     "kick": [
      "RB",
@@ -1928,9 +1928,9 @@
      93
     ],
     "att": [
-     "CB",
-     31,
-     78
+     "DMF",
+     25,
+     72
     ],
     "def": [
      "RB",
@@ -1939,12 +1939,12 @@
     ],
     "exact": {
      "kick": 33.0,
-     "att": 31.0,
+     "att": 25.688151658767776,
      "def": 33.0
     },
     "cols": {
      "kick": 93,
-     "att": 77,
+     "att": 72,
      "def": 93
     },
     "held": {
@@ -1962,8 +1962,8 @@
     "n": 1,
     "proxy": false,
     "meas": [
-     25,
-     57
+     23,
+     54
     ],
     "kick": [
      "DMF",
@@ -1972,28 +1972,28 @@
     ],
     "att": [
      "DMF",
-     24,
-     28
+     23,
+     54
     ],
     "def": [
      "DMF",
-     25,
-     57
+     24,
+     28
     ],
     "exact": {
      "kick": 23.666666666666668,
-     "att": 23.666666666666668,
-     "def": 25.0
+     "att": 22.99368088467615,
+     "def": 23.666666666666668
     },
     "cols": {
      "kick": 28,
-     "att": 28,
-     "def": 57
+     "att": 54,
+     "def": 28
     },
     "held": {
      "kick": true,
-     "att": true,
-     "def": false
+     "att": false,
+     "def": true
     }
    },
    {
@@ -2005,8 +2005,8 @@
     "n": 4,
     "proxy": false,
     "meas": [
-     25,
-     49
+     23,
+     47
     ],
     "kick": [
      "DMF",
@@ -2015,28 +2015,28 @@
     ],
     "att": [
      "DMF",
-     24,
-     74
+     23,
+     41
     ],
     "def": [
      "DMF",
-     25,
-     44
+     24,
+     74
     ],
     "exact": {
      "kick": 23.666666666666668,
-     "att": 23.666666666666668,
-     "def": 25.0
+     "att": 22.536176935229072,
+     "def": 23.666666666666668
     },
     "cols": {
      "kick": 74,
-     "att": 74,
-     "def": 49
+     "att": 47,
+     "def": 74
     },
     "held": {
      "kick": true,
-     "att": true,
-     "def": false
+     "att": false,
+     "def": true
     }
    },
    {
@@ -2048,7 +2048,7 @@
     "n": 1,
     "proxy": false,
     "meas": [
-     15,
+     18,
      18
     ],
     "kick": [
@@ -2063,13 +2063,13 @@
     ],
     "def": [
      "AMF",
-     15,
+     18,
      18
     ],
     "exact": {
      "kick": 14.333333333333334,
      "att": 14.333333333333334,
-     "def": 15.0
+     "def": 18.241706161137444
     },
     "cols": {
      "kick": 16,
@@ -2091,8 +2091,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     19,
-     47
+     20,
+     44
     ],
     "kick": [
      "AMF",
@@ -2106,18 +2106,18 @@
     ],
     "def": [
      "AMF",
-     19,
-     47
+     20,
+     44
     ],
     "exact": {
      "kick": 14.333333333333334,
      "att": 14.333333333333334,
-     "def": 19.0
+     "def": 20.198104265402847
     },
     "cols": {
      "kick": 51,
      "att": 51,
-     "def": 47
+     "def": 44
     },
     "held": {
      "kick": true,
@@ -2134,8 +2134,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     5,
-     93
+     13,
+     87
     ],
     "kick": [
      "RMF",
@@ -2143,23 +2143,23 @@
      86
     ],
     "att": [
-     "RWF",
-     5,
-     93
+     "RMF",
+     13,
+     87
     ],
     "def": [
-     "RMF",
-     14,
+     "RWF",
+     12,
      86
     ],
     "exact": {
      "kick": 14.333333333333334,
-     "att": 5.0,
+     "att": 12.759241706161147,
      "def": 14.333333333333334
     },
     "cols": {
      "kick": 86,
-     "att": 93,
+     "att": 87,
      "def": 86
     },
     "held": {
@@ -2177,8 +2177,8 @@
     "n": 2,
     "proxy": false,
     "meas": [
-     9,
-     54
+     15,
+     51
     ],
     "kick": [
      "CF",
@@ -2191,19 +2191,19 @@
      51
     ],
     "def": [
-     "SS",
-     9,
-     54
+     "AMF",
+     15,
+     51
     ],
     "exact": {
      "kick": 5.0,
      "att": 5.0,
-     "def": 9.0
+     "def": 15.07203791469195
     },
     "cols": {
      "kick": 51,
      "att": 51,
-     "def": 54
+     "def": 51
     },
     "held": {
      "kick": true,

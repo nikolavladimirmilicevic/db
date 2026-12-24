@@ -556,3 +556,38 @@ columns, which are the same distance to the spacing rule. build4.py now keeps
 each man's pre-legalisation column alongside his pre-legalisation row so the
 sideways half of that check is possible at all. No column gap currently
 reaches eight.
+
+## The real shape is no longer anchored, 24 Dec 2026
+
+Nikola's change, and it undoes the biggest piece of machinery on the page.
+
+The kick-off graphic draws one half of a pitch, so it has to be pinned: its
+front and back lines go on the game's own first and last lines and the widths
+come straight off the drawing. That stays.
+
+The average-positions graphic draws a whole pitch, so it needs none of that.
+Every man now goes exactly where Sofascore put him, up and across, translated
+into the proportions of the PES pitch. The anchoring that used to lay the real
+shape onto the kick-off's outermost men is gone, and so is the stretch that
+used to pull its widest onto the kick-off's widest. Where the result leaves
+the game short of its two defenders or its forward, the minimum vertical move
+is made to the deepest two or the highest one and to nobody else, which is the
+rule that was already there.
+
+It moves a great deal: 62 badges across the five derived plans, 43 of them by
+three rows or eight columns or more, and seven of the fourteen settings
+followed because the settings read the badges. Every summary, note and tip
+that quoted a number had to be rewritten.
+
+What it reveals is worth the disruption, because the old anchoring was
+flattering the shapes. Three examples. Riera's back three measures as a
+midfield three with the ball, rows 26, 24 and 23, and only two of them carry a
+badge on the last line, because the game refuses a formation with fewer than
+two defenders. Ferguson's Ronaldo and Tevez cross halves of the pitch off the
+ball, forty-two columns and nineteen, where the anchored version had Ronaldo
+standing still. And Serbia's Erakovic leaves right-back for the holding line
+rather than shuffling fifteen columns inside it, which is a different player
+entirely.
+
+verify_plan.py was rewritten to the same model, separately, and agrees on all
+five.
