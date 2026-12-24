@@ -9,8 +9,51 @@
   "background_color": "#201b45",
   "theme_color": "#201b45",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/db/",
+  "lang": "en",
+  "categories": [
+    "sports",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "PES 21 game plans",
+      "short_name": "Tactics",
+      "url": "./#tactics",
+      "description": "Coach game plans, ready to copy into the game"
+    },
+    {
+      "name": "Draws",
+      "short_name": "Draws",
+      "url": "./#draw",
+      "description": "Pick order, pairs and group draws"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "share.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    }
   ]
 }

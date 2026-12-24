@@ -870,3 +870,32 @@ badges inside them, which are controls.
 
 Audit after: no unnamed button, no unlabelled control, no unmarked icon, h1
 first.
+
+## The installed app was worse than no app
+
+The service worker cached nothing on purpose, which kept results perfectly
+fresh, and answered every request with a bare fetch. That second part made
+the installed app worse than not installing it: with no signal the fetch
+rejects, respondWith hands the page a network error, and nothing opens at
+all. Without a worker the browser would have served its own copy.
+
+Network first, then the cupboard. Online, every answer still comes from the
+network and is exactly what it was. Offline, the shell opens from a copy kept
+here and the page says for itself that the table could not be loaded, which
+after this week it does properly in every section.
+
+The sheet is never cached, and not by rule but by structure: anything that is
+not our own origin is not touched at all. Results are the one thing that must
+never be served stale, because a visitor reading last week's table without
+being told is worse off than one reading no table.
+
+Both halves were measured rather than assumed, against a local server:
+
+- with the network cut entirely, a reload still opens the page, title and
+  hero intact
+- with a change published while the worker was active, the next load showed
+  the change, so nothing goes stale
+
+The manifest gained an id, a language, categories, the share card as its
+screenshot, and two shortcuts, to the game plans and to the draws, both
+pointing at routes the page actually has.
