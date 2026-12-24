@@ -170,6 +170,29 @@ def main(write):
                 if c >= 8:
                     far.append('%-14s %-20s %-4s measured col %2d, badge %s %2d  (%d columns)'
                                % (pid, p['name'], k, p['cols'][k], p[k][0], p[k][2], c))
+    # Which two men the game's minimum pulls back is decided by measured
+    # depth alone, so it need not be the centre-backs: a full-back standing
+    # deeper takes the badge instead and reads LB or RB by his lane. Where
+    # the second and third deepest are close the choice is fragile, and one
+    # more match can hand the badge to a different man, so the margin is
+    # reported rather than left to be discovered.
+    close = []
+    for pid in DERIVED:
+        for k, lab in (('att', 'in possession'), ('def', 'out of possession')):
+            o = sorted(raws[pid]['players'], key=lambda p: -p['exact'][k])
+            if len(o) < 3:
+                continue
+            m = o[1]['exact'][k] - o[2]['exact'][k]
+            pulled = o[1][k][1] - int(round(o[1]['exact'][k])) >= 1
+            if m < 1.0 and pulled:
+                close.append('%-14s %-16s %s keeps the last line by %.1f of a '
+                             'position over %s (%s)'
+                             % (pid, lab, o[1]['name'], m, o[2]['name'],
+                                o[2]['kick'][0]))
+    print('fragile choices for the two defenders the game needs:', len(close))
+    for c in close:
+        print('  ', c)
+
     print('badges far from the measurement:', len(far))
     for f in far:
         print('  ', f)

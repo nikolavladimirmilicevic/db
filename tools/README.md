@@ -619,3 +619,24 @@ Eric Garcia and Cubarsi, Enrique's Marquinhos, Serbia's Pavlovic and Terzic,
 Ferguson's Hargreaves. Every one of those plans now says so in its own words.
 The tenth is Doue, whose badge sits twelve columns from where he stands
 because two badges cannot be that close.
+
+## It need not be a centre-back the minimum pulls back
+
+Asked directly: does the game's two-defender minimum always have to take the
+centre-backs? It does not. The rule sorts the eleven by measured depth and
+pulls the deepest men who are not already defenders, whoever they are, and the
+label follows the lane they stand in, so a full-back standing deeper than his
+centre-backs takes the badge and reads LB or RB.
+
+In the five windows the two deepest with the ball happen to be the two
+centre-backs every time, which is why the page reads as though the rule
+prefers them. It does not, and in one case it was nearly decided the other
+way: Flick's Eric Garcia measures 22.8 and Kounde 22.6, so the last line is
+his by a TENTH of a position. One more match in that window could hand the
+badge to the right-back, and the shape would show an RB on the last line with
+Eric Garcia in midfield where he actually stands. Flick's page now says so.
+
+apply.py reports any such choice decided by less than a position, but only
+where the rule actually had to pull somebody back; a tie between two
+centre-backs who are both already on the line is not a fragile choice, it is
+just a tie.
