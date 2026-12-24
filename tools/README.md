@@ -931,3 +931,35 @@ verify_plan run as a separate re-derivation rather than reimplemented.
 
 Both write nothing. Together: 37 checks and 12, all passing at the time of
 writing.
+
+## The stylesheet, and a measurement not to trust
+
+122 kilobytes of CSS looked worth auditing, so I had the browser walk every
+page and report which selectors never matched anything. It said 391 of 657
+were unused, and that number is worthless here: this workspace cannot reach
+the sheet, so every style for a table row, a scorer, a tournament card looks
+unused for want of data. A destructive change on the back of a measurement
+that cannot be trusted is how live CSS gets deleted, so nothing was removed on
+those grounds.
+
+What can be trusted is static: a class no markup and no code can ever produce
+cannot ever apply. The trap is that plenty are produced by joining strings,
+'p'+place, `bd-m${i}`, "cat-"+code, and a search for the whole name misses
+every one of them. Taking that into account, 424 class names come down to 11
+that nothing can create, and 16 rules in which every selector is made only of
+those: the squad card's old rating and attribute bars, a mini scorers list, a
+Player of the Season badge, the editable order list the draws page used to
+have, and tc-upd, which I orphaned myself this week by removing the duplicated
+date from the tactics page.
+
+Sixteen rules, 1676 bytes, four tenths of one per cent. The point is not the
+size. Rendered before and after at full page height, the home page differs by
+zero pixels out of seven million, which is what a rule that can never apply
+means.
+
+check_data.py carries the test now, so the next orphan announces itself. It is
+proved in both directions: it passes on the file as it stands and fails on a
+planted dead rule. Its first version passed the planted rule too, because a
+one-letter stem followed by a quote matches somewhere in half a megabyte of
+anything; a joined class now has to be a stem plus at most two characters, or
+a stem ending in a hyphen.

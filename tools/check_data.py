@@ -123,6 +123,44 @@ def main():
     ok('every plan has eleven rows',
        all(blk[p].count('P(') == 11 for p in ids), '%d plans' % len(ids))
 
+    print('\nthe stylesheet')
+    css = ''.join(re.findall(r'<style>(.*?)</style>', t, re.S))
+    rest = t.replace(css, '')
+    names = sorted(set(re.findall(r'\.([A-Za-z][A-Za-z0-9_-]*)', css)))
+
+    def reachable(n):
+        """Can anything on the site ever carry this class? A name written out
+           in the markup or the code obviously can. So can one the code joins
+           together, 'p'+place or `bd-m${i}` or "cat-"+code, which a plain
+           search for the whole name does not see: those cost an hour once by
+           nearly having live rules deleted under them."""
+        if re.search(r'\b' + re.escape(n) + r'\b', rest):
+            return True
+        for cut in range(len(n) - 1, 0, -1):
+            stem, tail = n[:cut], n[cut:]
+            # A joined class is a stem plus something short the code works
+            # out: 'p'+place, `bd-m${i}`, "cat-"+code. Allowing any stem at
+            # all would let a single letter followed by a quote match
+            # somewhere in half a megabyte and call every dead rule live,
+            # which is exactly what it did until this line was written.
+            if len(tail) > 2 and not stem.endswith('-'):
+                continue
+            if re.search(re.escape(stem) + r'["\'`+$]', rest):
+                return True
+        return False
+
+    dead = set(n for n in names if not reachable(n))
+    doomed = []
+    for m in re.finditer(r'([^{}@]+)\{([^{}]*)\}', css):
+        sel = m.group(1).strip()
+        if not sel or sel.startswith('@'):
+            continue
+        parts = [x.strip() for x in sel.split(',')]
+        cls = [set(re.findall(r'\.([A-Za-z][A-Za-z0-9_-]*)', x)) for x in parts]
+        if parts and all(c and c <= dead for c in cls):
+            doomed.append(sel)
+    ok('no rule that can never apply', not doomed, '; '.join(doomed[:3]))
+
     print('\nan independent re-derivation')
     for pid in DERIVED:
         r = subprocess.run([sys.executable, '-I', os.path.join(D, 'verify_plan.py'), pid],
