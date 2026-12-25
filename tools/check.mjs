@@ -939,16 +939,15 @@ async function checkEleven(ctx) {
   ok('a man the game does not have is left alone',
      unknown.every(u => u === null), JSON.stringify(unknown));
 
-  /* No two men of a line hold the same flank. Which of them crosses over is
-     the game's call before it is the table's: the one it also marks for the
-     other flank goes there, whichever of the two had the better season, and
-     if it marks both, the one it rates higher over there. */
+  /* Two men after one flank: the better season wins it, and the one who
+     loses it crosses over if the game marks him for the other side. */
   const cross = (a, b) => pg.evaluate(([A, B]) => {
     const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    /* listed best first, which is the order the table would have put them in */
     const xi = [mk('Vanja', 'GK'), mk(A, 'DF'), mk(B, 'DF'), mk('V. VAN DIJK', 'DF'), mk('DAVID LUIZ', 'DF'),
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
       mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
-    const XR = xiRows(xi, () => 0);          // no ranking at all between them
+    const XR = xiRows(xi, () => 0);
     document.getElementById('tots-pitch').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
@@ -959,24 +958,81 @@ async function checkEleven(ctx) {
     const rb = n => (pesAlt(n, '').find(x => x.p === 'RB') || {}).r || 0;
     return { a: of(A), b: of(B), ra: rb(A), rb: rb(B) };
   }, [a, b]);
-  const right = r => (r.a.says === 'RB' && r.a.at >= 86) ? 'a' : (r.b.says === 'RB' && r.b.at >= 86) ? 'b' : '-';
   const one = await cross('A. ROBERTSON', 'R. GUERREIRO');
   const two = await cross('R. GUERREIRO', 'A. ROBERTSON');
   ok('two left backs, and only one of them marked for the right',
      one.ra === 0 && one.rb > 0, one.ra + ' / ' + one.rb);
-  ok('the marked one crosses over, listed second', right(one) === 'b', JSON.stringify(one));
-  ok('and listed first, so the order is not what decides it',
-     right(two) === 'a', JSON.stringify(two));
-  const hi = await cross('R. GUERREIRO', 'A. JONSSON');
-  const lo = await cross('A. JONSSON', 'R. GUERREIRO');
-  ok('with both marked, the one the game rates higher over there crosses',
-     hi.ra > hi.rb && right(hi) === 'a' && right(lo) === 'b',
-     hi.ra + ' v ' + hi.rb + ': ' + right(hi) + ' / ' + right(lo));
+  ok('the better of them keeps the left',
+     one.a.says === 'LB' && one.a.at <= 14 && two.a.says === 'LB' && two.a.at <= 14,
+     one.a.says + ' ' + one.a.at + '% / ' + two.a.says + ' ' + two.a.at + '%');
+  ok('and the other crosses over when the game marks him for it',
+     one.b.says === 'RB' && one.b.at >= 86, one.b.says + ' ' + one.b.at + '%');
+  ok('or stands in the middle when it does not',
+     two.b.says === 'CB' && two.b.at > 20 && two.b.at < 80, two.b.says + ' ' + two.b.at + '%');
 
-  ok('the list is asked again without the line it was picked in',
-     across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));
-  ok('so a left midfielder among the defenders is drawn on the left',
-     across.at <= 14 && across.says === 'LMF', across.at + '% ' + across.says);
+  /* Men with no side to them are not after anything of each other's, so
+     which way each leans decides the order they stand in, not the table. */
+  const leanRun = list => pg.evaluate(L => {
+    const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = [mk('Vanja', 'GK')].concat(L.map(n => mk(n, 'DF')),
+      [mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
+       mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')]);
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML =
+      xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
+    const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+    const at = {};
+    L.forEach(n => { const e = [...document.querySelectorAll('.xi-player')]
+      .find(x => x.querySelector('.xi-nm').textContent === n);
+      const b = e.getBoundingClientRect();
+      at[n] = Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100); });
+    return at;
+  }, list);
+  const lf = await leanRun(['AYMERIC LAPORTE', 'D. ALABA', 'V. VAN DIJK', 'DAVID LUIZ']);
+  const rf = await leanRun(['D. ALABA', 'AYMERIC LAPORTE', 'V. VAN DIJK', 'DAVID LUIZ']);
+  ok('four centre backs: the one the game also marks at left back stands left',
+     lf['AYMERIC LAPORTE'] <= 14 && rf['AYMERIC LAPORTE'] <= 14,
+     lf['AYMERIC LAPORTE'] + '% / ' + rf['AYMERIC LAPORTE'] + '%');
+  ok('and the one it marks at right back stands right',
+     lf['D. ALABA'] >= 86 && rf['D. ALABA'] >= 86,
+     lf['D. ALABA'] + '% / ' + rf['D. ALABA'] + '%');
+  ok('with the ones that lean nowhere left inside them',
+     lf['V. VAN DIJK'] > 20 && lf['V. VAN DIJK'] < 80 && lf['DAVID LUIZ'] > 20 && lf['DAVID LUIZ'] < 80,
+     lf['V. VAN DIJK'] + '% / ' + lf['DAVID LUIZ'] + '%');
+  const flat = o => Object.keys(o).sort().map(k => k + ':' + o[k]).join(' ');
+  ok('and the order they were listed in does not come into it',
+     flat(lf) === flat(rf), flat(lf) + '  vs  ' + flat(rf));
+
+  /* Hovering a man says what the game calls him, whatever the drawing did
+     with him. A man who crossed to the other flank is still a left back; the
+     tooltip says so and then says where he is standing. */
+  const hover = await pg.evaluate(() => {
+    const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7, tp: Infinity });
+    const xi = [mk('Vanja', 'GK'), mk('A. ROBERTSON', 'DF'), mk('R. GUERREIRO', 'DF'),
+      mk('V. VAN DIJK', 'DF'), mk('M. CUCURELLA', 'DF'),
+      mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
+      mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false,
+      (p.prim || PES_PLAIN[p.slot]) + ((p.pes && p.prim && p.pes !== p.prim) ? ' \u00b7 drawn at ' + p.pes : '')));
+    const of = n => { const e = [...document.querySelectorAll('.xi-player')]
+      .find(x => x.querySelector('.xi-nm').textContent === n); return e.getAttribute('title'); };
+    return { moved: of('R. GUERREIRO'), still: of('A. ROBERTSON'), plain: of('Gudelj'),
+             keeper: of('Vanja'), dijk: of('V. VAN DIJK') };
+  });
+  ok('hovering a man says the position the game gives him',
+     hover.still === 'LB' && hover.dijk === 'CB' && hover.keeper === 'GK' && hover.plain === 'CMF',
+     JSON.stringify(hover));
+  ok('and a man who crossed over is still what the game calls him',
+     hover.moved === 'LB \u00b7 drawn at RB', hover.moved);
+  /* the check above builds the line itself, to prove the primary survives
+     the crossover; this one makes sure the page builds it the same way */
+  const tipSrc = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const tips = [...tipSrc.matchAll(/const tip=`[^`]*`/g)].map(m => m[0]);
+  ok('every tooltip on a pitch is built from the primary',
+     tips.length === 2 && tips.every(s => s.includes('p.prim') && s.includes('drawn at')
+       && !/\$\{p\.pes\|\|/.test(s)),
+     tips.length + ' tooltips');
 
   /* The file holds all thirteen positions now, so a man it has is called by
      his own, and only a man it does not have falls back to the plain middle

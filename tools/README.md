@@ -1323,21 +1323,31 @@ refused rather than guessed and he stays the plain middle of his own line,
 which is what not knowing looks like. Every one of the 15,828 players whose
 name and club are his alone is read back out of the file as a check.
 
-**Two men on one flank.** No two men of a line hold the same side, and which
-of them crosses over is the game's call before it is the table's. The one the
-game also marks for the other flank goes there, whichever of the two had the
-better season. If it marks both, the one it rates higher over there goes: the
-file carries a rating for every position a man is marked for, so Guerreiro at
-77 as a right back crosses ahead of Jönsson at 54, listed first or second.
-Only when it marks neither does the question fall back to the table, and then
-the lesser man gives up the side and takes a middle position if the game
-gives him one. Two left backs now draw as a back four rather than as two men
+**Two men after one flank.** The better season wins it. The one who loses it
+crosses to the other flank if the game marks him for it and nobody is
+standing there, and otherwise takes a middle position of his own if the game
+gives him one. Two left backs draw as a back four rather than as two men
 leaning on the same touchline.
 
-Checked four ways: with only one of them marked, he crosses listed first and
-listed second alike, so the order is not what decides it; with both marked,
-the better-rated one crosses, again either way round. Making the table decide
-fails the last two.
+**Men who are after nothing of each other's.** Four centre backs are not
+competing for a side, so the order they stand in across the middle is not a
+matter of who had the better season. The game marks most of them for
+something off-centre, and that is which way a man leans: a centre back it
+also marks at left back stands on the left of them, one it marks at right
+back on the right. The lean is every sided mark he has, each pulling by how
+well the game rates him there, so a man marked on both sides leans the way it
+rates him better. When nobody leans, the old order stands and the best man of
+them takes the middle.
+
+Laporte and Alaba in a back four with Van Dijk and David Luiz: Laporte at 11
+per cent, Alaba at 89, the other two inside them, and the same whichever way
+round the four are listed. Putting the old order back fails all four of those
+checks.
+
+**On hover.** A man is called what the game calls him, whatever the drawing
+did with him: a left back who crossed over reads "LB, drawn at RB". The page
+source is read as a check, because a tooltip built by hand in a test proves
+nothing about the one the page builds.
 
 **What is gone.** The two rules that distrusted an answer from another line,
 one throwing away any without a side and one throwing away any two lines off,
@@ -1400,4 +1410,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-113 site checks, 14 data checks.
+118 site checks, 14 data checks.

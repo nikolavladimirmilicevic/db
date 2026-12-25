@@ -1906,40 +1906,46 @@ function xiArrange(list, line, cmp, centerOut){
      as from another. */
   const out = [];
   list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line, p.club) || pesPos(p.name, null, p.club);
-    p.pes=d||null; out.push(p); });
-  /* No two men of a line hold the same flank. Which of them crosses over is
-     the game's call before it is the table's: the one it also marks for the
-     other flank goes there, and if it marks both of them, the one it rates
-     higher over there. Only when it marks neither does the question fall
-     back to who has the better season, and then the lesser man gives up the
-     side and takes a middle position if the game gives him one. */
+    /* what the game calls him, kept whatever the drawing does with him next */
+    p.prim = d || null; p.pes = d || null; out.push(p); });
+  /* Two men after one flank: the better season wins it. The one who loses
+     it takes the far flank if the game marks him for it and nobody is there,
+     and otherwise a middle position of his own if the game gives him one. */
   const onSide = s => out.filter(p => p.pes && PES_SIDE[p.pes] === s);
   [-1, 1].forEach(s => {
     for(let guard=0; guard<4; guard++){
       const men = onSide(s);
       if(men.length < 2) break;
-      const far = -s;
-      const able = men.map(p => {
-        const hit = pesAlt(p.name, p.club).find(a => PES_SIDE[a.p] === far);
-        return hit ? { p, hit } : null;
-      }).filter(Boolean);
-      let mover, to;
-      if(!onSide(far).length && able.length){
-        able.sort((a,b) => b.hit.r - a.hit.r);
-        mover = able[0].p; to = able[0].hit.p;
-      } else {
-        mover = men[men.length-1];
-        const alt = pesAlt(mover.name, mover.club);
-        const mid = alt.find(a => !PES_SIDE[a.p] && PES_LINE[a.p] === PES_LINE[mover.pes])
-                 || alt.find(a => !PES_SIDE[a.p]);
-        to = mid ? mid.p : null;
-      }
-      mover.pes = to;
+      const loser = men[men.length-1];
+      const alt = pesAlt(loser.name, loser.club);
+      const cross = alt.find(a => PES_SIDE[a.p] === -s);
+      if(cross && !onSide(-s).length){ loser.pes = cross.p; continue; }
+      const mid = alt.find(a => !PES_SIDE[a.p] && PES_LINE[a.p] === PES_LINE[loser.pes])
+               || alt.find(a => !PES_SIDE[a.p]);
+      loser.pes = mid ? mid.p : null;
     }
   });
+  /* Men with no side to them are not after anything of each other's, so the
+     order they stand in across the middle is not a matter of who had the
+     better season. The game marks most of them for something off-centre, and
+     that is which way they lean: a centre back it also marks at left back
+     stands on the left of the pair, one it marks at right back on the right.
+     The lean is every sided mark he has, each pulling by how well the game
+     rates him there, so one marked on both sides leans the way it rates him
+     better. When nobody leans, the old order stands and the best man of them
+     takes the middle. */
+  const lean = p => {
+    let v = 0;
+    pesAlt(p.name, p.club).forEach(a => { const s = PES_SIDE[a.p]; if(s) v += s * (a.r || 60); });
+    return v;
+  };
   out.forEach(p=>{ const d=p.pes;
     const s=d?(PES_SIDE[d]||0):0; (s<0?L:(s>0?R:C)).push(p); });
-  return L.reverse().concat(centerOut(C), R);
+  const leans = C.map(lean);
+  const spread = leans.some(v => v !== 0)
+    ? C.map((p,i)=>({p,v:leans[i],i})).sort((a,b)=> a.v-b.v || a.i-b.i).map(x=>x.p)
+    : centerOut(C);
+  return L.reverse().concat(spread, R);
 }
 /* ---- Club kit colours for the ideal XI circles ---- */
 const CLUB_KIT_DATA = "arsenal|ef0107|ffffff;aston villa|670e36|95bfe5;bournemouth|da291c|111111;brentford|e30613|ffffff;brighton|0057b8|ffffff;brighton and hove albion|0057b8|ffffff;burnley|6c1d45|99d6ea;chelsea|034694|ffffff;crystal palace|1b458f|c4122e;everton|003399|ffffff;fulham|ffffff|111111;leeds united|ffffff|1d428a;leicester city|003090|fdbe11;liverpool|c8102e|ffffff;manchester city|6cabdd|0a3a66;man city|6cabdd|0a3a66;manchester united|da020e|fbe122;man united|da020e|fbe122;man utd|da020e|fbe122;newcastle united|241f20|ffffff;newcastle|241f20|ffffff;nottingham forest|dd0000|ffffff;forest|dd0000|ffffff;sheffield united|ee2737|111111;southampton|d71920|ffffff;sunderland|eb172b|ffffff;tottenham hotspur|ffffff|132257;tottenham|ffffff|132257;spurs|ffffff|132257;west ham united|7a263a|1bb1e7;west ham|7a263a|1bb1e7;wolverhampton wanderers|fdb913|231f20;wolves|fdb913|231f20;ipswich town|3a64a3|ffffff;norwich city|fff200|00a650;watford|fbee23|11210c;stoke city|e03a3e|ffffff;middlesbrough|dc2429|ffffff;derby county|ffffff|111111;birmingham city|1a3a9c|ffffff;blackburn rovers|009ee0|ffffff;" +
@@ -2052,7 +2058,7 @@ function buildTOTS(TOURS, SCORERS, elId){
   const ordArr=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
   const capKey=xi.length?nn([...xi].sort(cmp)[0].name):"";
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", "); const isCap=nn(p.name)===capKey;
-    const tip=`${isCap?"(C) ":""}${p.pes||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
+    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
 }
@@ -3066,7 +3072,7 @@ function renderPlayer(nick){
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", ");
     const isCap = nn(p.name)===capKey;
     p.club=bestClubOf(p.cl);
-    const tip=`${isCap?"(C) ":""}${p.pes||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
+    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   let seasonHtml="";
   if(xi.length) seasonHtml += `<div class="perf-head">Winning Eleven <span>best XI by points won, finishes and performances \u00b7 ${formation}</span></div>`
