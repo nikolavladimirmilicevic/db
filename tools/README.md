@@ -1467,3 +1467,48 @@ width, no uncaught errors, no silent holes, no wheel turning under a settled
 answer.
 
 149 site checks, 14 data checks.
+
+## The menu, the headers and the board (25 Dec)
+
+Three things went at once, and they were one thing really: the home page had
+been split into ten pages a day earlier, and the furniture had not caught up
+with it.
+
+**The numbering is gone.** The eyebrows read `01 / RANKING`, `02 / RESULTS`
+and so on, which was right while the sections were one numbered run down a
+single page. Split across ten pages, each page opened at `04` or `07` with
+nothing before it, and the two pages that had always been pages had no number
+at all. Fourteen of them now carry the label alone. A check fails if a digit
+comes back at the front of an eyebrow.
+
+**Every page wears the same hat.** The draw and tactics pages, and the season
+and player pages, still had the older one: a dotted eyebrow and a back link
+to "Home" where the eight new pages had a plain label and a link to the
+overview. All of them carry the same two lines now, and a check fails if a
+page goes back by a different name or keeps the dotted eyebrow. The hero
+keeps its own, which is why that check looks past `.hero`.
+
+**The menu carries the pages under a page.** Squad opens into the four
+competitors, History into the ten seasons on record, each with the man who
+won it. Both lists come out of data that is in the file before anything
+loads, so they are complete at the first paint and an empty one is a fault,
+not a wait. On the phone they sit open under their parent in the stacked
+menu. The bar's own items are `a[data-page]`; the links under them have no
+such mark, which is what keeps `showPage` from lighting up a submenu link and
+the checks from counting twenty-four items in a ten-item bar.
+
+**The overview draws the league instead of listing it.** It was ten cards,
+each a title and a sentence: a table of contents with the typography of a
+dashboard. In its place, a board of five blocks. The table as it stands, four
+deep, with the bars drawn against the leader so the gaps are the thing you
+see. The eleven of the season, the same pitch its own page draws, shrunk. All
+ten seasons as tiles, each with its champion in his kit colour, the one in
+play outlined in gold. The squad as chips in their colours, in all-time
+order. And the six pages that are none of those as plain tiles. Four of the
+five blocks need nothing from the sheet, so the board is full before the
+sheet answers and says plainly what it is waiting for where it is waiting:
+"The table fills in once the season loads", "Picked once the first tournament
+is played". Checks count the tiles, the chips and the champions, and fail if
+any of the ten pages stops being reachable from it.
+
+The fifteen CSS rules the old cards used went out with them.

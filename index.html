@@ -658,29 +658,106 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 /* A pitch that is not the kick-off lays its eleven out where they start and
    walks them into position the first time it is seen. */
 .tc-fig.tc-run .tc-pl{transition:transform .9s cubic-bezier(.45,.05,.2,1)}
-/* The overview, and the pages it leads to.
-   Eight of the ten things in the menu were anchors down one long home page
-   while the last two were pages of their own. They are all pages now, so the
-   first one has to say what is behind each of them, and show whatever of it
-   is already known. */
+/* Two of the pages have pages of their own under them, so the menu says so:
+   every competitor under the squad, every season on record under the
+   history. They are the same links the pages themselves carry, put where
+   somebody looking for one would look first. */
+.nav-item{position:relative;display:inline-flex;align-items:center}
+.nav-item>a::before{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.submenu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);
+ min-width:168px;max-height:min(70vh,520px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:14px;
+ background:rgba(10,8,26,.97);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.45);display:grid;gap:2px;
+ opacity:0;visibility:hidden;transition:opacity .16s ease, transform .16s ease, visibility .16s;z-index:60}
+.nav-item:hover .submenu,.nav-item:focus-within .submenu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.submenu a{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:9px;font-size:13px;color:var(--silver);white-space:nowrap}
+.submenu a:hover{background:rgba(255,255,255,.06);color:var(--white)}
+.submenu .sm-kit{width:9px;height:9px;border-radius:50%;flex:none}
+.submenu .sm-note{margin-left:auto;color:var(--muted);font-size:11.5px;font-family:'Nunito',sans-serif;font-weight:800}
+@media(max-width:860px){
+  .nav-item{display:block;width:100%}
+  .nav-item>a{display:block;text-align:center}
+  .nav-item>a::before{display:none}
+  .submenu{position:static;transform:none;opacity:1;visibility:visible;min-width:0;max-height:none;overflow:visible;
+   padding:6px 0 10px;border:0;background:none;box-shadow:none;backdrop-filter:none;
+   grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
+  .submenu a{padding:6px 8px;font-size:12.5px;border-bottom:0}
+}
+/* The overview.
+   It was ten cards in a row, each one a title and a sentence, which is a
+   table of contents with the typography of a dashboard: nothing on it to
+   look at and nothing you could read at a glance. It shows the league
+   instead. The table as it stands, the eleven on a pitch, every season with
+   its champion, the squad in their colours, and the pages that are not any
+   of those as six plain tiles. Everything on it that needs the sheet says
+   what it is waiting for, and everything that does not is there from the
+   first paint. */
+.ov-board{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:26px}
+.ov-block{grid-column:span 12;display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--line);
+ border-radius:18px;background:var(--surface);text-decoration:none;transition:border-color .18s ease}
+a.ov-block:hover{border-color:var(--silver)}
+.b-now{grid-column:span 7}
+.b-xi{grid-column:span 5}
+.b-years{grid-column:span 12}
+.b-crew{grid-column:span 5}
+.b-more{grid-column:span 7;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+.ov-b-head{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white);letter-spacing:.01em}
+.ov-b-head span{font-family:'Inter',sans-serif;font-weight:400;font-size:12.5px;color:var(--muted);margin-left:9px;letter-spacing:0}
+.ov-more-link{margin-top:auto;font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--cyan-2)}
+.ov-more-link:hover{color:var(--white)}
+
+.ov-ladder{display:grid;gap:9px}
+.ov-row{display:grid;grid-template-columns:18px 86px 1fr auto;align-items:center;gap:10px}
+.ov-rank{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
+.ov-who{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--silver);min-width:0}
+.ov-who i{width:9px;height:9px;border-radius:50%;flex:none}
+.ov-who b{font-weight:600;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-bar{height:7px;border-radius:5px;background:rgba(170,160,220,.16);overflow:hidden}
+.ov-bar i{display:block;height:100%;border-radius:5px}
+.ov-pts{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--silver);min-width:46px;text-align:right}
+
+.ov-pitch{margin:0 auto;width:100%;max-width:330px}
+.ov-pitch .xi-pitch{max-width:none}
+.ov-pitch .xi-player{width:54px}
+.ov-pitch .xi-nm{font-size:9px}
+.ov-pitch .xi-dot{width:28px;height:28px;font-size:10px}
+.ov-pitch .tots-form,.ov-pitch .xi-legend,.ov-pitch .tots-note{display:none}
+
+.ov-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.ov-year{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--line);border-radius:12px;
+ background:rgba(255,255,255,.015);transition:border-color .18s ease,background .18s ease}
+.ov-year:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
+.ov-year .yv{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white)}
+.ov-year .yc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.ov-year .yc i{width:7px;height:7px;border-radius:50%;flex:none}
+.ov-year.live{border-color:var(--gold)}
+.ov-year.live .yv{color:var(--gold)}
+
+.ov-crew{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.ov-chip{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border:1px solid var(--line);border-radius:999px;
+ font-size:13px;color:var(--silver);transition:border-color .18s ease,color .18s ease}
+.ov-chip:hover{border-color:var(--silver);color:var(--white)}
+.ov-chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.ov-chip small{font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted)}
+
+.ov-tile{display:flex;flex-direction:column;gap:3px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;
+ background:rgba(255,255,255,.015);transition:border-color .18s ease,background .18s ease}
+.ov-tile:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
+.ov-tile b{font-family:'Nunito',sans-serif;font-weight:800;font-size:13.5px;color:var(--white)}
+.ov-tile span{font-size:12px;color:var(--muted);line-height:1.45}
+.ov-wait{font-size:13px;color:var(--muted);text-align:left}
+
+@media(max-width:900px){
+  .b-now,.b-xi,.b-crew,.b-more{grid-column:span 12}
+  .b-more{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .ov-board{gap:10px}.ov-block{padding:16px}
+  .ov-row{grid-template-columns:16px 72px 1fr auto;gap:8px}
+  .ov-years{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+}
 #tactics-page .page-top, .page-top{padding-top:26px;padding-bottom:0}
 .top nav a.on{color:var(--white)}
 .top nav a.on::after{transform:scaleX(1)}
-.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
-.ov-card{display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;border:1px solid var(--line);
- border-radius:16px;background:var(--surface);text-decoration:none;position:relative;overflow:hidden;
- transition:border-color .18s ease, transform .18s ease}
-.ov-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);
- transform:scaleY(0);transform-origin:top;transition:transform .2s ease}
-.ov-card:hover{border-color:var(--silver);transform:translateY(-3px)}
-.ov-card:hover::before{transform:scaleY(1)}
-.ov-idx{font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--muted)}
-.ov-card h3{margin:0;font-size:19px;letter-spacing:.01em;color:var(--white)}
-.ov-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
-.ov-fig{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--silver);min-height:1px}
-.ov-fig:empty{display:none}
-.ov-fig b{color:var(--gold);font-weight:800}
-@media(max-width:560px){.ov-grid{grid-template-columns:1fr;gap:10px}.ov-card{padding:16px 16px 14px}.ov-card h3{font-size:17px}}
 #tactics-page .tc-btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--silver);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer}
 #tactics-page .tc-btn:hover{color:var(--white);border-color:rgba(170,160,220,.34)}
 #tactics-page .tc-steps{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
@@ -865,11 +942,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <nav>
       <a href="#season" data-page="p-season">Current Season</a>
       <a href="#tournaments" data-page="p-tournaments">Tournaments</a>
-      <a href="#squad" data-page="p-squad">Squad</a>
+      <span class="nav-item"><a href="#squad" data-page="p-squad">Squad</a><div class="submenu" id="sub-squad"></div></span>
       <a href="#bestxi" data-page="p-bestxi">Best XI</a>
       <a href="#alltime" data-page="p-alltime">All-Time</a>
       <a href="#h2h" data-page="p-h2h">H2H</a>
-      <a href="#history" data-page="p-history">History</a>
+      <span class="nav-item"><a href="#history" data-page="p-history">History</a><div class="submenu" id="sub-history"></div></span>
       <a href="#gallery" data-page="p-gallery">Gallery</a>
       <a href="#draw" data-page="draw-page">Draw</a>
       <a href="#tactics" data-page="tactics-page">Tactics</a>
@@ -900,69 +977,40 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 <section class="wrap ov reveal">
   <div class="sec-head">
     <div class="idx">OVERVIEW</div>
-    <div class="sec-title"><h2>The league at a glance</h2><p>Ten seasons of it, a page each. Anything live shows where it stands as soon as it loads.</p></div>
+    <div class="sec-title"><h2>The league at a glance</h2><p>Where it stands, who is in it, and ten seasons of it behind.</p></div>
   </div>
-  <div class="ov-grid">
-    <a class="ov-card" href="#season">
-      <div class="ov-idx">01</div>
-      <h3>Current Season</h3>
-      <p>The points race as it stands, with every performance and the season chart.</p>
-      <div class="ov-fig" id="ov-season"></div>
+
+  <div class="ov-board">
+    <a class="ov-block b-now" href="#season">
+      <div class="ov-b-head">Current Season <span>the points race as it stands</span></div>
+      <div class="ov-ladder" id="ov-ladder"></div>
     </a>
-    <a class="ov-card" href="#tournaments">
-      <div class="ov-idx">02</div>
-      <h3>Tournaments</h3>
-      <p>Every event this season: who played, which club, where they finished.</p>
-      <div class="ov-fig" id="ov-tournaments"></div>
+
+    <a class="ov-block b-xi" href="#bestxi">
+      <div class="ov-b-head">Team of the Season <span id="ov-xi-form"></span></div>
+      <div class="ov-pitch" id="ov-pitch"></div>
     </a>
-    <a class="ov-card" href="#squad">
-      <div class="ov-idx">03</div>
-      <h3>The Squad</h3>
-      <p>The active crew, ranked all time. Anyone's full profile is a tap away.</p>
-      <div class="ov-fig" id="ov-squad"></div>
-    </a>
-    <a class="ov-card" href="#bestxi">
-      <div class="ov-idx">04</div>
-      <h3>Team of the Season</h3>
-      <p>The strongest eleven this season, picked across every competitor.</p>
-      <div class="ov-fig" id="ov-bestxi"></div>
-    </a>
-    <a class="ov-card" href="#alltime">
-      <div class="ov-idx">05</div>
-      <h3>All-Time</h3>
-      <p>Final placing for everybody, every completed season since 2017.</p>
-      <div class="ov-fig" id="ov-alltime"></div>
-    </a>
-    <a class="ov-card" href="#h2h">
-      <div class="ov-idx">06</div>
-      <h3>Head to Head</h3>
-      <p>Two competitors, season by season, and who finished ahead.</p>
-      <div class="ov-fig" id="ov-h2h"></div>
-    </a>
-    <a class="ov-card" href="#history">
-      <div class="ov-idx">07</div>
-      <h3>History</h3>
-      <p>Champion and Player of the Season for every completed year.</p>
-      <div class="ov-fig" id="ov-history"></div>
-    </a>
-    <a class="ov-card" href="#gallery">
-      <div class="ov-idx">08</div>
-      <h3>Gallery</h3>
-      <p>Moments from the crew, shuffled fresh on every visit.</p>
-      <div class="ov-fig" id="ov-gallery"></div>
-    </a>
-    <a class="ov-card" href="#draw">
-      <div class="ov-idx">09</div>
-      <h3>Draws</h3>
-      <p>Pick order, pairs, a tournament out of the pool, and the group stage.</p>
-      <div class="ov-fig" id="ov-draw"></div>
-    </a>
-    <a class="ov-card" href="#tactics">
-      <div class="ov-idx">10</div>
-      <h3>Tactics</h3>
-      <p>PES 21 game plans, read off what each coach's side actually did.</p>
-      <div class="ov-fig" id="ov-tactics"></div>
-    </a>
+
+    <div class="ov-block b-years">
+      <div class="ov-b-head">Every season <span>champions, newest first</span></div>
+      <div class="ov-years" id="ov-years"></div>
+      <a class="ov-more-link" href="#history">All of it, year by year &rarr;</a>
+    </div>
+
+    <div class="ov-block b-crew">
+      <div class="ov-b-head">The Squad <span>ranked all time</span></div>
+      <div class="ov-crew" id="ov-crew"></div>
+      <a class="ov-more-link" href="#squad">Everybody&rsquo;s profile &rarr;</a>
+    </div>
+
+    <div class="ov-block b-more">
+      <a class="ov-tile" href="#tournaments"><b>Tournaments</b><span id="ov-tournaments">every event this season</span></a>
+      <a class="ov-tile" href="#alltime"><b>All-Time</b><span id="ov-alltime">final placings since 2017</span></a>
+      <a class="ov-tile" href="#h2h"><b>Head to Head</b><span>two of them, side by side</span></a>
+      <a class="ov-tile" href="#gallery"><b>Gallery</b><span id="ov-gallery">moments from the crew</span></a>
+      <a class="ov-tile" href="#draw"><b>Draws</b><span>order, pairs, groups</span></a>
+      <a class="ov-tile" href="#tactics"><b>Tactics</b><span id="ov-tactics">PES 21 game plans</span></a>
+    </div>
   </div>
 </section>
 </div>
@@ -970,7 +1018,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="season" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">01 / RANKING</div>
+    <div class="idx">RANKING</div>
     <div class="sec-title"><h2>Current Season</h2><p>An ATP style points race. Finish high in each month's tournaments and the total climbs.</p></div>
   </div>
   <div id="latest"></div>
@@ -1008,7 +1056,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="tournaments" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">02 / RESULTS</div>
+    <div class="idx">RESULTS</div>
     <div class="sec-title"><h2>Tournaments</h2><p>Every event this season, newest first. Who played, which club, where they finished and the points earned.</p></div>
   </div>
   <div id="upcoming"></div>
@@ -1032,7 +1080,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="squad" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">03 / SQUAD</div>
+    <div class="idx">SQUAD</div>
     <div class="sec-title"><h2>The Squad</h2><p>The active crew, ranked by all-time standing. Tap anyone for their full profile.</p></div>
   </div>
   <div class="squad" id="squad-grid"></div>
@@ -1042,7 +1090,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="bestxi" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">04 / BEST XI</div>
+    <div class="idx">BEST XI</div>
     <div class="sec-title"><h2>Team of the Season</h2><p>The league's strongest eleven this season, picked across every competitor.</p></div>
   </div>
   <div id="tots-pitch"></div>
@@ -1052,7 +1100,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="alltime" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">05 / ALL-TIME</div>
+    <div class="idx">ALL-TIME</div>
     <div class="sec-title"><h2>All-Time</h2><p>Final league placing for every competitor, every completed season since 2017. Champions highlighted.</p></div>
   </div>
   <div class="alltime-wrap"><table class="alltime" id="alltime-table"></table></div>
@@ -1070,7 +1118,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 <div id="p-h2h" class="page" hidden>
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="h2h" class="wrap reveal">
-  <div class="sec-head"><div class="idx">06 / HEAD TO HEAD</div><div class="sec-title"><h2>Head to Head</h2><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
+  <div class="sec-head"><div class="idx">HEAD TO HEAD</div><div class="sec-title"><h2>Head to Head</h2><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
   <div class="h2h-pick">
     <select id="h2h-a" class="h2h-sel" aria-label="Head to head, first player"></select>
     <span class="h2h-vs">vs</span>
@@ -1083,7 +1131,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="history" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">07 / HALL OF FAME</div>
+    <div class="idx">HALL OF FAME</div>
     <div class="sec-title"><h2>History</h2><p>Champion and Player of the Season for every completed year.</p></div>
   </div>
   <div class="honours" id="honours"></div>
@@ -1093,7 +1141,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="gallery" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">08 / GALLERY</div>
+    <div class="idx">GALLERY</div>
     <div class="sec-title"><h2>Gallery</h2><p>Moments from the crew, shuffled fresh on every visit.</p></div>
   </div>
   <div class="gallery-grid" id="gallery-grid"></div>
@@ -1104,8 +1152,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="hero season-hero">
     <div class="hero-bg"></div>
     <div class="wrap">
-      <a class="back-link" href="#top">&larr; Home</a>
-      <div class="eyebrow"><span class="dot"></span> <span id="sp-year">Season</span></div>
+      <a class="back-link" href="#top">&larr; Overview</a>
+      <div class="idx" id="sp-year">Season</div>
       <h2 class="sp-title" id="sp-title">Season</h2>
       <div class="sp-meta">
         <div class="sp-card"><div class="lab">Champion</div><div class="val" id="sp-champ">-</div></div>
@@ -1116,7 +1164,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap"><div class="sp-fail" id="sp-fail" hidden></div></div>
   <section class="wrap" id="sec-standings">
     <div class="sec-head">
-    <div class="idx">01 / FINAL TABLE</div>
+    <div class="idx">FINAL TABLE</div>
     <div class="sec-title"><h2>Standings</h2></div>
   </div>
     <div class="table-card">
@@ -1130,28 +1178,28 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </section>
   <section class="wrap" id="sec-scorers">
     <div class="sec-head">
-    <div class="idx">02 / PERFORMANCES</div>
+    <div class="idx">PERFORMANCES</div>
     <div class="sec-title"><h2>Top Performances</h2></div>
   </div>
     <div class="table-card" id="sp-scorers"></div>
   </section>
   <section class="wrap" id="sec-tots">
     <div class="sec-head">
-    <div class="idx">03 / BEST XI</div>
+    <div class="idx">BEST XI</div>
     <div class="sec-title"><h2>Team of the Season</h2><p>The strongest eleven of the season, across every competitor.</p></div>
   </div>
     <div id="sp-tots"></div>
   </section>
   <section class="wrap" id="sec-tourns">
     <div class="sec-head">
-    <div class="idx">04 / RESULTS</div>
+    <div class="idx">RESULTS</div>
     <div class="sec-title"><h2>Tournaments</h2></div>
   </div>
     <div class="tourns" id="sp-tourns"></div>
   </section>
   <section class="wrap" id="sec-scoring">
     <div class="sec-head">
-    <div class="idx">05 / SCORING</div>
+    <div class="idx">SCORING</div>
     <div class="sec-title"><h2>Scoring &amp; Calendar</h2></div>
   </div>
     <div class="raw-wrap" id="sp-scoring"></div>
@@ -1169,11 +1217,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="hero season-hero">
     <div class="hero-bg"></div>
     <div class="wrap">
-      <a class="back-link" href="#top">&larr; Home</a>
+      <a class="back-link" href="#top">&larr; Overview</a>
       <div class="pp-top">
         <div class="pp-photo" id="pp-photo"></div>
         <div class="pp-id">
-          <div class="eyebrow"><span class="dot"></span> <span id="pp-eyebrow">Competitor</span></div>
+          <div class="idx" id="pp-eyebrow">Competitor</div>
           <h2 class="sp-title" id="pp-nick">-</h2>
           <div class="pp-role" id="pp-role"></div>
         </div>
@@ -1183,7 +1231,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     </div>
   </div>
   <section class="wrap">
-    <div class="sec-head"><div class="idx">01 / CAREER</div><div class="sec-title"><h2>Career</h2><p>Every season and where they finished.</p></div></div>
+    <div class="sec-head"><div class="idx">CAREER</div><div class="sec-title"><h2>Career</h2><p>Every season and where they finished.</p></div></div>
     <div class="table-card" id="pp-career-card">
       <table>
         <thead><tr><th class="name">Season</th><th class="pp-ladder"><span class="vh">Field</span></th><th>Finish</th></tr></thead>
@@ -1199,11 +1247,10 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 <div id="img-lightbox" class="lightbox" hidden onclick="closeLightbox()"><img id="lightbox-img" alt=""></div>
 
 <div id="draw-page" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
   <section class="wrap reveal">
-    <a class="back-link" href="#top">&larr; Home</a>
-    <div class="eyebrow"><span class="dot"></span> <span>League draws</span></div>
-
   <div class="sec-head">
+    <div class="idx">DRAWS</div>
     <div class="sec-title"><h2>Draws</h2><p>Random draws for the league, from pick order to the group stage.</p></div>
   </div>
   <div class="draw-tabs">
@@ -1250,11 +1297,10 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </section>
 </div>
 <div id="tactics-page" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
   <section class="wrap reveal">
-    <a class="back-link" href="#top">&larr; Home</a>
-    <div class="eyebrow"><span class="dot"></span> <span>PES 21 game plans</span></div>
-
   <div class="sec-head">
+    <div class="idx">GAME PLANS</div>
     <div class="sec-title"><h2>Tactics</h2><p>A full game plan, ready to copy into PES 21.</p></div>
   </div>
 
@@ -3250,7 +3296,7 @@ function showPage(id){
   if(!want) return null;
   document.querySelectorAll(".page").forEach(e=>{ e.hidden = (e !== want); });
   want.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
-  document.querySelectorAll(".top nav a").forEach(a=>{
+  document.querySelectorAll(".top nav a[data-page]").forEach(a=>{
     const on = a.dataset.page === id;
     a.classList.toggle("on", on);
     if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
@@ -3291,23 +3337,73 @@ const PAGE_OF = { season:"p-season", tournaments:"p-tournaments", squad:"p-squad
    A figure it has no answer for is left empty rather than filled with a dash
    or a wheel: the card is a way into the page either way, and an empty line
    collapses to nothing. */
+
+/* The menu carries the pages that live under a page: every competitor under
+   the squad, every season on record under the history. Both lists are known
+   before anything loads, so the menu is complete from the first paint. */
+function fillSubmenus(){
+  const crew = (typeof activeNicks === "function") ? activeNicks() : [];
+  const sq = document.getElementById("sub-squad");
+  if(sq) sq.innerHTML = crew.map(n =>
+    `<a href="#player-${encodeURIComponent(n)}"><span class="sm-kit" style="background:${kitColor(n)}"></span>${n}</a>`).join("");
+  const years = Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
+    .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
+  const hs = document.getElementById("sub-history");
+  if(hs) hs.innerHTML = years.map(y => {
+    const h = (HONOURS||[]).find(x => x.yr === y);
+    const who = (h && h.champ && h.champ !== "?") ? h.champ : "";
+    return `<a href="#season-${y}">${y}${who ? `<span class="sm-note">${who}</span>` : ""}</a>`;
+  }).join("");
+}
 function fillOverview(){
   const put = (id, html) => { const e = document.getElementById(id); if(e) e.innerHTML = html || ""; };
+  const wait = txt => `<div class="ov-wait">${txt}</div>`;
+
+  /* the table as it stands, four deep, with the bars drawn against the
+     leader so the gaps are the thing you see */
   const S = LAST_STANDINGS;
-  put("ov-season", S && S.length ? `<b>${S[0].nick}</b> leads on ${nf(S[0].pts)}` : "");
-  put("ov-squad", S && S.length ? `${S.length} competitors` : "");
-  const played = (CUR_TOURNAMENTS || []).length;
-  const next = (typeof UPCOMING_TOURNAMENTS !== "undefined" ? UPCOMING_TOURNAMENTS : [])[0];
-  put("ov-tournaments", next ? `next up: <b>${next.name}</b>`
-      : played ? `${played} played this season` : "");
-  const done = (HONOURS || []).filter(h => !h.current && h.champ && h.champ !== "?");
-  put("ov-alltime", (VECNA.seasons || []).length ? `${VECNA.seasons.length} seasons on record` : "");
-  put("ov-history", done.length ? `<b>${done[0].champ}</b> took ${done[0].yr}` : "");
-  put("ov-tactics", window.PLAN_COUNT ? `${window.PLAN_COUNT} game plans` : "");
+  if(S && S.length){
+    const top = S.slice(0,4), max = Math.max(1, ...top.map(r=>+r.pts||0));
+    put("ov-ladder", top.map((r,i)=>
+      `<div class="ov-row"><div class="ov-rank">${i+1}</div>`+
+      `<div class="ov-who"><i style="background:${kitColor(r.nick)}"></i><b>${r.nick}</b></div>`+
+      `<div class="ov-bar"><i style="width:${Math.round((+r.pts||0)/max*100)}%;background:${kitColor(r.nick)}"></i></div>`+
+      `<div class="ov-pts">${nf(r.pts)}</div></div>`).join(""));
+  } else put("ov-ladder", wait("The table fills in once the season loads."));
+
+  /* the eleven, as it already stands on its own page */
+  const src = document.getElementById("tots-pitch");
+  const pitch = src && src.querySelector(".xi-pitch");
+  put("ov-pitch", pitch ? pitch.outerHTML : wait("Picked once the first tournament is played."));
+  const f = src && src.querySelector(".tots-form");
+  put("ov-xi-form", f ? f.textContent.replace(/^Formation\s*/i,"") : "the best of every tournament played");
+
+  /* every season on record, each with the man who won it */
+  const years = Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
+    .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
+  put("ov-years", years.map(y=>{
+    const h = (HONOURS||[]).find(x=>x.yr===y) || {};
+    const live = !!h.current;
+    const who = (h.champ && h.champ!=="?") ? h.champ : (live ? "in play" : "");
+    const dot = (h.champ && h.champ!=="?") ? `<i style="background:${kitColor(h.champ)}"></i>` : "";
+    return `<a class="ov-year${live?" live":""}" href="#season-${y}"><span class="yv">${y}</span>`+
+           `<span class="yc">${dot}${who}</span></a>`;
+  }).join(""));
+
+  /* the crew, in the order the all-time table has them */
+  const crew = (typeof activeNicks === "function") ? activeNicks() : [];
+  put("ov-crew", crew.map((n,i)=>
+    `<a class="ov-chip" href="#player-${encodeURIComponent(n)}"><i style="background:${kitColor(n)}"></i>${n}<small>#${i+1}</small></a>`).join(""));
+
+  /* and the lines under the tiles that have something to say */
+  const played = (CUR_TOURNAMENTS||[]).length;
+  const next = (typeof UPCOMING_TOURNAMENTS!=="undefined" ? UPCOMING_TOURNAMENTS : [])[0];
+  put("ov-tournaments", next ? `next up: ${next.name}`
+      : played ? `${played} played this season` : "every event this season");
+  put("ov-alltime", (VECNA.seasons||[]).length ? `${VECNA.seasons.length} seasons of final placings` : "final placings since 2017");
+  put("ov-tactics", window.PLAN_COUNT ? `${window.PLAN_COUNT} PES 21 game plans` : "PES 21 game plans");
   const gal = document.querySelectorAll("#gallery-grid a, #gallery-grid img").length;
-  put("ov-gallery", gal ? `${gal} moments` : "");
-  const f = document.querySelector("#tots-pitch .tots-form");
-  put("ov-bestxi", f ? f.textContent.replace(/^Formation\s*/i, "") : "");
+  put("ov-gallery", gal ? `${gal} moments from the crew` : "moments from the crew");
 }
 function routeSeason(){
   const hash = location.hash || "";
@@ -3323,6 +3419,7 @@ function routeSeason(){
 }
 window.addEventListener("hashchange", routeSeason);
 routeSeason();
+fillSubmenus();
 fillOverview();
 
 /* subtle card tilt */

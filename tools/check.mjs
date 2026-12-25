@@ -114,13 +114,32 @@ async function checkPage(ctx) {
      home page while the last two were pages of their own. Every one of them
      is a page now, the first page is an overview of them, and showing one
      page hides the rest. */
-  const nav = await pg.evaluate(() => [...document.querySelectorAll('.top nav a')]
+  const nav = await pg.evaluate(() => [...document.querySelectorAll('.top nav a[data-page]')]
     .map(a => ({ href: a.getAttribute('href'), page: a.dataset.page, text: a.textContent.trim() })));
   ok('every item in the menu names a page', nav.length === 10 && nav.every(n => n.page), nav.length + ' items');
-  const ovCards = await pg.evaluate(() => [...document.querySelectorAll('.ov-card')].map(a => a.getAttribute('href')));
-  ok('and the first page has a card for each of them',
-     nav.every(n => ovCards.includes(n.href)) && ovCards.length === nav.length,
-     ovCards.length + ' cards');
+  const ovLinks = await pg.evaluate(() =>
+    [...document.querySelectorAll('#home .ov-board a[href]')].map(a => a.getAttribute('href')));
+  ok('and the first page leads to every one of them',
+     nav.every(n => ovLinks.includes(n.href)),
+     nav.filter(n => !ovLinks.includes(n.href)).map(n => n.href).join() || ovLinks.length + ' links');
+
+  /* The menu carries the pages that live under a page. Both lists are known
+     before the sheet answers, so an empty one is a fault, not a wait. */
+  const subs = await pg.evaluate(() => ({
+    squad: [...document.querySelectorAll('#sub-squad a')].map(a => a.getAttribute('href')),
+    hist: [...document.querySelectorAll('#sub-history a')].map(a => a.getAttribute('href')),
+    crew: (typeof activeNicks === 'function') ? activeNicks().length : -1,
+    years: Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
+      .filter((v, i, a) => a.indexOf(v) === i).length,
+  }));
+  ok('the squad in the menu holds every competitor',
+     subs.squad.length === subs.crew && subs.squad.every(h => h.startsWith('#player-')),
+     subs.squad.length + ' of ' + subs.crew);
+  ok('and the history every season on record',
+     subs.hist.length === subs.years && subs.hist.every(h => /^#season-\d{4}$/.test(h)),
+     subs.hist.length + ' of ' + subs.years);
+  const hidden = await pg.evaluate(() => getComputedStyle(document.getElementById('sub-squad')).visibility);
+  ok('and neither of them hangs open in the bar', hidden === 'hidden', hidden);
   const walk = [];
   for (const n of nav) {
     await pg.goto(ctx.base + n.href);
@@ -142,11 +161,37 @@ async function checkPage(ctx) {
   const first = await pg.evaluate(() => ({
     shown: [...document.querySelectorAll('.page')].filter(e => !e.hidden).map(e => e.id),
     head: (document.querySelector('#home .ov h2') || {}).textContent || '',
-    figs: [...document.querySelectorAll('.ov-fig')].filter(e => e.textContent.trim()).length,
+    years: [...document.querySelectorAll('.ov-year')].length,
+    chips: [...document.querySelectorAll('.ov-chip')].length,
+    champs: [...document.querySelectorAll('.ov-year .yc')].filter(e => e.textContent.trim()).length,
+    tiles: [...document.querySelectorAll('.ov-tile span')].filter(e => e.textContent.trim()).length,
   }));
   ok('the address with no page on it opens the overview',
      first.shown.join() === 'home' && /glance/i.test(first.head), JSON.stringify(first.shown));
-  ok('which shows what it already knows', first.figs >= 3, first.figs + ' figures');
+  /* The board was ten cards of title and sentence. It draws the league now,
+     and everything on it that does not need the sheet has to be there before
+     the sheet answers, which in here it never does. */
+  ok('which draws every season, each with its champion',
+     first.years === subs.years && first.champs === first.years,
+     first.years + ' tiles, ' + first.champs + ' named');
+  ok('and the whole squad in their colours', first.chips === subs.crew, first.chips + ' chips');
+  ok('and says something under every tile', first.tiles === 6, first.tiles + ' tiles');
+
+  /* Numbering made sense while the sections were one numbered run down a
+     single page. They are ten pages now, so the eyebrows carry a label and
+     no number, and every page wears the same hat: a back link, then that
+     label. The last two pages to become pages kept an older one for a while. */
+  const heads = await pg.evaluate(() => ({
+    numbered: [...document.querySelectorAll('.idx')].filter(e => /^\d/.test(e.textContent.trim()))
+      .map(e => e.textContent.trim()),
+    oddEyebrow: [...document.querySelectorAll('.page .eyebrow')].filter(e => !e.closest('.hero')).length,
+    backs: [...document.querySelectorAll('.page .back-link')].map(a => a.textContent.trim()),
+  }));
+  ok('no eyebrow is numbered any more', heads.numbered.length === 0, heads.numbered.slice(0, 3).join(' | '));
+  ok('no page wears the older eyebrow', heads.oddEyebrow === 0, heads.oddEyebrow + ' left');
+  ok('and every page goes back the same way',
+     heads.backs.length >= 10 && new Set(heads.backs).size === 1,
+     [...new Set(heads.backs)].join(' | '));
 
   /* The career table draws the field a man finished in: one rung for every
      man who played that season, his own lit. The picture has to agree with
@@ -471,7 +516,8 @@ async function checkStates(ctx) {
         const e = document.getElementById(id);
         if (!e) return false;
         const r = e.getBoundingClientRect();
-        if (e.hidden || getComputedStyle(e).display === 'none') return false;
+        const cs = getComputedStyle(e);
+        if (e.hidden || cs.display === 'none' || cs.visibility === 'hidden') return false;
         if (!(r.width > 0 || e.offsetParent)) return false;   /* on a hidden page */
         if ((e.innerText || '').trim()) return false;
         return !e.querySelector('img,svg,canvas');            /* a picture is content */
