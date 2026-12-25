@@ -199,6 +199,11 @@ async function checkPage(ctx) {
      four rows of bars. */
   const full = await pg.evaluate(() => {
     LAST_STANDINGS = ["Mili","Nino","Golranče","Peđa"].map((nick,i)=>({nick, pts:148-i*27}));
+    CUR_TOURNAMENTS = [
+      { name:"Zimski kup", date:"14.12.2026.", idx:3, catCode:"M",
+        teams:[{place:1,club:"Real Madrid",by:"Nino"},{place:2,club:"Inter",by:"Mili"}] },
+      { name:"Jesenji kup", date:"09.11.2026.", idx:2, catCode:"M",
+        teams:[{place:1,club:"Bayern",by:"Mili"}] }];
     const men = [["Alisson","GK"],["Achraf Hakimi","DF"],["V. van Dijk","DF"],["A. Rüdiger","DF"],
       ["Alphonso Davies","DF"],["Rodri","MF"],["Jude Bellingham","MF"],["Kevin De Bruyne","MF"],
       ["Vinícius Júnior","FW"],["Erling Haaland","FW"],["Bukayo Saka","FW"]];
@@ -218,15 +223,36 @@ async function checkPage(ctx) {
       voids.push({ b: b.className.replace("ov-block ",""), gap: Math.round(floor - low) });
     });
     return { voids, bars: document.querySelectorAll(".ov-bar i").length,
-             pitch: !!document.querySelector("#ov-pitch .xi-pitch") };
+             pitch: !!document.querySelector("#ov-pitch .xi-pitch"),
+             last: (document.getElementById("ov-last").textContent || "").trim() };
   });
   ok('with a season in it the board draws the table and the eleven',
      full.bars === 4 && full.pitch, full.bars + ' bars, pitch ' + full.pitch);
+  /* A table says where the season stands and never what just happened. The
+     newest tournament is the one anybody opens the site for, so the block
+     names it, who won it and when. */
+  ok('and says what was played last, who won it and when',
+     /Zimski kup/.test(full.last) && /Nino/.test(full.last) && /14\.12\.2026/.test(full.last),
+     full.last || '(nothing)');
   ok('and no block is left with a hole under its contents',
      full.voids.every(v => v.gap <= 60),
      full.voids.filter(v => v.gap > 60).map(v => v.b + ' ' + v.gap + 'px').join(', '));
   await pg.goto(ctx.base);
   await pg.waitForTimeout(1500);
+
+  /* The blocks come in one after another, held back by an animation that
+     fills backwards. Where motion is turned down the sheet takes animation
+     off altogether, and anything held back by one would then never arrive. */
+  const still = await ctx.newPage({ reducedMotion: 'reduce' });
+  await still.goto(ctx.base);
+  await still.waitForTimeout(2500);
+  const calm = await still.evaluate(() => {
+    const all = [...document.querySelectorAll('.ov-board > *')];
+    return { n: all.length, faded: all.filter(e => +getComputedStyle(e).opacity < .99).length };
+  });
+  await still.close();
+  ok('with motion turned down every block is there from the start',
+     calm.n === 5 && calm.faded === 0, calm.n + ' blocks, ' + calm.faded + ' faded');
 
   /* Numbering made sense while the sections were one numbered run down a
      single page. They are ten pages now, so the eyebrows carry a label and

@@ -768,6 +768,25 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-tile span{font-size:12px;color:var(--muted);line-height:1.45}
 .ov-wait{font-size:13px;color:var(--muted);text-align:left}
 
+.ov-last{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding-top:12px;
+ border-top:1px solid var(--line);font-size:12.5px;color:var(--silver)}
+.ov-last:empty{display:none}
+.ov-last .ol-lab{font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--muted)}
+.ov-last b{font-weight:600;color:var(--white)}
+.ov-last .ol-won{display:flex;align-items:center;gap:6px;color:var(--silver)}
+.ov-last .ol-won i{width:8px;height:8px;border-radius:50%;flex:none}
+.ov-last .ol-won em{font-style:normal;color:var(--muted)}
+.ov-last .ol-date{margin-left:auto;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted)}
+
+/* the blocks come in one after another, and stand still where motion is
+   turned down, since the rule at the foot of the sheet takes animation off */
+@keyframes ovIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ov-board>*{animation:ovIn .5s cubic-bezier(.2,.7,.3,1) both}
+.ov-board>*:nth-child(2){animation-delay:.05s}
+.ov-board>*:nth-child(3){animation-delay:.1s}
+.ov-board>*:nth-child(4){animation-delay:.15s}
+.ov-board>*:nth-child(5){animation-delay:.2s}
 @media(max-width:900px){
   .b-now,.b-xi,.b-crew,.b-more,.b-years{grid-column:span 12}
   .b-xi{grid-row:auto}
@@ -1009,6 +1028,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
     <div class="ov-block b-now">
       <div class="ov-b-head">Current Season <span>the points race as it stands</span></div>
       <div class="ov-ladder" id="ov-ladder"></div>
+      <div class="ov-last" id="ov-last"></div>
       <a class="ov-more-link" href="#season">The whole table &rarr;</a>
     </div>
 
@@ -3398,6 +3418,19 @@ function fillOverview(){
       `<div class="ov-bar"><i style="width:${Math.round((+r.pts||0)/max*100)}%;background:${kitColor(r.nick)}"></i></div>`+
       `<div class="ov-pts">${nf(r.pts)}</div></div>`).join(""));
   } else put("ov-ladder", wait("The table fills in once the season loads."));
+
+  /* A table says where the season stands but never what just happened, and
+     the last tournament out is the one thing anybody opens the site for.
+     Empty it collapses, so it is never a box waiting on nothing. */
+  const last = [...(CUR_TOURNAMENTS||[])]
+    .sort((a,b)=> tournKey(b.date)-tournKey(a.date) || (b.idx||0)-(a.idx||0))[0];
+  const won = last ? [...last.teams].find(x=>x.place===1) : null;
+  const first = s => String(s||"").split("+")[0].trim();
+  put("ov-last", last ? `<span class="ol-lab">Last out</span>`+
+      `<b>${tr(last.name)}</b>`+
+      (won ? `<span class="ol-won"><i style="background:${kitColor(first(won.by))}"></i>`+
+             `${won.by||""}${won.club?` <em>${won.club}</em>`:""}</span>` : "")+
+      (last.date ? `<span class="ol-date">${last.date}</span>` : "") : "");
 
   /* the eleven, as it already stands on its own page */
   const src = document.getElementById("tots-pitch");

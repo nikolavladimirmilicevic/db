@@ -1598,3 +1598,21 @@ Two checks run against that filled board: it draws the bars and the pitch,
 and no block is left with more than 60px between its last contents and the
 line at its foot. Putting the pitch back in a row of its own fails the
 second one by 301px.
+
+### What just happened
+
+A table says where the season stands and never what happened in it. The last
+tournament out is the one thing anybody opens the site for, so the Current
+Season block now ends with it: the tournament, who won it and with which
+club, and the date, on its own hairline under the bars. With nothing played
+the line collapses to nothing (`:empty{display:none}`), so it is never a box
+waiting on a season that has not started. A check feeds the board two
+tournaments and fails unless the newer one, its winner and its date are all
+named.
+
+The five blocks also come in one after another now, 50ms apart. The
+animation fills backwards, which holds a block invisible until its turn, and
+the rule at the foot of the sheet takes animation off where motion is turned
+down. That combination is exactly how a block can end up held back for ever,
+so a check loads the page with reduced motion and fails if any of the five
+is less than fully there.
