@@ -773,6 +773,37 @@ async function checkTactics(ctx) {
   const ids = await pg.evaluate(() =>
     [...document.querySelectorAll('#tc-plan option')].map(o => o.value).filter(Boolean));
   ok('every plan is listed', ids.length >= 7, `${ids.length} plans`);
+
+  /* The page used to open on a sentence telling you to pick one of seven
+     plans it would not name, which is a menu with the menu left off. */
+  const index = await pg.evaluate(() => {
+    const cards = [...document.querySelectorAll('.tc-card')];
+    return { n: cards.length,
+      named: cards.filter(c => (c.querySelector('b').textContent || '').trim().length > 2).length,
+      shaped: cards.filter(c => /\d-\d/.test(c.querySelector('.tcc-shape').textContent || '')).length,
+      ids: cards.map(c => c.dataset.id) };
+  });
+  ok('and the page itself lays them out before you pick one',
+     index.n === ids.length && index.named === index.n && index.shaped === index.n,
+     `${index.n} cards, ${index.named} named, ${index.shaped} with a shape`);
+  ok('in the order the list has them', index.ids.join() === ids.join(),
+     index.ids.slice(0, 3).join());
+  const picked = await pg.evaluate(async () => {
+    document.querySelector('.tc-card[data-id="' + document.querySelector('.tc-card').dataset.id + '"]').click();
+    await new Promise(r => setTimeout(r, 400));
+    return { sel: document.getElementById('tc-plan').value,
+             gone: !!document.getElementById('tc-index').hidden,
+             body: !document.querySelector('#tc-body').hidden };
+  });
+  ok('picking one from the page opens it like the list does',
+     picked.sel === index.ids[0] && picked.gone && picked.body, JSON.stringify(picked));
+  const back = await pg.evaluate(async () => {
+    const s = document.getElementById('tc-plan');
+    s.value = ''; s.dispatchEvent(new Event('change'));
+    await new Promise(r => setTimeout(r, 300));
+    return !document.getElementById('tc-index').hidden;
+  });
+  ok('and going back to no plan brings them out again', back, 'index');
   let zoneBad = 0, flankBad = 0, countBad = 0, slots = 0;
   for (const id of ids) {
     await pg.selectOption('#tc-plan', id);

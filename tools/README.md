@@ -1658,3 +1658,20 @@ an empty box.
 Four checks hold it: the current season keeps its champion and offers no
 table, a completed one keeps its champion and lists six men in order with
 the right links. Putting the wipe back fails two of them.
+
+### The tactics page opened on nothing
+
+Seven game plans behind it, and the page opened on a dropdown and one
+sentence telling you to pick one of seven things it would not name. That is
+a menu with the menu left off, and on a phone it is a blank screen.
+
+The same list the dropdown holds is now laid out under it, one card a plan:
+the shape, whether it is fluid, the coach and the year of his newest match,
+what the plan rests on (ten matches, nine wins and a draw), and who built
+it. Clicking a card opens that plan exactly as the dropdown does and the
+cards go away; going back to no plan brings them out again. The order is the
+dropdown's own, newest match first, so one list cannot drift from the other.
+
+Four checks: a card a plan, each named and carrying a shape, in the list's
+order, a click opening the plan and putting the cards away, and no plan
+bringing them back.

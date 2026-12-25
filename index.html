@@ -624,6 +624,19 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-pick label{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 #tactics-page select{width:100%;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px}
 #tactics-page select:focus-visible{outline:2px solid var(--cyan-2);outline-offset:2px}
+#tactics-page .tc-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:22px}
+#tactics-page .tc-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;text-align:left;
+ border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;
+ transition:border-color .18s ease,background .18s ease}
+#tactics-page .tc-card:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
+#tactics-page .tcc-shape{display:flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-weight:800;
+ font-size:11px;letter-spacing:.12em;color:var(--cyan-2)}
+#tactics-page .tcc-shape i{font-style:normal;font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);padding:2px 6px;border:1px solid var(--line);border-radius:999px}
+#tactics-page .tc-card b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:var(--white);line-height:1.15}
+#tactics-page .tc-card b em{font-style:normal;font-size:14px;color:var(--muted)}
+#tactics-page .tcc-stat{font-size:12.5px;color:var(--silver);line-height:1.45}
+#tactics-page .tcc-by{margin-top:auto;padding-top:4px;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted)}
 #tactics-page .tc-empty{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:62ch;margin:22px 0 0}
 #tactics-page .tc-by{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:12.5px;color:var(--muted);margin:0 0 14px}
   #tactics-page .tc-by b{color:var(--white);font-weight:800}
@@ -1391,7 +1404,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       </select>
     </div>
   </div>
-  <p class="tc-empty" id="tc-empty">Pick a game plan above to see: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <p class="tc-empty" id="tc-empty">Pick one above, or below, to see: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <div class="tc-index" id="tc-index"></div>
   <p class="tc-by" id="tc-by" hidden></p>
   <p class="tc-summary" id="tc-summary" hidden></p>
   <div class="tc-stats" id="tc-stats" hidden></div>
@@ -4269,6 +4283,7 @@ const pick=id=>{
   T=PLANS.find(t=>t.id===id)||null;
   $('#tc-plan').value=T?T.id:'';
   $('#tc-empty').hidden=!!T;
+  { const ix=$('#tc-index'); if(ix) ix.hidden=!!T; }
   BODY.forEach(s=>{const el=$(s);if(el)el.hidden=!T;});
   if(!T) return;
   sel=-1;
@@ -4296,6 +4311,27 @@ return function initTactics(){
   });
   $('#tc-plan').innerHTML='<option value="">Pick a game plan\u2026</option>'+sorted.map(t=>`<option value="${t.id}">${esc(optLabel(t))}</option>`).join('');
   $('#tc-plan').addEventListener('change',e=>pick(e.target.value));
+  /* The page used to open on a sentence telling you to pick one of seven
+     plans it would not name. The same list the dropdown holds is laid out
+     under it: the coach, the shape, who built it and what it rests on. */
+  const ix=$('#tc-index');
+  if(ix){
+    ix.innerHTML=sorted.map(t=>{
+      const d=lastMatch(t.id);
+      const head=(t.stats&&t.stats[0]&&t.stats[0][0])||'';
+      const next=(t.stats&&t.stats[1]&&t.stats[1][0])||'';
+      return `<button type="button" class="tc-card" data-id="${t.id}">`+
+        `<span class="tcc-shape">${esc(t.preset||'')}${t.fluid?'<i>fluid</i>':''}</span>`+
+        `<b>${esc(t.coach||'')}${d?` <em>${esc(d.slice(0,4))}</em>`:''}</b>`+
+        `<span class="tcc-stat">${esc([head,next].filter(Boolean).join(' \u00b7 '))}</span>`+
+        `<span class="tcc-by">by ${esc(t.author||'')}</span></button>`;
+    }).join('');
+    ix.addEventListener('click',e=>{
+      const b=e.target.closest('.tc-card'); if(!b) return;
+      pick(b.dataset.id);
+      document.getElementById('tactics-page').scrollIntoView({block:'start'});
+    });
+  }
   /* Lean by default: with a pad in your hands you want the values, not the
      working behind them. The choice is remembered on this device. */
   const page=document.getElementById('tactics-page'), mode=$('#tc-lean');
