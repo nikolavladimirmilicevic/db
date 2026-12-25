@@ -1512,3 +1512,18 @@ is played". Checks count the tiles, the chips and the champions, and fail if
 any of the ten pages stops being reachable from it.
 
 The fifteen CSS rules the old cards used went out with them.
+
+### Two corrections the same evening
+
+The tournaments tile said "next up: <name>", taken from the first of the
+unplayed ones. There is no next one to name. The unplayed tournaments are a
+pool the draw picks from, which is what the draws page uses them for, so
+their order says nothing about which will be played and the site has no way
+of knowing. The tile counts what has been played and stops there. A check
+plants an invented tournament at the front of the pool, fills the board, and
+fails if its name reaches the tile.
+
+And the pages under a page sat in a grid across the width of the phone menu,
+two or three to a row, under items that were one to a row. Everything in the
+menu is one item under another now, on both widths, and a check fails if any
+two of them share a row.

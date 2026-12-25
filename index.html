@@ -679,7 +679,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   .nav-item>a::before{display:none}
   .submenu{position:static;transform:none;opacity:1;visibility:visible;min-width:0;max-height:none;overflow:visible;
    padding:6px 0 10px;border:0;background:none;box-shadow:none;backdrop-filter:none;
-   grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
+   grid-template-columns:1fr;gap:2px;justify-items:center}
+  .submenu a{width:auto;justify-content:center}
   .submenu a{padding:6px 8px;font-size:12.5px;border-bottom:0}
 }
 /* The overview.
@@ -3396,10 +3397,11 @@ function fillOverview(){
     `<a class="ov-chip" href="#player-${encodeURIComponent(n)}"><i style="background:${kitColor(n)}"></i>${n}<small>#${i+1}</small></a>`).join(""));
 
   /* and the lines under the tiles that have something to say */
+  /* The unplayed ones are a pool the draw picks from, not a calendar, so
+     the first of them is not the next one and nothing here knows which is.
+     Count what has been played and leave the rest to the draw. */
   const played = (CUR_TOURNAMENTS||[]).length;
-  const next = (typeof UPCOMING_TOURNAMENTS!=="undefined" ? UPCOMING_TOURNAMENTS : [])[0];
-  put("ov-tournaments", next ? `next up: ${next.name}`
-      : played ? `${played} played this season` : "every event this season");
+  put("ov-tournaments", played ? `${played} played this season` : "every event this season");
   put("ov-alltime", (VECNA.seasons||[]).length ? `${VECNA.seasons.length} seasons of final placings` : "final placings since 2017");
   put("ov-tactics", window.PLAN_COUNT ? `${window.PLAN_COUNT} PES 21 game plans` : "PES 21 game plans");
   const gal = document.querySelectorAll("#gallery-grid a, #gallery-grid img").length;

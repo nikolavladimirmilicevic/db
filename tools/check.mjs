@@ -177,6 +177,20 @@ async function checkPage(ctx) {
   ok('and the whole squad in their colours', first.chips === subs.crew, first.chips + ' chips');
   ok('and says something under every tile', first.tiles === 6, first.tiles + ' tiles');
 
+  /* The tournaments still to play are a pool the draw picks from, not a
+     calendar: the first of them is not the next one, and the site has no
+     way of knowing which will be. The tile must not name one. */
+  const tourn = await pg.evaluate(() => {
+    const was = UPCOMING_TOURNAMENTS;
+    UPCOMING_TOURNAMENTS = [{ name: "KUP ZAMISLJENI", date: "", idx: 0, upcoming: true }];
+    fillOverview();
+    const said = document.getElementById("ov-tournaments").textContent;
+    UPCOMING_TOURNAMENTS = was; fillOverview();
+    return said;
+  });
+  ok('the tile never names a tournament nobody has drawn yet',
+     !/ZAMISLJENI/i.test(tourn), tourn);
+
   /* Numbering made sense while the sections were one numbered run down a
      single page. They are ten pages now, so the eyebrows carry a label and
      no number, and every page wears the same hat: a back link, then that
@@ -245,6 +259,20 @@ async function checkLayout(ctx) {
       ok(`${label} ${name}: stays inside ${w}px`, r.doc <= w && r.esc.length === 0,
          r.esc.join(', '));
     }
+    /* The menu reads as a list, so everything in it is one item under
+       another: the pages under a page too, which a grid of them across the
+       width would break. */
+    const col = await pg.evaluate(() => {
+      const open = document.querySelector('.top nav');
+      if (open) open.classList.add('open');
+      const rows = [...document.querySelectorAll('#sub-history a')]
+        .map(a => Math.round(a.getBoundingClientRect().top));
+      const sideBySide = rows.length - new Set(rows).size;
+      if (open) open.classList.remove('open');
+      return { n: rows.length, sideBySide };
+    });
+    ok(`${label}: every item in the menu is one under another`,
+       col.n > 0 && col.sideBySide === 0, col.sideBySide + ' sharing a row');
     await pg.close();
   }
 }
