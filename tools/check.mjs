@@ -119,6 +119,16 @@ async function checkPage(ctx) {
   ok('every item in the menu names a page', nav.length === 10 && nav.every(n => n.page), nav.length + ' items');
   const ovLinks = await pg.evaluate(() =>
     [...document.querySelectorAll('#home .ov-board a[href]')].map(a => a.getAttribute('href')));
+  /* The menu reads in four runs: this season, then the people in it, then
+     what is behind them, then the two tools. It had the eleven of the
+     season away from the season, the two men being compared away from the
+     squad they come from, and the champions of every year split from the
+     table of every year by both of those. */
+  const MENU = ['#season', '#tournaments', '#bestxi', '#squad', '#h2h',
+                '#history', '#alltime', '#gallery', '#draw', '#tactics'];
+  ok('the menu runs season, people, past, tools',
+     nav.map(n => n.href).join() === MENU.join(), nav.map(n => n.href).join(' '));
+
   ok('and the first page leads to every one of them',
      nav.every(n => ovLinks.includes(n.href)),
      nav.filter(n => !ovLinks.includes(n.href)).map(n => n.href).join() || ovLinks.length + ' links');
@@ -176,6 +186,10 @@ async function checkPage(ctx) {
      first.years + ' tiles, ' + first.champs + ' named');
   ok('and the whole squad in their colours', first.chips === subs.crew, first.chips + ' chips');
   ok('and says something under every tile', first.tiles === 6, first.tiles + ' tiles');
+  const tileOrder = await pg.evaluate(() =>
+    [...document.querySelectorAll('.ov-tile')].map(a => a.getAttribute('href')));
+  ok('and its tiles are in the menu\u2019s own order',
+     tileOrder.join() === MENU.filter(h => tileOrder.includes(h)).join(), tileOrder.join(' '));
 
   /* The tournaments still to play are a pool the draw picks from, not a
      calendar: the first of them is not the next one, and the site has no

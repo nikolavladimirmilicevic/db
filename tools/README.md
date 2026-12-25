@@ -1767,3 +1767,32 @@ the fix out puts all four at -171.
 
 The plan cards on the tactics page are all one size, like the seasons on the
 hall of fame.
+
+### The order of things
+
+The menu had grown by addition: each new page went where it happened to be
+written. It read Season, Tournaments, Squad, Best XI, All-Time, H2H,
+History, Gallery, Draw, Tactics, which put the eleven of the season away
+from the season it comes out of, the two men being compared away from the
+squad they are picked from, and the champions of every year split from the
+table of every year by both of those.
+
+It reads in four runs now, and nothing else changed:
+
+- **this season** — Current Season, Tournaments, Best XI. The eleven is
+  picked from the tournaments, which belong to the season.
+- **the people** — Squad, H2H. The head to head compares two of the squad.
+- **what is behind them** — History, All-Time, Gallery. Who won each year,
+  then where everybody finished in all of them, then the pictures.
+- **the tools** — Draw, Tactics. Neither is about the league's record; both
+  are things you open to do something.
+
+The overview's tiles are the same ten pages minus the four its blocks
+already carry, so they follow the same order. Two checks: the menu is in
+that order, and the tiles are in the menu's order rather than one of their
+own.
+
+Each page carries one subject, so there were no sections left to reorder
+inside them. The season page runs final table, then performances, then the
+eleven, which is the order they are derived in; the player page runs who he
+is, his numbers, his career, his trophies.
