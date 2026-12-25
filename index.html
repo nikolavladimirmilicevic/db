@@ -658,6 +658,29 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 /* A pitch that is not the kick-off lays its eleven out where they start and
    walks them into position the first time it is seen. */
 .tc-fig.tc-run .tc-pl{transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+/* The overview, and the pages it leads to.
+   Eight of the ten things in the menu were anchors down one long home page
+   while the last two were pages of their own. They are all pages now, so the
+   first one has to say what is behind each of them, and show whatever of it
+   is already known. */
+#tactics-page .page-top, .page-top{padding-top:26px;padding-bottom:0}
+.top nav a.on{color:var(--white)}
+.top nav a.on::after{transform:scaleX(1)}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.ov-card{display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;border:1px solid var(--line);
+ border-radius:16px;background:var(--surface);text-decoration:none;position:relative;overflow:hidden;
+ transition:border-color .18s ease, transform .18s ease}
+.ov-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);
+ transform:scaleY(0);transform-origin:top;transition:transform .2s ease}
+.ov-card:hover{border-color:var(--silver);transform:translateY(-3px)}
+.ov-card:hover::before{transform:scaleY(1)}
+.ov-idx{font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.ov-card h3{margin:0;font-size:19px;letter-spacing:.01em;color:var(--white)}
+.ov-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.ov-fig{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--silver);min-height:1px}
+.ov-fig:empty{display:none}
+.ov-fig b{color:var(--gold);font-weight:800}
+@media(max-width:560px){.ov-grid{grid-template-columns:1fr;gap:10px}.ov-card{padding:16px 16px 14px}.ov-card h3{font-size:17px}}
 #tactics-page .tc-btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;color:var(--silver);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer}
 #tactics-page .tc-btn:hover{color:var(--white);border-color:rgba(170,160,220,.34)}
 #tactics-page .tc-steps{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
@@ -840,23 +863,23 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="wrap">
     <a class="brand" href="#top"><img class="brand-logo" src="data:image/png;base64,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" alt="Deaf Boys"></a>
     <nav>
-      <a href="#season">Current Season</a>
-      <a href="#tournaments">Tournaments</a>
-      <a href="#squad">Squad</a>
-      <a href="#bestxi">Best XI</a>
-      <a href="#alltime">All-Time</a>
-      <a href="#h2h">H2H</a>
-      <a href="#history">History</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#draw">Draw</a>
-      <a href="#tactics">Tactics</a>
+      <a href="#season" data-page="p-season">Current Season</a>
+      <a href="#tournaments" data-page="p-tournaments">Tournaments</a>
+      <a href="#squad" data-page="p-squad">Squad</a>
+      <a href="#bestxi" data-page="p-bestxi">Best XI</a>
+      <a href="#alltime" data-page="p-alltime">All-Time</a>
+      <a href="#h2h" data-page="p-h2h">H2H</a>
+      <a href="#history" data-page="p-history">History</a>
+      <a href="#gallery" data-page="p-gallery">Gallery</a>
+      <a href="#draw" data-page="draw-page">Draw</a>
+      <a href="#tactics" data-page="tactics-page">Tactics</a>
     </nav>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="refresh-btn" id="refresh-btn" aria-label="Refresh data" title="Refresh data" onclick="hardRefresh(this)"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><polyline points="20 5 20 11 14 11"/></svg></button>
   </div>
 </header>
 
-<div id="home">
+<div id="home" class="page">
 <div class="hero">
   <div class="hero-bg"></div>
   <div class="wrap">
@@ -874,6 +897,77 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
 </div>
 
+<section class="wrap ov reveal">
+  <div class="sec-head">
+    <div class="idx">OVERVIEW</div>
+    <div class="sec-title"><h2>The league at a glance</h2><p>Ten seasons of it, a page each. Anything live shows where it stands as soon as it loads.</p></div>
+  </div>
+  <div class="ov-grid">
+    <a class="ov-card" href="#season">
+      <div class="ov-idx">01</div>
+      <h3>Current Season</h3>
+      <p>The points race as it stands, with every performance and the season chart.</p>
+      <div class="ov-fig" id="ov-season"></div>
+    </a>
+    <a class="ov-card" href="#tournaments">
+      <div class="ov-idx">02</div>
+      <h3>Tournaments</h3>
+      <p>Every event this season: who played, which club, where they finished.</p>
+      <div class="ov-fig" id="ov-tournaments"></div>
+    </a>
+    <a class="ov-card" href="#squad">
+      <div class="ov-idx">03</div>
+      <h3>The Squad</h3>
+      <p>The active crew, ranked all time. Anyone's full profile is a tap away.</p>
+      <div class="ov-fig" id="ov-squad"></div>
+    </a>
+    <a class="ov-card" href="#bestxi">
+      <div class="ov-idx">04</div>
+      <h3>Team of the Season</h3>
+      <p>The strongest eleven this season, picked across every competitor.</p>
+      <div class="ov-fig" id="ov-bestxi"></div>
+    </a>
+    <a class="ov-card" href="#alltime">
+      <div class="ov-idx">05</div>
+      <h3>All-Time</h3>
+      <p>Final placing for everybody, every completed season since 2017.</p>
+      <div class="ov-fig" id="ov-alltime"></div>
+    </a>
+    <a class="ov-card" href="#h2h">
+      <div class="ov-idx">06</div>
+      <h3>Head to Head</h3>
+      <p>Two competitors, season by season, and who finished ahead.</p>
+      <div class="ov-fig" id="ov-h2h"></div>
+    </a>
+    <a class="ov-card" href="#history">
+      <div class="ov-idx">07</div>
+      <h3>History</h3>
+      <p>Champion and Player of the Season for every completed year.</p>
+      <div class="ov-fig" id="ov-history"></div>
+    </a>
+    <a class="ov-card" href="#gallery">
+      <div class="ov-idx">08</div>
+      <h3>Gallery</h3>
+      <p>Moments from the crew, shuffled fresh on every visit.</p>
+      <div class="ov-fig" id="ov-gallery"></div>
+    </a>
+    <a class="ov-card" href="#draw">
+      <div class="ov-idx">09</div>
+      <h3>Draws</h3>
+      <p>Pick order, pairs, a tournament out of the pool, and the group stage.</p>
+      <div class="ov-fig" id="ov-draw"></div>
+    </a>
+    <a class="ov-card" href="#tactics">
+      <div class="ov-idx">10</div>
+      <h3>Tactics</h3>
+      <p>PES 21 game plans, read off what each coach's side actually did.</p>
+      <div class="ov-fig" id="ov-tactics"></div>
+    </a>
+  </div>
+</section>
+</div>
+<div id="p-season" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="season" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">01 / RANKING</div>
@@ -909,8 +1003,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="perf-head">Season Race <span>cumulative points through the season’s tournaments</span></div>
   <div class="race-wrap" id="race-chart"></div>
 </section>
-
-
+</div>
+<div id="p-tournaments" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="tournaments" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">02 / RESULTS</div>
@@ -932,6 +1027,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="perf-head">Ad Hoc <span id="adhoc-month">this month's mini tournaments</span></div>
   <div class="raw-wrap" id="adhoc-table"></div>
 </section>
+</div>
+<div id="p-squad" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="squad" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">03 / SQUAD</div>
@@ -939,7 +1037,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   <div class="squad" id="squad-grid"></div>
 </section>
-
+</div>
+<div id="p-bestxi" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="bestxi" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">04 / BEST XI</div>
@@ -947,7 +1047,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   <div id="tots-pitch"></div>
 </section>
-
+</div>
+<div id="p-alltime" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="alltime" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">05 / ALL-TIME</div>
@@ -964,7 +1066,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <div class="perf-head">Records <span>all-time superlatives</span></div>
   <div class="records" id="records"></div>
 </section>
-
+</div>
+<div id="p-h2h" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="h2h" class="wrap reveal">
   <div class="sec-head"><div class="idx">06 / HEAD TO HEAD</div><div class="sec-title"><h2>Head to Head</h2><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
   <div class="h2h-pick">
@@ -974,7 +1078,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   <div id="h2h-result"></div>
 </section>
-
+</div>
+<div id="p-history" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="history" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">07 / HALL OF FAME</div>
@@ -982,7 +1088,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   <div class="honours" id="honours"></div>
 </section>
-
+</div>
+<div id="p-gallery" class="page" hidden>
+  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="gallery" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">08 / GALLERY</div>
@@ -992,9 +1100,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   <button class="see-all" id="gallery-more" hidden aria-label="Show the whole gallery"></button>
 </section>
 </div>
-
-
-<div id="season-page" hidden>
+<div id="season-page" class="page" hidden>
   <div class="hero season-hero">
     <div class="hero-bg"></div>
     <div class="wrap">
@@ -1059,7 +1165,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </section>
 </div>
 
-<div id="player-page" hidden>
+<div id="player-page" class="page" hidden>
   <div class="hero season-hero">
     <div class="hero-bg"></div>
     <div class="wrap">
@@ -1092,7 +1198,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 
 <div id="img-lightbox" class="lightbox" hidden onclick="closeLightbox()"><img id="lightbox-img" alt=""></div>
 
-<div id="draw-page" hidden>
+<div id="draw-page" class="page" hidden>
   <section class="wrap reveal">
     <a class="back-link" href="#top">&larr; Home</a>
     <div class="eyebrow"><span class="dot"></span> <span>League draws</span></div>
@@ -1143,7 +1249,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   </div>
   </section>
 </div>
-<div id="tactics-page" hidden>
+<div id="tactics-page" class="page" hidden>
   <section class="wrap reveal">
     <a class="back-link" href="#top">&larr; Home</a>
     <div class="eyebrow"><span class="dot"></span> <span>PES 21 game plans</span></div>
@@ -1428,7 +1534,7 @@ function setupCollapse(el, count, btn, limit){
 }
 const SB_STAR = '<svg aria-hidden="true" class="sb-star" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.95 6.36 6.99.72-5.2 4.71 1.43 6.86L12 17.98 5.83 21.6l1.43-6.86-5.2-4.71 6.99-.72L12 2z"/></svg>';
 function renderStandings(rows, target="standings"){
-  if(target==="standings") LAST_STANDINGS = rows;
+  if(target==="standings"){ LAST_STANDINGS = rows; if(typeof fillOverview==="function") fillOverview(); }
   learnNicks(rows.map(r=>r.nick));
   document.getElementById(target).innerHTML = rows.map(r=>{
     const form = r.form.map(p=>{
@@ -2690,7 +2796,7 @@ function parse26tu(csvText){
 async function tryLiveTournaments(){
   const list = await loadTournaments();
   LIVE_OK.tourns = true;
-  UPCOMING_TOURNAMENTS = list.filter(t=>t.upcoming); CUR_TOURNAMENTS = list.filter(t=>!t.upcoming); renderTournsView(); renderLatest(); computeTOTS(); renderUpcoming(); if(window.drawsDataChanged) window.drawsDataChanged();
+  UPCOMING_TOURNAMENTS = list.filter(t=>t.upcoming); CUR_TOURNAMENTS = list.filter(t=>!t.upcoming); renderTournsView(); renderLatest(); computeTOTS(); renderUpcoming(); if(window.drawsDataChanged) window.drawsDataChanged(); if(typeof fillOverview==="function") fillOverview();
   if(document.getElementById("h2h-result")) renderH2H(); renderRace();
 }
 
@@ -3133,13 +3239,27 @@ function sharePlayer(btn){
 function openLightbox(src){ const lb=document.getElementById("img-lightbox"), im=document.getElementById("lightbox-img"); if(!lb||!im||!src) return; im.src=src; lb.hidden=false; document.body.style.overflow="hidden"; }
 function closeLightbox(){ const lb=document.getElementById("img-lightbox"); if(!lb) return; lb.hidden=true; const im=document.getElementById("lightbox-img"); if(im) im.src=""; document.body.style.overflow=""; }
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLightbox(); });
-function showPlayer(nick){
-  { const dp=document.getElementById("draw-page"); if(dp) dp.hidden=true; }
-  document.getElementById("home").hidden = true;
-  { const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true; }
-  document.getElementById("season-page").hidden = true;
-  document.getElementById("player-page").hidden = false;
+/* Every top-level page carries the class, and showing one hides the rest.
+   This used to be done by hand in each of the four show functions, each
+   naming the other three, which is a thing that works until there are ten of
+   them: every new page would have had to be added to every older one, and
+   whichever list somebody forgot would have left two pages on screen at
+   once. */
+function showPage(id){
+  const want = document.getElementById(id);
+  if(!want) return null;
+  document.querySelectorAll(".page").forEach(e=>{ e.hidden = (e !== want); });
+  want.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+  document.querySelectorAll(".top nav a").forEach(a=>{
+    const on = a.dataset.page === id;
+    a.classList.toggle("on", on);
+    if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
   window.scrollTo(0,0);
+  return want;
+}
+function showPlayer(nick){
+  showPage("player-page");
   renderPlayer(nick);
 }
 function showSeason(year){
@@ -3148,15 +3268,10 @@ function showSeason(year){
      the current season is both the honest answer and the useful one. */
   year = parseInt(year,10);
   if(!(SEASON_GIDS[year] || LEGACY_GID[year])) year = CURRENT_YEAR;
-  { const dp=document.getElementById("draw-page"); if(dp) dp.hidden=true; }
   const legacy = !!LEGACY_GID[year];
-  document.getElementById("home").hidden = true;
-  { const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true; }
-  document.getElementById("player-page").hidden = true;
-  document.getElementById("season-page").hidden = false;
+  showPage("season-page");
   document.getElementById("sp-year").textContent = "Season " + year;
   document.getElementById("sp-title").textContent = year;
-  window.scrollTo(0,0);
   seasonOK(year);
   ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring","sp-legacy"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
   const h = HONOURS.find(x=>x.yr == year);
@@ -3164,27 +3279,51 @@ function showSeason(year){
   setSpPots((h && h.pots && h.pots!=="?") ? h.pots : null);
   loadSeason(year).catch(()=>console.info("Season "+year+" not loaded."));
 }
+/* Eight of the ten things in the menu used to be anchors down one long home
+   page while the last two were pages of their own, which is an odd thing to
+   ask anybody to hold in his head. They are all pages now, and the first one
+   is an overview of them. */
+const PAGE_OF = { season:"p-season", tournaments:"p-tournaments", squad:"p-squad",
+  bestxi:"p-bestxi", alltime:"p-alltime", h2h:"p-h2h", history:"p-history",
+  gallery:"p-gallery", draw:"draw-page", tactics:"tactics-page" };
+
+/* The overview shows what is already known and nothing it has to guess at.
+   A figure it has no answer for is left empty rather than filled with a dash
+   or a wheel: the card is a way into the page either way, and an empty line
+   collapses to nothing. */
+function fillOverview(){
+  const put = (id, html) => { const e = document.getElementById(id); if(e) e.innerHTML = html || ""; };
+  const S = LAST_STANDINGS;
+  put("ov-season", S && S.length ? `<b>${S[0].nick}</b> leads on ${nf(S[0].pts)}` : "");
+  put("ov-squad", S && S.length ? `${S.length} competitors` : "");
+  const played = (CUR_TOURNAMENTS || []).length;
+  const next = (typeof UPCOMING_TOURNAMENTS !== "undefined" ? UPCOMING_TOURNAMENTS : [])[0];
+  put("ov-tournaments", next ? `next up: <b>${next.name}</b>`
+      : played ? `${played} played this season` : "");
+  const done = (HONOURS || []).filter(h => !h.current && h.champ && h.champ !== "?");
+  put("ov-alltime", (VECNA.seasons || []).length ? `${VECNA.seasons.length} seasons on record` : "");
+  put("ov-history", done.length ? `<b>${done[0].champ}</b> took ${done[0].yr}` : "");
+  put("ov-tactics", window.PLAN_COUNT ? `${window.PLAN_COUNT} game plans` : "");
+  const gal = document.querySelectorAll("#gallery-grid a, #gallery-grid img").length;
+  put("ov-gallery", gal ? `${gal} moments` : "");
+  const f = document.querySelector("#tots-pitch .tots-form");
+  put("ov-bestxi", f ? f.textContent.replace(/^Formation\s*/i, "") : "");
+}
 function routeSeason(){
   const hash = location.hash || "";
   const pm = hash.match(/^#player-(.+)$/);
   const sm = hash.match(/season-(\d{4})/);
+  const key = hash.replace(/^#/,"").split("/")[0];
   if(pm){ showPlayer(decodeURIComponent(pm[1])); }
   else if(sm && (SEASON_GIDS[sm[1]] || LEGACY_GID[sm[1]])){ showSeason(parseInt(sm[1],10)); }
-  else if(/^#draw$/.test(hash) && typeof showDraws==="function"){ showDraws(); }
-  else if(/^#tactics$/.test(hash) && typeof showTactics==="function"){ showTactics(); }
-  else {
-    const home=document.getElementById("home"); const wasHidden=home.hidden;
-    home.hidden=false; document.getElementById("season-page").hidden=true; document.getElementById("player-page").hidden=true;
-    const dp=document.getElementById("draw-page"); if(dp) dp.hidden=true;
-    const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true;
-    if(wasHidden){
-      const id=hash.replace(/^#/,""); const el=(id && id!=="top") ? document.getElementById(id) : null;
-      requestAnimationFrame(()=>{ if(el) el.scrollIntoView({block:"start"}); else window.scrollTo(0,0); });
-    }
-  }
+  else if(key === "draw" && typeof showDraws === "function"){ showDraws(); }
+  else if(key === "tactics" && typeof showTactics === "function"){ showTactics(); }
+  else if(PAGE_OF[key]){ showPage(PAGE_OF[key]); }
+  else { showPage("home"); }
 }
 window.addEventListener("hashchange", routeSeason);
 routeSeason();
+fillOverview();
 
 /* subtle card tilt */
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
@@ -3200,6 +3339,9 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 </script>
 <script>
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+/* the overview is filled once by the router and again once every script has
+   run, since some of what it reads is declared in a block after that one */
+window.addEventListener('load', function(){ if(typeof fillOverview==='function') fillOverview(); });
 </script>
 <script>
 function toggleMenu(btn){ const n=document.querySelector(".top nav"); const o=n.classList.toggle("open"); if(btn) btn.setAttribute("aria-expanded", o?"true":"false"); }
@@ -3569,7 +3711,8 @@ def:[['Defensive Style','All-out Defence','As in the source'],['Containment Area
 adv:[['Attacking 1','Anchoring','Read off the Game Plan screen. The app used to file this as the second attacking slot and Counter Target as the first; Counter Target is a defending instruction, so the two were in the wrong lists'],['Attacking 2','Defensive','Also attacking, although the name says otherwise: it is the instruction that keeps men back while the side has the ball, and it sat in a defending slot until the menu was read'],['Defensive 1','Counter Target','Where the break is aimed once the ball is won. This is the slot it belongs in'],['Defensive 2','Off','The screen shows nothing in the second defending slot']],
 subs:[],
 play:['Let them come. All-out Defence on a line of 4 with Conservative pressing means nobody chases; the block keeps its shape and waits for a mistake.','Win it in the middle. Containment Area Centre funnels play into the diamond, where the anchor and the two 8s outnumber whoever carries the ball.','Go the moment you win it. Counter Target sends the 10 forward first, so look for him before anything else.','Target holds, Runner goes. Anchoring keeps the focal point central while the other attacks the space behind the back line.','Short-pass with Support range 4 keeps passers close, so leave your half in a few quick passes rather than one long ball.','The diamond has no natural width. The full-backs are the only wide outlet, and Maintain Formation means they will not fly forward, so use them late rather than early.','Hold the central lane going the other way too: with a deep line the danger is a cross from a flank you have conceded on purpose.']},
-];
+];window.PLAN_COUNT = PLANS.length;
+
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -3926,13 +4069,7 @@ return function initTactics(){
 
 let TACTICS_READY=false;
 function showTactics(){
-  document.getElementById("home").hidden=true;
-  document.getElementById("season-page").hidden=true;
-  document.getElementById("player-page").hidden=true;
-  const d=document.getElementById("draw-page"); if(d) d.hidden=true;
-  const p=document.getElementById("tactics-page"); p.hidden=false;
-  p.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
-  window.scrollTo(0,0);
+  showPage("tactics-page");
   if(!TACTICS_READY){ TACTICS_READY=true; initTactics(); }
 }
 </script>
@@ -3940,13 +4077,7 @@ function showTactics(){
 /* ---- draws ---- */
 let DRAWS_READY=false;
 function showDraws(){
-  document.getElementById("home").hidden=true;
-  { const tp=document.getElementById("tactics-page"); if(tp) tp.hidden=true; }
-  document.getElementById("season-page").hidden=true;
-  document.getElementById("player-page").hidden=true;
-  const p=document.getElementById("draw-page"); p.hidden=false;
-  p.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
-  window.scrollTo(0,0);
+  showPage("draw-page");
   if(!DRAWS_READY){ DRAWS_READY=true; initDraws(); }
 }
 function initDraws(){

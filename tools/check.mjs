@@ -40,6 +40,15 @@ const PAGES = [
   ['draws', () => showDraws(), '#draw-page'],
   ['tactics', () => showTactics(), '#tactics-page'],
   ['player', () => showPlayer('Mili'), '#player-page'],
+  /* the eight that used to be anchors down the home page and are pages now */
+  ['current season', () => showPage('p-season'), '#p-season'],
+  ['tournaments', () => showPage('p-tournaments'), '#p-tournaments'],
+  ['squad', () => showPage('p-squad'), '#p-squad'],
+  ['best xi', () => showPage('p-bestxi'), '#p-bestxi'],
+  ['all-time', () => showPage('p-alltime'), '#p-alltime'],
+  ['head to head', () => showPage('p-h2h'), '#p-h2h'],
+  ['history', () => showPage('p-history'), '#p-history'],
+  ['gallery', () => showPage('p-gallery'), '#p-gallery'],
 ];
 
 /* open a page and refuse to go on if it did not actually open */
@@ -100,6 +109,44 @@ async function checkPage(ctx) {
   await pg.waitForTimeout(4500);
   for (const entry of PAGES) await open(pg, entry);
   ok('no uncaught error on any page', errs.length === 0, errs[0] || '');
+
+  /* Eight of the ten things in the menu used to be anchors down one long
+     home page while the last two were pages of their own. Every one of them
+     is a page now, the first page is an overview of them, and showing one
+     page hides the rest. */
+  const nav = await pg.evaluate(() => [...document.querySelectorAll('.top nav a')]
+    .map(a => ({ href: a.getAttribute('href'), page: a.dataset.page, text: a.textContent.trim() })));
+  ok('every item in the menu names a page', nav.length === 10 && nav.every(n => n.page), nav.length + ' items');
+  const ovCards = await pg.evaluate(() => [...document.querySelectorAll('.ov-card')].map(a => a.getAttribute('href')));
+  ok('and the first page has a card for each of them',
+     nav.every(n => ovCards.includes(n.href)) && ovCards.length === nav.length,
+     ovCards.length + ' cards');
+  const walk = [];
+  for (const n of nav) {
+    await pg.goto(ctx.base + n.href);
+    await pg.waitForTimeout(700);
+    walk.push(await pg.evaluate(p => ({
+      shown: [...document.querySelectorAll('.page')].filter(e => !e.hidden).map(e => e.id),
+      marked: [...document.querySelectorAll('.top nav a.on')].map(a => a.dataset.page),
+      want: p,
+    }), n.page));
+  }
+  ok('each one opens its own page and hides the rest',
+     walk.every(w => w.shown.length === 1 && w.shown[0] === w.want),
+     JSON.stringify(walk.filter(w => w.shown.length !== 1 || w.shown[0] !== w.want).slice(0, 2)));
+  ok('and the menu marks the page you are on',
+     walk.every(w => w.marked.length === 1 && w.marked[0] === w.want),
+     JSON.stringify(walk.filter(w => w.marked.length !== 1).slice(0, 2)));
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(700);
+  const first = await pg.evaluate(() => ({
+    shown: [...document.querySelectorAll('.page')].filter(e => !e.hidden).map(e => e.id),
+    head: (document.querySelector('#home .ov h2') || {}).textContent || '',
+    figs: [...document.querySelectorAll('.ov-fig')].filter(e => e.textContent.trim()).length,
+  }));
+  ok('the address with no page on it opens the overview',
+     first.shown.join() === 'home' && /glance/i.test(first.head), JSON.stringify(first.shown));
+  ok('which shows what it already knows', first.figs >= 3, first.figs + ' figures');
 
   /* The career table draws the field a man finished in: one rung for every
      man who played that season, his own lit. The picture has to agree with
@@ -749,7 +796,7 @@ async function checkEleven(ctx) {
 
   for (const [w, h, tag] of [[1180, 1400, 'desktop'], [390, 844, 'phone']]) {
     await pg.setViewportSize({ width: w, height: h });
-    await pg.goto(ctx.base);
+    await pg.goto(ctx.base + '#bestxi');   // the pitch lives on its own page now
     await pg.waitForTimeout(w > 800 ? 1200 : 1200);
     const r = await measure(XI_SHAPES, WIDE_L, WIDE_R);
     const all = Object.entries(r);

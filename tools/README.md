@@ -1433,3 +1433,37 @@ whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
 127 site checks, 14 data checks.
+
+## Ten things in the menu, ten pages
+
+Eight of the ten used to be anchors down one long home page while the last
+two were pages of their own, which is an odd thing to ask anybody to hold in
+his head: the same menu, two different kinds of click. They are all pages
+now, and the first page is an overview of them.
+
+The overview is the hero with its live leader, top scorer and top assists,
+and then a card for each of the ten, carrying whatever of that page is
+already known: who leads and on how many points, how many competitors, what
+is next up or how many tournaments have been played, how many seasons are on
+record, who took the last one, the formation of the eleven, how many moments
+are in the gallery, how many game plans there are. A figure it has no answer
+for is left empty rather than filled with a dash or a wheel, and the empty
+line collapses to nothing: the card is a way into the page either way.
+
+Showing a page hides the rest, in one place. That used to be done by hand in
+each of the four show functions, each naming the other three, which works
+until there are ten of them: every new page would have had to be added to
+every older one, and whichever list somebody forgot would leave two pages on
+screen at once. Every page carries the class, showPage hides all of them and
+shows one, and the menu marks the one you are on.
+
+Checked: every item in the menu names a page, the first page has a card for
+each of them, each one opens its own page and hides the rest, the menu marks
+the page you are on, and an address with no page on it opens the overview
+with what it already knows on it. Making showPage stop hiding the others
+fails it with all thirteen pages on screen at once. The eight new pages also
+joined the sweep that every page goes through: no layout escapes at either
+width, no uncaught errors, no silent holes, no wheel turning under a settled
+answer.
+
+149 site checks, 14 data checks.
