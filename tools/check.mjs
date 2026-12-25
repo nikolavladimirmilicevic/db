@@ -923,7 +923,7 @@ async function checkEleven(ctx) {
     const out = {};
     [['Igor Thiago', null], ['I. Thiago', null], ['Iago Aspas', null], ['I. Aspas', null],
      ['Hugo Ekitike', null], ['H. Ekitike', null],
-     ['Michael Kayode', 'RB'], ['M. Kayode', 'RB'],
+     ['Michael Kayode', null], ['M. Kayode', null],
      ['Joao Pedro', 'CF'], ['J. Pedro', 'CF'],
      ['Marc Cucurella', 'LMF'], ['M. Cucurella', 'LMF'], ['Cucurella', 'LMF']
     ].forEach(([n, want]) => { const got = pesPos(n, null); if (got !== want) out[n] = String(got); });
@@ -931,6 +931,19 @@ async function checkEleven(ctx) {
   });
   ok('a forename is never mistaken for the man',
      Object.keys(five).length === 0, JSON.stringify(five));
+
+  /* Nothing is invented for a man the list does not hold. A correction only
+     ever overrides a name the list already has, and has for somebody else. */
+  const fixes = await pg.evaluate(() => {
+    loadPesPositions();
+    return Object.keys(PES_FIX).filter(k => {
+      const t = k.split(' ');
+      const forms = [k, t.slice(1).join(' '), t.length > 1 ? t[0][0] + ' ' + t.slice(1).join(' ') : k];
+      return !forms.some(f => PES_POS[f] != null);
+    });
+  });
+  ok('no correction invents a man the list does not hold',
+     fixes.length === 0, fixes.join(' | '));
 
   ok('the list is asked again without the line it was picked in',
      across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));

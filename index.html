@@ -1643,14 +1643,15 @@ const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
    game does not have and hides the one thing worth knowing: that the game
    has him in the middle rather than out on a flank. */
 const PES_PLAIN = {GK:"GK", DF:"CB", MF:"CMF", FW:"CF"};
-/* Corrections to the list, by any form of the name a sheet might carry.
+/* Corrections to the list, by any form of the name a sheet might carry, and
+   only where the list already holds the name and holds it for somebody else.
    The list has one J PEDRO and he is a second striker; ours is a centre
    forward, and no amount of better matching can tell two men of one name
-   apart. Kayode is a right back the list does not hold at all. These win
-   over the list. */
+   apart. Nothing is invented for a man the list does not hold: he is the
+   plain middle of his own line, which is what not knowing looks like, and
+   that is the honest answer rather than a guess at his side. */
 const PES_FIX = {
-  "J PEDRO":"CF", "JOAO PEDRO":"CF",
-  "M KAYODE":"RB", "MICHAEL KAYODE":"RB"
+  "J PEDRO":"CF", "JOAO PEDRO":"CF"
 };
 let PES_POS = null;
 function pesName(s){ return String(s||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")

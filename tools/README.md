@@ -1330,9 +1330,16 @@ EKITIKE are not in the list at all. Surname first, "Cucurella M.", is not
 supported and cannot be: reaching it means dropping the last token.
 
 Two men of one name cannot be told apart by any amount of matching, so there
-is a small correction map that wins over the list. It holds the J PEDRO the
-list has as a second striker, who is not ours, and Kayode, whom the list does
-not hold at all.
+is a small correction map that wins over the list. It may only override a
+name the list already holds, and holds for somebody else: the list has one
+J PEDRO and he is a second striker, while ours is a centre forward.
+
+Nothing is invented for a man the list does not hold. He is the plain middle
+of his own line, which is what not knowing looks like, and that is the honest
+answer rather than a guess at his side. Kayode was in this map for one
+message, as a right back, which was a guess at which side of the pitch to put
+a man the list has never heard of; he is out of it. A check reads the map
+back against the list and fails on any name the list does not have.
 
 The whole list is read back as a check, in the form a sheet would write each
 name: all 6,734 come back with the position they are stored under, 6,229
@@ -1403,4 +1410,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-106 site checks, 14 data checks.
+107 site checks, 14 data checks.
