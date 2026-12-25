@@ -191,6 +191,43 @@ async function checkPage(ctx) {
   ok('the tile never names a tournament nobody has drawn yet',
      !/ZAMISLJENI/i.test(tourn), tourn);
 
+  /* Everything above is the board with nothing in it, which is how it
+     looks in here and never how it looks on the site. With a season and an
+     eleven in place the blocks have to sit together: the pitch is the one
+     tall thing on it, and when it stood in a row of its own it left the
+     table beside it with close to four hundred pixels of nothing under
+     four rows of bars. */
+  const full = await pg.evaluate(() => {
+    LAST_STANDINGS = ["Mili","Nino","Golranče","Peđa"].map((nick,i)=>({nick, pts:148-i*27}));
+    const men = [["Alisson","GK"],["Achraf Hakimi","DF"],["V. van Dijk","DF"],["A. Rüdiger","DF"],
+      ["Alphonso Davies","DF"],["Rodri","MF"],["Jude Bellingham","MF"],["Kevin De Bruyne","MF"],
+      ["Vinícius Júnior","FW"],["Erling Haaland","FW"],["Bukayo Saka","FW"]];
+    const xi = men.map(([name,slot],i)=>({name, slot, points:200-i*7, apps:9-(i%3),
+      rating:8.4-i*0.08, g:[3,2,1,0,0,0,0,0], tp:i+1, club:"", cl:{}}));
+    const XR = xiRows(xi, (a,b)=>b.points-a.points);
+    document.getElementById("tots-pitch").innerHTML =
+      `<div class="tots-form">Formation ${XR.formation}</div>` +
+      xiPitchHtml(XR, p => xiDotHtml(p, false, p.name));
+    fillOverview();
+    const voids = [];
+    document.querySelectorAll(".ov-block").forEach(b => {
+      const link = b.querySelector(".ov-more-link");
+      const kids = [...b.children].filter(e => e !== link);
+      const low = Math.max(...kids.map(e => e.getBoundingClientRect().bottom));
+      const floor = link ? link.getBoundingClientRect().top : b.getBoundingClientRect().bottom - 20;
+      voids.push({ b: b.className.replace("ov-block ",""), gap: Math.round(floor - low) });
+    });
+    return { voids, bars: document.querySelectorAll(".ov-bar i").length,
+             pitch: !!document.querySelector("#ov-pitch .xi-pitch") };
+  });
+  ok('with a season in it the board draws the table and the eleven',
+     full.bars === 4 && full.pitch, full.bars + ' bars, pitch ' + full.pitch);
+  ok('and no block is left with a hole under its contents',
+     full.voids.every(v => v.gap <= 60),
+     full.voids.filter(v => v.gap > 60).map(v => v.b + ' ' + v.gap + 'px').join(', '));
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(1500);
+
   /* Numbering made sense while the sections were one numbered run down a
      single page. They are ten pages now, so the eyebrows carry a label and
      no number, and every page wears the same hat: a back link, then that

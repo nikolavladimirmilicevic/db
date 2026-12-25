@@ -1579,3 +1579,22 @@ right of everything below it, and the footer badge 8px. Each is pulled back
 by its own share, the hero one in terms of its own `--lw` so it holds at any
 width. A check measures all three against the column and fails at more than
 1.5px out.
+
+### The board with a season in it
+
+Everything above was built against a board with nothing in it, which is how
+it looks in here and never how it looks on the site. Filling it with a
+synthetic season and a synthetic eleven showed what the empty version could
+not: the pitch is the one thing on the board that is taller than it is wide,
+and standing in a row beside a four-row table it left that table with 301px
+of nothing under its bars.
+
+The pitch runs down two rows now, with the table and the seasons stacked
+beside it, and the table spreads its rows over whatever height that leaves.
+The board came out 200px shorter and nothing on it is empty. The table also
+shows six where it used to show four, since there is room for them.
+
+Two checks run against that filled board: it draws the bars and the pitch,
+and no block is left with more than 60px between its last contents and the
+line at its foot. Putting the pitch back in a row of its own fails the
+second one by 301px.

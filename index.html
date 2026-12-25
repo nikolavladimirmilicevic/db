@@ -698,9 +698,14 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-board{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:24px}
 .ov-block{grid-column:span 12;display:flex;flex-direction:column;gap:12px;padding:20px;
  border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+/* The pitch is the one thing on the board that is taller than it is wide,
+   and beside a four-row table it left close to four hundred pixels of
+   nothing. It runs down two rows instead, with the table and the seasons
+   stacked beside it, and the table spreads its rows over whatever height
+   that leaves. */
 .b-now{grid-column:span 7}
-.b-xi{grid-column:span 5}
-.b-years{grid-column:span 12}
+.b-xi{grid-column:span 5;grid-row:span 2}
+.b-years{grid-column:span 7}
 .b-crew{grid-column:span 5}
 .b-more{grid-column:span 7;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr;gap:12px}
 .b-more .ov-b-head{grid-column:1/-1}
@@ -713,7 +718,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-more-link:hover{color:var(--white)}
 
 /* the table as it stands, measured against the man at the top of it */
-.ov-ladder{display:grid;gap:10px}
+.ov-ladder{display:grid;gap:10px;flex:1;align-content:space-between}
 .ov-row{display:grid;grid-template-columns:16px 88px 1fr 44px;align-items:center;gap:12px}
 .ov-rank{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
 .ov-who{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--silver);min-width:0}
@@ -764,12 +769,14 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-wait{font-size:13px;color:var(--muted);text-align:left}
 
 @media(max-width:900px){
-  .b-now,.b-xi,.b-crew,.b-more{grid-column:span 12}
+  .b-now,.b-xi,.b-crew,.b-more,.b-years{grid-column:span 12}
+  .b-xi{grid-row:auto}
+  .ov-ladder{flex:0 1 auto;align-content:start}
   .b-more{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
   .ov-board{gap:12px}.ov-block{padding:16px}
-  .ov-row{grid-template-columns:16px 72px 1fr 40px;gap:8px}
+  .ov-row{grid-template-columns:16px 92px 1fr 40px;gap:8px}
   .ov-years{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
   .b-more{gap:8px}.ov-tile{padding:12px}
 }
@@ -3384,7 +3391,7 @@ function fillOverview(){
      leader so the gaps are the thing you see */
   const S = LAST_STANDINGS;
   if(S && S.length){
-    const top = S.slice(0,4), max = Math.max(1, ...top.map(r=>+r.pts||0));
+    const top = S.slice(0,6), max = Math.max(1, ...top.map(r=>+r.pts||0));
     put("ov-ladder", top.map((r,i)=>
       `<div class="ov-row"><div class="ov-rank">${i+1}</div>`+
       `<div class="ov-who"><i style="background:${kitColor(r.nick)}"></i><b>${r.nick}</b></div>`+
