@@ -899,7 +899,7 @@ async function checkEleven(ctx) {
     const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
     let n = 0, bad = 0, first = '';
     Object.keys(PES_POS).forEach(k => {
-      const want = PES_FIX[k] || PES_POSN[PES_POS[k]];   // a correction wins over the list
+      const want = PES_POSN[PES_POS[k]];
       const disp = k.indexOf(' ') > 0
         ? k.split(' ')[0] + '. ' + k.split(' ').slice(1).map(cap).join(' ')
         : cap(k);
@@ -924,7 +924,7 @@ async function checkEleven(ctx) {
     [['Igor Thiago', null], ['I. Thiago', null], ['Iago Aspas', null], ['I. Aspas', null],
      ['Hugo Ekitike', null], ['H. Ekitike', null],
      ['Michael Kayode', null], ['M. Kayode', null],
-     ['Joao Pedro', 'CF'], ['J. Pedro', 'CF'],
+     ['Joao Pedro', 'SS'], ['J. Pedro', 'SS'],   // what the list says; see below
      ['Marc Cucurella', 'LMF'], ['M. Cucurella', 'LMF'], ['Cucurella', 'LMF']
     ].forEach(([n, want]) => { const got = pesPos(n, null); if (got !== want) out[n] = String(got); });
     return out;
@@ -932,18 +932,18 @@ async function checkEleven(ctx) {
   ok('a forename is never mistaken for the man',
      Object.keys(five).length === 0, JSON.stringify(five));
 
-  /* Nothing is invented for a man the list does not hold. A correction only
-     ever overrides a name the list already has, and has for somebody else. */
-  const fixes = await pg.evaluate(() => {
-    loadPesPositions();
-    return Object.keys(PES_FIX).filter(k => {
-      const t = k.split(' ');
-      const forms = [k, t.slice(1).join(' '), t.length > 1 ? t[0][0] + ' ' + t.slice(1).join(' ') : k];
-      return !forms.some(f => PES_POS[f] != null);
-    });
-  });
-  ok('no correction invents a man the list does not hold',
-     fixes.length === 0, fixes.join(' | '));
+  /* Not one player anywhere in the page carries a position of his own. Every
+     answer comes out of the list and the same lookup, for all of them. There
+     was a correction map here for two messages; a page where most answers
+     follow a rule and a few follow a list of exceptions is a page nobody can
+     reason about, and the limit it papered over is real and better left
+     visible: the list has one J PEDRO and he is a second striker, and two
+     men of one name cannot be told apart by any amount of matching. */
+  const custom = await pg.evaluate(() => typeof PES_FIX !== 'undefined');
+  ok('no player carries a position of his own', custom === false);
+  const srcFix = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  ok('and nothing in the page keeps a list of exceptions by name',
+     !/PES_FIX|POS_OVERRIDE|FIX_POS/.test(srcFix));
 
   ok('the list is asked again without the line it was picked in',
      across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));

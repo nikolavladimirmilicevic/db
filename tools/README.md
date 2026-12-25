@@ -1329,17 +1329,24 @@ Keeping the surname has no such trap, because THIAGO, KAYODE, ASPAS and
 EKITIKE are not in the list at all. Surname first, "Cucurella M.", is not
 supported and cannot be: reaching it means dropping the last token.
 
-Two men of one name cannot be told apart by any amount of matching, so there
-is a small correction map that wins over the list. It may only override a
-name the list already holds, and holds for somebody else: the list has one
-J PEDRO and he is a second striker, while ours is a centre forward.
+Not one player carries a position of his own. Every answer comes out of the
+list and the same lookup, for all of them, and two checks hold that: one asks
+the running page whether any such map exists, the other reads the source for
+a name-keyed list of exceptions.
 
-Nothing is invented for a man the list does not hold. He is the plain middle
-of his own line, which is what not knowing looks like, and that is the honest
-answer rather than a guess at his side. Kayode was in this map for one
-message, as a right back, which was a guess at which side of the pitch to put
-a man the list has never heard of; he is out of it. A check reads the map
-back against the list and fails on any name the list does not have.
+There was one here for two messages. It began as a guess at which side of the
+pitch to put Kayode, whom the list has never heard of, dressed up as data;
+that went out first. Then it held one real limit of the data: the list has
+one J PEDRO and he is a second striker, while ours is a centre forward, and
+two men of one name cannot be told apart by any amount of matching. That went
+out too. The limit is better left visible than papered over one name at a
+time, because a page where most answers follow a rule and a few follow a list
+of exceptions is a page nobody can reason about: every wrong badge then needs
+two questions, whether the rule is wrong or whether somebody forgot to add an
+exception.
+
+A man the list does not hold is the plain middle of his own line, which is
+what not knowing looks like.
 
 The whole list is read back as a check, in the form a sheet would write each
 name: all 6,734 come back with the position they are stored under, 6,229
@@ -1410,4 +1417,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-107 site checks, 14 data checks.
+108 site checks, 14 data checks.

@@ -1635,6 +1635,14 @@ const PES_POS_DATA = "2|A ABDALLAH,A ABEID,A ABLET,A ADILKHANOV,A AL OBAID,A ANA
 const PES_POSN = ["GK","CB","LB","RB","DMF","CMF","LMF","RMF","AMF","LWF","RWF","SS","CF"];
 const PES_LINE = {GK:"GK",CB:"DF",LB:"DF",RB:"DF",DMF:"MF",CMF:"MF",LMF:"MF",RMF:"MF",AMF:"MF",LWF:"FW",RWF:"FW",SS:"FW",CF:"FW"};
 const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
+/* Not one player anywhere in this page carries a position of his own. Every
+   answer comes out of the list and the same lookup, for all of them. There
+   was a correction map here for two messages, holding the J PEDRO the list
+   has as a second striker while ours is a centre forward, and that is a real
+   limit of the data: two men of one name cannot be told apart. The limit
+   stays visible instead of being papered over one name at a time, because a
+   page where most answers follow a rule and a few follow a list of
+   exceptions is a page nobody can reason about. */
 /* The list of PES positions only holds the ones that are not the plain
    middle of their line: there is not a single CB, CMF, CF or GK in its six
    and a half thousand names, because a man the list does not mention is the
@@ -1643,16 +1651,6 @@ const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
    game does not have and hides the one thing worth knowing: that the game
    has him in the middle rather than out on a flank. */
 const PES_PLAIN = {GK:"GK", DF:"CB", MF:"CMF", FW:"CF"};
-/* Corrections to the list, by any form of the name a sheet might carry, and
-   only where the list already holds the name and holds it for somebody else.
-   The list has one J PEDRO and he is a second striker; ours is a centre
-   forward, and no amount of better matching can tell two men of one name
-   apart. Nothing is invented for a man the list does not hold: he is the
-   plain middle of his own line, which is what not knowing looks like, and
-   that is the honest answer rather than a guess at his side. */
-const PES_FIX = {
-  "J PEDRO":"CF", "JOAO PEDRO":"CF"
-};
 let PES_POS = null;
 function pesName(s){ return String(s||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/['’\-.]/g," ").replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
@@ -1685,9 +1683,6 @@ function pesPos(name, line){
   const drop = [t.slice(1).join(" ")].filter(s=>s.length>2);
   const keys = t.length===1 ? [t[0]]
     : [ t[0][0]+" "+t.slice(1).join(" "), t[t.length-1][0]+" "+t.slice(0,-1).join(" ") ].concat(drop);
-  const whole = t.join(" ");
-  for(const k of [whole].concat(keys)){ const f=PES_FIX[k];
-    if(f && (!line || PES_LINE[f]===line)) return f; }
   for(let i=0;i<keys.length;i++){ const v=PES_POS[keys[i]];
     if(v!=null){ const p=PES_POSN[v]; if(!line || PES_LINE[p]===line) return p; } }
   return null;
