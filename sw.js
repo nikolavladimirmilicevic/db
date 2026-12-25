@@ -15,11 +15,11 @@
    served stale, and a visitor reading last week's table without being told
    is worse off than one reading no table at all. */
 
-const CACHE = 'db-shell-v3';
+const CACHE = 'db-shell-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
-  'apple-touch-icon.png', 'share.jpg', 'pes-positions.txt'
+  'apple-touch-icon.png', 'share.jpg', 'pes-players.txt'
 ];
 
 self.addEventListener('install', e => {

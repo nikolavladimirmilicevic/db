@@ -1285,138 +1285,57 @@ under every one of them.
 
 86 site checks, 14 data checks.
 
-## The position list is a file of its own
+## The whole game, in a file of its own
 
-It lives in pes-positions.txt beside the page rather than inside it. It is a
-refinement and not the thing the page is for: the eleven is complete without
-it, and every man simply stands in the middle of his own line. So nothing
-waits for it, nothing breaks if it never arrives, and the page went from 480
-KB to 408 on the first load of every visit, whether or not the reader ever
-opens the Team of the Season.
+pes-players.txt holds every player in PES 2021: 15,903 of them under 14,000
+names, each with the position the game gives him, the positions it also marks
+him for, and his club where his name is not his alone. 262 KB on disk, 121
+over the wire, fetched once and cached. tools/mkplayers.py builds it from the
+database export, which stays out of the repo.
 
-It is asked for once at the start, so it is in flight while the sheets are,
-and whatever is on the screen when it lands is drawn again: the eleven on the
-home page, the one on a season page, and the player page if it is open. The
-service worker precaches it, so it is there offline too.
+It lives beside the page rather than inside it. It is a refinement and not
+the thing the page is for: the eleven is complete without it and every man
+simply stands in the middle of his own line, so nothing waits for it and
+nothing breaks if it never arrives. The page went from 480 KB to 408 on the
+first load of every visit, whether or not the reader ever opens the Team of
+the Season. It is asked for once at the start, so it is in flight while the
+sheets are, and whatever is on the screen when it lands is drawn again. The
+service worker precaches it.
 
-That also leaves room. A list of every player in the game, keyed on whole
-forenames rather than initials, is about 200 KB, which is a third of the page
-as it stands and nothing at all as a file fetched once and cached.
+**Finding a man.** The name as the game writes it is tried first and usually
+lands. Behind it are the older forms, for a sheet that writes a name its own
+way: an initial and a surname, the same reversed when the last token really
+is an initial, and the name with its first token dropped, which finds a man
+the game keeps under one name only. Only the first token is ever dropped, and
+the reversed form is only built from a real initial, because both of the
+other shapes build a forename into a key and a forename is a name in this
+file: it read Igor Thiago as a left back called IGOR and Michael Kayode as a
+midfielder called MICHAEL, neither of whom he is.
 
-Checked: the file exists and is the size it should be, the page does not
-carry a copy as well, the page asks for it and reads six and a half thousand
-names out of it, and with it taken away every man of the eleven comes back as
-the plain middle of his own line.
+**Telling two men apart.** Six hundred and ninety-three names belong to more
+than one player: two J HENDERSONs, two L MARTINEZes, four D SANCHEZes. The
+club a man was picked with is the only other thing the page knows about him,
+so it is what parts them, as written first and then loosely, since the game's
+own club names are not always the real ones. When the club settles it, it
+settles it: Lautaro is the L MARTINEZ at Inter and a centre forward, Lisandro
+the one at Ajax and a defensive midfielder. When it does not, the answer is
+refused rather than guessed and he stays the plain middle of his own line,
+which is what not knowing looks like. Every one of the 15,828 players whose
+name and club are his alone is read back out of the file as a check.
 
-## What the position list does and does not hold
+**Two men on one flank.** No two men of a line hold the same side. The better
+man keeps it; the other takes the far flank if the game also marks him for
+it, the middle if it marks him there, and otherwise stands where the order
+leaves him. Two left backs now draw as a back four rather than as two men
+leaning on the same touchline.
 
-The side a man is drawn on comes from the PES position list in the page, and
-that list holds only the positions that are not the plain middle of their
-line: in six and a half thousand names there is not one CB, CMF, CF or GK.
-A man the list does not mention is the plain middle of his own line, so a
-defender who is not in it is a centre back with no side to him, and his place
-across the line is then decided by points alone. The pitch calls him by the
-position the list implies rather than by the line he was picked in, which is
-checked both ways: an unnamed man comes out GK, CB, CMF or CF, and the list
-is read back to confirm it names none of those four.
-
-The lookup also used to ask only for a position belonging to the line the
-eleven picked him in. Cucurella is in the list as a left midfielder; picked
-among the defenders, the lookup asked for a defensive position, got nothing
-back because LMF is not one, and stood him in the middle of the back four as
-a plain centre back. Which side a man plays on is his own and does not stop
-being true because he was picked in another line, so the line is asked first
-and then the question is asked again without it. He stands on the left now
-and his badge says LMF.
-
-An answer from another line is taken only when it has a side to it and comes
-from the line next door. A name is looked up as an initial and a surname and
-the list keeps only the initial, so Lisandro Martinez and Lautaro Martinez
-are one L MARTINEZ to it and always will be, Luis Suarez is the L SUAREZ it
-holds, who is a left back, and David Luiz is a D LUIZ who is a defensive
-midfielder. The forename that tells such men apart is not in the data, so the
-answer is weighed by what it could be worth and how far it has had to travel.
-
-No side at all is worth nothing, because it moves nobody: that is the
-Martinez and David Luiz case, and DMF went onto two centre backs' badges and
-a striker's for it. Two lines away is a different man, near enough always:
-that is Suarez, a left back among the forwards. What is left is a sided
-position from the line next door, which is the one shape this really happens
-in, a left midfielder picked among the defenders, and it is worth having
-because the side is the only thing that decides where a man stands. One rule,
-no names in it.
-
-What this cannot reach is a collision inside a man's own line, where the list
-is doing exactly what it exists for. Jordan Henderson is a centre midfielder
-and the list's J HENDERSON is a right midfielder; Davinson Sanchez is a
-centre back and the list's D SANCHEZ is a left back. Both answers are sided
-and both come from the man's own line, so they are taken, and both are
-somebody else. Five hundred and forty surnames in the list appear under more
-than one initial, covering 1,571 entries, and the four plain positions are
-not in the list at all, so a man who is a plain centre back has no entry of
-his own to be found by and falls through to whoever shares his initial.
-
-Nothing in the matching can fix that. The key is the problem: an initial and
-a surname cannot hold two men apart. The fix is a list keyed on the whole
-forename, which means generating it again from the source.
-
-A name is looked up as an initial and a surname, either way round. But five
-hundred and five of the six and a half thousand men in the list are under one
-name only, with no initial at all, and Cucurella is one of them: every form
-of his that carried an initial missed, so he kept coming out as a plain
-centre back even after the line filter was fixed. A name that matches neither
-of the two initialled forms is now tried again with its FIRST token dropped,
-which turns "M. Cucurella" into the CUCURELLA the list holds. Only the first.
-
-Dropping the last token instead leaves a man's forename, and five hundred of
-these one-name entries are forenames. That version lasted one message: it
-read Igor Thiago as the left back IGOR, Michael Kayode as the winger MICHAEL,
-Iago Aspas as the winger IAGO and Hugo Ekitike as the left back HUGO. Four
-forwards and a full back, each given somebody else's position and sent to
-somebody else's side of the pitch, and all of them wrong in a way the old
-empty answer never was: an empty answer leaves a man in the middle of his own
-line, which is at worst uninformative, while a wrong one moves him. A
-fallback that widens a match has to be judged by what it matches wrongly, not
-by what it rescues.
-
-Keeping the surname has no such trap, because THIAGO, KAYODE, ASPAS and
-EKITIKE are not in the list at all. Surname first, "Cucurella M.", is not
-supported and cannot be: reaching it means dropping the last token.
-
-Not one player carries a position of his own. Every answer comes out of the
-list and the same lookup, for all of them, and two checks hold that: one asks
-the running page whether any such map exists, the other reads the source for
-a name-keyed list of exceptions.
-
-There was one here for two messages. It began as a guess at which side of the
-pitch to put Kayode, whom the list has never heard of, dressed up as data;
-that went out first. Then it held one real limit of the data: the list has
-one J PEDRO and he is a second striker, while ours is a centre forward, and
-two men of one name cannot be told apart by any amount of matching. That went
-out too. The limit is better left visible than papered over one name at a
-time, because a page where most answers follow a rule and a few follow a list
-of exceptions is a page nobody can reason about: every wrong badge then needs
-two questions, whether the rule is wrong or whether somebody forgot to add an
-exception.
-
-A man the list does not hold is the plain middle of his own line, which is
-what not knowing looks like.
-
-The whole list is read back as a check, in the form a sheet would write each
-name: all 6,734 come back with the position they are stored under, 6,229
-initialled and 505 one-name.
-
-One gap is left, in the other direction. A surname on its own still does not
-match an entry that has an initial: the list has A HAKIMI, and "Hakimi"
-alone comes back empty. Closing that needs a surname index and a rule for
-what to do when two men share one, and it would guess wrong whenever a man
-the list leaves out shares a surname with one it holds. And a man the list
-has never heard of still looks exactly like a man it deliberately leaves out,
-because both come back empty. Adding a name is a data change, not a layout
-one.
-
-
-88 site checks, 14 data checks.
+**What is gone.** The two rules that distrusted an answer from another line,
+one throwing away any without a side and one throwing away any two lines off,
+were standing in for something the data can now say itself: those answers
+were wrong because they were another man, not because they came from another
+line. A match is either confident or refused, and a confident one is worth as
+much from one line as from another. Not one player carries a position of his
+own, and two checks hold that.
 
 ## Three dead ends on the home and draw pages
 
@@ -1471,4 +1390,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-118 site checks, 14 data checks.
+113 site checks, 14 data checks.

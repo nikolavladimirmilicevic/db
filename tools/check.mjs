@@ -887,112 +887,66 @@ async function checkEleven(ctx) {
   /* Surname first, "Cucurella M.", is not supported and cannot be: reaching
      it means dropping the last token of a name, which is the forename trap.
      A name that leads with its surname is left unmatched on purpose. */
-  const forms = await pg.evaluate(() => {
-    loadPesPositions();
-    return ['Cucurella', 'M. Cucurella', 'Marc Cucurella']
-      .map(f => pesPos(f, null));
-  });
-  ok('a man the list holds under one name is found with an initial too',
+  /* The list holds every player in the game under the name the game gives
+     him, so the name as written lands straight on him. The two older forms
+     stay behind it for a sheet that writes a name its own way. */
+  const forms = await pg.evaluate(() => ['CUCURELLA', 'Cucurella', 'M. Cucurella', 'Marc Cucurella']
+    .map(f => pesPos(f, null)));
+  ok('a man the game keeps under one name is found with an initial too',
      forms.every(f => f === 'LMF'), JSON.stringify(forms));
+
+  /* Every player in the file is read back in the form a sheet would write
+     him. A name shared by several men is asked for with the club he plays
+     for, which is the only other thing the page knows about him. */
   const bulk = await pg.evaluate(() => {
-    loadPesPositions();
-    const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
     let n = 0, bad = 0, first = '';
-    Object.keys(PES_POS).forEach(k => {
-      const want = PES_POSN[PES_POS[k]];
-      const disp = k.indexOf(' ') > 0
-        ? k.split(' ')[0] + '. ' + k.split(' ').slice(1).map(cap).join(' ')
-        : cap(k);
-      n++;
-      if (pesPos(disp, null) !== want) { bad++; if (!first) first = disp + ' -> ' + pesPos(disp, null); }
+    Object.keys(PES_DB).forEach(k => {
+      PES_DB[k].forEach(r => {
+        n++;
+        /* two men of one name at one club cannot be parted, and are not
+           counted against the lookup for refusing to guess */
+        const twinAtOne = PES_DB[k].filter(o => o.c === r.c).length > 1;
+        if (twinAtOne) { n--; return; }
+        const got = PES_DB[k].length === 1 ? pesPos(k, null) : pesPos(k, null, r.c);
+        if (got !== r.p) { bad++; if (!first) first = k + ' (' + r.c + ') ' + r.p + ' -> ' + got; }
+      });
     });
     return { n, bad, first };
   });
-  ok('and every name in the list is found in the form a sheet would write it',
+  ok('every player in the file is found again by his own name',
      bulk.bad === 0, `${bulk.n - bulk.bad}/${bulk.n} ${bulk.first}`);
 
-  /* Dropping the last token of a name leaves a man's forename, and five
-     hundred of the one-name entries are forenames. It read Igor Thiago as
-     the left back IGOR, Michael Kayode as the winger MICHAEL, Iago Aspas as
-     the winger IAGO and Hugo Ekitike as the left back HUGO: four forwards
-     and a full back, each given somebody else's position and sent to
-     somebody else's side. Only the first token is dropped now, and these
-     five are the ones that caught it. */
-  const five = await pg.evaluate(() => {
-    loadPesPositions();
-    const out = {};
-    [['Igor Thiago', null], ['I. Thiago', null], ['Iago Aspas', null], ['I. Aspas', null],
-     ['Hugo Ekitike', null], ['H. Ekitike', null],
-     ['Michael Kayode', null], ['M. Kayode', null],
-     ['Joao Pedro', 'SS'], ['J. Pedro', 'SS'],   // what the list says; see below
-     ['Marc Cucurella', 'LMF'], ['M. Cucurella', 'LMF'], ['Cucurella', 'LMF']
-    ].forEach(([n, want]) => { const got = pesPos(n, null); if (got !== want) out[n] = String(got); });
-    return out;
-  });
-  ok('a forename is never mistaken for the man',
-     Object.keys(five).length === 0, JSON.stringify(five));
+  /* Six hundred and ninety-three names belong to more than one man. The club
+     parts them; without it the answer is refused rather than guessed. */
+  const twins = await pg.evaluate(() => ({
+    rows: (PES_DB['L MARTINEZ'] || []).map(r => r.p + '@' + r.c),
+    inter: pesPos('L. MARTINEZ', null, 'Lombardia NA'),
+    ajax: pesPos('L. MARTINEZ', null, 'Ajax'),
+    blind: pesPos('L. MARTINEZ', null),
+    wrong: pesPos('L. MARTINEZ', null, 'Red Star Belgrade'),
+  }));
+  ok('two men of one name are both in the file', twins.rows.length === 2, twins.rows.join(' | '));
+  ok('and the club tells them apart',
+     twins.inter === 'CF' && twins.ajax === 'DMF', twins.inter + ' / ' + twins.ajax);
+  ok('with no club, or the wrong one, the answer is refused',
+     twins.blind === null && twins.wrong === null,
+     String(twins.blind) + ' / ' + String(twins.wrong));
 
-  /* The list lives beside the page rather than inside it. It is a
-     refinement: the eleven is complete without it and every man stands in
-     the middle of his own line, so nothing waits for it and nothing breaks
-     if it never comes. */
-  const file = readFileSync(join(ROOT, 'pes-positions.txt'), 'utf8');
-  ok('the position list is a file of its own', file.length > 40000,
-     Math.round(file.length / 1024) + ' KB');
-  ok('and the page does not carry it as well',
-     !readFileSync(join(ROOT, 'index.html'), 'utf8').includes('PES_POS_DATA'));
-  const got = await pg.evaluate(() => ({ n: PES_POS ? Object.keys(PES_POS).length : 0 }));
-  ok('the page asks for it and reads it', got.n > 6000, got.n + ' names');
-  const without = await pg.evaluate(() => {
-    const keep = PES_POS;
-    PES_POS = null;
-    const mk = (n, slot) => ({ name: n, slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
-    const xi = [mk('Vanja', 'GK'), mk('Cucurella', 'DF'), mk('Pavlović', 'DF'), mk('Milenković', 'DF'),
-      mk('Veljković', 'DF'), mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
-      mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
-    const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML =
-      xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
-    const men = [...document.querySelectorAll('.xi-player')]
-      .map(e => e.getAttribute('title'));
-    PES_POS = keep;
-    return { men, eleven: men.length };
-  });
-  ok('without the list every man is the plain middle of his line',
-     without.eleven === 11 && without.men.every(m => ['GK', 'CB', 'CMF', 'CF'].includes(m)),
-     without.men.join(' '));
+  /* A man the game has never heard of is the plain middle of his own line.
+     Michael Kayode and Igor Thiago are not in the 2021 database at all. */
+  const unknown = await pg.evaluate(() =>
+    ['Michael Kayode', 'Igor Thiago', 'Nobody At All'].map(n => pesPos(n, null)));
+  ok('a man the game does not have is left alone',
+     unknown.every(u => u === null), JSON.stringify(unknown));
 
-  /* Not one player anywhere in the page carries a position of his own. Every
-     answer comes out of the list and the same lookup, for all of them. There
-     was a correction map here for two messages; a page where most answers
-     follow a rule and a few follow a list of exceptions is a page nobody can
-     reason about, and the limit it papered over is real and better left
-     visible: the list has one J PEDRO and he is a second striker, and two
-     men of one name cannot be told apart by any amount of matching. */
-  const custom = await pg.evaluate(() => typeof PES_FIX !== 'undefined');
-  ok('no player carries a position of his own', custom === false);
-  const srcFix = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  ok('and nothing in the page keeps a list of exceptions by name',
-     !/PES_FIX|POS_OVERRIDE|FIX_POS/.test(srcFix));
-
-  ok('the list is asked again without the line it was picked in',
-     across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));
-  ok('so a left midfielder among the defenders is drawn on the left',
-     across.at <= 14 && across.says === 'LMF', across.at + '% ' + across.says);
-
-  /* But an answer from another line is only taken when it has a side to it.
-     A name is looked up as an initial and a surname and the list keeps only
-     the initial, so Lisandro Martinez and Lautaro Martinez are one L
-     MARTINEZ to it and always will be: the forename that tells them apart is
-     not in the data. That entry is a defensive midfielder, and taken at face
-     value it put DMF on a centre back's badge and on a striker's. */
-  const pair = await pg.evaluate(() => {
-    loadPesPositions();
-    const mk = (n, slot) => ({ name: n, slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+  /* No two men of a line hold the same flank. The better man keeps it; the
+     other takes the far flank if the game also marks him for it. */
+  const flank = await pg.evaluate(() => {
+    const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
     const xi = [mk('Vanja', 'GK'),
-      mk('Lisandro Martinez', 'DF'), mk('Cucurella', 'DF'), mk('Milenković', 'DF'), mk('Veljković', 'DF'),
+      mk('A. ROBERTSON', 'DF'), mk('R. GUERREIRO', 'DF'), mk('DAVID LUIZ', 'DF'), mk('V. VAN DIJK', 'DF'),
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
-      mk('Lautaro Martinez', 'FW'), mk('Luis Suarez', 'FW'), mk('Tadić', 'FW')];
+      mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
     document.getElementById('tots-pitch').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
@@ -1001,51 +955,44 @@ async function checkEleven(ctx) {
       .find(x => x.querySelector('.xi-nm').textContent === n);
       const b = e.getBoundingClientRect();
       return { says: e.getAttribute('title'), at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100) }; };
-    return { inList: pesPos('L. Martinez', null), back: of('Lisandro Martinez'),
-             striker: of('Lautaro Martinez'), wing: of('Cucurella'),
-             far: of('Luis Suarez'), farList: pesPos('L. Suarez', null) };
+    return { both: pesPos('A. ROBERTSON', null) + '/' + pesPos('R. GUERREIRO', null),
+             alt: pesAlt('R. GUERREIRO', ''), left: of('A. ROBERTSON'), moved: of('R. GUERREIRO') };
   });
-  ok('one entry cannot tell two men of a surname apart', pair.inList === 'DMF', String(pair.inList));
-  ok('so a position from another line with no side to it is dropped',
-     pair.back.says === 'CB' && pair.striker.says === 'CF',
-     pair.back.says + ' / ' + pair.striker.says);
-  ok('and neither of them is moved across the pitch for it',
-     pair.back.at > 20 && pair.back.at < 80 && pair.striker.at > 20 && pair.striker.at < 80,
-     pair.back.at + '% / ' + pair.striker.at + '%');
-  ok('while a sided one from the line next door is still taken',
-     pair.wing.says === 'LMF' && pair.wing.at <= 14, pair.wing.says + ' ' + pair.wing.at + '%');
+  ok('two left backs are both left backs in the game', flank.both === 'LB/LB', flank.both);
+  ok('and the game marks the second for the right as well',
+     flank.alt.indexOf('RB') >= 0, flank.alt.join(' '));
+  ok('so the better man keeps the left', flank.left.says === 'LB' && flank.left.at <= 14,
+     flank.left.says + ' ' + flank.left.at + '%');
+  ok('and the other takes the right instead', flank.moved.says === 'RB' && flank.moved.at >= 86,
+     flank.moved.says + ' ' + flank.moved.at + '%');
 
-  /* and a sided one is not enough on its own. The list holds an L SUAREZ and
-     he is a left back; ours is a centre forward, two lines away, which is a
-     different man near enough always. */
-  ok('a position two lines from his own is another man', pair.farList === 'LB', String(pair.farList));
-  ok('so it is dropped and he stays a forward in the middle',
-     pair.far.says === 'CF' && pair.far.at > 20 && pair.far.at < 80,
-     pair.far.says + ' ' + pair.far.at + '%');
+  ok('the list is asked again without the line it was picked in',
+     across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));
+  ok('so a left midfielder among the defenders is drawn on the left',
+     across.at <= 14 && across.says === 'LMF', across.at + '% ' + across.says);
 
-  /* The PES position list holds only the positions that are not the plain
-     middle of their line, so a man it does not mention is a centre back, a
-     centre midfielder, a centre forward or a keeper. The pitch has to say
-     that, not the line he was picked in. */
+  /* The file holds all thirteen positions now, so a man it has is called by
+     his own, and only a man it does not have falls back to the plain middle
+     of his line. */
   const named = await pg.evaluate(() => {
-    const mk = slot => ({ name: 'Nobody' + Math.random(), slot, club: '', pes: null,
+    const mk = slot => ({ name: 'Nobody' + Math.random(), slot, club: '',
                           g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 0 });
     return ['GK', 'DF', 'MF', 'FW'].map(s => {
       const d = document.createElement('div');
-      d.innerHTML = xiDotHtml(mk(s), false, (window.PES_PLAIN || {})[s] || s);
+      d.innerHTML = xiDotHtml(mk(s), false, PES_PLAIN[s]);
       return d.querySelector('.xi-dot').textContent.trim();
     });
   });
-  ok('a man the position list does not name is called by his plain position',
+  ok('a man the game does not have is called by his plain position',
      named.join(',') === 'GK,CB,CMF,CF', named.join(','));
-  const listed = await pg.evaluate(() => {
-    loadPesPositions();
+  const spread = await pg.evaluate(() => {
     const seen = {};
-    Object.keys(PES_POS).forEach(k => { seen[PES_POSN[PES_POS[k]]] = 1; });
-    return Object.keys(seen).sort();
+    Object.values(PES_DB).forEach(v => v.forEach(r => { seen[r.p] = (seen[r.p] || 0) + 1; }));
+    return seen;
   });
-  ok('and the list itself names no plain position',
-     !listed.some(p => ['GK', 'CB', 'CMF', 'CF'].includes(p)), listed.join(' '));
+  ok('and the file carries all thirteen positions',
+     Object.keys(spread).length === 13 && spread.CB > 1000 && spread.GK > 1000,
+     Object.keys(spread).length + ' positions');
 
   /* a line with a flank in it keeps the rest of it off the touchline */
   const r = await measure({ wing: XI_SHAPES['4-4-2'] }, WIDE_L, WIDE_R);

@@ -1631,14 +1631,15 @@ function renderSquad(){
   }).join("");
 }
 /* ---- PES 2021 position index: left/right placement inside each XI line ---- */
-/* The position list lives in pes-positions.txt beside this page rather than
-   inside it. It is a refinement, not the thing the page is for: the eleven
-   is complete without it and every man simply stands in the middle of his
-   own line. Keeping it out takes it off the first load of every visit, and
-   leaves room for a fuller list later without the page paying for it on the
-   home screen. It is asked for once, early, and whatever is on the screen
-   when it lands is drawn again. */
-let PES_POS = null, PES_POS_ASKED = false, LAST_PLAYER = null, SEASON_REDRAW = null;
+/* The player list lives in pes-players.txt beside this page rather than
+   inside it. It is the whole PES database now, every one of the 15,903
+   players under the name the game gives him, with his position, the ones he
+   can also play, and his club where his name is not his alone. It is a
+   refinement and not the thing the page is for: the eleven is complete
+   without it and every man simply stands in the middle of his own line, so
+   nothing waits for it and nothing breaks if it never comes. 262 KB on disk,
+   121 over the wire, asked for once and cached. */
+let PES_DB = null, PES_POS_ASKED = false, LAST_PLAYER = null, SEASON_REDRAW = null;
 const PES_POSN = ["GK","CB","LB","RB","DMF","CMF","LMF","RMF","AMF","LWF","RWF","SS","CF"];
 const PES_LINE = {GK:"GK",CB:"DF",LB:"DF",RB:"DF",DMF:"MF",CMF:"MF",LMF:"MF",RMF:"MF",AMF:"MF",LWF:"FW",RWF:"FW",SS:"FW",CF:"FW"};
 const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
@@ -1660,25 +1661,48 @@ const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
 const PES_PLAIN = {GK:"GK", DF:"CB", MF:"CMF", FW:"CF"};
 function pesName(s){ return String(s||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/['’\-.]/g," ").replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
+/* One line a player: his name, his position, the ones he can also play as a
+   hexadecimal mask over the thirteen, and his club if the name is not his
+   alone. Names repeat: 693 of them belong to more than one man. */
+const PES_CH = "0123456789ABC";
+const PES_DROP = new Set(["FC","CF","AC","SC","CD","UD","SD","RC","AS","SS","US","SV","BK","IF","NK",
+  "HNK","FK","CA","AD","DE","THE","CLUB","DEPORTIVO","ATLETICO","REAL","OLYMPIQUE","STADE","SPORTING"]);
+function pesClub(s){
+  return pesName(s).split(" ").filter(w=>w && !PES_DROP.has(w) && !/^\d+$/.test(w)).join(" ");
+}
 function pesParse(text){
-  const m={};
-  String(text||"").split("~").forEach(seg=>{ const i=seg.indexOf("|"); if(i<1) return;
-    const v=+seg.slice(0,i);
-    seg.slice(i+1).split(",").forEach(n=>{ n=n.trim(); if(n) m[n]=v; }); });
-  return m;
+  const db = {};
+  String(text||"").split("\n").forEach(line=>{
+    if(!line) return;
+    const f = line.split("|");
+    const nm = f[0], pi = PES_CH.indexOf(f[1]);
+    if(!nm || pi < 0) return;
+    (db[nm] = db[nm] || []).push({ p: PES_POSN[pi], s: parseInt(f[2]||"0",16)||0, c: f[3]||"" });
+  });
+  return db;
+}
+/* Two clubs are the same club when one carries the other's distinctive word.
+   The game's own names are not always the real ones, so this says no as
+   often as yes, and saying no is safe: it leaves the man in the middle. */
+function pesSameClub(a, b){
+  const x = pesClub(a), y = pesClub(b);
+  if(!x || !y) return false;
+  if(x === y || x.indexOf(y) >= 0 || y.indexOf(x) >= 0) return true;
+  const ya = y.split(" ").filter(w=>w.length>=4);
+  return x.split(" ").some(w=>w.length>=4 && ya.indexOf(w)>=0);
 }
 /* Asked for once. Nothing waits for it: a man with no entry is the plain
    middle of his own line, which is what the page shows until it lands and
    what it keeps showing if it never does. */
 function loadPesPositions(){
-  if(PES_POS || PES_POS_ASKED) return;
+  if(PES_DB || PES_POS_ASKED) return;
   PES_POS_ASKED = true;
-  fetch("pes-positions.txt", {cache:"force-cache"})
+  fetch("pes-players.txt", {cache:"force-cache"})
     .then(r => r.ok ? r.text() : Promise.reject(r.status))
     .then(txt => {
       const m = pesParse(txt);
       if(!Object.keys(m).length) return;
-      PES_POS = m;
+      PES_DB = m;
       /* draw again whatever is on the screen that reads positions */
       if(typeof computeTOTS === "function") computeTOTS();
       if(typeof SEASON_REDRAW === "function") SEASON_REDRAW();
@@ -1687,35 +1711,89 @@ function loadPesPositions(){
     })
     .catch(() => {});
 }
-function pesPos(name, line){
-  if(!PES_POS) return null;
+function pesPos(name, line, club){
+  if(!PES_DB) return null;
   const t=pesName(name).split(" ").filter(Boolean);
   if(!t.length) return null;
-  /* A name is looked up as an initial and a surname, either way round. But
-     five hundred of the men in the list are under one name only, with no
-     initial at all: Cucurella is one of them, and every form with an initial
-     in front of it missed him. A name that matches neither of those two is
-     tried again with its FIRST token dropped, which is what turns
-     "M. Cucurella" into the CUCURELLA the list holds.
-     Only the first. Dropping the last token instead leaves a man's forename,
-     and five hundred of these one-name entries are forenames: it read Igor
-     Thiago as the left back IGOR, Michael Kayode as the winger MICHAEL, Iago
-     Aspas as the winger IAGO and Hugo Ekitike as the left back HUGO. Four
-     forwards and a full back, each given somebody else's position and sent
-     to somebody else's side of the pitch. Keeping the surname has no such
-     trap: THIAGO, KAYODE, ASPAS and EKITIKE are not in the list at all, so
-     they come back empty and stay the plain middle of their own line. */
-  const drop = [t.slice(1).join(" ")].filter(s=>s.length>2);
-  const keys = t.length===1 ? [t[0]]
-    : [ t[0][0]+" "+t.slice(1).join(" "), t[t.length-1][0]+" "+t.slice(0,-1).join(" ") ].concat(drop);
-  for(let i=0;i<keys.length;i++){ const v=PES_POS[keys[i]];
-    if(v!=null){ const p=PES_POSN[v]; if(!line || PES_LINE[p]===line) return p; } }
+  /* The list now holds every player in the game under the name the game
+     gives him, so the name as written is tried first and usually lands. The
+     two older forms stay behind it for a sheet that writes a name its own
+     way: an initial and a surname either way round, and then the name with
+     its FIRST token dropped, which finds a man the game keeps under one name
+     only, like CUCURELLA. Only the first token is ever dropped. Dropping the
+     last leaves a forename, and a forename is a name in this list: it read
+     Igor Thiago as the left back IGOR and Hugo Ekitike as the left back
+     HUGO, four forwards and a full back given somebody else's position. */
+  const whole = t.join(" ");
+  const keys = [whole];
+  if(t.length > 1){
+    keys.push(t[0][0]+" "+t.slice(1).join(" "));
+    /* Surname first, "Cucurella M.", only when that last token really is an
+       initial. Taken from a full name it builds the forename into a key:
+       Michael Kayode became K MICHAEL, which is a man in the game, and the
+       game has never heard of Kayode at all. */
+    if(t[t.length-1].length === 1) keys.push(t[t.length-1]+" "+t.slice(0,-1).join(" "));
+    const d = t.slice(1).join(" ");
+    if(d.length > 2) keys.push(d);
+  }
+  /* Six hundred and ninety-three names in the game belong to more than one
+     man: there are two J HENDERSONs, two L MARTINEZes and four D SANCHEZes.
+     The club a man was picked with is the only other thing known about him,
+     so it is what tells them apart. When it cannot, the answer is refused
+     rather than guessed, and he stays the plain middle of his own line,
+     which is what not knowing looks like. */
+  for(const k of keys){
+    const rows = PES_DB[k];
+    if(!rows || !rows.length) continue;
+    let hit = null;
+    if(rows.length === 1) hit = rows[0];
+    else if(club){
+      /* the club as written first, and only if that finds nobody, the loose
+         reading of it. Loose is what lets Liverpool find LIVERPOOL R, but it
+         can also let two of the men standing here answer at once, and then
+         the question has not been settled. */
+      const key = pesClub(club);
+      let fit = rows.filter(r => pesClub(r.c) === key);
+      if(!fit.length) fit = rows.filter(r => r.c && pesSameClub(r.c, club));
+      if(fit.length === 1) hit = fit[0];
+    }
+    if(!hit) return null;
+    if(!line || PES_LINE[hit.p] === line) return hit.p;
+    return null;
+  }
   return null;
+}
+/* The other positions a man can play, as the game marks them. Used only to
+   part two men of one line who would otherwise hold the same flank. */
+function pesAlt(name, club){
+  if(!PES_DB) return [];
+  const t=pesName(name).split(" ").filter(Boolean);
+  if(!t.length) return [];
+  const whole = t.join(" ");
+  const keys = [whole];
+  if(t.length > 1){
+    keys.push(t[0][0]+" "+t.slice(1).join(" "));
+    const d = t.slice(1).join(" ");
+    if(d.length > 2) keys.push(d);
+  }
+  for(const k of keys){
+    const rows = PES_DB[k];
+    if(!rows || !rows.length) continue;
+    let hit = rows.length === 1 ? rows[0] : null;
+    if(!hit && club){
+      const key = pesClub(club);
+      let fit = rows.filter(r => pesClub(r.c) === key);
+      if(!fit.length) fit = rows.filter(r => r.c && pesSameClub(r.c, club));
+      if(fit.length === 1) hit = fit[0]; }
+    if(!hit || !hit.s) return [];
+    return PES_POSN.filter((p,bit)=> hit.s & (1<<bit));
+  }
+  return [];
 }
 function xiRows(xi, cmp){
   const centerOut=arr=>{ const r=[]; arr.forEach((x,i)=>{ if(i%2===0) r.push(x); else r.unshift(x); }); return r; };
   const pick=s=>xi.filter(p=>p.slot===s);
-  const mf=pick("MF"); mf.forEach(p=>{ p.pes = pesPos(p.name,"MF"); });
+  const mf=pick("MF"); mf.forEach(p=>{ p.pes = pesPos(p.name,"MF",p.club); });
   const band=(list,line)=>xiArrange(list, line, cmp, centerOut);
   const fw  = band(pick("FW"),"FW");
   const df  = band(pick("DF"),"DF");
@@ -1807,32 +1885,37 @@ function xiPitchHtml(XR, dot){
 }
 function xiArrange(list, line, cmp, centerOut){
   const L=[], C=[], R=[];
-  /* Which side a man plays on is his own, and does not stop being true
-     because the eleven picked him in another line. Cucurella is in the list
-     as a left midfielder; picked among the defenders, the lookup asked for a
-     defensive position, got nothing back because LMF is not one, and stood
-     him in the middle of the back four as a plain centre back. So the line
-     is asked first, and then the question is asked again without it.
-     An answer from another line is taken only when it has a side to it and
-     comes from a line next to his own. A name is looked up as an initial and
-     a surname, and the list keeps only the initial, so Lisandro Martinez and
-     Lautaro Martinez are one L MARTINEZ to it and always will be, and Luis
-     Suarez is the L SUAREZ it holds, who is a left back. The forename that
-     tells such men apart is not in the data, so the answer is weighed by how
-     much it could be worth and how far it has had to travel.
-     No side at all is worth nothing, because it moves nobody: that is the
-     Martinez case, and DMF went onto a centre back's badge and a striker's
-     for it. Two lines away is a different man, near enough always: a left
-     back among the forwards is the Suarez case. What is left is a sided
-     position from the line next door, which is the one shape this really
-     happens in, a left midfielder picked among the defenders, and that is
-     worth having because the side is the only thing that decides where he
-     stands. */
-  const RANK = {GK:0, DF:1, MF:2, FW:3};
-  const near = n => { const o = pesPos(n, null);
-    if(!o || !PES_SIDE[o]) return null;
-    return Math.abs(RANK[PES_LINE[o]] - RANK[line]) === 1 ? o : null; };
-  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line) || near(p.name); p.pes=d||null;
+  /* Which side a man plays on is his own and does not stop being true
+     because the eleven picked him in another line, so his own line is asked
+     first and then the question is asked again without it. A left midfielder
+     picked among the defenders goes out to the left where he belongs.
+     There used to be two rules here distrusting an answer from another line,
+     one throwing away any that had no side and one throwing away any two
+     lines off. Both were standing in for something the data can now say
+     itself: those answers were wrong because they were another man, not
+     because they came from another line. The list holds every player in the
+     game and the club parts the ones who share a name, so a match is either
+     confident or refused, and a confident one is worth as much from one line
+     as from another. */
+  const out = [];
+  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line, p.club) || pesPos(p.name, null, p.club);
+    p.pes=d||null; out.push(p); });
+  /* No two men of a line hold the same flank. The better man keeps it; the
+     other looks at the positions the game also marks him for and takes the
+     far flank if he has it, the middle if he has that, and otherwise stands
+     wherever the order leaves him. */
+  const held = {};
+  out.forEach(p=>{
+    const s = p.pes ? (PES_SIDE[p.pes]||0) : 0;
+    if(!s) return;
+    if(!held[s]){ held[s]=p; return; }
+    const alt = pesAlt(p.name, p.club);
+    const far = alt.find(a => PES_SIDE[a] === -s);
+    if(far && !held[-s]){ p.pes = far; held[-s] = p; return; }
+    const mid = alt.find(a => !PES_SIDE[a] && PES_LINE[a] === PES_LINE[p.pes]);
+    p.pes = mid || alt.find(a => !PES_SIDE[a]) || null;
+  });
+  out.forEach(p=>{ const d=p.pes;
     const s=d?(PES_SIDE[d]||0):0; (s<0?L:(s>0?R:C)).push(p); });
   return L.reverse().concat(centerOut(C), R);
 }
@@ -1941,11 +2024,12 @@ function buildTOTS(TOURS, SCORERS, elId){
   while(xi.length<11){ const c={DF:0,MF:0,FW:0}; xi.forEach(p=>{ if(c[p.slot]!=null) c[p.slot]++; });
     let cands=[]; ["DF","MF","FW"].forEach(pos=>{ if(byPos[pos].length && c[pos]<maxP[pos]) cands.push(byPos[pos][0]); });
     if(!cands.length) break; cands.sort(cmp); const pick=cands[0]; xi.push({...byPos[pick.pos].shift(), slot:pick.pos}); }
+  /* the club he was picked with, which is what parts two men of one name */
+  xi.forEach(p=>{ p.club = bestClubOf(p.cl); });
   const XR=xiRows(xi,cmp), formation=XR.formation;
   const ordArr=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
   const capKey=xi.length?nn([...xi].sort(cmp)[0].name):"";
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", "); const isCap=nn(p.name)===capKey;
-    p.club=bestClubOf(p.cl);
     const tip=`${isCap?"(C) ":""}${p.pes||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
