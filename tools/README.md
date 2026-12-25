@@ -1306,16 +1306,36 @@ being true because he was picked in another line, so the line is asked first
 and then the question is asked again without it. He stands on the left now
 and his badge says LMF.
 
-An answer from another line is only taken when it has a side to it. A name is
-looked up as an initial and a surname, and the list keeps only the initial,
-so Lisandro Martinez and Lautaro Martinez are one L MARTINEZ to it and always
-will be: the forename that tells them apart is not in the data. That entry is
-a defensive midfielder, and taken at face value it put DMF on a centre back's
-badge and on a striker's. A position from another line with no side to it
-moves nobody, so it buys nothing and is the likeliest to belong to another
-man: it is dropped, and he stays the plain middle of his own line. A sided
-one is kept, because it is the only thing that decides where he stands. One
-rule, no names in it.
+An answer from another line is taken only when it has a side to it and comes
+from the line next door. A name is looked up as an initial and a surname and
+the list keeps only the initial, so Lisandro Martinez and Lautaro Martinez
+are one L MARTINEZ to it and always will be, Luis Suarez is the L SUAREZ it
+holds, who is a left back, and David Luiz is a D LUIZ who is a defensive
+midfielder. The forename that tells such men apart is not in the data, so the
+answer is weighed by what it could be worth and how far it has had to travel.
+
+No side at all is worth nothing, because it moves nobody: that is the
+Martinez and David Luiz case, and DMF went onto two centre backs' badges and
+a striker's for it. Two lines away is a different man, near enough always:
+that is Suarez, a left back among the forwards. What is left is a sided
+position from the line next door, which is the one shape this really happens
+in, a left midfielder picked among the defenders, and it is worth having
+because the side is the only thing that decides where a man stands. One rule,
+no names in it.
+
+What this cannot reach is a collision inside a man's own line, where the list
+is doing exactly what it exists for. Jordan Henderson is a centre midfielder
+and the list's J HENDERSON is a right midfielder; Davinson Sanchez is a
+centre back and the list's D SANCHEZ is a left back. Both answers are sided
+and both come from the man's own line, so they are taken, and both are
+somebody else. Five hundred and forty surnames in the list appear under more
+than one initial, covering 1,571 entries, and the four plain positions are
+not in the list at all, so a man who is a plain centre back has no entry of
+his own to be found by and falls through to whoever shares his initial.
+
+Nothing in the matching can fix that. The key is the problem: an initial and
+a surname cannot hold two men apart. The fix is a list keyed on the whole
+forename, which means generating it again from the source.
 
 A name is looked up as an initial and a surname, either way round. But five
 hundred and five of the six and a half thousand men in the list are under one
@@ -1428,4 +1448,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-112 site checks, 14 data checks.
+114 site checks, 14 data checks.

@@ -962,7 +962,7 @@ async function checkEleven(ctx) {
     const xi = [mk('Vanja', 'GK'),
       mk('Lisandro Martinez', 'DF'), mk('Cucurella', 'DF'), mk('Milenković', 'DF'), mk('Veljković', 'DF'),
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
-      mk('Lautaro Martinez', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
+      mk('Lautaro Martinez', 'FW'), mk('Luis Suarez', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
     document.getElementById('tots-pitch').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
@@ -972,7 +972,8 @@ async function checkEleven(ctx) {
       const b = e.getBoundingClientRect();
       return { says: e.getAttribute('title'), at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100) }; };
     return { inList: pesPos('L. Martinez', null), back: of('Lisandro Martinez'),
-             striker: of('Lautaro Martinez'), wing: of('Cucurella') };
+             striker: of('Lautaro Martinez'), wing: of('Cucurella'),
+             far: of('Luis Suarez'), farList: pesPos('L. Suarez', null) };
   });
   ok('one entry cannot tell two men of a surname apart', pair.inList === 'DMF', String(pair.inList));
   ok('so a position from another line with no side to it is dropped',
@@ -981,8 +982,16 @@ async function checkEleven(ctx) {
   ok('and neither of them is moved across the pitch for it',
      pair.back.at > 20 && pair.back.at < 80 && pair.striker.at > 20 && pair.striker.at < 80,
      pair.back.at + '% / ' + pair.striker.at + '%');
-  ok('while a sided one is still taken', pair.wing.says === 'LMF' && pair.wing.at <= 14,
-     pair.wing.says + ' ' + pair.wing.at + '%');
+  ok('while a sided one from the line next door is still taken',
+     pair.wing.says === 'LMF' && pair.wing.at <= 14, pair.wing.says + ' ' + pair.wing.at + '%');
+
+  /* and a sided one is not enough on its own. The list holds an L SUAREZ and
+     he is a left back; ours is a centre forward, two lines away, which is a
+     different man near enough always. */
+  ok('a position two lines from his own is another man', pair.farList === 'LB', String(pair.farList));
+  ok('so it is dropped and he stays a forward in the middle',
+     pair.far.says === 'CF' && pair.far.at > 20 && pair.far.at < 80,
+     pair.far.says + ' ' + pair.far.at + '%');
 
   /* The PES position list holds only the positions that are not the plain
      middle of their line, so a man it does not mention is a centre back, a

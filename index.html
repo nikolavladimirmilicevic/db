@@ -1788,18 +1788,26 @@ function xiArrange(list, line, cmp, centerOut){
      defensive position, got nothing back because LMF is not one, and stood
      him in the middle of the back four as a plain centre back. So the line
      is asked first, and then the question is asked again without it.
-     An answer from another line is only taken when it has a side to it. A
-     name is looked up as an initial and a surname, and the list keeps only
-     the initial, so Lisandro Martinez and Lautaro Martinez are one L
-     MARTINEZ to it and always will be: the forename that tells them apart is
-     not in the data. That one entry is a defensive midfielder, and taken at
-     face value it put DMF on a centre back's badge and on a striker's. A
-     position from another line that has no side to it moves nobody and is
-     the likeliest to belong to another man, so it is dropped and he stays
-     the plain middle of his own line. A sided one is worth having: it is the
-     only thing that decides where he stands. */
-  const sided = n => { const o = pesPos(n, null); return (o && PES_SIDE[o]) ? o : null; };
-  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line) || sided(p.name); p.pes=d||null;
+     An answer from another line is taken only when it has a side to it and
+     comes from a line next to his own. A name is looked up as an initial and
+     a surname, and the list keeps only the initial, so Lisandro Martinez and
+     Lautaro Martinez are one L MARTINEZ to it and always will be, and Luis
+     Suarez is the L SUAREZ it holds, who is a left back. The forename that
+     tells such men apart is not in the data, so the answer is weighed by how
+     much it could be worth and how far it has had to travel.
+     No side at all is worth nothing, because it moves nobody: that is the
+     Martinez case, and DMF went onto a centre back's badge and a striker's
+     for it. Two lines away is a different man, near enough always: a left
+     back among the forwards is the Suarez case. What is left is a sided
+     position from the line next door, which is the one shape this really
+     happens in, a left midfielder picked among the defenders, and that is
+     worth having because the side is the only thing that decides where he
+     stands. */
+  const RANK = {GK:0, DF:1, MF:2, FW:3};
+  const near = n => { const o = pesPos(n, null);
+    if(!o || !PES_SIDE[o]) return null;
+    return Math.abs(RANK[PES_LINE[o]] - RANK[line]) === 1 ? o : null; };
+  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line) || near(p.name); p.pes=d||null;
     const s=d?(PES_SIDE[d]||0):0; (s<0?L:(s>0?R:C)).push(p); });
   return L.reverse().concat(centerOut(C), R);
 }
