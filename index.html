@@ -1802,7 +1802,19 @@ function xiRows(xi, cmp){
   const pick=s=>xi.filter(p=>p.slot===s);
   const mf=pick("MF"); mf.forEach(p=>{ p.pes = pesPos(p.name,"MF",p.club); });
   const band=(list,line)=>xiArrange(list, line, cmp, centerOut);
-  const fw  = band(pick("FW"),"FW");
+  /* The midfield has always been drawn as two lines when it holds an
+     attacking midfielder, because standing him level with the men he plays
+     off would be a different shape from the one the game has. The attack had
+     no such split, so a second striker stood level with the man he plays
+     behind. He gets the same treatment: the front line and then the second
+     striker behind it, which is what turns a flat 4-4-2 into the 4-4-1-1 it
+     actually is. */
+  const fwAll = pick("FW");
+  fwAll.forEach(p=>{ p.pes = pesPos(p.name,"FW",p.club); });
+  const SS = fwAll.filter(p=>p.pes==="SS");
+  const FR = fwAll.filter(p=>p.pes!=="SS");
+  const fwBands = (SS.length && FR.length ? [FR, SS] : [fwAll])
+    .filter(r=>r.length).map(r=>band(r,"FW"));
   const df  = band(pick("DF"),"DF");
   const gk  = pick("GK");
   const A = mf.filter(p=>p.pes==="AMF");
@@ -1822,11 +1834,12 @@ function xiRows(xi, cmp){
      by how much room a badge and the name under it need, and whatever lines
      a formation has are laid out between them at equal distances, so a
      fourth line makes every gap smaller rather than squeezing one of them. */
-  const parts = [fw].concat(mfBands, [df], [gk]).filter(r=>r.length);
+  const parts = fwBands.concat(mfBands, [df], [gk]).filter(r=>r.length);
   const rows = parts;
   const depths = parts.map((r,i)=> parts.length<2 ? 50
     : XI_TOP - (XI_TOP - XI_BOT) * i / (parts.length - 1));
-  const formation = [df.length].concat(mfBands.map(r=>r.length).reverse(), [fw.length]).filter(n=>n>0).join("-");
+  const formation = [df.length].concat(mfBands.map(r=>r.length).reverse(),
+                                       fwBands.map(r=>r.length).reverse()).filter(n=>n>0).join("-");
   return { rows, depths, formation };
 }
 /* The PES Game Plan pitch: 11 grass stripes counted from your own goal line.
@@ -1892,20 +1905,22 @@ function xiPitchHtml(XR, dot){
 }
 function xiArrange(list, line, cmp, centerOut){
   const L=[], C=[], R=[];
-  /* Which side a man plays on is his own and does not stop being true
-     because the eleven picked him in another line, so his own line is asked
-     first and then the question is asked again without it. A left midfielder
-     picked among the defenders goes out to the left where he belongs.
-     There used to be two rules here distrusting an answer from another line,
-     one throwing away any that had no side and one throwing away any two
-     lines off. Both were standing in for something the data can now say
-     itself: those answers were wrong because they were another man, not
-     because they came from another line. The list holds every player in the
-     game and the club parts the ones who share a name, so a match is either
-     confident or refused, and a confident one is worth as much from one line
-     as from another. */
+  /* His own line is asked first, and then the question is asked again
+     without it, because which side a man plays on is his own and does not
+     stop being true because the eleven picked him in another line.
+     An answer from another line is taken only when it has a side to it.
+     A sided one is the whole reason to look outside his line: it is what
+     puts Cucurella, a left midfielder picked among the defenders, out on the
+     left where he belongs. One with no side moves nobody, so the only thing
+     it can do is write a position on his badge, and that is the one thing it
+     is most likely to get wrong. The list holds an M SANGARE and he is a
+     centre forward; ours is somebody else of that name, and the game has
+     never heard of him. Nothing can tell those two apart, but refusing an
+     answer that was going to change nothing anyway costs nothing either. */
   const out = [];
-  list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line, p.club) || pesPos(p.name, null, p.club);
+  list.slice().sort(cmp).forEach(p=>{
+    const far = pesPos(p.name, null, p.club);
+    const d = pesPos(p.name, line, p.club) || ((far && PES_SIDE[far]) ? far : null);
     /* what the game calls him, kept whatever the drawing does with him next */
     p.prim = d || null; p.pes = d || null; out.push(p); });
   /* Two men after one flank: the better season wins it. The one who loses
@@ -1945,7 +1960,9 @@ function xiArrange(list, line, cmp, centerOut){
   const spread = leans.some(v => v !== 0)
     ? C.map((p,i)=>({p,v:leans[i],i})).sort((a,b)=> a.v-b.v || a.i-b.i).map(x=>x.p)
     : centerOut(C);
-  return L.reverse().concat(spread, R);
+  /* No ordering of L or R to do: the rule above leaves at most one man on
+     each flank of a line, so there is never a pair of them to put in order. */
+  return L.concat(spread, R);
 }
 /* ---- Club kit colours for the ideal XI circles ---- */
 const CLUB_KIT_DATA = "arsenal|ef0107|ffffff;aston villa|670e36|95bfe5;bournemouth|da291c|111111;brentford|e30613|ffffff;brighton|0057b8|ffffff;brighton and hove albion|0057b8|ffffff;burnley|6c1d45|99d6ea;chelsea|034694|ffffff;crystal palace|1b458f|c4122e;everton|003399|ffffff;fulham|ffffff|111111;leeds united|ffffff|1d428a;leicester city|003090|fdbe11;liverpool|c8102e|ffffff;manchester city|6cabdd|0a3a66;man city|6cabdd|0a3a66;manchester united|da020e|fbe122;man united|da020e|fbe122;man utd|da020e|fbe122;newcastle united|241f20|ffffff;newcastle|241f20|ffffff;nottingham forest|dd0000|ffffff;forest|dd0000|ffffff;sheffield united|ee2737|111111;southampton|d71920|ffffff;sunderland|eb172b|ffffff;tottenham hotspur|ffffff|132257;tottenham|ffffff|132257;spurs|ffffff|132257;west ham united|7a263a|1bb1e7;west ham|7a263a|1bb1e7;wolverhampton wanderers|fdb913|231f20;wolves|fdb913|231f20;ipswich town|3a64a3|ffffff;norwich city|fff200|00a650;watford|fbee23|11210c;stoke city|e03a3e|ffffff;middlesbrough|dc2429|ffffff;derby county|ffffff|111111;birmingham city|1a3a9c|ffffff;blackburn rovers|009ee0|ffffff;" +

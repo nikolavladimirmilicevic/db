@@ -1003,6 +1003,66 @@ async function checkEleven(ctx) {
   ok('and the order they were listed in does not come into it',
      flat(lf) === flat(rf), flat(lf) + '  vs  ' + flat(rf));
 
+  /* An answer from another line is taken only when it has a side to it.
+     A sided one is the whole reason to look outside his line. One with no
+     side moves nobody, so the only thing it can do is write a position on a
+     badge, and that is the one thing it is most likely to get wrong: the
+     list holds an M SANGARE and he is a centre forward, while ours is
+     somebody else of that name the game has never heard of. */
+  const outside = await pg.evaluate(() => {
+    const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = [mk('Vanja', 'GK'), mk('M. CUCURELLA', 'DF'), mk('V. VAN DIJK', 'DF'),
+      mk('DAVID LUIZ', 'DF'), mk('D. ALABA', 'DF'),
+      mk('M. SANGARE', 'MF'), mk('Gudelj', 'MF'), mk('Lučić', 'MF'),
+      mk('H. EKITIKE', 'FW'), mk('IAGO ASPAS', 'FW'), mk('Tadić', 'FW')];
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false,
+      (p.prim || PES_PLAIN[p.slot]) + ((p.pes && p.prim && p.pes !== p.prim) ? ' drawn at ' + p.pes : '')));
+    const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+    const of = n => { const e = [...document.querySelectorAll('.xi-player')]
+      .find(x => x.querySelector('.xi-nm').textContent === n);
+      const b = e.getBoundingClientRect();
+      return { says: e.getAttribute('title'), at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100) }; };
+    return { inList: pesPos('M. SANGARE', null), mid: of('M. SANGARE'), wing: of('M. CUCURELLA') };
+  });
+  ok('the list has a centre forward of that name', outside.inList === 'CF', String(outside.inList));
+  ok('but a position from another line with no side to it is refused',
+     outside.mid.says === 'CMF', outside.mid.says);
+  ok('while a sided one is still what puts a man out on his flank',
+     outside.wing.says === 'LMF' && outside.wing.at <= 14,
+     outside.wing.says + ' ' + outside.wing.at + '%');
+
+  /* The midfield has always been drawn as two lines when it holds an
+     attacking midfielder. The attack had no such split, so a second striker
+     stood level with the man he plays behind. */
+  const front = list => pg.evaluate(F => {
+    const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = [mk('Vanja', 'GK'), mk('A. ROBERTSON', 'DF'), mk('V. VAN DIJK', 'DF'),
+      mk('AYMERIC LAPORTE', 'DF'), mk('D. ALABA', 'DF'),
+      mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF')].concat(F.map(n => mk(n, 'FW')));
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML =
+      xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
+    const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+    const at = {};
+    F.forEach(n => { const e = [...document.querySelectorAll('.xi-player')]
+      .find(x => x.querySelector('.xi-nm').textContent === n);
+      const b = e.getBoundingClientRect();
+      at[n] = { down: Math.round((b.top - pit.top) / pit.height * 100), says: e.getAttribute('title') }; });
+    return { f: XR.formation, lines: XR.rows.length, at };
+  }, list);
+  const withSS = await front(['H. EKITIKE', 'P. DYBALA']);
+  const noSS = await front(['H. EKITIKE', 'IAGO ASPAS']);
+  const wings = await front(['L. MESSI', 'H. EKITIKE', 'CRISTIANO RONALDO']);
+  ok('a second striker stands behind the man he plays off',
+     withSS.at['P. DYBALA'].down > withSS.at['H. EKITIKE'].down + 10,
+     JSON.stringify(withSS.at));
+  ok('and the formation says so', withSS.f === '4-3-1-1' && withSS.lines === 5, withSS.f);
+  ok('two plain forwards still stand level',
+     noSS.at['IAGO ASPAS'].down === noSS.at['H. EKITIKE'].down && noSS.f === '4-3-2', noSS.f);
+  ok('and so do wingers either side of a centre forward',
+     wings.at['L. MESSI'].down === wings.at['H. EKITIKE'].down && wings.f === '4-3-3', wings.f);
+
   /* Hovering a man says what the game calls him, whatever the drawing did
      with him. A man who crossed to the other flank is still a left back; the
      tooltip says so and then says where he is standing. */

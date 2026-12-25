@@ -1349,13 +1349,26 @@ did with him: a left back who crossed over reads "LB, drawn at RB". The page
 source is read as a check, because a tooltip built by hand in a test proves
 nothing about the one the page builds.
 
-**What is gone.** The two rules that distrusted an answer from another line,
-one throwing away any without a side and one throwing away any two lines off,
-were standing in for something the data can now say itself: those answers
-were wrong because they were another man, not because they came from another
-line. A match is either confident or refused, and a confident one is worth as
-much from one line as from another. Not one player carries a position of his
-own, and two checks hold that.
+**An answer from another line** is taken only when it has a side to it. A
+sided one is the whole reason to look outside a man's line: it is what puts
+Cucurella, a left midfielder picked among the defenders, out on the left. One
+with no side moves nobody, so the only thing it can do is write a position on
+a badge, and that is the one thing it is most likely to get wrong. The file
+holds an M SANGARE and he is a centre forward; ours is somebody else of that
+name whom the game has never heard of, and his name being unique in the file
+means there is no club to part them. Nothing can tell those two apart, but
+refusing an answer that was going to change nothing anyway costs nothing.
+
+The rule that threw away an answer two lines off is gone, and so is the one
+that distrusted a sided answer from the line next door. Both were standing in
+for something the data now says itself.
+
+**A second striker** stands behind the man he plays off, the way an attacking
+midfielder has always stood ahead of the men he plays off. The attack had no
+such split, so a 4-4-1-1 drew as a flat 4-4-2. Two plain forwards still stand
+level, and so do wingers either side of a centre forward.
+
+Not one player carries a position of his own, and two checks hold that.
 
 ## Three dead ends on the home and draw pages
 
@@ -1410,4 +1423,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-118 site checks, 14 data checks.
+125 site checks, 14 data checks.
