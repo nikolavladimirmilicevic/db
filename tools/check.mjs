@@ -950,6 +950,40 @@ async function checkEleven(ctx) {
   ok('so a left midfielder among the defenders is drawn on the left',
      across.at <= 14 && across.says === 'LMF', across.at + '% ' + across.says);
 
+  /* But an answer from another line is only taken when it has a side to it.
+     A name is looked up as an initial and a surname and the list keeps only
+     the initial, so Lisandro Martinez and Lautaro Martinez are one L
+     MARTINEZ to it and always will be: the forename that tells them apart is
+     not in the data. That entry is a defensive midfielder, and taken at face
+     value it put DMF on a centre back's badge and on a striker's. */
+  const pair = await pg.evaluate(() => {
+    loadPesPositions();
+    const mk = (n, slot) => ({ name: n, slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = [mk('Vanja', 'GK'),
+      mk('Lisandro Martinez', 'DF'), mk('Cucurella', 'DF'), mk('Milenković', 'DF'), mk('Veljković', 'DF'),
+      mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
+      mk('Lautaro Martinez', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML =
+      xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
+    const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
+    const of = n => { const e = [...document.querySelectorAll('.xi-player')]
+      .find(x => x.querySelector('.xi-nm').textContent === n);
+      const b = e.getBoundingClientRect();
+      return { says: e.getAttribute('title'), at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100) }; };
+    return { inList: pesPos('L. Martinez', null), back: of('Lisandro Martinez'),
+             striker: of('Lautaro Martinez'), wing: of('Cucurella') };
+  });
+  ok('one entry cannot tell two men of a surname apart', pair.inList === 'DMF', String(pair.inList));
+  ok('so a position from another line with no side to it is dropped',
+     pair.back.says === 'CB' && pair.striker.says === 'CF',
+     pair.back.says + ' / ' + pair.striker.says);
+  ok('and neither of them is moved across the pitch for it',
+     pair.back.at > 20 && pair.back.at < 80 && pair.striker.at > 20 && pair.striker.at < 80,
+     pair.back.at + '% / ' + pair.striker.at + '%');
+  ok('while a sided one is still taken', pair.wing.says === 'LMF' && pair.wing.at <= 14,
+     pair.wing.says + ' ' + pair.wing.at + '%');
+
   /* The PES position list holds only the positions that are not the plain
      middle of their line, so a man it does not mention is a centre back, a
      centre midfielder, a centre forward or a keeper. The pitch has to say

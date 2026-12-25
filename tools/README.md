@@ -1306,6 +1306,17 @@ being true because he was picked in another line, so the line is asked first
 and then the question is asked again without it. He stands on the left now
 and his badge says LMF.
 
+An answer from another line is only taken when it has a side to it. A name is
+looked up as an initial and a surname, and the list keeps only the initial,
+so Lisandro Martinez and Lautaro Martinez are one L MARTINEZ to it and always
+will be: the forename that tells them apart is not in the data. That entry is
+a defensive midfielder, and taken at face value it put DMF on a centre back's
+badge and on a striker's. A position from another line with no side to it
+moves nobody, so it buys nothing and is the likeliest to belong to another
+man: it is dropped, and he stays the plain middle of his own line. A sided
+one is kept, because it is the only thing that decides where he stands. One
+rule, no names in it.
+
 A name is looked up as an initial and a surname, either way round. But five
 hundred and five of the six and a half thousand men in the list are under one
 name only, with no initial at all, and Cucurella is one of them: every form
@@ -1417,4 +1428,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-108 site checks, 14 data checks.
+112 site checks, 14 data checks.
