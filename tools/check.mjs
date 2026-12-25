@@ -399,9 +399,14 @@ async function checkLayout(ctx) {
     const col = await pg.evaluate(() => {
       const open = document.querySelector('.top nav');
       if (open) open.classList.add('open');
+      /* on a phone the lists sit behind a chevron, so one has to be asked
+         for before it can be measured */
+      const item = document.getElementById('sub-history').closest('.nav-item');
+      item.classList.add('open');
       const rows = [...document.querySelectorAll('#sub-history a')]
         .map(a => Math.round(a.getBoundingClientRect().top));
       const sideBySide = rows.length - new Set(rows).size;
+      item.classList.remove('open');
       if (open) open.classList.remove('open');
       return { n: rows.length, sideBySide };
     });
@@ -452,6 +457,36 @@ async function checkLayout(ctx) {
       ok(`${label}: and scrolls itself when it is too long`,
          !panel.tall || panel.scrolls, panel.tall ? 'overflow ' + panel.scrolls : 'fits');
       ok(`${label}: so the last thing in it can be reached`, panel.lastIn, 'last item');
+    }
+
+    /* Fourteen pages under two items made a menu twice the height of a
+       phone, so it opened on a list you had to scroll to read. The lists
+       stay shut behind a chevron and the ten pages fit on one screen. */
+    if (panel.floats) {
+      const shut = await pg.evaluate(() => {
+        const n = document.querySelector('.top nav');
+        n.classList.add('open');
+        document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
+        const vis = el => el.getClientRects().length > 0;
+        const out = {
+          items: [...n.querySelectorAll('a[data-page]')].filter(vis).length,
+          subs: [...n.querySelectorAll('.submenu a')].filter(vis).length,
+          scrolls: n.scrollHeight > n.clientHeight + 1,
+          toggles: [...n.querySelectorAll('.sub-toggle')].filter(vis).length,
+        };
+        const b = n.querySelector('.sub-toggle');
+        if (b) b.click();
+        out.after = [...n.querySelectorAll('#sub-squad a')].filter(vis).length;
+        out.aria = b ? b.getAttribute('aria-expanded') : null;
+        if (b) b.click();
+        n.classList.remove('open');
+        return out;
+      });
+      ok(`${label}: the menu opens on its ten pages and nothing else`,
+         shut.items === 10 && shut.subs === 0 && shut.toggles === 2, JSON.stringify(shut));
+      ok(`${label}: and all ten fit without scrolling it`, !shut.scrolls, 'scrolls');
+      ok(`${label}: a chevron brings out the pages under an item`,
+         shut.after === 4 && shut.aria === 'true', shut.after + ' shown, aria ' + shut.aria);
     }
     await pg.close();
   }
@@ -790,6 +825,16 @@ async function checkOffline(ctx) {
 }
 
 /* ---- tactics: the grid rules the game itself imposes ---- */
+/* The dropdown is gone: a plan is opened by its card, the way a visitor
+   opens one, and the checks go the same way. */
+async function pickPlan(pg, id) {
+  await pg.evaluate(i => {
+    const c = document.querySelector('.tc-card[data-id="' + i + '"]');
+    if (c) c.click(); else if (window.tacticsIndex) window.tacticsIndex();
+  }, id);
+  await pg.waitForTimeout(60);
+}
+
 async function checkTactics(ctx) {
   group('tactics');
   const pg = await ctx.newPage({ viewport: { width: 1280, height: 1000 } });
@@ -799,8 +844,13 @@ async function checkTactics(ctx) {
   await pg.evaluate(() => showTactics());
   await pg.waitForTimeout(500);
   const ids = await pg.evaluate(() =>
-    [...document.querySelectorAll('#tc-plan option')].map(o => o.value).filter(Boolean));
+    [...document.querySelectorAll('.tc-card')].map(c => c.dataset.id));
   ok('every plan is listed', ids.length >= 7, `${ids.length} plans`);
+  /* There were two ways to pick a plan, a dropdown and the cards, which is
+     one way too many: two controls for one choice, each able to disagree
+     with the other about what is open. */
+  const one = await pg.evaluate(() => document.querySelectorAll('#tc-plan, .tc-top select[id="tc-plan"]').length);
+  ok('and there is one way of picking one', one === 0, one + ' dropdowns left');
 
   /* The page used to open on a sentence telling you to pick one of seven
      plans it would not name, which is a menu with the menu left off. */
@@ -817,24 +867,26 @@ async function checkTactics(ctx) {
   ok('in the order the list has them', index.ids.join() === ids.join(),
      index.ids.slice(0, 3).join());
   const picked = await pg.evaluate(async () => {
-    document.querySelector('.tc-card[data-id="' + document.querySelector('.tc-card').dataset.id + '"]').click();
+    document.querySelector('.tc-card').click();
     await new Promise(r => setTimeout(r, 400));
-    return { sel: document.getElementById('tc-plan').value,
+    return { on: (document.querySelector('.tc-card.on') || {}).dataset?.id,
              gone: !!document.getElementById('tc-index').hidden,
+             back: !document.getElementById('tc-back').hidden,
              body: !document.querySelector('#tc-body').hidden };
   });
-  ok('picking one from the page opens it like the list does',
-     picked.sel === index.ids[0] && picked.gone && picked.body, JSON.stringify(picked));
+  ok('picking one opens it and marks the card you came from',
+     picked.on === index.ids[0] && picked.gone && picked.body && picked.back,
+     JSON.stringify(picked));
   const back = await pg.evaluate(async () => {
-    const s = document.getElementById('tc-plan');
-    s.value = ''; s.dispatchEvent(new Event('change'));
+    document.getElementById('tc-back').click();
     await new Promise(r => setTimeout(r, 300));
-    return !document.getElementById('tc-index').hidden;
+    return { shown: !document.getElementById('tc-index').hidden,
+             hidden: !!document.getElementById('tc-back').hidden };
   });
-  ok('and going back to no plan brings them out again', back, 'index');
+  ok('and the way back brings them out again', back.shown && back.hidden, JSON.stringify(back));
   let zoneBad = 0, flankBad = 0, countBad = 0, slots = 0;
   for (const id of ids) {
-    await pg.selectOption('#tc-plan', id);
+    await pickPlan(pg, id);
     await pg.waitForTimeout(220);
     const r = await pg.evaluate(() => {
       const chk = document.getElementById('tc-check').innerText;
@@ -867,7 +919,7 @@ async function checkTactics(ctx) {
      distance have less pitch between them than a badge used to want. */
   let over = 0, worst = '';
   for (const id of ids) {
-    await pg.selectOption('#tc-plan', id);
+    await pickPlan(pg, id);
     await pg.waitForTimeout(1400);               // let the walk-in finish
     const hit = await pg.evaluate(() => {
       const bad = [];
@@ -893,7 +945,7 @@ async function checkTactics(ctx) {
      it, and this is the check that nothing lands on anything. */
   let nameHit = 0, nameWorst = '';
   for (const id of ids) {
-    await pg.selectOption('#tc-plan', id);
+    await pickPlan(pg, id);
     await pg.waitForTimeout(1400);
     const bad = await pg.evaluate(() => {
       const out = [];
@@ -923,7 +975,7 @@ async function checkTactics(ctx) {
   /* The second and third pitches lay their eleven out in the kick-off shape
      and walk them into position the first time they come onto the screen. */
   await pg.setViewportSize({ width: 1180, height: 1400 });
-  await pg.selectOption('#tc-plan', 'paunovic-srb');
+  await pickPlan(pg, 'paunovic-srb');
   await pg.waitForTimeout(250);
   const OUT = g => { const m = getComputedStyle(g).transform;
     return !!m && m !== 'none' && !/matrix\(1, 0, 0, 1, 0, 0\)/.test(m); };
@@ -964,7 +1016,7 @@ async function checkTactics(ctx) {
      waits until it is reached and does it again every time it is flicked
      back to. */
   await pg.setViewportSize({ width: 390, height: 844 });
-  await pg.selectOption('#tc-plan', 'flick-433');
+  await pickPlan(pg, 'flick-433');
   await pg.waitForTimeout(1800);
   const held = () => pg.evaluate(() => [...document.querySelectorAll('#tc-pitches .tc-fig')]
     .map(f => [...f.querySelectorAll('.tc-pl')].some(g => !!g.style.transform)));
@@ -1493,10 +1545,77 @@ async function checkEleven(ctx) {
   await pg.close();
 }
 
+
+/* ---- the group draw's picture ------------------------------------------
+   It used to be a photograph of the page taken by a screenshot library
+   fetched from a CDN when the Share was tapped. The library is gone: the
+   picture is painted from the draw itself. */
+async function checkDraw(ctx) {
+  group('draw');
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  ok('no screenshot library is fetched to make the picture',
+     !/html2canvas|dom-to-image|htmltoimage/i.test(html), 'library');
+
+  const pg = await ctx.newPage({ viewport: { width: 1180, height: 1100 } });
+  const errs = [];
+  pg.on('pageerror', e => errs.push(String(e).slice(0, 120)));
+  await pg.goto(ctx.base + '#draw');
+  await pg.waitForTimeout(2500);
+  await pg.click('[data-panel="groups"]');
+  await pg.waitForTimeout(300);
+  await pg.click('#drawBtn');
+  await pg.waitForTimeout(2600);
+
+  const shot = await pg.evaluate(() => {
+    const cv = window.drawPaint();
+    if (!cv) return null;
+    const c = cv.getContext('2d');
+    const d = c.getImageData(0, 0, cv.width, cv.height).data;
+    const seen = new Set();
+    for (let i = 0; i < d.length; i += 4000) seen.add(d[i] + ',' + d[i+1] + ',' + d[i+2]);
+    return { w: cv.width, h: cv.height, colours: seen.size,
+             groups: document.querySelectorAll('#grid .group').length };
+  });
+  ok('the picture is painted from the draw', shot && shot.groups === 8 && shot.w > 1000 && shot.h > 1400,
+     shot ? `${shot.w}x${shot.h}, ${shot.groups} groups` : 'nothing painted');
+  ok('and it has something on it', shot && shot.colours > 12, shot ? shot.colours + ' colours' : '');
+  ok('painting it throws nothing', errs.length === 0, errs[0] || '');
+  await pg.close();
+
+  /* Every browser on iOS ignores a download attribute, Chrome included, so
+     the link does nothing and the tap looks broken. The picture is opened
+     to be held and saved instead. */
+  const ios = await ctx.newPage({
+    viewport: { width: 390, height: 844 },
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 '
+      + '(KHTML, like Gecko) CriOS/126.0.0.0 Mobile/15E148 Safari/604.1',
+  });
+  await ios.goto(ctx.base + '#draw');
+  await ios.waitForTimeout(2500);
+  await ios.click('[data-panel="groups"]');
+  await ios.waitForTimeout(300);
+  await ios.click('#drawBtn');
+  await ios.waitForTimeout(2600);
+  /* the picture is painted as soon as the groups are drawn, so the first
+     tap has nothing left to wait for */
+  await ios.click('#shareGroups');
+  await ios.waitForTimeout(1500);
+  const saved = await ios.evaluate(() => {
+    const lb = document.getElementById('img-lightbox');
+    const im = document.getElementById('lightbox-img');
+    return { open: !!lb && !lb.hidden, blob: !!im && /^blob:/.test(im.src),
+             said: (document.getElementById('shareGroups').textContent || '').trim() };
+  });
+  ok('on a phone that will not download, the picture is opened to be saved',
+     saved.open && saved.blob, JSON.stringify(saved));
+  ok('and it says what to do with it', /hold/i.test(saved.said), saved.said);
+  await ios.close();
+}
+
 const run = {
   page: checkPage, code: checkCode, layout: checkLayout, a11y: checkA11y,
   states: checkStates, offline: checkOffline, tactics: checkTactics,
-  eleven: checkEleven,
+  eleven: checkEleven, draw: checkDraw,
 };
 const chosen = want.length ? want : Object.keys(run);
 

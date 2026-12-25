@@ -95,6 +95,7 @@ nav a:hover{color:var(--cyan-2)}
  text-transform:uppercase;color:var(--gold)}
 .hero-champ .hc-who{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:var(--white);line-height:1.1}
 .hero-champ .hc-who em{font-style:normal;font-size:13px;color:var(--muted);margin-left:8px}
+@media(max-width:820px){.hero-champ{display:flex;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}}
 @media(max-width:520px){.hero-champ{gap:11px;padding:8px 16px 8px 8px}.hero-champ img{width:40px;height:40px}
  .hero-champ .hc-who{font-size:17px}}
 .hero .kicker{margin-top:26px;max-width:530px;color:var(--muted);font-size:16px;text-shadow:0 2px 16px rgba(6,4,20,.75)}
@@ -191,7 +192,7 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 @keyframes foil{0%{background-position:120% 0}100%{background-position:-40% 0}}
 .card.pots .ovr .n{color:var(--cyan-2)}
 
-.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:1fr;gap:14px}
 .year{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);position:relative}
 .year.live{border-color:rgba(0,184,232,.4);background:linear-gradient(180deg,rgba(0,184,232,.07),var(--surface))}
 .year .yr{font-family:'Nunito',sans-serif;font-weight:900;font-size:34px;color:var(--muted)}
@@ -631,6 +632,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-pick label{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 #tactics-page select{width:100%;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px}
 #tactics-page select:focus-visible{outline:2px solid var(--cyan-2);outline-offset:2px}
+#tactics-page .tc-back{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--line);
+ border-radius:999px;background:transparent;color:var(--cyan-2);font-family:'Nunito',sans-serif;font-weight:800;
+ font-size:12.5px;cursor:pointer;transition:border-color .18s ease,color .18s ease}
+#tactics-page .tc-back:hover{border-color:var(--cyan);color:var(--white)}
+#tactics-page .tc-card.on{border-color:var(--cyan-2);background:rgba(0,184,232,.08)}
 #tactics-page .tc-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:22px}
 #tactics-page .tc-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;text-align:left;
  border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;
@@ -699,6 +705,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
    history. They are the same links the pages themselves carry, put where
    somebody looking for one would look first. */
 .nav-item{position:relative;display:inline-flex;align-items:center}
+.sub-toggle{display:none}
 .nav-item>a::before{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
 .submenu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);
  min-width:168px;max-height:min(70vh,520px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:14px;
@@ -710,9 +717,19 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .submenu .sm-kit{width:9px;height:9px;border-radius:50%;flex:none}
 .submenu .sm-note{margin-left:auto;color:var(--muted);font-size:11.5px;font-family:'Nunito',sans-serif;font-weight:800}
 @media(max-width:820px){
-  .nav-item{display:block;width:100%}
+  .nav-item{display:block;width:100%;position:relative}
   .nav-item>a{display:block;text-align:center}
   .nav-item>a::before{display:none}
+  /* Fourteen pages under two items made a menu twice the height of a
+     phone. They stay shut until the chevron beside the item is tapped, so
+     the ten pages fit on one screen and the lists are one tap away. */
+  .sub-toggle{position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:center;
+   width:48px;height:48px;padding:0;background:none;border:0;color:var(--muted);cursor:pointer}
+  .sub-toggle svg{width:20px;height:20px;transition:transform .2s ease}
+  .nav-item.open .sub-toggle{color:var(--cyan-2)}
+  .nav-item.open .sub-toggle svg{transform:rotate(180deg)}
+  .nav-item .submenu{display:none}
+  .nav-item.open .submenu{display:grid}
   .submenu{position:static;transform:none;opacity:1;visibility:visible;min-width:0;max-height:none;overflow:visible;
    padding:6px 0 10px;border:0;background:none;box-shadow:none;backdrop-filter:none;
    grid-template-columns:1fr;gap:2px;justify-items:center}
@@ -883,6 +900,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 #tactics-page.tc-lean .tc-rows .tc-same .tc-code,
 #tactics-page.tc-lean .tc-rows .tc-same .tc-where{display:none}
 #tactics-page.tc-lean .tc-rows .tc-same .tc-dash{display:block;color:var(--muted);font-size:13px;opacity:.75}
+#tactics-page .tc-mode{margin-left:auto}
 #tactics-page .tc-mode select{min-width:15.5rem}
 #tactics-page .tc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 #tactics-page .tc-two ul{margin:0 0 0 18px}
@@ -1031,11 +1049,11 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <nav>
       <a href="#season" data-page="p-season">Current Season</a>
       <a href="#tournaments" data-page="p-tournaments">Tournaments</a>
-      <span class="nav-item"><a href="#squad" data-page="p-squad">Squad</a><div class="submenu" id="sub-squad"></div></span>
+      <span class="nav-item"><a href="#squad" data-page="p-squad">Squad</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the competitors" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-squad"></div></span>
       <a href="#bestxi" data-page="p-bestxi">Best XI</a>
       <a href="#alltime" data-page="p-alltime">All-Time</a>
       <a href="#h2h" data-page="p-h2h">H2H</a>
-      <span class="nav-item"><a href="#history" data-page="p-history">History</a><div class="submenu" id="sub-history"></div></span>
+      <span class="nav-item"><a href="#history" data-page="p-history">History</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the seasons" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-history"></div></span>
       <a href="#gallery" data-page="p-gallery">Gallery</a>
       <a href="#draw" data-page="draw-page">Draw</a>
       <a href="#tactics" data-page="tactics-page">Tactics</a>
@@ -1397,11 +1415,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
 
   <div class="tc-top">
-    <div class="tc-pick">
-      <label for="tc-plan">Game plan</label>
-      <select id="tc-plan"></select>
-    </div>
-    <div class="tc-pick tc-mode">
+    <button type="button" class="tc-back" id="tc-back" hidden onclick="tacticsIndex()">&larr; All game plans</button>
+    <div class="tc-pick tc-mode" id="tc-mode" hidden>
       <label for="tc-lean">Show</label>
       <select id="tc-lean">
         <option value="1">Just what to set</option>
@@ -1409,7 +1424,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       </select>
     </div>
   </div>
-  <p class="tc-empty" id="tc-empty">Pick one above, or below, to see: the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <p class="tc-empty" id="tc-empty">Pick a game plan to see the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
   <div class="tc-index" id="tc-index"></div>
   <p class="tc-by" id="tc-by" hidden></p>
   <p class="tc-summary" id="tc-summary" hidden></p>
@@ -3432,6 +3447,11 @@ const PAGE_OF = { season:"p-season", tournaments:"p-tournaments", squad:"p-squad
 /* The menu carries the pages that live under a page: every competitor under
    the squad, every season on record under the history. Both lists are known
    before anything loads, so the menu is complete from the first paint. */
+function toggleSub(btn){
+  const item = btn.closest(".nav-item"); if(!item) return;
+  const on = item.classList.toggle("open");
+  btn.setAttribute("aria-expanded", on ? "true" : "false");
+}
 function fillSubmenus(){
   const crew = (typeof activeNicks === "function") ? activeNicks() : [];
   const sq = document.getElementById("sub-squad");
@@ -4279,9 +4299,11 @@ const pick=id=>{
      third pitches walk their men in. */
   if(!T||T.id!==id) ANIM={all:true};
   T=PLANS.find(t=>t.id===id)||null;
-  $('#tc-plan').value=T?T.id:'';
   $('#tc-empty').hidden=!!T;
   { const ix=$('#tc-index'); if(ix) ix.hidden=!!T; }
+  { const bk=$('#tc-back'); if(bk) bk.hidden=!T; }
+  { const md=$('#tc-mode'); if(md) md.hidden=!T; }
+  document.querySelectorAll('.tc-card').forEach(c=>c.classList.toggle('on', !!T && c.dataset.id===T.id));
   BODY.forEach(s=>{const el=$(s);if(el)el.hidden=!T;});
   if(!T) return;
   sel=-1;
@@ -4307,8 +4329,7 @@ return function initTactics(){
     if(db) return 1;
     return editedAt(b)-editedAt(a);
   });
-  $('#tc-plan').innerHTML='<option value="">Pick a game plan\u2026</option>'+sorted.map(t=>`<option value="${t.id}">${esc(optLabel(t))}</option>`).join('');
-  $('#tc-plan').addEventListener('change',e=>pick(e.target.value));
+  window.tacticsIndex=()=>pick('');
   /* The page used to open on a sentence telling you to pick one of seven
      plans it would not name. The same list the dropdown holds is laid out
      under it: the coach, the shape, who built it and what it rests on. */
@@ -4439,7 +4460,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 legendEl.innerHTML=['Eng','Esp','Ita','Fra','Ned'].map(n=>
   `<span class="leg"><img src="${FLAGDATA[n]}" alt="${NAT_NAME[n]}">${n.toUpperCase()} · ${NAT_NAME[n]}</span>`).join('');
 
+let LAST_DRAW=null, LAST_SEED='';
 function render(groups){
+  LAST_DRAW=groups;
   grid.innerHTML='';
   groups.forEach((g,gi)=>{
     g.sort((a,b)=>a.pot-b.pot);
@@ -4461,7 +4484,7 @@ function render(groups){
   });
   const c=checks(groups);
   rulesEl.querySelectorAll('.rule').forEach(r=>r.classList.toggle('on',!!c[r.dataset.k]));
-  seedEl.textContent='#'+rndId(6);
+  seedEl.textContent='#'+rndId(6); LAST_SEED=seedEl.textContent;
 }
 
 function emptyState(){
@@ -4488,7 +4511,7 @@ function draw(){
     if(typeof buildShareImage==="function") setTimeout(buildShareImage,reduce?0:1200);
   },delay);
 }
-btn.addEventListener('click',()=>{ if(typeof loadH2C==="function") loadH2C(); draw(); });
+btn.addEventListener('click',()=>{ draw(); });
 emptyState();
 
 document.querySelectorAll(".draw-tab").forEach(t=>t.addEventListener("click",()=>{
@@ -4589,52 +4612,110 @@ function drawTourn(){
   const pick=TOURN_POOL[rndInt(TOURN_POOL.length)];
   res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">We play</div><div class="tourn-pick">${pick}</div>`;
 }
-let H2C_PROMISE=null, SHARE_FILE=null, SHARE_URL=null, SHARE_BUSY=false;
-function loadH2C(){
-  if(typeof html2canvas!=="undefined") return Promise.resolve(true);
-  if(H2C_PROMISE) return H2C_PROMISE;
-  H2C_PROMISE=new Promise(ok=>{
-    let done=false; const fin=v=>{ if(!done){ done=true; ok(v); } };
-    const sc=document.createElement("script");
-    sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-    sc.onload=()=>fin(typeof html2canvas!=="undefined"); sc.onerror=()=>fin(false);
-    setTimeout(()=>fin(typeof html2canvas!=="undefined"),12000);
-    document.head.appendChild(sc);
-  });
-  return H2C_PROMISE;
+let SHARE_FILE=null, SHARE_URL=null, SHARE_BUSY=false;
+
+/* The picture used to be a photograph of the page, taken by a screenshot
+   library fetched from a CDN at the moment it was wanted. Two things could
+   go wrong and both regularly did: the CDN is blocked on plenty of
+   networks, and a capture of a live page brings along whatever the page
+   happens to be doing at that instant. It is painted here instead, from the
+   draw itself, with nothing fetched and nothing to wait for. */
+const DRAW_FLAGS={};
+function flagImg(nat){
+  if(DRAW_FLAGS[nat]) return DRAW_FLAGS[nat];
+  const im=new Image(); im.src=FLAGDATA[nat]||""; DRAW_FLAGS[nat]=im; return im;
 }
-/* The picture is made in the background as soon as the groups are drawn, so
-   the Share tap has nothing left to wait for. That matters on iOS: Safari
-   only opens a share sheet inside the tap that asked for it, and anything
-   awaited in between, a script, a render, an encode, loses the tap. */
+function rr(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+function paintGroups(){
+  const groups=LAST_DRAW;
+  if(!groups||!groups.length) return null;
+  const css=getComputedStyle(document.documentElement);
+  const V=n=>(css.getPropertyValue(n)||"").trim();
+  const INK=V("--ink")||"#17132f", LINE=V("--line")||"#2c2650",
+        WHITE=V("--white")||"#f4f2ff", MUTED=V("--muted")||"#9b94c4",
+        CYAN=V("--cyan-2")||"#46d3ff", SURF=V("--surface")||"#1d1840";
+  const PAD=30, CW=346, CH=46+4*42, GAP=16, HEAD=86, FOOT=30;
+  const cols=2, rows=Math.ceil(groups.length/cols);
+  const W=PAD*2+CW*cols+GAP*(cols-1);
+  const H=PAD+HEAD+rows*CH+GAP*(rows-1)+FOOT;
+  const S=2, cv=document.createElement("canvas");
+  cv.width=W*S; cv.height=H*S;
+  const c=cv.getContext("2d"); c.scale(S,S);
+  c.fillStyle=INK; c.fillRect(0,0,W,H);
+
+  c.textBaseline="middle";
+  c.fillStyle=CYAN; c.font="800 12px Nunito, system-ui, sans-serif";
+  c.fillText("DEAF BOYS LEAGUE", PAD, PAD+10);
+  c.fillStyle=WHITE; c.font="600 34px Fredoka, Nunito, system-ui, sans-serif";
+  c.fillText("Group Draw", PAD, PAD+42);
+  if(LAST_SEED){
+    c.fillStyle=MUTED; c.font="800 13px Nunito, system-ui, sans-serif";
+    c.textAlign="right"; c.fillText(LAST_SEED, W-PAD, PAD+42); c.textAlign="left";
+  }
+
+  groups.forEach((g,gi)=>{
+    const x=PAD+(gi%cols)*(CW+GAP), y=PAD+HEAD+Math.floor(gi/cols)*(CH+GAP);
+    c.fillStyle=SURF; rr(c,x,y,CW,CH,14); c.fill();
+    c.strokeStyle=LINE; c.lineWidth=1; rr(c,x+.5,y+.5,CW-1,CH-1,14); c.stroke();
+    c.fillStyle=MUTED; c.font="800 10px Nunito, system-ui, sans-serif";
+    c.fillText("GROUP", x+16, y+23);
+    c.fillStyle=WHITE; c.font="800 20px Nunito, system-ui, sans-serif";
+    c.fillText(String.fromCharCode(65+gi), x+62, y+24);
+    g.forEach((tm,ri)=>{
+      const ry=y+46+ri*42, mid=ry+21;
+      if(ri){ c.strokeStyle=LINE; c.beginPath(); c.moveTo(x+12,ry+.5); c.lineTo(x+CW-12,ry+.5); c.stroke(); }
+      c.fillStyle=MUTED; c.font="800 10px Nunito, system-ui, sans-serif";
+      c.fillText("P"+tm.pot, x+16, mid);
+      c.fillStyle=tm.bg||"#333"; rr(c,x+40,mid-11,40,22,7); c.fill();
+      c.fillStyle=tm.fg||"#fff"; c.font="800 11px Nunito, system-ui, sans-serif";
+      c.textAlign="center"; c.fillText(String(tm.code||"").slice(0,4), x+60, mid+1); c.textAlign="left";
+      c.fillStyle=WHITE; c.font="500 14px Inter, system-ui, sans-serif";
+      const full=String(tm.disp||tm.name||""); let nm=full;
+      while(c.measureText(nm).width>CW-178 && nm.length>3) nm=nm.slice(0,-1);
+      if(nm!==full) nm=nm.slice(0,-1)+"\u2026";
+      c.fillText(nm, x+90, mid);
+      const im=flagImg(tm.nat);
+      if(im && im.complete && im.naturalWidth) c.drawImage(im, x+CW-64, mid-7, 20, 14);
+      c.fillStyle=V("--"+String(tm.nat||"").toLowerCase())||MUTED;
+      c.font="800 11px Nunito, system-ui, sans-serif";
+      c.fillText(String(tm.nat||"").toUpperCase(), x+CW-38, mid+1);
+    });
+  });
+  c.fillStyle=MUTED; c.font="400 11px Inter, system-ui, sans-serif";
+  c.fillText("nikolavladimirmilicevic.github.io/db", PAD, H-PAD+10);
+  return cv;
+}
+/* the checks need a way in: the page itself never calls these */
+window.drawPaint=paintGroups;
 function invalidateShareImage(){ SHARE_FILE=null; if(SHARE_URL){ URL.revokeObjectURL(SHARE_URL); SHARE_URL=null; } }
 function buildShareImage(){
-  const grid=document.getElementById("grid");
-  if(!grid || !grid.querySelector(".group") || SHARE_BUSY) return Promise.resolve(false);
-  SHARE_BUSY=true; SHARE_FILE=null;
-  if(SHARE_URL){ URL.revokeObjectURL(SHARE_URL); SHARE_URL=null; }
+  if(!LAST_DRAW || SHARE_BUSY) return Promise.resolve(false);
+  SHARE_BUSY=true; invalidateShareImage();
   return (async()=>{
     try{
-      if(!await loadH2C()) return false;
-      grid.classList.add("capture-ready");
-      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-      /* keep the canvas inside what mobile Safari will allocate: no side over
-         4000px and no more than about 16 megapixels, or it comes back blank */
-      const w=grid.scrollWidth, h=grid.scrollHeight;
-      const scale=Math.max(1,Math.min(2, 4000/Math.max(w,h), Math.sqrt(16000000/(w*h))));
-      const canvas=await html2canvas(grid,{
-        backgroundColor:getComputedStyle(document.body).backgroundColor||"#201b45",
-        scale, useCORS:true, scrollX:0, scrollY:-window.scrollY, width:w, height:h
-      });
-      const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+      if(document.fonts && document.fonts.ready) await document.fonts.ready;
+      await Promise.all(Object.keys(FLAGDATA).map(n=>{
+        const im=flagImg(n);
+        if(im.complete && im.naturalWidth) return null;
+        return im.decode ? im.decode().catch(()=>{}) : new Promise(r=>{ im.onload=im.onerror=r; });
+      }));
+      const cv=paintGroups(); if(!cv) return false;
+      const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
       if(!blob) return false;
       SHARE_FILE=new File([blob],"deaf-boys-group-draw.png",{type:"image/png"});
       SHARE_URL=URL.createObjectURL(blob);
       return true;
     }catch(e){ return false; }
-    finally{ grid.classList.remove("capture-ready"); SHARE_BUSY=false; }
+    finally{ SHARE_BUSY=false; }
   })();
 }
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 /* Nothing is awaited before navigator.share, on purpose. */
 function shareGroups(){
   const grid=document.getElementById("grid"), btn=document.getElementById("shareGroups");
@@ -4650,6 +4731,10 @@ function shareGroups(){
     navigator.share({files:[SHARE_FILE],title:"Group Draw",text:"Deaf Boys group draw"}).catch(()=>{});
     return;
   }
+  /* iOS ignores the download attribute in every browser on it, Chrome
+     included, so the link does nothing at all and the tap looks broken.
+     The picture is opened instead, to be held and saved. */
+  if(IS_IOS){ openLightbox(SHARE_URL); say("Press and hold to save",4000); return; }
   const a=document.createElement("a");
   a.href=SHARE_URL; a.download="deaf-boys-group-draw.png";
   document.body.appendChild(a); a.click(); a.remove();

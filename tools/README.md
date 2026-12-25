@@ -1703,3 +1703,50 @@ one, which it always can: that is in `HONOURS`, with his photo in `IMG`.
 Under the rule there is now a gold-ringed pill with the champion's face, his
 name, the year and which of his titles it was, opening his page. A check
 names him, his year and his link, and fails if the pill goes dark.
+
+## The draw's picture, painted here (26 Dec)
+
+Sharing the group draw as an image had never worked in Chrome on an iPhone.
+Two separate faults, one on each side of the problem.
+
+**Making it.** The picture was a photograph of the page, taken by a
+screenshot library fetched from a CDN at the moment the Share was tapped.
+The CDN is blocked on plenty of networks and by plenty of blockers, and a
+capture of a live page brings along whatever that page happens to be doing.
+Nothing is fetched now: the picture is painted straight onto a canvas from
+the draw itself, 1536 by 2100, eight cards with the pot, the badge in the
+club's own colours, the name, the flag and the country, the seed and the
+site's address. It is the same data the page drew from, so there is nothing
+to photograph and nothing to go wrong.
+
+**Saving it.** Where a browser can share files the share sheet opens, as
+before. Where it cannot, the code fell back to a link with a `download`
+attribute, which every browser on iOS ignores, Chrome included: the tap did
+nothing at all and looked broken. On iOS the picture is opened full-screen
+instead, with the button saying to press and hold to save it.
+
+Six checks. The source fetches no screenshot library. The painter draws
+eight groups at the full size with more than a dozen colours on it, and
+throws nothing. And with an iPhone Chrome user agent, one tap on Share
+leaves the picture open full-screen with the button telling you what to do
+with it, which fails the moment the download fallback comes back.
+
+### Three smaller things
+
+The reigning champion's pill sits in the middle of the screen on a phone.
+
+The menu opened on fourteen pages under two of its items, which is a list
+you have to scroll to read. The lists stay shut behind a chevron now and the
+ten pages fit on one screen, with three checks: ten items and no sub-pages
+when it opens, all ten without scrolling, and a chevron that brings out the
+four under the squad.
+
+The tactics page had two ways to pick a plan, a dropdown and the cards,
+which is one too many: two controls for one choice, each able to disagree
+with the other about what is open. The dropdown is gone, the open plan's
+card is marked, and a way back sits where the dropdown was. The detail
+switch belongs to a plan, so it waits for one. A check fails if a second
+picker ever comes back.
+
+And on the hall of fame, one season with a Player of the Season made its
+whole row taller than the rows under it. Every box is the same size.
