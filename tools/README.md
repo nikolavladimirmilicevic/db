@@ -1750,3 +1750,20 @@ picker ever comes back.
 
 And on the hall of fame, one season with a Player of the Season made its
 whole row taller than the rows under it. Every box is the same size.
+
+### The list that went off the side of the screen
+
+Tapping the chevron opened the list 171px off the left of the phone. The
+rule that pulls a list back under its item on a desktop,
+`.nav-item:focus-within .submenu{transform:translateX(-50%)}`, is not inside
+a media query, and tapping a button puts focus inside the item: the moment
+the list opened it slid half its own width to the left. The mobile block
+sets the transform back to none.
+
+Toggling the class by hand, which is what the check did, never put focus
+anywhere and so never saw it. The check taps the chevron now, the way a
+thumb does, and measures each link against the middle of the screen. Taking
+the fix out puts all four at -171.
+
+The plan cards on the tactics page are all one size, like the seasons on the
+hall of fame.

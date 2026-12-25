@@ -637,7 +637,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
  font-size:12.5px;cursor:pointer;transition:border-color .18s ease,color .18s ease}
 #tactics-page .tc-back:hover{border-color:var(--cyan);color:var(--white)}
 #tactics-page .tc-card.on{border-color:var(--cyan-2);background:rgba(0,184,232,.08)}
-#tactics-page .tc-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:22px}
+#tactics-page .tc-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:12px;margin-top:22px}
 #tactics-page .tc-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;text-align:left;
  border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;
  transition:border-color .18s ease,background .18s ease}
@@ -730,6 +730,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   .nav-item.open .sub-toggle svg{transform:rotate(180deg)}
   .nav-item .submenu{display:none}
   .nav-item.open .submenu{display:grid}
+  /* The hover rule that pulls the list back under its item on a desktop is
+     not in a media query, and tapping the chevron puts focus inside the
+     item, so :focus-within was dragging the whole list 171px off the left
+     of the screen the moment it opened. */
+  .nav-item:hover .submenu,.nav-item:focus-within .submenu{transform:none}
   .submenu{position:static;transform:none;opacity:1;visibility:visible;min-width:0;max-height:none;overflow:visible;
    padding:6px 0 10px;border:0;background:none;box-shadow:none;backdrop-filter:none;
    grid-template-columns:1fr;gap:2px;justify-items:center}

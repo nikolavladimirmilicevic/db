@@ -487,6 +487,25 @@ async function checkLayout(ctx) {
       ok(`${label}: and all ten fit without scrolling it`, !shut.scrolls, 'scrolls');
       ok(`${label}: a chevron brings out the pages under an item`,
          shut.after === 4 && shut.aria === 'true', shut.after + ' shown, aria ' + shut.aria);
+
+      /* Tapping the chevron puts focus inside the item, and the hover rule
+         that pulls the list back under its item on a desktop is not in a
+         media query: :focus-within was dragging the list 171px off the left
+         of the screen. Toggling the class by hand never showed it, so this
+         one taps the chevron the way a thumb does. */
+      await pg.evaluate(() => document.querySelector('.top nav').classList.add('open'));
+      await pg.click('.sub-toggle');
+      await pg.waitForTimeout(260);
+      const mid = await pg.evaluate(() => {
+        const sm = document.getElementById('sub-squad');
+        const off = [...sm.querySelectorAll('a')]
+          .map(a => { const r = a.getBoundingClientRect(); return Math.round(r.left + r.width / 2 - innerWidth / 2); });
+        return { off, worst: Math.max(...off.map(Math.abs)) };
+      });
+      ok(`${label}: and they sit in the middle of the screen when they do`,
+         mid.off.length === 4 && mid.worst <= 1, mid.off.join(', '));
+      await pg.click('.sub-toggle');
+      await pg.evaluate(() => document.querySelector('.top nav').classList.remove('open'));
     }
     await pg.close();
   }
