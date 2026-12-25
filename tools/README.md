@@ -1285,6 +1285,29 @@ under every one of them.
 
 86 site checks, 14 data checks.
 
+## The position list is a file of its own
+
+It lives in pes-positions.txt beside the page rather than inside it. It is a
+refinement and not the thing the page is for: the eleven is complete without
+it, and every man simply stands in the middle of his own line. So nothing
+waits for it, nothing breaks if it never arrives, and the page went from 480
+KB to 408 on the first load of every visit, whether or not the reader ever
+opens the Team of the Season.
+
+It is asked for once at the start, so it is in flight while the sheets are,
+and whatever is on the screen when it lands is drawn again: the eleven on the
+home page, the one on a season page, and the player page if it is open. The
+service worker precaches it, so it is there offline too.
+
+That also leaves room. A list of every player in the game, keyed on whole
+forenames rather than initials, is about 200 KB, which is a third of the page
+as it stands and nothing at all as a file fetched once and cached.
+
+Checked: the file exists and is the size it should be, the page does not
+carry a copy as well, the page asks for it and reads six and a half thousand
+names out of it, and with it taken away every man of the eleven comes back as
+the plain middle of his own line.
+
 ## What the position list does and does not hold
 
 The side a man is drawn on comes from the PES position list in the page, and
@@ -1448,4 +1471,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-114 site checks, 14 data checks.
+118 site checks, 14 data checks.

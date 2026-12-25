@@ -932,6 +932,36 @@ async function checkEleven(ctx) {
   ok('a forename is never mistaken for the man',
      Object.keys(five).length === 0, JSON.stringify(five));
 
+  /* The list lives beside the page rather than inside it. It is a
+     refinement: the eleven is complete without it and every man stands in
+     the middle of his own line, so nothing waits for it and nothing breaks
+     if it never comes. */
+  const file = readFileSync(join(ROOT, 'pes-positions.txt'), 'utf8');
+  ok('the position list is a file of its own', file.length > 40000,
+     Math.round(file.length / 1024) + ' KB');
+  ok('and the page does not carry it as well',
+     !readFileSync(join(ROOT, 'index.html'), 'utf8').includes('PES_POS_DATA'));
+  const got = await pg.evaluate(() => ({ n: PES_POS ? Object.keys(PES_POS).length : 0 }));
+  ok('the page asks for it and reads it', got.n > 6000, got.n + ' names');
+  const without = await pg.evaluate(() => {
+    const keep = PES_POS;
+    PES_POS = null;
+    const mk = (n, slot) => ({ name: n, slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const xi = [mk('Vanja', 'GK'), mk('Cucurella', 'DF'), mk('Pavlović', 'DF'), mk('Milenković', 'DF'),
+      mk('Veljković', 'DF'), mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
+      mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
+    const XR = xiRows(xi, () => 0);
+    document.getElementById('tots-pitch').innerHTML =
+      xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
+    const men = [...document.querySelectorAll('.xi-player')]
+      .map(e => e.getAttribute('title'));
+    PES_POS = keep;
+    return { men, eleven: men.length };
+  });
+  ok('without the list every man is the plain middle of his line',
+     without.eleven === 11 && without.men.every(m => ['GK', 'CB', 'CMF', 'CF'].includes(m)),
+     without.men.join(' '));
+
   /* Not one player anywhere in the page carries a position of his own. Every
      answer comes out of the list and the same lookup, for all of them. There
      was a correction map here for two messages; a page where most answers
