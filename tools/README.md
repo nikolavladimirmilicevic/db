@@ -1287,10 +1287,10 @@ under every one of them.
 
 ## The whole game, in a file of its own
 
-pes-players.txt holds every player in PES 2021: 15,903 of them under 14,000
+pes-players.txt holds every player in PES 2021: 15,907 of them under 14,000
 names, each with the position the game gives him, the positions it also marks
-him for, and his club where his name is not his alone. 262 KB on disk, 121
-over the wire, fetched once and cached. tools/mkplayers.py builds it from the
+him for and how it rates him in each of those, and his club where his name is
+not his alone. 343 KB on disk, 150 over the wire, fetched once and cached. tools/mkplayers.py builds it from the
 database export, which stays out of the repo.
 
 It lives beside the page rather than inside it. It is a refinement and not
@@ -1323,11 +1323,21 @@ refused rather than guessed and he stays the plain middle of his own line,
 which is what not knowing looks like. Every one of the 15,828 players whose
 name and club are his alone is read back out of the file as a check.
 
-**Two men on one flank.** No two men of a line hold the same side. The better
-man keeps it; the other takes the far flank if the game also marks him for
-it, the middle if it marks him there, and otherwise stands where the order
-leaves him. Two left backs now draw as a back four rather than as two men
+**Two men on one flank.** No two men of a line hold the same side, and which
+of them crosses over is the game's call before it is the table's. The one the
+game also marks for the other flank goes there, whichever of the two had the
+better season. If it marks both, the one it rates higher over there goes: the
+file carries a rating for every position a man is marked for, so Guerreiro at
+77 as a right back crosses ahead of Jönsson at 54, listed first or second.
+Only when it marks neither does the question fall back to the table, and then
+the lesser man gives up the side and takes a middle position if the game
+gives him one. Two left backs now draw as a back four rather than as two men
 leaning on the same touchline.
+
+Checked four ways: with only one of them marked, he crosses listed first and
+listed second alike, so the order is not what decides it; with both marked,
+the better-rated one crosses, again either way round. Making the table decide
+fails the last two.
 
 **What is gone.** The two rules that distrusted an answer from another line,
 one throwing away any without a side and one throwing away any two lines off,

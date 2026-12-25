@@ -939,15 +939,16 @@ async function checkEleven(ctx) {
   ok('a man the game does not have is left alone',
      unknown.every(u => u === null), JSON.stringify(unknown));
 
-  /* No two men of a line hold the same flank. The better man keeps it; the
-     other takes the far flank if the game also marks him for it. */
-  const flank = await pg.evaluate(() => {
+  /* No two men of a line hold the same flank. Which of them crosses over is
+     the game's call before it is the table's: the one it also marks for the
+     other flank goes there, whichever of the two had the better season, and
+     if it marks both, the one it rates higher over there. */
+  const cross = (a, b) => pg.evaluate(([A, B]) => {
     const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
-    const xi = [mk('Vanja', 'GK'),
-      mk('A. ROBERTSON', 'DF'), mk('R. GUERREIRO', 'DF'), mk('DAVID LUIZ', 'DF'), mk('V. VAN DIJK', 'DF'),
+    const xi = [mk('Vanja', 'GK'), mk(A, 'DF'), mk(B, 'DF'), mk('V. VAN DIJK', 'DF'), mk('DAVID LUIZ', 'DF'),
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
       mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
-    const XR = xiRows(xi, () => 0);
+    const XR = xiRows(xi, () => 0);          // no ranking at all between them
     document.getElementById('tots-pitch').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
@@ -955,16 +956,22 @@ async function checkEleven(ctx) {
       .find(x => x.querySelector('.xi-nm').textContent === n);
       const b = e.getBoundingClientRect();
       return { says: e.getAttribute('title'), at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100) }; };
-    return { both: pesPos('A. ROBERTSON', null) + '/' + pesPos('R. GUERREIRO', null),
-             alt: pesAlt('R. GUERREIRO', ''), left: of('A. ROBERTSON'), moved: of('R. GUERREIRO') };
-  });
-  ok('two left backs are both left backs in the game', flank.both === 'LB/LB', flank.both);
-  ok('and the game marks the second for the right as well',
-     flank.alt.indexOf('RB') >= 0, flank.alt.join(' '));
-  ok('so the better man keeps the left', flank.left.says === 'LB' && flank.left.at <= 14,
-     flank.left.says + ' ' + flank.left.at + '%');
-  ok('and the other takes the right instead', flank.moved.says === 'RB' && flank.moved.at >= 86,
-     flank.moved.says + ' ' + flank.moved.at + '%');
+    const rb = n => (pesAlt(n, '').find(x => x.p === 'RB') || {}).r || 0;
+    return { a: of(A), b: of(B), ra: rb(A), rb: rb(B) };
+  }, [a, b]);
+  const right = r => (r.a.says === 'RB' && r.a.at >= 86) ? 'a' : (r.b.says === 'RB' && r.b.at >= 86) ? 'b' : '-';
+  const one = await cross('A. ROBERTSON', 'R. GUERREIRO');
+  const two = await cross('R. GUERREIRO', 'A. ROBERTSON');
+  ok('two left backs, and only one of them marked for the right',
+     one.ra === 0 && one.rb > 0, one.ra + ' / ' + one.rb);
+  ok('the marked one crosses over, listed second', right(one) === 'b', JSON.stringify(one));
+  ok('and listed first, so the order is not what decides it',
+     right(two) === 'a', JSON.stringify(two));
+  const hi = await cross('R. GUERREIRO', 'A. JONSSON');
+  const lo = await cross('A. JONSSON', 'R. GUERREIRO');
+  ok('with both marked, the one the game rates higher over there crosses',
+     hi.ra > hi.rb && right(hi) === 'a' && right(lo) === 'b',
+     hi.ra + ' v ' + hi.rb + ': ' + right(hi) + ' / ' + right(lo));
 
   ok('the list is asked again without the line it was picked in',
      across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));

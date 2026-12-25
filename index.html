@@ -1677,7 +1677,7 @@ function pesParse(text){
     const f = line.split("|");
     const nm = f[0], pi = PES_CH.indexOf(f[1]);
     if(!nm || pi < 0) return;
-    (db[nm] = db[nm] || []).push({ p: PES_POSN[pi], s: parseInt(f[2]||"0",16)||0, c: f[3]||"" });
+    (db[nm] = db[nm] || []).push({ p: PES_POSN[pi], s: parseInt(f[2]||"0",16)||0, c: f[3]||"", r: f[4]||"" });
   });
   return db;
 }
@@ -1786,7 +1786,14 @@ function pesAlt(name, club){
       if(!fit.length) fit = rows.filter(r => r.c && pesSameClub(r.c, club));
       if(fit.length === 1) hit = fit[0]; }
     if(!hit || !hit.s) return [];
-    return PES_POSN.filter((p,bit)=> hit.s & (1<<bit));
+    /* the ratings run in the same order as the bits they belong to */
+    const out = []; let n = 0;
+    PES_POSN.forEach((pos, bit) => {
+      if(!(hit.s & (1<<bit))) return;
+      out.push({ p: pos, r: parseInt(hit.r.substr(n*2, 2), 10) || 0 });
+      n++;
+    });
+    return out;
   }
   return [];
 }
@@ -1900,20 +1907,35 @@ function xiArrange(list, line, cmp, centerOut){
   const out = [];
   list.slice().sort(cmp).forEach(p=>{ const d=pesPos(p.name, line, p.club) || pesPos(p.name, null, p.club);
     p.pes=d||null; out.push(p); });
-  /* No two men of a line hold the same flank. The better man keeps it; the
-     other looks at the positions the game also marks him for and takes the
-     far flank if he has it, the middle if he has that, and otherwise stands
-     wherever the order leaves him. */
-  const held = {};
-  out.forEach(p=>{
-    const s = p.pes ? (PES_SIDE[p.pes]||0) : 0;
-    if(!s) return;
-    if(!held[s]){ held[s]=p; return; }
-    const alt = pesAlt(p.name, p.club);
-    const far = alt.find(a => PES_SIDE[a] === -s);
-    if(far && !held[-s]){ p.pes = far; held[-s] = p; return; }
-    const mid = alt.find(a => !PES_SIDE[a] && PES_LINE[a] === PES_LINE[p.pes]);
-    p.pes = mid || alt.find(a => !PES_SIDE[a]) || null;
+  /* No two men of a line hold the same flank. Which of them crosses over is
+     the game's call before it is the table's: the one it also marks for the
+     other flank goes there, and if it marks both of them, the one it rates
+     higher over there. Only when it marks neither does the question fall
+     back to who has the better season, and then the lesser man gives up the
+     side and takes a middle position if the game gives him one. */
+  const onSide = s => out.filter(p => p.pes && PES_SIDE[p.pes] === s);
+  [-1, 1].forEach(s => {
+    for(let guard=0; guard<4; guard++){
+      const men = onSide(s);
+      if(men.length < 2) break;
+      const far = -s;
+      const able = men.map(p => {
+        const hit = pesAlt(p.name, p.club).find(a => PES_SIDE[a.p] === far);
+        return hit ? { p, hit } : null;
+      }).filter(Boolean);
+      let mover, to;
+      if(!onSide(far).length && able.length){
+        able.sort((a,b) => b.hit.r - a.hit.r);
+        mover = able[0].p; to = able[0].hit.p;
+      } else {
+        mover = men[men.length-1];
+        const alt = pesAlt(mover.name, mover.club);
+        const mid = alt.find(a => !PES_SIDE[a.p] && PES_LINE[a.p] === PES_LINE[mover.pes])
+                 || alt.find(a => !PES_SIDE[a.p]);
+        to = mid ? mid.p : null;
+      }
+      mover.pes = to;
+    }
   });
   out.forEach(p=>{ const d=p.pes;
     const s=d?(PES_SIDE[d]||0):0; (s<0?L:(s>0?R:C)).push(p); });
