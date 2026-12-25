@@ -232,6 +232,24 @@ async function checkPage(ctx) {
 /* ---- layout: nothing escapes the viewport that is not meant to ---- */
 async function checkLayout(ctx) {
   group('layout');
+  /* The bar becomes a stack at 820px. The pages under a page used to leave
+     the flow at 860, so between the two widths the lists hung inside a bar
+     that was still a row and pushed it off the screen. */
+  for (const w of [840, 800]) {
+    const n = await ctx.newPage({ viewport: { width: w, height: 900 } });
+    await n.goto(ctx.base);
+    await n.waitForTimeout(3200);
+    const r = await n.evaluate(() => {
+      const nav = document.querySelector('.top nav'), sub = document.getElementById('sub-squad');
+      return { doc: document.documentElement.scrollWidth,
+               stacked: getComputedStyle(nav).position === 'absolute',
+               loose: getComputedStyle(sub).position === 'static' };
+    });
+    ok(`at ${w}px the bar and the lists under it agree`,
+       r.doc <= w && r.stacked === r.loose, `doc ${r.doc}, bar ${r.stacked}, lists ${r.loose}`);
+    await n.close();
+  }
+
   for (const [w, h, label] of WIDTHS) {
     const pg = await ctx.newPage({ viewport: { width: w, height: h } });
     await pg.goto(ctx.base);
@@ -273,6 +291,27 @@ async function checkLayout(ctx) {
     });
     ok(`${label}: every item in the menu is one under another`,
        col.n > 0 && col.sideBySide === 0, col.sideBySide + ' sharing a row');
+    /* Long enough to run off the bottom of a phone, the menu has to carry
+       its own scroll: without one the page behind moves and the last
+       items cannot be reached at all. */
+    const panel = await pg.evaluate(() => {
+      const n = document.querySelector('.top nav');
+      n.classList.add('open');
+      const cs = getComputedStyle(n), r = n.getBoundingClientRect();
+      const last = [...n.querySelectorAll('a')].pop().getBoundingClientRect();
+      const out = { floats: cs.position === 'absolute', over: Math.round(r.bottom - innerHeight),
+                    scrolls: /auto|scroll/.test(cs.overflowY), tall: n.scrollHeight > n.clientHeight + 1,
+                    lastIn: false };
+      if (out.floats) { n.scrollTop = n.scrollHeight; out.lastIn = last.height > 0; }
+      n.classList.remove('open');
+      return out;
+    });
+    if (panel.floats) {
+      ok(`${label}: the open menu stays on the screen`, panel.over <= 1, panel.over + 'px past the bottom');
+      ok(`${label}: and scrolls itself when it is too long`,
+         !panel.tall || panel.scrolls, panel.tall ? 'overflow ' + panel.scrolls : 'fits');
+      ok(`${label}: so the last thing in it can be reached`, panel.lastIn, 'last item');
+    }
     await pg.close();
   }
 }

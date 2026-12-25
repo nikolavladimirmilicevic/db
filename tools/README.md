@@ -1527,3 +1527,20 @@ And the pages under a page sat in a grid across the width of the phone menu,
 two or three to a row, under items that were one to a row. Everything in the
 menu is one item under another now, on both widths, and a check fails if any
 two of them share a row.
+
+### The menu outgrew the screen
+
+With fourteen pages under two of its items, the stacked menu is taller than a
+phone, and it had no scroll of its own: it ran off the bottom, and dragging
+it moved the page behind instead. The panel is capped at the screen below the
+bar (`100dvh` where it is understood, `100vh` where it is not) and scrolls
+itself, with `overscroll-behavior:contain` so the page underneath stays put
+when it reaches either end. Three checks: the open panel ends on the screen,
+it carries a scroll whenever it is taller than it is allowed to be, and the
+last thing in it can be scrolled to.
+
+The same look found an older fault. The bar becomes a stack at 820px, but the
+pages under a page left the flow at 860, so anywhere between those two widths
+the lists hung inside a bar that was still a row and pushed the page out to
+917px. Both are 820 now, and a check at 840 and at 800 fails if the two ever
+disagree again.
