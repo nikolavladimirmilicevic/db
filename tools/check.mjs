@@ -162,7 +162,7 @@ async function checkPage(ctx) {
     shown: [...document.querySelectorAll('.page')].filter(e => !e.hidden).map(e => e.id),
     head: (document.querySelector('#home .ov h2') || {}).textContent || '',
     years: [...document.querySelectorAll('.ov-year')].length,
-    chips: [...document.querySelectorAll('.ov-chip')].length,
+    chips: [...document.querySelectorAll('.ov-mate')].length,
     champs: [...document.querySelectorAll('.ov-year .yc')].filter(e => e.textContent.trim()).length,
     tiles: [...document.querySelectorAll('.ov-tile span')].filter(e => e.textContent.trim()).length,
   }));
@@ -291,6 +291,31 @@ async function checkLayout(ctx) {
     });
     ok(`${label}: every item in the menu is one under another`,
        col.n > 0 && col.sideBySide === 0, col.sideBySide + ' sharing a row');
+    /* the loop above leaves the browser on the last page it opened, and
+       the column these are measured against lives on the first */
+    await pg.goto(ctx.base);
+    await pg.waitForTimeout(1200);
+
+    /* All three logos are drawn with empty space inside the artwork, a
+       tenth of the width each side of the wordmark and a fifth around the
+       footer badge. Each is pulled back by its own share so the ink starts
+       on the text column, which is what the eye reads as the left edge of
+       the page. The hero one is sized in vw, so its share has to hold at
+       any width. */
+    const inks = await pg.evaluate(() => {
+      const col = document.querySelector('.ov .sec-head').getBoundingClientRect().left;
+      const one = (sel, frac) => {
+        const e = document.querySelector(sel);
+        if (!e) return null;
+        const r = e.getBoundingClientRect();
+        return { sel, off: Math.round((col - (r.left + r.width * frac)) * 10) / 10 };
+      };
+      return [one('.brand-logo', .102), one('.hero-logo', .102), one('.foot-pic', .18)].filter(Boolean);
+    });
+    ok(`${label}: every logo starts on the text column`,
+       inks.length === 3 && inks.every(i => Math.abs(i.off) <= 1.5),
+       inks.map(i => i.sel + ' ' + i.off + 'px').join(', '));
+
     /* Long enough to run off the bottom of a phone, the menu has to carry
        its own scroll: without one the page behind moves and the last
        items cannot be reached at all. */

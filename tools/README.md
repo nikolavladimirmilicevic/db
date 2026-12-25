@@ -1544,3 +1544,38 @@ pages under a page left the flow at 860, so anywhere between those two widths
 the lists hung inside a bar that was still a row and pushed the page out to
 917px. Both are 820 now, and a check at 840 and at 800 fails if the two ever
 disagree again.
+
+### A pass over the overview, and the column the page is read against
+
+**One scale.** The board had been built with whatever number looked right:
+gaps of 14, 12, 9, 8 and 3, pads of 20, 13/14, 10 and 8/13/9. Everything on
+it is now 4, 8, 12, 16 or 20, so the blocks line up with each other and the
+things inside them line up across the blocks. The five block headings sit on
+two shared baselines, which is the quickest way to see it is right.
+
+**One system.** Every block is a bordered box with a heading, a hairline
+under it, and lighter cards inside. The tile group was the exception, with no
+border and no heading, which left the two columns of the bottom row starting
+their content twenty pixels apart. It is a block like the others now, and the
+tiles inside it are cards like the year tiles are.
+
+**Each block says where it leads, in the same place.** Two of them were
+wrapped in a link, which nothing on the page showed; now all four carry the
+same line at the bottom left, pinned there with `margin-top:auto` so they sit
+on one line across a row.
+
+**The squad block says something.** It was four chips, each with the man's
+place in the all-time order, which is the one thing the heading already said.
+Each man now brings what he has: titles as stars, or his best finish if he
+has none, and the seasons he has played. All of it comes out of `HONOURS` and
+`VECNA`, which are in the file, so the block is full before the sheet
+answers.
+
+**The logos sit on the text column.** All three are drawn with empty space
+inside the artwork, a tenth of the width on each side of the wordmark and
+about a fifth around the footer badge. Nobody had taken it off, so the big
+hero logo sat 53px right of the paragraph under it, the bar's wordmark 10px
+right of everything below it, and the footer badge 8px. Each is pulled back
+by its own share, the hero one in terms of its own `--lw` so it holds at any
+width. A check measures all three against the column and fails at more than
+1.5px out.
