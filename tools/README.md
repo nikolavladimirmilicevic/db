@@ -1311,10 +1311,28 @@ hundred and five of the six and a half thousand men in the list are under one
 name only, with no initial at all, and Cucurella is one of them: every form
 of his that carried an initial missed, so he kept coming out as a plain
 centre back even after the line filter was fixed. A name that matches neither
-of the two initialled forms is now tried again with its first and then its
-last token dropped, which turns "M. Cucurella" into the CUCURELLA the list
-holds. A single letter left over is not looked up, since no entry is one
-letter long.
+of the two initialled forms is now tried again with its FIRST token dropped,
+which turns "M. Cucurella" into the CUCURELLA the list holds. Only the first.
+
+Dropping the last token instead leaves a man's forename, and five hundred of
+these one-name entries are forenames. That version lasted one message: it
+read Igor Thiago as the left back IGOR, Michael Kayode as the winger MICHAEL,
+Iago Aspas as the winger IAGO and Hugo Ekitike as the left back HUGO. Four
+forwards and a full back, each given somebody else's position and sent to
+somebody else's side of the pitch, and all of them wrong in a way the old
+empty answer never was: an empty answer leaves a man in the middle of his own
+line, which is at worst uninformative, while a wrong one moves him. A
+fallback that widens a match has to be judged by what it matches wrongly, not
+by what it rescues.
+
+Keeping the surname has no such trap, because THIAGO, KAYODE, ASPAS and
+EKITIKE are not in the list at all. Surname first, "Cucurella M.", is not
+supported and cannot be: reaching it means dropping the last token.
+
+Two men of one name cannot be told apart by any amount of matching, so there
+is a small correction map that wins over the list. It holds the J PEDRO the
+list has as a second striker, who is not ours, and Kayode, whom the list does
+not hold at all.
 
 The whole list is read back as a check, in the form a sheet would write each
 name: all 6,734 come back with the position they are stored under, 6,229
@@ -1385,4 +1403,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-105 site checks, 14 data checks.
+106 site checks, 14 data checks.
