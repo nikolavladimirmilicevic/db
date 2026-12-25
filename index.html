@@ -1643,6 +1643,15 @@ const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
    game does not have and hides the one thing worth knowing: that the game
    has him in the middle rather than out on a flank. */
 const PES_PLAIN = {GK:"GK", DF:"CB", MF:"CMF", FW:"CF"};
+/* Corrections to the list, by any form of the name a sheet might carry.
+   The list has one J PEDRO and he is a second striker; ours is a centre
+   forward, and no amount of better matching can tell two men of one name
+   apart. Kayode is a right back the list does not hold at all. These win
+   over the list. */
+const PES_FIX = {
+  "J PEDRO":"CF", "JOAO PEDRO":"CF",
+  "M KAYODE":"RB", "MICHAEL KAYODE":"RB"
+};
 let PES_POS = null;
 function pesName(s){ return String(s||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/['’\-.]/g," ").replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
@@ -1661,13 +1670,23 @@ function pesPos(name, line){
   /* A name is looked up as an initial and a surname, either way round. But
      five hundred of the men in the list are under one name only, with no
      initial at all: Cucurella is one of them, and every form with an initial
-     in front of it missed him. A name that does not match either of those
-     two is tried again with its first and then its last token dropped, which
-     is what turns "M. Cucurella" into the CUCURELLA the list holds. A single
-     letter left over is not looked up, since no entry is one letter long. */
-  const drop = [t.slice(1).join(" "), t.slice(0,-1).join(" ")].filter(s=>s.length>2);
+     in front of it missed him. A name that matches neither of those two is
+     tried again with its FIRST token dropped, which is what turns
+     "M. Cucurella" into the CUCURELLA the list holds.
+     Only the first. Dropping the last token instead leaves a man's forename,
+     and five hundred of these one-name entries are forenames: it read Igor
+     Thiago as the left back IGOR, Michael Kayode as the winger MICHAEL, Iago
+     Aspas as the winger IAGO and Hugo Ekitike as the left back HUGO. Four
+     forwards and a full back, each given somebody else's position and sent
+     to somebody else's side of the pitch. Keeping the surname has no such
+     trap: THIAGO, KAYODE, ASPAS and EKITIKE are not in the list at all, so
+     they come back empty and stay the plain middle of their own line. */
+  const drop = [t.slice(1).join(" ")].filter(s=>s.length>2);
   const keys = t.length===1 ? [t[0]]
     : [ t[0][0]+" "+t.slice(1).join(" "), t[t.length-1][0]+" "+t.slice(0,-1).join(" ") ].concat(drop);
+  const whole = t.join(" ");
+  for(const k of [whole].concat(keys)){ const f=PES_FIX[k];
+    if(f && (!line || PES_LINE[f]===line)) return f; }
   for(let i=0;i<keys.length;i++){ const v=PES_POS[keys[i]];
     if(v!=null){ const p=PES_POSN[v]; if(!line || PES_LINE[p]===line) return p; } }
   return null;

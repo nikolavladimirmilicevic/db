@@ -884,9 +884,12 @@ async function checkEleven(ctx) {
   /* Five hundred of the men in the list are under one name only, with no
      initial, so every form of theirs that carries one used to miss. And the
      whole list is read back in the form a sheet would write it. */
+  /* Surname first, "Cucurella M.", is not supported and cannot be: reaching
+     it means dropping the last token of a name, which is the forename trap.
+     A name that leads with its surname is left unmatched on purpose. */
   const forms = await pg.evaluate(() => {
     loadPesPositions();
-    return ['Cucurella', 'M. Cucurella', 'Marc Cucurella', 'Cucurella M.']
+    return ['Cucurella', 'M. Cucurella', 'Marc Cucurella']
       .map(f => pesPos(f, null));
   });
   ok('a man the list holds under one name is found with an initial too',
@@ -896,7 +899,7 @@ async function checkEleven(ctx) {
     const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
     let n = 0, bad = 0, first = '';
     Object.keys(PES_POS).forEach(k => {
-      const want = PES_POSN[PES_POS[k]];
+      const want = PES_FIX[k] || PES_POSN[PES_POS[k]];   // a correction wins over the list
       const disp = k.indexOf(' ') > 0
         ? k.split(' ')[0] + '. ' + k.split(' ').slice(1).map(cap).join(' ')
         : cap(k);
@@ -907,6 +910,27 @@ async function checkEleven(ctx) {
   });
   ok('and every name in the list is found in the form a sheet would write it',
      bulk.bad === 0, `${bulk.n - bulk.bad}/${bulk.n} ${bulk.first}`);
+
+  /* Dropping the last token of a name leaves a man's forename, and five
+     hundred of the one-name entries are forenames. It read Igor Thiago as
+     the left back IGOR, Michael Kayode as the winger MICHAEL, Iago Aspas as
+     the winger IAGO and Hugo Ekitike as the left back HUGO: four forwards
+     and a full back, each given somebody else's position and sent to
+     somebody else's side. Only the first token is dropped now, and these
+     five are the ones that caught it. */
+  const five = await pg.evaluate(() => {
+    loadPesPositions();
+    const out = {};
+    [['Igor Thiago', null], ['I. Thiago', null], ['Iago Aspas', null], ['I. Aspas', null],
+     ['Hugo Ekitike', null], ['H. Ekitike', null],
+     ['Michael Kayode', 'RB'], ['M. Kayode', 'RB'],
+     ['Joao Pedro', 'CF'], ['J. Pedro', 'CF'],
+     ['Marc Cucurella', 'LMF'], ['M. Cucurella', 'LMF'], ['Cucurella', 'LMF']
+    ].forEach(([n, want]) => { const got = pesPos(n, null); if (got !== want) out[n] = String(got); });
+    return out;
+  });
+  ok('a forename is never mistaken for the man',
+     Object.keys(five).length === 0, JSON.stringify(five));
 
   ok('the list is asked again without the line it was picked in',
      across.inList === 'LMF' && across.byLine === null, JSON.stringify(across));
