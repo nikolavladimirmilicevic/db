@@ -1616,3 +1616,25 @@ the rule at the foot of the sheet takes animation off where motion is turned
 down. That combination is exactly how a block can end up held back for ever,
 so a check loads the page with reduced motion and fails if any of the five
 is less than fully there.
+
+### Form, podiums, and a focus ring
+
+**The bars say where a man stands, the pips say how he got there.** Each row
+of the table carries his finishing place in each of the last five
+tournaments, oldest on the left, gold, silver and bronze for a podium and an
+outline for anything under it. A man who missed a tournament has one pip
+fewer, never a gap, which is the honest shape: the data cannot tell a man who
+skipped one from one who was not entered. Two checks: the pips are in the
+right order (reversing them fails), and every row opens the man it names.
+
+**Each row is a link now.** They looked like rows of a table and did nothing.
+
+**Every completed season's podium rides on its tile.** The tile itself has
+room for the champion and no more, but `VECNA` holds all three, so hovering a
+year gives "1. Mili · 2. Golranče · 3. Nino". A season still being played
+carries none, and a check holds both ends of that.
+
+**A focus ring for the whole site.** There was none: every link and button
+was running on whatever the browser draws by default, which on this
+background is close to invisible. One rule puts a cyan ring on anything
+focused by keyboard, well clear of the element.

@@ -308,6 +308,7 @@ table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
 .loading-cell{padding:30px;text-align:center;color:var(--muted);font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.06em}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--cyan-2);color:#0d1030;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;padding:11px 18px;border-radius:0 0 10px 10px;text-decoration:none;transition:top .16s ease}
 .skip-link:focus{top:0;outline:2px solid #fff;outline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan-2);outline-offset:3px}
 /* One failure, said once. A season comes off a single sheet, so when that
    sheet cannot be reached every section on the page fails at the same moment
    and for the same reason; saying so six times over, with six Try again
@@ -719,7 +720,15 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 
 /* the table as it stands, measured against the man at the top of it */
 .ov-ladder{display:grid;gap:10px;flex:1;align-content:space-between}
-.ov-row{display:grid;grid-template-columns:16px 88px 1fr 44px;align-items:center;gap:12px}
+.ov-row{display:grid;grid-template-columns:16px 88px 1fr auto 44px;align-items:center;gap:12px;
+ padding:2px 6px;margin:0 -6px;border-radius:9px;transition:background .18s ease}
+a.ov-row:hover{background:rgba(255,255,255,.05)}
+a.ov-row:hover .ov-who b{color:var(--cyan-2)}
+.ov-form{display:flex;gap:3px}
+.ov-form .fp{width:17px;height:17px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+ font-family:'Nunito',sans-serif;font-weight:800;font-size:9.5px;font-style:normal;color:var(--ink)}
+.fp-1{background:#f5c518}.fp-2{background:#dfe3ef}.fp-3{background:#d8a26a}
+.fp-x{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .ov-rank{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
 .ov-who{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--silver);min-width:0}
 .ov-who i{width:8px;height:8px;border-radius:50%;flex:none}
@@ -796,6 +805,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 @media(max-width:560px){
   .ov-board{gap:12px}.ov-block{padding:16px}
   .ov-row{grid-template-columns:16px 92px 1fr 40px;gap:8px}
+  .ov-form{display:none}
   .ov-years{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
   .b-more{gap:8px}.ov-tile{padding:12px}
 }
@@ -3409,14 +3419,30 @@ function fillOverview(){
 
   /* the table as it stands, four deep, with the bars drawn against the
      leader so the gaps are the thing you see */
+  /* The bars say where the season stands; the pips beside them say how a
+     man got there. Five tournaments back, oldest on the left, each one his
+     finishing place in it. A man who missed one simply has fewer pips. */
+  const byDate = [...(CUR_TOURNAMENTS||[])]
+    .sort((a,b)=> tournKey(b.date)-tournKey(a.date) || (b.idx||0)-(a.idx||0));
+  const inTeam = (by,nick) => String(by||"").split("+").map(s=>s.trim()).includes(nick);
+  const formOf = nick => byDate.map(t=>{
+      const tm = (t.teams||[]).find(x=>inTeam(x.by,nick));
+      return (tm && tm.place!=null) ? {p:tm.place, t:tr(t.name)} : null;
+    }).filter(Boolean).slice(0,5).reverse();
+
   const S = LAST_STANDINGS;
   if(S && S.length){
     const top = S.slice(0,6), max = Math.max(1, ...top.map(r=>+r.pts||0));
-    put("ov-ladder", top.map((r,i)=>
-      `<div class="ov-row"><div class="ov-rank">${i+1}</div>`+
-      `<div class="ov-who"><i style="background:${kitColor(r.nick)}"></i><b>${r.nick}</b></div>`+
-      `<div class="ov-bar"><i style="width:${Math.round((+r.pts||0)/max*100)}%;background:${kitColor(r.nick)}"></i></div>`+
-      `<div class="ov-pts">${nf(r.pts)}</div></div>`).join(""));
+    put("ov-ladder", top.map((r,i)=>{
+      const form = formOf(r.nick).map(f=>
+        `<i class="fp fp-${f.p<=3?f.p:"x"}" title="${f.t}">${f.p}</i>`).join("");
+      return `<a class="ov-row" href="#player-${encodeURIComponent(r.nick)}">`+
+        `<span class="ov-rank">${i+1}</span>`+
+        `<span class="ov-who"><i style="background:${kitColor(r.nick)}"></i><b>${r.nick}</b></span>`+
+        `<span class="ov-bar"><i style="width:${Math.round((+r.pts||0)/max*100)}%;background:${kitColor(r.nick)}"></i></span>`+
+        `<span class="ov-form">${form}</span>`+
+        `<span class="ov-pts">${nf(r.pts)}</span></a>`;
+    }).join(""));
   } else put("ov-ladder", wait("The table fills in once the season loads."));
 
   /* A table says where the season stands but never what just happened, and
@@ -3442,13 +3468,23 @@ function fillOverview(){
   /* every season on record, each with the man who won it */
   const years = Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
     .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
+  /* The tile has room for the champion and no more, but the podium of every
+     completed season is in the file, so hovering one gives all three. */
+  const podiumOf = y => {
+    const i = (VECNA.seasons||[]).indexOf(y);
+    if(i < 0) return "";
+    return (VECNA.rows||[]).map(r=>({name:r.name, p:r.places[i]}))
+      .filter(x=>x.p!=null && x.p<=3).sort((a,b)=>a.p-b.p)
+      .map(m=>`${m.p}. ${m.name}`).join(" \u00b7 ");
+  };
   put("ov-years", years.map(y=>{
     const h = (HONOURS||[]).find(x=>x.yr===y) || {};
     const live = !!h.current;
     const who = (h.champ && h.champ!=="?") ? h.champ : (live ? "in play" : "");
     const dot = (h.champ && h.champ!=="?") ? `<i style="background:${kitColor(h.champ)}"></i>` : "";
-    return `<a class="ov-year${live?" live":""}" href="#season-${y}"><span class="yv">${y}</span>`+
-           `<span class="yc">${dot}${who}</span></a>`;
+    const pod = podiumOf(y);
+    return `<a class="ov-year${live?" live":""}" href="#season-${y}"${pod?` title="${pod}"`:""}>`+
+           `<span class="yv">${y}</span><span class="yc">${dot}${who}</span></a>`;
   }).join(""));
 
   /* the crew, in the order the all-time table has them */

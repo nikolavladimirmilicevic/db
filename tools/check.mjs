@@ -203,7 +203,7 @@ async function checkPage(ctx) {
       { name:"Zimski kup", date:"14.12.2026.", idx:3, catCode:"M",
         teams:[{place:1,club:"Real Madrid",by:"Nino"},{place:2,club:"Inter",by:"Mili"}] },
       { name:"Jesenji kup", date:"09.11.2026.", idx:2, catCode:"M",
-        teams:[{place:1,club:"Bayern",by:"Mili"}] }];
+        teams:[{place:1,club:"Bayern",by:"Mili"},{place:2,club:"Napoli",by:"Nino"}] }];
     const men = [["Alisson","GK"],["Achraf Hakimi","DF"],["V. van Dijk","DF"],["A. Rüdiger","DF"],
       ["Alphonso Davies","DF"],["Rodri","MF"],["Jude Bellingham","MF"],["Kevin De Bruyne","MF"],
       ["Vinícius Júnior","FW"],["Erling Haaland","FW"],["Bukayo Saka","FW"]];
@@ -231,6 +231,21 @@ async function checkPage(ctx) {
   /* A table says where the season stands and never what just happened. The
      newest tournament is the one anybody opens the site for, so the block
      names it, who won it and when. */
+  /* The bars say where a man stands, the pips how he got there: his place
+     in each of the last five tournaments, oldest on the left. A man who
+     missed one has fewer pips, never a gap. */
+  const pips = await pg.evaluate(() => [...document.querySelectorAll('.ov-row')].map(r => ({
+    who: (r.querySelector('.ov-who b') || {}).textContent,
+    form: [...r.querySelectorAll('.fp')].map(f => f.textContent).join(''),
+    to: r.getAttribute('href'),
+  })));
+  ok('each man carries his last finishes, newest on the right',
+     pips.length === 4 && pips[0].form === '12' && pips[1].form === '21' && pips[3].form === '',
+     JSON.stringify(pips.map(p => p.who + ':' + p.form)));
+  ok('and every row opens the man it names',
+     pips.every(p => p.to === '#player-' + encodeURIComponent(p.who)),
+     pips.map(p => p.to).join(' '));
+
   ok('and says what was played last, who won it and when',
      /Zimski kup/.test(full.last) && /Nino/.test(full.last) && /14\.12\.2026/.test(full.last),
      full.last || '(nothing)');
@@ -253,6 +268,16 @@ async function checkPage(ctx) {
   await still.close();
   ok('with motion turned down every block is there from the start',
      calm.n === 5 && calm.faded === 0, calm.n + ' blocks, ' + calm.faded + ' faded');
+
+  /* The year tile has room for the champion and no more, so the rest of
+     the podium rides on the tile itself. */
+  const pods = await pg.evaluate(() => [...document.querySelectorAll('.ov-year')]
+    .map(a => [a.querySelector('.yv').textContent, a.getAttribute('title') || '']));
+  const p2025 = (pods.find(p => p[0] === '2025') || [])[1] || '';
+  ok('a completed season carries its whole podium',
+     /1\. Mili/.test(p2025) && /2\. Golranče/.test(p2025) && /3\. Nino/.test(p2025), p2025);
+  ok('and a season still being played carries none',
+     ((pods.find(p => p[0] === '2027') || [])[1] || '') === '', 'current');
 
   /* Numbering made sense while the sections were one numbered run down a
      single page. They are ten pages now, so the eyebrows carry a label and
