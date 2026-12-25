@@ -1011,8 +1011,9 @@ async function checkEleven(ctx) {
      somebody else of that name the game has never heard of. */
   const outside = await pg.evaluate(() => {
     const mk = (n, slot) => ({ name: n, slot, club: '', g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7 });
+    const withClub = (n, slot, c) => Object.assign(mk(n, slot), { club: c });
     const xi = [mk('Vanja', 'GK'), mk('M. CUCURELLA', 'DF'), mk('V. VAN DIJK', 'DF'),
-      mk('DAVID LUIZ', 'DF'), mk('D. ALABA', 'DF'),
+      withClub('L. MARTINEZ', 'DF', 'AJAX'), mk('D. ALABA', 'DF'),
       mk('M. SANGARE', 'MF'), mk('Gudelj', 'MF'), mk('Lučić', 'MF'),
       mk('H. EKITIKE', 'FW'), mk('IAGO ASPAS', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
@@ -1023,7 +1024,9 @@ async function checkEleven(ctx) {
       .find(x => x.querySelector('.xi-nm').textContent === n);
       const b = e.getBoundingClientRect();
       return { says: e.getAttribute('title'), at: Math.round((b.left + b.width / 2 - pit.left) / pit.width * 100) }; };
-    return { inList: pesPos('M. SANGARE', null), mid: of('M. SANGARE'), wing: of('M. CUCURELLA') };
+    return { inList: pesPos('M. SANGARE', null), mid: of('M. SANGARE'), wing: of('M. CUCURELLA'),
+             byClub: of('L. MARTINEZ'), twins: (PES_DB['L MARTINEZ'] || []).length,
+             alone: (PES_DB['M SANGARE'] || []).length };
   });
   ok('the list has a centre forward of that name', outside.inList === 'CF', String(outside.inList));
   ok('but a position from another line with no side to it is refused',
@@ -1031,6 +1034,14 @@ async function checkEleven(ctx) {
   ok('while a sided one is still what puts a man out on his flank',
      outside.wing.says === 'LMF' && outside.wing.at <= 14,
      outside.wing.says + ' ' + outside.wing.at + '%');
+  /* and a sideless one is taken after all when the club had to agree before
+     the man was accepted, which is a good deal more than a name that
+     happened to be the only one of its kind in the file */
+  ok('one of them is alone in the file, the other had to be picked out by club',
+     outside.alone === 1 && outside.twins === 2,
+     outside.alone + ' / ' + outside.twins);
+  ok('so a man his club identified keeps the game\'s word across lines',
+     outside.byClub.says === 'DMF', outside.byClub.says);
 
   /* The midfield has always been drawn as two lines when it holds an
      attacking midfielder. The attack had no such split, so a second striker

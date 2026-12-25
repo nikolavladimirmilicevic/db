@@ -1711,7 +1711,7 @@ function loadPesPositions(){
     })
     .catch(() => {});
 }
-function pesPos(name, line, club){
+function pesPos(name, line, club, want){
   if(!PES_DB) return null;
   const t=pesName(name).split(" ").filter(Boolean);
   if(!t.length) return null;
@@ -1745,7 +1745,7 @@ function pesPos(name, line, club){
   for(const k of keys){
     const rows = PES_DB[k];
     if(!rows || !rows.length) continue;
-    let hit = null;
+    let hit = null, byClub = false;
     if(rows.length === 1) hit = rows[0];
     else if(club){
       /* the club as written first, and only if that finds nobody, the loose
@@ -1755,11 +1755,14 @@ function pesPos(name, line, club){
       const key = pesClub(club);
       let fit = rows.filter(r => pesClub(r.c) === key);
       if(!fit.length) fit = rows.filter(r => r.c && pesSameClub(r.c, club));
-      if(fit.length === 1) hit = fit[0];
+      if(fit.length === 1){ hit = fit[0]; byClub = true; }
     }
     if(!hit) return null;
-    if(!line || PES_LINE[hit.p] === line) return hit.p;
-    return null;
+    if(line && PES_LINE[hit.p] !== line) return null;
+    /* byClub says the club had to agree before this man was accepted, which
+       is a good deal more than a name that happened to be the only one of
+       its kind in the file. */
+    return want === "hit" ? { p: hit.p, byClub } : hit.p;
   }
   return null;
 }
@@ -1916,11 +1919,18 @@ function xiArrange(list, line, cmp, centerOut){
      is most likely to get wrong. The list holds an M SANGARE and he is a
      centre forward; ours is somebody else of that name, and the game has
      never heard of him. Nothing can tell those two apart, but refusing an
-     answer that was going to change nothing anyway costs nothing either. */
+     answer that was going to change nothing anyway costs nothing either.
+     Unless the club had to agree before the man was accepted, which is a
+     good deal more than a name that happened to be the only one of its kind
+     in the file. Lisandro Martinez is one of two L MARTINEZes and it is his
+     club that picked him out, so the game saying he is a defensive
+     midfielder is about him and not about somebody who shares his name: his
+     badge says DMF even among the defenders. */
   const out = [];
   list.slice().sort(cmp).forEach(p=>{
-    const far = pesPos(p.name, null, p.club);
-    const d = pesPos(p.name, line, p.club) || ((far && PES_SIDE[far]) ? far : null);
+    const far = pesPos(p.name, null, p.club, "hit");
+    const d = pesPos(p.name, line, p.club)
+           || ((far && (PES_SIDE[far.p] || far.byClub)) ? far.p : null);
     /* what the game calls him, kept whatever the drawing does with him next */
     p.prim = d || null; p.pes = d || null; out.push(p); });
   /* Two men after one flank: the better season wins it. The one who loses

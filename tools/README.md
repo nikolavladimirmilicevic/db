@@ -1349,15 +1349,24 @@ did with him: a left back who crossed over reads "LB, drawn at RB". The page
 source is read as a check, because a tooltip built by hand in a test proves
 nothing about the one the page builds.
 
-**An answer from another line** is taken only when it has a side to it. A
-sided one is the whole reason to look outside a man's line: it is what puts
+**An answer from another line** is taken when it has a side to it, or when
+the club had to agree before the man was accepted.
+
+A sided one is the whole reason to look outside a man's line: it is what puts
 Cucurella, a left midfielder picked among the defenders, out on the left. One
 with no side moves nobody, so the only thing it can do is write a position on
 a badge, and that is the one thing it is most likely to get wrong. The file
 holds an M SANGARE and he is a centre forward; ours is somebody else of that
 name whom the game has never heard of, and his name being unique in the file
-means there is no club to part them. Nothing can tell those two apart, but
-refusing an answer that was going to change nothing anyway costs nothing.
+is exactly why there is no club to part them. Nothing can tell those two
+apart, but refusing an answer that was going to change nothing anyway costs
+nothing.
+
+The club agreeing is a good deal more than a name that happened to be the
+only one of its kind. Lisandro Martinez is one of two L MARTINEZes and it was
+his club that picked him out, so the game calling him a defensive midfielder
+is about him and not about somebody who shares his name. His badge says DMF
+among the defenders, and it should.
 
 The rule that threw away an answer two lines off is gone, and so is the one
 that distrusted a sided answer from the line next door. Both were standing in
@@ -1423,4 +1432,4 @@ loading any more, so it is read out of the page source: all twelve cells
 whose words begin with Loading carry the class that turns the wheel on, and
 no other cell carries it. Both were proved by planting them.
 
-125 site checks, 14 data checks.
+127 site checks, 14 data checks.
