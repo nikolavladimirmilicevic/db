@@ -316,6 +316,21 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
    left the reader hunting for which button was his. The page says it once,
    at the top, and puts the empty sections away until there is something to
    put in them. */
+/* what the file knows about a season the sheet could not give us */
+.sp-known{margin:18px 0 4px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.sk-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);
+ font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white)}
+.sk-head span{font-family:'Inter',sans-serif;font-weight:400;font-size:12.5px;color:var(--muted)}
+.sk-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}
+.sk-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;
+ background:rgba(255,255,255,.015);font-size:13.5px;color:var(--silver);transition:border-color .18s ease,background .18s ease}
+.sk-row:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
+.sk-row .sk-p{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+ font-family:'Nunito',sans-serif;font-weight:800;font-size:10.5px;color:var(--ink);flex:none}
+.sk-row .p-1{background:#f5c518}.sk-row .p-2{background:#dfe3ef}.sk-row .p-3{background:#d8a26a}
+.sk-row .p-x{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.sk-row i{width:9px;height:9px;border-radius:50%;flex:none}
+.sk-row b{font-weight:600;color:var(--white)}
 .sp-fail{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 4px;padding:18px 20px;
  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--surface)}
 .sp-fail p{margin:0;color:var(--silver);font-size:14.5px}
@@ -1220,6 +1235,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     </div>
   </div>
   <div class="wrap"><div class="sp-fail" id="sp-fail" hidden></div></div>
+  <div class="wrap"><div class="sp-known" id="sp-known" hidden></div></div>
   <section class="wrap" id="sec-standings">
     <div class="sec-head">
     <div class="idx">FINAL TABLE</div>
@@ -3149,16 +3165,39 @@ function seasonSections(show, year){
   SP_SECTIONS.forEach(id => { const e = document.getElementById(id); if(e) e.hidden = legacy || !show; });
   const l = document.getElementById("sec-legacy"); if(l) l.hidden = !legacy || !show;
 }
+/* The champion of a completed season, and where everybody finished in it,
+   are in this file: the sheet is only asked for the points behind them. The
+   failure path used to wipe both and leave the page saying the champion was
+   "-", which is not a thing the site does not know. It says what it knows
+   and asks for the rest. */
+function seasonKnown(year){
+  const i = (VECNA.seasons||[]).indexOf(year);
+  if(i < 0) return null;
+  const men = (VECNA.rows||[]).map(r=>({name:r.name, p:r.places[i]}))
+    .filter(x=>x.p!=null).sort((a,b)=>a.p-b.p);
+  return men.length ? men : null;
+}
 function seasonFailed(year){
   const b = document.getElementById("sp-fail");
   if(b){ b.hidden = false; b.innerHTML = `<p>Could not load season ${year}.</p>${RETRY}`; }
   seasonSections(false, year);
   SP_BODIES.forEach(id => { const e = document.getElementById(id); if(e) e.innerHTML = ""; });
-  const c = document.getElementById("sp-champ"); if(c) c.textContent = "-";
-  setSpPots(null);
+  const h = HONOURS.find(x=>x.yr == year);
+  const c = document.getElementById("sp-champ");
+  if(c) c.textContent = (h && h.champ && h.champ!=="?") ? h.champ : "-";
+  setSpPots((h && h.pots && h.pots!=="?") ? h.pots : null);
+  const k = document.getElementById("sp-known"), men = seasonKnown(year);
+  if(k){
+    k.hidden = !men;
+    k.innerHTML = men ? `<div class="sk-head">Final placings <span>the points behind them need the table</span></div>`+
+      `<div class="sk-rows">` + men.map(m=>
+        `<a class="sk-row" href="#player-${encodeURIComponent(m.name)}"><span class="sk-p p-${m.p<=3?m.p:"x"}">${m.p}</span>`+
+        `<i style="background:${kitColor(m.name)}"></i><b>${m.name}</b></a>`).join("") + `</div>` : "";
+  }
 }
 function seasonOK(year){
   const b = document.getElementById("sp-fail"); if(b){ b.hidden = true; b.innerHTML = ""; }
+  const k = document.getElementById("sp-known"); if(k){ k.hidden = true; k.innerHTML = ""; }
   seasonSections(true, year);
 }
 async function loadSeason(year){

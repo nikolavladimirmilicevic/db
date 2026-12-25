@@ -1638,3 +1638,23 @@ carries none, and a check holds both ends of that.
 was running on whatever the browser draws by default, which on this
 background is close to invisible. One rule puts a cyan ring on anything
 focused by keyboard, well clear of the element.
+
+### The season page knew more than it said
+
+Opening a past season with the sheet unreachable gave a page with the year
+at the top, "CHAMPION -" under it, and nothing else. But who won every
+season is in `HONOURS` and where everybody finished is in `VECNA`: the sheet
+is asked only for the points behind them. `showSeason` was filling the
+champion from the file and then `seasonFailed` was wiping it back to a dash,
+which told the visitor the site does not know something it has known all
+along.
+
+The failure path keeps the champion and the player of the season now, and
+under the notice it lists the final placings of that season, gold, silver
+and bronze on the podium, each one opening that man's page. A season whose
+final table is not on record, the one being played, offers none rather than
+an empty box.
+
+Four checks hold it: the current season keeps its champion and offers no
+table, a completed one keeps its champion and lists six men in order with
+the right links. Putting the wipe back fails two of them.

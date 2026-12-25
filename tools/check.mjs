@@ -586,6 +586,31 @@ async function checkStates(ctx) {
      /could not load/i.test(seas.says) && /try again/i.test(seas.says), seas.says.slice(0, 48));
   ok('with one Try again and not six', seas.buttons === 1, seas.buttons + ' buttons');
   ok('and the sections it cannot fill are put away', seas.open === 0, seas.open + ' left open');
+
+  /* Who won a season, and where everybody finished in it, are in the file:
+     the sheet is asked only for the points behind them. The failure path
+     used to wipe both and say the champion was "-", which is not something
+     this site does not know. The season open here is the current one, whose
+     champion is named but whose final table is not on record yet. */
+  const cur = await pg.evaluate(() => ({
+    champ: document.getElementById('sp-champ').textContent.trim(),
+    hidden: !!document.getElementById('sp-known').hidden,
+  }));
+  ok('but still names the champion it knew all along', cur.champ === 'Nino', cur.champ);
+  ok('and offers no final table for a season with none on record', cur.hidden, 'shown');
+
+  await pg.evaluate(() => showSeason(2024));
+  await pg.waitForTimeout(4200);
+  const knew = await pg.evaluate(() => ({
+    champ: document.getElementById('sp-champ').textContent.trim(),
+    rows: [...document.querySelectorAll('.sk-row')].map(a => [
+      a.querySelector('.sk-p').textContent, a.querySelector('b').textContent, a.getAttribute('href')]),
+  }));
+  ok('a season that is on record keeps its champion too', knew.champ === 'Mili', knew.champ);
+  ok('and lists where everybody finished, each opening his own page',
+     knew.rows.length === 6 && knew.rows[0][0] === '1' && knew.rows[0][1] === 'Mili'
+       && knew.rows.every(r => r[2] === '#player-' + encodeURIComponent(r[1])),
+     JSON.stringify(knew.rows.map(r => r[0] + r[1])));
   await pg.evaluate(() => showDraws());
   await pg.waitForTimeout(4200);
   const draw = await pg.evaluate(() => ['orderSelect', 'tournPool']
