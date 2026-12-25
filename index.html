@@ -76,12 +76,27 @@ nav a{transition:color .2s}
 @keyframes spin-r{to{transform:rotate(360deg)}}
 nav a:hover{color:var(--cyan-2)}
 
-.hero{position:relative;padding:96px 0 64px;overflow:hidden}
+.hero{position:relative;padding:52px 0 56px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 10% -12%, rgba(0,184,232,.16), transparent 58%),radial-gradient(64% 58% at 98% 8%, rgba(96,96,200,.14), transparent 60%),linear-gradient(160deg,#352f74 0%,var(--ink-2) 45%,var(--ink) 100%)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Nunito',sans-serif;font-size:12px;letter-spacing:.22em;color:var(--cyan-2);text-transform:uppercase;margin-bottom:22px;text-shadow:0 2px 14px rgba(6,4,20,.7)}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.28}}
 .hero h1{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(58px,13vw,148px);line-height:.86;letter-spacing:.01em;text-transform:uppercase}
+/* The front page said who leads this season, which is a thing it often
+   cannot know, and never said who holds the title, which it always can. */
+.hero-champ{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:10px 20px 10px 10px;
+ border:1px solid var(--line);border-radius:999px;background:rgba(10,8,26,.55);backdrop-filter:blur(8px);
+ text-decoration:none;transition:border-color .2s ease,background .2s ease}
+.hero-champ:hover{border-color:var(--gold);background:rgba(10,8,26,.8)}
+.hero-champ img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none;
+ box-shadow:0 0 0 2px var(--gold)}
+.hero-champ .hc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hero-champ .hc-lab{font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--gold)}
+.hero-champ .hc-who{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:var(--white);line-height:1.1}
+.hero-champ .hc-who em{font-style:normal;font-size:13px;color:var(--muted);margin-left:8px}
+@media(max-width:520px){.hero-champ{gap:11px;padding:8px 16px 8px 8px}.hero-champ img{width:40px;height:40px}
+ .hero-champ .hc-who{font-size:17px}}
 .hero .kicker{margin-top:26px;max-width:530px;color:var(--muted);font-size:16px;text-shadow:0 2px 16px rgba(6,4,20,.75)}
 .hero .under{margin-top:34px;height:3px;width:180px;background:linear-gradient(90deg,var(--cyan),transparent);border-radius:2px}
 
@@ -176,8 +191,8 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 @keyframes foil{0%{background-position:120% 0}100%{background-position:-40% 0}}
 .card.pots .ovr .n{color:var(--cyan-2)}
 
-.honours{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
-.year{flex:none;width:210px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);position:relative}
+.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.year{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);position:relative}
 .year.live{border-color:rgba(0,184,232,.4);background:linear-gradient(180deg,rgba(0,184,232,.07),var(--surface))}
 .year .yr{font-family:'Nunito',sans-serif;font-weight:900;font-size:34px;color:var(--muted)}
 .year.live .yr{color:var(--cyan-2)}
@@ -272,8 +287,8 @@ table.raw td{padding:9px 12px;border-bottom:1px solid rgba(170,160,220,.11);whit
 table.raw tbody tr:last-child td{border-bottom:none}
 table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
 /* discreet scrollbars */
-.raw-wrap,.alltime-wrap,.honours{scrollbar-width:thin;scrollbar-color:rgba(170,160,220,.28) transparent}
-.raw-wrap::-webkit-scrollbar,.alltime-wrap::-webkit-scrollbar,.honours::-webkit-scrollbar{height:8px;width:8px}
+.raw-wrap,.alltime-wrap{scrollbar-width:thin;scrollbar-color:rgba(170,160,220,.28) transparent}
+.raw-wrap::-webkit-scrollbar,.alltime-wrap::-webkit-scrollbar{height:8px;width:8px}
 .raw-wrap::-webkit-scrollbar-track,.alltime-wrap::-webkit-scrollbar-track,.honours::-webkit-scrollbar-track{background:transparent}
 .raw-wrap::-webkit-scrollbar-thumb,.alltime-wrap::-webkit-scrollbar-thumb,.honours::-webkit-scrollbar-thumb{background:rgba(170,160,220,.22);border-radius:5px;border:2px solid transparent;background-clip:padding-box}
 .raw-wrap::-webkit-scrollbar-thumb:hover,.alltime-wrap::-webkit-scrollbar-thumb:hover,.honours::-webkit-scrollbar-thumb:hover{background:rgba(170,160,220,.4);background-clip:padding-box}
@@ -361,14 +376,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .loading-cell:has(.retry-live),#draw-page .comp-loading:has(.retry-live){position:relative}
 .loading-cell .retry-live{margin-left:0}
 .lc-cell{padding:0}
-.see-all{display:block;margin:22px auto 0;padding:10px 26px;background:transparent;border:1px solid var(--line);color:var(--cyan-2);font-family:'Nunito',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.02em;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
-.see-all:hover{border-color:var(--cyan);background:rgba(0,184,232,.08)}
-.perf.collapsed tbody tr:nth-child(n+6){display:none}
-.alltime.collapsed tbody tr:nth-child(n+6){display:none}
-.tourns.collapsed>.tourn:nth-child(n+7){display:none}
-.gallery-grid.collapsed>.gallery-item:nth-child(n+13){display:none}
-.h2h-tbody.collapsed tr:nth-child(n+6){display:none}
-.h2h-duels.collapsed>.duel:nth-child(n+6){display:none}
 a.card{text-decoration:none;color:inherit;display:block;cursor:pointer}
 .nm-link{color:inherit;text-decoration:none}
 .inline-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(170,160,220,.35)}
@@ -1047,6 +1054,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <p class="kicker reveal">Ten seasons, four rivals, one ranking. Every month brings new tournaments and another shot at the top.</p>
     <div class="under reveal"></div>
 
+    <a class="hero-champ reveal" id="hero-champ" hidden></a>
+
     <div class="scoreboard reveal">
       <div class="sb-tag"><span class="dot"></span> LIVE</div>
       <div class="sb-cell"><div class="lab"><span class="sb-ic sb-ic-leader"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.2 3L12 4l4.8 7L21 8l-1.8 10H4.8L3 8z"/></svg></span>Leader</div><div class="val" id="sb-leader">&mdash;</div></div>
@@ -1133,7 +1142,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <p class="note">Points carry over from last season and are defended until each tournament is played again. TTL, F and SF count titles, finals and semi-finals.</p>
   <div class="perf-head">Top Performances <span>best single games by goals and assists</span></div>
   <div class="table-card" id="scorers"></div>
-  <button class="see-all" id="scorers-more" hidden aria-label="Show all performances"></button>
   <div class="perf-head">Season Race <span>cumulative points through the season’s tournaments</span></div>
   <div class="race-wrap" id="race-chart"></div>
 </section>
@@ -1157,7 +1165,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <select class="tf-player" id="tf-player" aria-label="Filter tournaments by player"><option value="all">All players</option></select>
   </div>
   <div class="tourns" id="tourns"></div>
-  <button class="see-all" id="tourns-more" hidden aria-label="Show all tournaments"></button>
   <div class="perf-head">Ad Hoc <span id="adhoc-month">this month's mini tournaments</span></div>
   <div class="raw-wrap" id="adhoc-table"></div>
 </section>
@@ -1196,7 +1203,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <span><i style="background:#d8a26a"></i> Third</span>
     <span><i style="background:none;box-shadow:inset 0 0 0 1px var(--line)"></i> Off the podium</span>
   </div>
-  <button class="see-all" id="alltime-more" hidden aria-label="Show the whole all-time table"></button>
   <div class="perf-head">Records <span>all-time superlatives</span></div>
   <div class="records" id="records"></div>
 </section>
@@ -1231,7 +1237,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <div class="sec-title"><h2>Gallery</h2><p>Moments from the crew, shuffled fresh on every visit.</p></div>
   </div>
   <div class="gallery-grid" id="gallery-grid"></div>
-  <button class="see-all" id="gallery-more" hidden aria-label="Show the whole gallery"></button>
 </section>
 </div>
 <div id="season-page" class="page" hidden>
@@ -1650,22 +1655,6 @@ function setLeader(s){
     if(typeof renderHonours === "function") renderHonours();
   }
 }
-function setupCollapse(el, count, btn, limit){
-  limit = limit || 5;
-  if(!el || !btn) return;
-  if(count > limit){
-    el.classList.add("collapsed");
-    btn.hidden = false;
-    btn.textContent = "See all " + count;
-    btn.onclick = ()=>{
-      const c = el.classList.toggle("collapsed");
-      btn.textContent = c ? ("See all " + count) : "Show less";
-    };
-  } else {
-    el.classList.remove("collapsed");
-    btn.hidden = true;
-  }
-}
 const SB_STAR = '<svg aria-hidden="true" class="sb-star" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.95 6.36 6.99.72-5.2 4.71 1.43 6.86L12 17.98 5.83 21.6l1.43-6.86-5.2-4.71 6.99-.72L12 2z"/></svg>';
 function renderStandings(rows, target="standings"){
   if(target==="standings"){ LAST_STANDINGS = rows; if(typeof fillOverview==="function") fillOverview(); }
@@ -1705,7 +1694,6 @@ function renderScorers(list, target="scorers", opts={}){
   if(!list.length){
     const el0=document.getElementById(target);
     if(el0) el0.innerHTML = `<div class="loading-cell">No performances yet this season.</div>`;
-    const mb=document.getElementById(target+"-more"); if(mb) mb.hidden=true;
     return;
   }
   const d = !!opts.date, sortable = !!opts.sortable, st = opts.sort||null;
@@ -1726,7 +1714,6 @@ function renderScorers(list, target="scorers", opts={}){
       <thead><tr><th>#</th>${d?th("date","Date","hide"):""}${th("player","Player","name")}${th("by","By","hide")}${th("g","G","hide")}${th("a","A","hide")}${th("tot","&Sigma;")}</tr></thead>
       <tbody>${body}</tbody>
     </table>`;
-  if(target==="scorers") setupCollapse(document.querySelector("#scorers .perf"), list.length, document.getElementById("scorers-more"));
 }
 function ordinal(n){
   if(n==null) return "-";
@@ -2393,7 +2380,7 @@ function renderTournsView(){
   let list=(CUR_TOURNAMENTS||[]).slice();
   if(TOURN_FILTER.cat!=="all") list=list.filter(t=>t.catCode===TOURN_FILTER.cat);
   if(TOURN_FILTER.player!=="all"){ const pl=TOURN_FILTER.player; list=list.filter(t=>t.teams.some(tm=>(tm.by||"").split(" + ").map(x=>x.trim()).includes(pl))); }
-  if(!list.length){ el.innerHTML=`<div class="loading-cell">${(CUR_TOURNAMENTS||[]).length?"No tournaments match this filter.":"No tournaments played yet this season."}</div>`; const b=document.getElementById("tourns-more"); if(b) b.hidden=true; return; }
+  if(!list.length){ el.innerHTML=`<div class="loading-cell">${(CUR_TOURNAMENTS||[]).length?"No tournaments match this filter.":"No tournaments played yet this season."}</div>`; return; }
   renderTournaments(list, "tourns");
 }
 function fillTournPlayers(){
@@ -2457,7 +2444,7 @@ function raceTip(i){
   let out=`<line x1="${xx.toFixed(1)}" y1="${T}" x2="${xx.toFixed(1)}" y2="${(H-Bt).toFixed(1)}" stroke="var(--cyan)" stroke-width="1.2" opacity=".5"/>`;
   players.forEach(p=>{ if(part[p][i]) out+=`<circle cx="${xx.toFixed(1)}" cy="${Y(series[p][i]).toFixed(1)}" r="4.5" fill="${kitColor(p)}" stroke="var(--ink)" stroke-width="1.6"/>`; });
   const ranked=players.map(p=>({p,v:series[p][i]})).sort((a,b)=>b.v-a.v);
-  const nm=tr(t.name); const nmS=nm.length>26?nm.slice(0,25)+"\u2026":nm;
+  const nm=tr(t.name); const nmS=nm;
   const lh=17, bw=196, headH=36, bh=headH+ranked.length*lh+8;
   let bx=xx+14; if(bx+bw>W-6) bx=xx-14-bw; if(bx<6) bx=6; const by=22;
   out+=`<rect x="${bx.toFixed(1)}" y="${by}" width="${bw}" height="${bh}" rx="9" fill="var(--ink-2)" stroke="var(--line)"/>`;
@@ -2502,8 +2489,7 @@ function renderH2H(){
         <td>${(r.pa>=1&&r.pa<=3)?`<span class="rk rk-${r.pa}">${r.pa}</span>`:`<span class="pp-career-fin ${fin(r.pa)}">${ordinal(r.pa)}</span>`}</td>
         <td>${(r.pb>=1&&r.pb<=3)?`<span class="rk rk-${r.pb}">${r.pb}</span>`:`<span class="pp-career-fin ${fin(r.pb)}">${ordinal(r.pb)}</span>`}</td>
         <td><span class="pp-career-fin ${r.win===a?'fin-1':'fin-2'}">${r.win}</span></td></tr>`).join("")}</tbody>
-    </table></div>
-    <button class="see-all" id="h2h-season-more" hidden aria-label="Show every season in this head to head"></button>` : `<div class="h2h-note">These two never played the same season.</div>`;
+    </table></div>` : `<div class="h2h-note">These two never played the same season.</div>`;
   // comparison across shared seasons + all-time
   const finsA=shared.map(x=>x.pa), finsB=shared.map(x=>x.pb);
   const avg=arr=>arr.length?arr.reduce((x,y)=>x+y,0)/arr.length:null;
@@ -2528,13 +2514,10 @@ function renderH2H(){
   const taw=duels.filter(d=>d.win===a).length, tbw=duels.filter(d=>d.win===b).length, tsh=duels.length;
   const sub = tsh ? `<div class="h2h-sub"><span class="lab">This season</span><span class="t"><span class="a">${taw}</span> <span class="sep">-</span> <span class="b">${tbw}</span></span><span class="lab">${tsh} event${tsh===1?'':'s'}</span></div>` : "";
   const duelsHtml = tsh ? `<div class="perf-head">This season's meetings <span>tournaments where they were on different teams</span></div>
-    <div class="h2h-duels">${duels.map(d=>`<div class="duel"><div class="dn">${tr(d.name)}<span class="dd">${d.date}</span></div><div class="dr"><span class="${d.win===a?'w-a':''}">${d.ca} ${(d.pa>=1&&d.pa<=3)?`<span class="rk rk-${d.pa}">${d.pa}</span>`:`<b class="pm pm-x">${ordinal(d.pa)}</b>`}</span><span class="dvs">vs</span><span class="${d.win===b?'w-b':''}">${d.cb} ${(d.pb>=1&&d.pb<=3)?`<span class="rk rk-${d.pb}">${d.pb}</span>`:`<b class="pm pm-x">${ordinal(d.pb)}</b>`}</span></div></div>`).join("")}</div>
-    <button class="see-all" id="h2h-duels-more" hidden aria-label="Show every duel in this head to head"></button>` : "";
+    <div class="h2h-duels">${duels.map(d=>`<div class="duel"><div class="dn">${tr(d.name)}<span class="dd">${d.date}</span></div><div class="dr"><span class="${d.win===a?'w-a':''}">${d.ca} ${(d.pa>=1&&d.pa<=3)?`<span class="rk rk-${d.pa}">${d.pa}</span>`:`<b class="pm pm-x">${ordinal(d.pa)}</b>`}</span><span class="dvs">vs</span><span class="${d.win===b?'w-b':''}">${d.cb} ${(d.pb>=1&&d.pb<=3)?`<span class="rk rk-${d.pb}">${d.pb}</span>`:`<b class="pm pm-x">${ordinal(d.pb)}</b>`}</span></div></div>`).join("")}</div>` : "";
   el.innerHTML = `<div class="h2h-score">${team(a,'a')}<div class="h2h-tally"><span class="a">${aw}</span><span class="sep">-</span><span class="b">${bw}</span></div>${team(b,'b')}</div>
     <div class="h2h-note">${shared.length} shared season${shared.length===1?'':'s'} \u2014 who finished ahead by final table</div>
     ${compare}${table}${sub}${duelsHtml}`;
-  setupCollapse(el.querySelector(".h2h-tbody"), shared.length, document.getElementById("h2h-season-more"), 5);
-  setupCollapse(el.querySelector(".h2h-duels"), duels.length, document.getElementById("h2h-duels-more"), 5);
 }
 function fillH2H(){
   const a=document.getElementById("h2h-a"), b=document.getElementById("h2h-b"); if(!a||!b) return;
@@ -2602,7 +2585,6 @@ function renderAllTime(data){
     return `<tr><td class="pl">${plink(r.name)}</td><td class="tt">${titles||''}</td>${cells}</tr>`;
   }).join("");
   document.getElementById("alltime-table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
-  setupCollapse(document.getElementById("alltime-table"), (data.rows||[]).length, document.getElementById("alltime-more"));
 }
 function tournKey(d){ const p=(d||"").split(".").map(x=>parseInt(x,10)); return (p[2]||0)*10000+(p[1]||0)*100+(p[0]||0); }
 function renderTournaments(list, target="tourns", opts={}){
@@ -2625,7 +2607,6 @@ function renderTournaments(list, target="tourns", opts={}){
         </div>`;
       }).join("")}
     </div>`).join("");
-  if(target==="tourns") setupCollapse(document.getElementById("tourns"), sorted.length, document.getElementById("tourns-more"), 6);
 }
 /* points breakdown: two-row header (months spanning + sub-codes), like the sheet */
 /* is a breakdown column still italic (defended from last season, not yet resolved)? */
@@ -3146,7 +3127,6 @@ async function loadGallery(){
   }catch(e){}
   if(!files.length){ grid.innerHTML='<p class="gallery-empty">The gallery fills in automatically once the site is live.</p>'; return; }
   grid.innerHTML=shuffle(files).map(src=>`<div class="gallery-item"><img src="${src}" alt="" loading="lazy"></div>`).join("");
-  setupCollapse(grid, files.length, document.getElementById("gallery-more"), 12);
   grid.addEventListener("click",e=>{ const img=e.target.closest("img"); if(img) openLightbox(img.src); });
 }
 loadGallery();
@@ -3466,6 +3446,23 @@ function fillSubmenus(){
     return `<a href="#season-${y}">${y}${who ? `<span class="sm-note">${who}</span>` : ""}</a>`;
   }).join("");
 }
+
+/* Who holds the title is in the file, so the front page can say it before
+   anything loads and whatever the sheet does. */
+function fillHeroChamp(){
+  const el = document.getElementById("hero-champ"); if(!el) return;
+  const done = (HONOURS||[]).filter(h=>!h.current && h.champ && h.champ!=="?")
+    .sort((a,b)=>b.yr-a.yr);
+  const last = done[0];
+  if(!last){ el.hidden = true; return; }
+  const nth = done.filter(h=>h.champ===last.champ && h.yr<=last.yr).length;
+  const pic = (typeof IMG!=="undefined" && IMG[last.champ])
+    ? `<img src="${IMG[last.champ]}" alt="" onerror="this.remove()">` : "";
+  el.href = "#player-" + encodeURIComponent(last.champ);
+  el.innerHTML = pic + `<span class="hc-txt"><span class="hc-lab">Reigning champion</span>`+
+    `<span class="hc-who">${last.champ}<em>${last.yr} \u00b7 ${ordinal(nth)} title</em></span></span>`;
+  el.hidden = false;
+}
 function fillOverview(){
   const put = (id, html) => { const e = document.getElementById(id); if(e) e.innerHTML = html || ""; };
   const wait = txt => `<div class="ov-wait">${txt}</div>`;
@@ -3585,6 +3582,7 @@ function routeSeason(){
 window.addEventListener("hashchange", routeSeason);
 routeSeason();
 fillSubmenus();
+fillHeroChamp();
 fillOverview();
 
 /* subtle card tilt */

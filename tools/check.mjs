@@ -279,6 +279,34 @@ async function checkPage(ctx) {
   ok('and a season still being played carries none',
      ((pods.find(p => p[0] === '2027') || [])[1] || '') === '', 'current');
 
+  /* Every section used to show five of a thing and offer a See all. The
+     sections are pages now, with a page each to themselves, so nothing is
+     held back: a list shows what it has. */
+  const held = await pg.evaluate(() => ({
+    buttons: document.querySelectorAll('.see-all').length,
+    cut: document.querySelectorAll('.collapsed').length,
+    fn: typeof setupCollapse,
+  }));
+  ok('nothing on the site is held back behind a See all',
+     held.buttons === 0 && held.cut === 0 && held.fn === 'undefined', JSON.stringify(held));
+  /* The head to head writes its own lists when you pick two men, so the
+     page in front of us cannot prove the rest of the site. The source can. */
+  const leftovers = ['see-all', 'setupCollapse', 'collapsed', 'See all ']
+    .filter(s => html.includes(s));
+  ok('and nothing in the source can bring one back', leftovers.length === 0, leftovers.join(', '));
+
+  /* Who holds the title is in the file. The front page said who leads this
+     season, which it often cannot know, and never said who holds it. */
+  const champ = await pg.evaluate(() => {
+    const e = document.getElementById('hero-champ');
+    return { hidden: !!e.hidden, text: (e.innerText || '').replace(/\s+/g, ' ').trim(),
+             to: e.getAttribute('href'), pic: !!e.querySelector('img') };
+  });
+  ok('the front page names the man who holds the title',
+     !champ.hidden && /Nino/.test(champ.text) && /2026/.test(champ.text) && champ.pic,
+     champ.text);
+  ok('and opens his page', champ.to === '#player-Nino', champ.to);
+
   /* Numbering made sense while the sections were one numbered run down a
      single page. They are ten pages now, so the eyebrows carry a label and
      no number, and every page wears the same hat: a back link, then that

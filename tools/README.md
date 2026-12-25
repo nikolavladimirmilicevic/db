@@ -1675,3 +1675,31 @@ dropdown's own, newest match first, so one list cannot drift from the other.
 Four checks: a card a plan, each named and carrying a shape, in the list's
 order, a click opening the plan and putting the cards away, and no plan
 bringing them back.
+
+### Nothing is held back any more
+
+The sections were once one long home page, so each one showed five of a
+thing and offered a See all. They are pages now, one subject to a page, and
+there is nothing to save room for. Every collapse is gone: performances,
+tournaments, the all-time table, the gallery, and both head-to-head lists
+show what they have. With them went `setupCollapse`, six buttons, six CSS
+rules and the button's own styling, 2.7KB of a site talking itself out of
+showing you things. The hall of fame was a strip you pushed sideways, eleven
+seasons with three on screen; it is a grid that wraps. A tournament's name
+was cut at 26 characters to keep a card narrow; it is not.
+
+Two checks: nothing on the page is collapsed or carries a See all, and
+nothing in the source can bring one back. The second matters because the
+head to head writes its own lists when you pick two men, so the page in
+front of the browser cannot prove the rest of the site.
+
+### The front page
+
+The hero sat 96px below the bar before it said anything; it sits 52 now.
+
+And it says who holds the title. It had been saying who leads this season,
+which is a thing it often cannot know, and never saying who won the last
+one, which it always can: that is in `HONOURS`, with his photo in `IMG`.
+Under the rule there is now a gold-ringed pill with the champion's face, his
+name, the year and which of his titles it was, opening his page. A check
+names him, his year and his link, and fails if the pill goes dark.
