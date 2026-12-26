@@ -2451,3 +2451,27 @@ window changes, and the two variables they set are what everything else
 sticks at. The check asks for exact adjacency rather than merely
 clearing: the bar's top equals the header's bottom, and the column names
 sit exactly on the bar's bottom. Typing 64 back in fails it by one.
+
+## The badges in the picture people pass around
+
+The page has gone through `clubKit` for a while, which keeps a club's
+own pair of colours while they are readable and otherwise keeps the
+background everybody knows the club by and takes whichever of ink and
+white can be read on it. The painter that makes the shareable picture
+of the group draw was never told: it took each badge's pair straight
+out of the pool. A club's pair is chosen to look like the club, not to
+be read, so twelve of the thirty-two were under the contrast text needs
+and three were badly under it: PSG's red on navy at 2.2 to one, Celta's
+red on sky at 2.4, Napoli's white on light blue at 3.0. Three letters
+at badge size in any of those is a smudge, and the picture is the thing
+that actually gets sent round.
+
+The painter asks `clubKit` now, so the picture and the page agree.
+Celta's badge is still Celta's sky blue, with dark letters on it.
+
+A pixel check on the painted canvas was the obvious thing and is not
+worth having: locating a badge by scanning for runs of one colour finds
+the nation flags just as happily, and the first version of it reported
+the Spanish flag as a contrast failure. The check that stays reads the
+painter: it must not set a fill from the pool's own `tm.bg` or `tm.fg`,
+and it must call `clubKit`. The page's side of it was already checked.

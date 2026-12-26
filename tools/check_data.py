@@ -142,6 +142,22 @@ def check_manifest(ok):
        str(man.get('orientation')))
 
 
+def check_painter(ok):
+    """The picture of the group draw is the thing that gets passed around,
+    and it was painting each badge in the club's own pair straight out of
+    the pool. A club's own pair is chosen to look like the club, not to be
+    read. The page has gone through clubKit for a while, which keeps the
+    pair while it is readable and otherwise keeps the colour everybody
+    knows the club by and takes the ink that can be read on it; the
+    painter has to go the same way."""
+    t = io.open(os.path.join(D, '..', 'index.html'), encoding='utf-8').read()
+    i = t.index('function paintGroups')
+    body = t[i:i + 6000]
+    raw = re.findall(r'fillStyle\s*=\s*tm\.(?:bg|fg)', body)
+    ok('the picture of the draw inks its badges the way the page does',
+       not raw and 'clubKit(' in body, ', '.join(raw[:3]))
+
+
 def main():
     t = io.open(PAGE, encoding='utf-8').read()
     logs = json.load(open(os.path.join(D, 'match_logs.json')))
@@ -311,6 +327,9 @@ def main():
         prose.append(' '.join(html[max(0, m.start() - 45):m.end() + 45].split())[:70])
     ok('no em dash anywhere the site is writing a sentence', not prose,
        ' ;; '.join(prose[:3]))
+
+    print('\nthe picture of the draw')
+    check_painter(ok)
 
     print('\nthe installed app')
     check_manifest(ok)

@@ -5184,8 +5184,18 @@ function paintGroups(){
       if(ri){ c.strokeStyle=LINE; c.beginPath(); c.moveTo(x+12,ry+.5); c.lineTo(x+CW-12,ry+.5); c.stroke(); }
       c.fillStyle=MUTED; c.font="800 10px Nunito, system-ui, sans-serif";
       c.fillText("P"+tm.pot, x+16, mid);
-      c.fillStyle=tm.bg||"#333"; rr(c,x+40,mid-11,40,22,7); c.fill();
-      c.fillStyle=tm.fg||"#fff"; c.font="800 11px Nunito, system-ui, sans-serif";
+      /* The badge used to be painted in the club's own pair straight out of
+         the pool, and a club's own pair is chosen to look like the club
+         rather than to be read: PSG's red on navy is 2.2 to one, Celta's
+         red on sky 2.4, and three letters at this size in either of those
+         is a smudge. The page itself has gone through clubKit for a while,
+         which keeps the pair while it is readable and otherwise keeps the
+         colour everybody knows the club by and takes the ink that can be
+         read on it. The picture people actually pass around did not. */
+      const kit = (typeof clubKit==="function" && (tm.name||tm.disp))
+        ? clubKit(tm.name||tm.disp) : {bg:tm.bg||"#333", fg:tm.fg||"#fff"};
+      c.fillStyle=kit.bg; rr(c,x+40,mid-11,40,22,7); c.fill();
+      c.fillStyle=kit.fg; c.font="800 11px Nunito, system-ui, sans-serif";
       c.textAlign="center"; c.fillText(String(tm.code||"").slice(0,4), x+60, mid+1); c.textAlign="left";
       c.fillStyle=WHITE; c.font="500 14px Inter, system-ui, sans-serif";
       const full=String(tm.disp||tm.name||""); let nm=full;
