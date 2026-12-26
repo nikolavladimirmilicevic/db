@@ -11,9 +11,13 @@
    kept here and the page says for itself that the table could not be loaded,
    which it now does properly.
 
-   The sheet is never cached. Results are the one thing that must not be
-   served stale, and a visitor reading last week's table without being told
-   is worse off than one reading no table at all. */
+   The sheet is still never cached here, and nothing cross-origin is: the
+   worker does not touch it, so a sheet that answers always answers for
+   itself. Keeping the last answer is the page's own business, in
+   localStorage, where it can say at the top of the screen which hour it is
+   showing and offer to try again. A visitor reading last week's table
+   without being told is worse off than one reading no table at all; a
+   visitor reading last week's table and told so is better off than both. */
 
 const CACHE = 'db-shell-v5';
 const SHELL = [

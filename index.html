@@ -70,7 +70,7 @@
     --shadow:none; --gold:#8a6a10;
   }
   html,body{background:#fff!important;color:#111!important}
-  .top,footer,.skip-link,.back-link,.refresh-btn,.retry-live,.tc-back,
+  .top,footer,.skip-link,.back-link,.refresh-btn,.retry-live,.tc-back,.stale-bar,
   .sub-toggle,#img-lightbox,.share-btn,#shareGroups,.ov-more-link,
   .tc-mode,#tc-reset,#tc-detail:not(.tc-detail-live),.tc-close{display:none!important}
   /* the pitch keeps its green, so the names on it keep their white */
@@ -438,6 +438,16 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--surface)}
 .sp-fail p{margin:0;color:var(--silver);font-size:14.5px}
 .sp-fail .retry-live{margin-left:0}
+/* Said at the top of every page, not buried in the block that failed: what
+   is on the screen is the last answer the sheet gave, and when. */
+.sb-tag.stale{background:rgba(245,197,24,.12);color:#f0d9a0}
+.sb-tag.stale .dot{background:#f5c518}
+.stale-bar{position:sticky;top:64px;z-index:30;background:#3a2f1a;border-bottom:1px solid #6b5420;
+ color:#f0d9a0;font-family:'Nunito',sans-serif;font-size:13px;line-height:1.5;
+ padding:10px 24px;text-align:center}
+.stale-bar .retry-live{color:#f5c518;border-color:#6b5420;margin-left:10px;padding:3px 11px}
+.stale-bar .retry-live:hover{border-color:#f5c518;background:rgba(245,197,24,.09)}
+@media (max-width:820px){.stale-bar{padding:9px 16px;font-size:12px}}
 .retry-live{display:inline-block;margin-left:8px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--cyan-2);font:inherit;letter-spacing:.06em;padding:5px 13px;cursor:pointer}
 .retry-live:hover{border-color:var(--cyan-2);background:rgba(34,211,238,.07)}
 .retry-live[disabled]{opacity:.55;cursor:default}
@@ -1176,6 +1186,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
 </header>
 
+<div class="stale-bar" id="stale-bar" role="status" hidden></div>
+
 <div id="home" class="page">
 <div class="hero">
   <div class="hero-bg"></div>
@@ -1188,7 +1200,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <a class="hero-champ reveal" id="hero-champ" hidden></a>
 
     <div class="scoreboard reveal">
-      <div class="sb-tag"><span class="dot"></span> LIVE</div>
+      <div class="sb-tag" id="sb-tag"><span class="dot"></span> <span id="sb-tag-word">LIVE</span></div>
       <div class="sb-cell"><div class="lab"><span class="sb-ic sb-ic-leader"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.2 3L12 4l4.8 7L21 8l-1.8 10H4.8L3 8z"/></svg></span>Leader</div><div class="val" id="sb-leader">&mdash;</div></div>
       <div class="sb-cell"><div class="lab"><span class="sb-ic sb-ic-scorer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.5-1.3 4.1H9.9L8.6 10.7 12 8.2z"/></svg></span>Top Scorer</div><div class="val" id="sb-scorer">&mdash;</div></div>
       <div class="sb-cell"><div class="lab"><span class="sb-ic sb-ic-assist"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h4v7l10 3.2V19H4V5z"/></svg></span>Top Assists</div><div class="val" id="sb-assist">&mdash;</div></div>
@@ -1640,6 +1652,96 @@ const REFRESH_TOKEN = (new URLSearchParams(location.search)).get("r") || "";
    away the half megabyte of page that is already loaded. */
 let BUST = REFRESH_TOKEN;
 const csvUrl = gid => `https://docs.google.com/spreadsheets/d/e/${PUB_ID}/pub?gid=${gid}&single=true&output=csv${BUST?`&_=${encodeURIComponent(BUST)}`:""}`;
+
+
+/* The worker keeps the shell so the app opens with no signal, and the sheet
+   was deliberately never kept with it: a man reading last week's table
+   without being told is worse off than one reading no table at all. That is
+   true of the second half of the sentence only. He is kept, and told.
+
+   Every feed that answers is put by, and when the sheet cannot be reached
+   the last answer is served in its place with the hour it was fetched said
+   plainly at the top of the page. Nothing is served from here while the
+   sheet is reachable, so a table that loads is always the live one. */
+const KEPT = "db-csv-";
+const KEPT_CAP = 250 * 1024;      /* one feed */
+const KEPT_TOTAL = 2 * 1024 * 1024; /* all of them; the browser gives about five */
+let STALE_AT = 0;
+function keptKeys(){
+  try{ return Object.keys(localStorage).filter(k=>k.indexOf(KEPT)===0); }catch(e){ return []; }
+}
+function keepCsv(gid, txt){
+  if(!txt || txt.length > KEPT_CAP) return;
+  const put = () => localStorage.setItem(KEPT + gid, JSON.stringify({at: Date.now(), csv: txt}));
+  try{
+    /* A season's four feeds, every older season somebody opens, the ad hoc
+       table: left alone this grows until the browser refuses a write, and a
+       browser that refuses every write means nothing is ever kept. The
+       oldest go first, down to a couple of megabytes. */
+    let keys = keptKeys();
+    let total = keys.reduce((n,k)=>n + ((localStorage.getItem(k)||"").length), 0) + txt.length;
+    if(total > KEPT_TOTAL){
+      const aged = keys.map(k=>{
+        let at = 0; try{ at = (JSON.parse(localStorage.getItem(k))||{}).at || 0; }catch(e){}
+        return {k, at, n:(localStorage.getItem(k)||"").length};
+      }).sort((a,b)=>a.at-b.at);
+      for(const e of aged){
+        if(total <= KEPT_TOTAL) break;
+        if(e.k === KEPT + gid) continue;
+        localStorage.removeItem(e.k); total -= e.n;
+      }
+    }
+    put();
+  }catch(e){
+    try{ keptKeys().forEach(k=>localStorage.removeItem(k)); put(); }catch(e2){}
+  }
+}
+function keptCsv(gid){
+  try{
+    const raw = localStorage.getItem(KEPT + gid); if(!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && o.csv) ? o : null;
+  }catch(e){ return null; }
+}
+function sayStale(at){
+  if(at > STALE_AT) STALE_AT = at;
+  /* The board over the fold says LIVE, which is the one word on the page
+     that must not be left standing over numbers the sheet did not give. */
+  const word = document.getElementById("sb-tag-word");
+  if(word) word.textContent = "LAST SEEN";
+  const tag = document.getElementById("sb-tag");
+  if(tag) tag.classList.add("stale");
+  const bar = document.getElementById("stale-bar"); if(!bar) return;
+  const d = new Date(STALE_AT);
+  const when = d.toLocaleDateString("en-GB", {day:"numeric", month:"short"}) + ", " +
+               d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
+  bar.innerHTML = `The sheet could not be reached, so this is the league as it was on ${when}. ` +
+    '<button type="button" class="retry-live">Try again</button>';
+  bar.hidden = false;
+}
+function clearStale(){
+  STALE_AT = 0;
+  const word = document.getElementById("sb-tag-word");
+  if(word) word.textContent = "LIVE";
+  const tag = document.getElementById("sb-tag");
+  if(tag) tag.classList.remove("stale");
+  const bar = document.getElementById("stale-bar"); if(bar) bar.hidden = true;
+}
+async function fetchCsv(gid){
+  try{
+    const res = await fetch(csvUrl(gid), {mode:"cors"});
+    if(res && res.ok){
+      const txt = await res.text();
+      keepCsv(gid, txt);
+      return new Response(txt, {status:200});
+    }
+    return res;
+  }catch(e){
+    const kept = keptCsv(gid);
+    if(kept){ sayStale(kept.at); return new Response(kept.csv, {status:200}); }
+    throw e;
+  }
+}
 
 /* ---------- kit colors per player ---------- */
 const KITS = {
@@ -2974,7 +3076,7 @@ function applyTournamentStats(standings, tournaments){
 let _tournamentsPromise = null;
 function loadTournaments(){
   if(!_tournamentsPromise){
-    _tournamentsPromise = fetch(csvUrl(GID.tournaments), {mode:"cors"})
+    _tournamentsPromise = fetchCsv(GID.tournaments)
       .then(r => r.ok ? r.text() : Promise.reject(new Error("tournaments unavailable")))
       .then(txt => parse26tu(txt));
   }
@@ -2986,7 +3088,7 @@ const LIVE_OK = {};
    reports a failure carries this, and it retries in place. */
 const RETRY = '<button type="button" class="retry-live">Try again</button>';
 async function tryLiveTable(){
-  const res = await fetch(csvUrl(GID.table), {mode:"cors"});
+  const res = await fetchCsv(GID.table);
   if(!res.ok) throw new Error("table unavailable");
   LIVE_OK.standings = true;
   const base = parse26ta(await res.text());
@@ -3045,7 +3147,7 @@ function parse26i(csvText){
   return out.sort((a,b)=>b.tot-a.tot);
 }
 async function tryLiveScorers(){
-  const res = await fetch(csvUrl(GID.scorers), {mode:"cors"});
+  const res = await fetchCsv(GID.scorers);
   if(!res.ok) throw new Error("scorers unavailable");
   LIVE_OK.scorers = true;
   const list = parse26i(await res.text());
@@ -3157,7 +3259,7 @@ function championsFromVecna(data){
   return champs;
 }
 async function tryLiveVecna(){
-  const res = await fetch(csvUrl(GID.vecna), {mode:"cors"});
+  const res = await fetchCsv(GID.vecna);
   if(!res.ok) throw new Error("vecna unavailable");
   const data = parseVecna(await res.text());
   if(!data.rows.length) throw new Error("no rows");
@@ -3189,7 +3291,7 @@ async function tryLivePOTS(){
   for(const y of Object.keys(POTS_GID)){
     for(const gid of POTS_GID[y]){
       try{
-        const res = await fetch(csvUrl(gid), {mode:"cors"});
+        const res = await fetchCsv(gid);
         if(!res.ok) continue;
         const list = parse26i(await res.text());   // throws if this tab has no scorers header
         if(!list.length) continue;
@@ -3274,6 +3376,7 @@ setTimeout(reportLiveFailures, 3500);
    standing on the page, so that is now only what the header icon does. */
 function softRetry(){
   BUST = String(Date.now());
+  clearStale();
   for(const k of Object.keys(LIVE_OK)) delete LIVE_OK[k];
   const put=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
   put("standings",`<tr><td colspan="8" class="lc-cell"><div class="loading-cell wait">Loading&hellip;</div></td></tr>`);
@@ -3302,7 +3405,7 @@ function softRetry(){
 async function loadAdHoc(){
   const el=document.getElementById("adhoc-table"); if(!el) return;
   try{
-    const res=await fetch(csvUrl("279143934"), {mode:"cors"});
+    const res=await fetchCsv("279143934");
     /* a plain return here left the heading with a rule and nothing under
        it, which is the one shape this site does not allow */
     if(!res.ok) throw new Error("ad hoc unavailable");
@@ -3466,7 +3569,7 @@ function seasonOK(year){
 async function loadSeason(year){
   if(LEGACY_GID[year]){
     try{
-      const res = await fetch(csvUrl(LEGACY_GID[year]), {mode:"cors"});
+      const res = await fetchCsv(LEGACY_GID[year]);
       if(res.ok){ seasonOK(year); renderSheetTable(await res.text(), "sp-legacy"); return; }
     }catch(e){}
     seasonFailed(year);
@@ -3479,7 +3582,7 @@ async function loadSeason(year){
     let got = 0;
     await Promise.all(gids.map(async gid => {
       try{
-        const res = await fetch(csvUrl(gid), {mode:"cors"});
+        const res = await fetchCsv(gid);
         if(!res.ok) return;
         got++;
         const text = await res.text();

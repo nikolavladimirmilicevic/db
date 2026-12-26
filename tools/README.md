@@ -2287,3 +2287,36 @@ em dash in the file and asks whether it is standing alone between tags
 or inside its own quotes, which is a mark for a value the sheet has not
 got, or sitting in the middle of a sentence, which is the thing Nikola
 does not write.
+
+## The league on a train
+
+The worker keeps the shell, so the app has opened without a signal for a
+while now, and it opened empty: the sheet was deliberately never kept,
+on the reasoning that a man reading last week's table without being told
+is worse off than one reading no table at all. That is true of the
+second half of the sentence only. A man reading last week's table and
+told it is last week's is better off than both.
+
+Every feed that answers is now put by in localStorage, and when the
+sheet cannot be reached the last answer is served in its place. The page
+says so where nobody can miss it: an amber bar under the header, on
+every page, naming the day and the hour it was fetched, with the same
+Try again button the failure messages carry. The board over the fold
+stops saying LIVE and says LAST SEEN, because that is the one word on
+the page that must not stand over numbers the sheet did not give. A
+retry takes the bar down first, and whatever fails puts it back up.
+
+Nothing is served out of the cupboard while the sheet is reachable, so a
+table that loads is always the live one. The service worker still does
+not touch anything cross-origin.
+
+The cupboard is bounded. A season's four feeds, plus every older season
+anybody opens, plus the ad hoc table, grows until the browser refuses a
+write, and a browser refusing every write means nothing is kept at all.
+Each feed is kept only up to 250 KB, the lot only up to two megabytes,
+and the oldest go out first. Three checks: that nothing is served from
+it while the sheet answers, that with the sheet gone the table is there
+instead of nothing, and that the page says so with the hour rather than
+calling it live. Each fails on its own when its half is removed, and the
+middle one fails exactly the way the original reasoning feared when the
+telling is taken out and the keeping is left in.

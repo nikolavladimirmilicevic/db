@@ -1731,6 +1731,53 @@ async function checkLive(ctx) {
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
+  /* The shell opens with no signal, and used to open empty: the sheet was
+     deliberately never kept, on the grounds that a man reading last week's
+     table without being told is worse off than one reading none. He is
+     kept and told now. */
+  const kept = await ctx.newPage();
+  await serveFakeSheet(kept);
+  await kept.goto(ctx.base);
+  await kept.waitForTimeout(5000);
+  const fresh = await kept.evaluate(() => ({
+    rows: document.querySelectorAll('#standings tr').length,
+    bar: document.getElementById('stale-bar').hidden,
+    live: (document.getElementById('sb-tag-word') || {}).textContent,
+    put: Object.keys(localStorage).filter(k => k.indexOf('db-csv-') === 0).length }));
+  await kept.route('**/docs.google.com/**', r => r.abort());
+  await kept.reload();
+  await kept.waitForTimeout(5000);
+  const cold = await kept.evaluate(() => ({
+    rows: document.querySelectorAll('#standings tr').length,
+    bar: document.getElementById('stale-bar').hidden,
+    says: (document.getElementById('stale-bar').textContent || '').trim(),
+    live: (document.getElementById('sb-tag-word') || {}).textContent,
+    leader: (document.querySelector('#standings .nm') || {}).textContent }));
+  /* A season's four feeds, every older season anybody opens, the ad hoc
+     table: left alone the cupboard grows until the browser refuses every
+     write, which means nothing is ever kept at all. */
+  const pruned = await kept.evaluate(() => {
+    const big = 'x'.repeat(200 * 1024);
+    for (let i = 0; i < 14; i++) keepCsv('probe' + i, big);
+    const keys = Object.keys(localStorage).filter(k => k.indexOf('db-csv-') === 0);
+    const total = keys.reduce((n, k) => n + localStorage.getItem(k).length, 0);
+    const newest = !!localStorage.getItem('db-csv-probe13');
+    keys.forEach(k => localStorage.removeItem(k));
+    return { mb: +(total / 1048576).toFixed(2), newest };
+  });
+  await kept.close();
+  ok('and the cupboard throws out the oldest rather than filling up',
+     pruned.mb < 2.1 && pruned.newest, JSON.stringify(pruned));
+  ok('a sheet that answers is put by and nothing is served from the cupboard',
+     fresh.rows > 2 && fresh.bar === true && fresh.live === 'LIVE' && fresh.put > 3,
+     JSON.stringify(fresh));
+  ok('and with the sheet gone the last table is there instead of nothing',
+     cold.rows === fresh.rows && !!cold.leader, JSON.stringify(cold).slice(0, 90));
+  ok('and the page says so, with the hour, rather than calling it live',
+     cold.bar === false && /as it was on \d/.test(cold.says) && /Try again/.test(cold.says)
+       && cold.live === 'LAST SEEN',
+     cold.says.slice(0, 80) + ' | board says ' + cold.live);
+
   /* The page that settles an argument could not be passed to the man you
      were having it with: the address said #h2h whoever was in the boxes. */
   const h2hPage = await ctx.newPage();
