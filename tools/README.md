@@ -1950,3 +1950,13 @@ Three checks, run with the browser put into print mode: the page is dark on
 white rather than pale on white, the names on the pitch are light, and
 nothing unusable is still printed. Taking the whole block out fails two of
 them.
+
+### Walking the gallery
+
+Seventy-seven pictures, and the only way to the next one was to close the
+one you were looking at and find the next in the grid behind it. The
+lightbox now carries the set it was opened from: arrow keys, a button each
+side, a swipe on a phone, a count so you know where you are, and it comes
+round at either end. Opened with one picture and no set, which is how the
+draw opens it, there are no arrows and no count: two checks, one for each
+way of opening it.

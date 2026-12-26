@@ -467,6 +467,17 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .lightbox{position:fixed;inset:0;z-index:1000;background:rgba(6,4,20,.93);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:92vw;max-height:92vh;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.22);background:rgba(10,8,26,.6);color:#fff;font-size:30px;line-height:1;
+ cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;transition:background .18s ease}
+.lightbox .lb-nav:hover{background:rgba(10,8,26,.9)}
+.lightbox .lb-prev{left:16px}
+.lightbox .lb-next{right:16px}
+.lightbox .lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:'Nunito',sans-serif;
+ font-weight:800;font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.75)}
+@media(max-width:620px){.lightbox .lb-nav{width:44px;height:44px;font-size:26px}
+ .lightbox .lb-prev{left:6px}.lightbox .lb-next{right:6px}}
+
 .pp-role{font-family:'Nunito',sans-serif;color:var(--cyan-2);font-weight:700;margin-top:8px;font-size:15px}
 .pp-id .eyebrow{margin-bottom:0}
 .pp-id .sp-title{margin-top:0}
@@ -1433,7 +1444,12 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </section>
 </div>
 
-<div id="img-lightbox" class="lightbox" hidden onclick="closeLightbox()"><img id="lightbox-img" alt=""></div>
+<div id="img-lightbox" class="lightbox" hidden onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Picture">
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous picture" onclick="stepLightbox(event,-1)">&#8249;</button>
+  <img id="lightbox-img" alt="">
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next picture" onclick="stepLightbox(event,1)">&#8250;</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
 
 <div id="draw-page" class="page" hidden>
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
@@ -3291,7 +3307,11 @@ async function loadGallery(){
     paintGallery(known.concat(extra));
     if(typeof fillOverview==="function") fillOverview();
   }
-  grid.addEventListener("click",e=>{ const img=e.target.closest("img"); if(img) openLightbox(img.src); });
+  grid.addEventListener("click",e=>{
+    const img=e.target.closest("img"); if(!img) return;
+    const all=[...grid.querySelectorAll("img")].map(i=>i.src);
+    openLightbox(img.src, all, all.indexOf(img.src));
+  });
 }
 loadGallery();
 loadAdHoc();
@@ -3537,9 +3557,60 @@ function sharePlayer(btn){
   const fb=()=>{ const ta=document.createElement("textarea"); ta.value=url; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){} document.body.removeChild(ta); };
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(fb); } else fb();
 }
-function openLightbox(src){ const lb=document.getElementById("img-lightbox"), im=document.getElementById("lightbox-img"); if(!lb||!im||!src) return; im.src=src; lb.hidden=false; document.body.style.overflow="hidden"; }
-function closeLightbox(){ const lb=document.getElementById("img-lightbox"); if(!lb) return; lb.hidden=true; const im=document.getElementById("lightbox-img"); if(im) im.src=""; document.body.style.overflow=""; }
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLightbox(); });
+/* Seventy-seven pictures, and the only way through them was to close one
+   and find the next in the grid behind. The lightbox carries the set it
+   was opened from: arrows, swipe, and a count so you know where you are.
+   Opened with one picture and nothing else, as the draw does, it shows no
+   arrows and no count. */
+let LB_SET=[], LB_AT=-1;
+function paintLightbox(){
+  const im=document.getElementById("lightbox-img"), c=document.getElementById("lb-count");
+  const many=LB_SET.length>1;
+  ["lb-prev","lb-next"].forEach(id=>{ const b=document.getElementById(id); if(b) b.hidden=!many; });
+  if(c){ c.hidden=!many; c.textContent = many ? `${LB_AT+1} / ${LB_SET.length}` : ""; }
+  if(im) im.src = LB_AT>=0 ? LB_SET[LB_AT] : "";
+}
+function openLightbox(src, set, at){
+  const lb=document.getElementById("img-lightbox"); if(!lb||!src) return;
+  LB_SET = (set && set.length) ? set.slice() : [src];
+  LB_AT = (at!=null && at>=0) ? at : Math.max(0, LB_SET.indexOf(src));
+  paintLightbox();
+  lb.hidden=false; document.body.style.overflow="hidden";
+  const b=document.getElementById("lb-next"); if(b && !b.hidden) b.focus();
+}
+function stepLightbox(e, by){
+  if(e){ e.stopPropagation(); e.preventDefault(); }
+  if(LB_SET.length<2) return;
+  LB_AT = (LB_AT + by + LB_SET.length) % LB_SET.length;
+  paintLightbox();
+}
+function closeLightbox(e){
+  if(e && e.target && e.target.closest && e.target.closest(".lb-nav")) return;
+  const lb=document.getElementById("img-lightbox"); if(!lb) return;
+  lb.hidden=true; LB_SET=[]; LB_AT=-1;
+  const im=document.getElementById("lightbox-img"); if(im) im.src="";
+  document.body.style.overflow="";
+}
+document.addEventListener("keydown", e=>{
+  const lb=document.getElementById("img-lightbox");
+  if(!lb || lb.hidden){ if(e.key==="Escape") closeLightbox(); return; }
+  if(e.key==="Escape") closeLightbox();
+  else if(e.key==="ArrowRight") stepLightbox(e, 1);
+  else if(e.key==="ArrowLeft") stepLightbox(e, -1);
+});
+/* a thumb goes left and right before it looks for a button */
+(function(){
+  let x0=null;
+  const lb=()=>document.getElementById("img-lightbox");
+  document.addEventListener("touchstart", e=>{
+    const el=lb(); if(!el||el.hidden) return; x0=e.touches[0].clientX;
+  }, {passive:true});
+  document.addEventListener("touchend", e=>{
+    const el=lb(); if(!el||el.hidden||x0==null) return;
+    const dx=(e.changedTouches[0].clientX||0)-x0; x0=null;
+    if(Math.abs(dx)>50) stepLightbox(null, dx<0 ? 1 : -1);
+  }, {passive:true});
+})();
 /* Every top-level page carries the class, and showing one hides the rest.
    This used to be done by hand in each of the four show functions, each
    naming the other three, which is a thing that works until there are ten of

@@ -1787,6 +1787,41 @@ async function checkLive(ctx) {
   ok('the gallery shows every picture in the repository without asking anybody',
      shown === pics && shown > 0, shown + ' of ' + pics);
 
+  /* Seventy-seven pictures, and the only way to the next one was to close
+     this one and find it in the grid behind. */
+  const walk = await pg.evaluate(async () => {
+    const wait = () => new Promise(r => setTimeout(r, 120));
+    const at = () => ({ count: document.getElementById('lb-count').textContent,
+                        src: (document.getElementById('lightbox-img').src || '').split('/').pop(),
+                        open: !document.getElementById('img-lightbox').hidden });
+    document.querySelector('#gallery-grid img').click(); await wait();
+    const first = at();
+    document.getElementById('lb-next').click(); await wait();
+    const second = at();
+    document.getElementById('lb-prev').click();
+    document.getElementById('lb-prev').click(); await wait();
+    const wrapped = at();
+    return { first, second, wrapped };
+  });
+  ok('and the lightbox walks it, with a count and a way round the end',
+     walk.first.count === '1 / ' + pics && walk.second.count === '2 / ' + pics
+       && walk.wrapped.count === pics + ' / ' + pics
+       && walk.second.src !== walk.first.src,
+     JSON.stringify(walk));
+  /* the draw hands it one picture and no set, and then there is nowhere
+     to walk to */
+  const alone = await pg.evaluate(async () => {
+    closeLightbox();
+    openLightbox('pics/' + document.querySelector('#gallery-grid img').src.split('/').pop());
+    await new Promise(r => setTimeout(r, 120));
+    const out = { arrows: !document.getElementById('lb-next').hidden,
+                  count: !document.getElementById('lb-count').hidden };
+    closeLightbox();
+    return out;
+  });
+  ok('one picture on its own gets no arrows and no count',
+     !alone.arrows && !alone.count, JSON.stringify(alone));
+
   /* A rule that sets display beats the hidden attribute. The season page
      carried an empty bordered bar under its champion on every season that
      loaded, because the failure box was hidden and flex at once. */
