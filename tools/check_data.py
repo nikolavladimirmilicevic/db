@@ -233,6 +233,22 @@ def main():
     ok("no picture the page loads by itself is oversized", not heavy,
        "; ".join(heavy[:3]))
 
+    # Nikola does not write with em dashes and neither does the site. A
+    # lone dash standing for a value the sheet has not got is another
+    # thing: that is a mark in a table, not a sentence, and it is marked
+    # out by standing alone between tags or inside its own quotes.
+    html = io.open(os.path.join(D, '..', 'index.html'), encoding='utf-8').read()
+    EDGE = set('>"\'`<')
+    prose = []
+    for m in re.finditer(r'\\u2014|\u2014', html):
+        before = html[m.start() - 1] if m.start() else ''
+        after = html[m.end()] if m.end() < len(html) else ''
+        if before in EDGE and after in EDGE:
+            continue
+        prose.append(' '.join(html[max(0, m.start() - 45):m.end() + 45].split())[:70])
+    ok('no em dash anywhere the site is writing a sentence', not prose,
+       ' ;; '.join(prose[:3]))
+
     print('\nthe gallery')
     check_pics(ok)
 

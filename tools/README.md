@@ -2270,3 +2270,20 @@ the section's own blurb and an instruction under it, with a row of
 controls between them that is hidden on the index and was spending its
 margin anyway. One sentence each now, and a row that costs nothing
 while it shows nothing.
+
+### Sent, and written the way he writes
+
+The head to head now has an address worth sending, so it has a button
+to send it with, next to the result. The share function the player page
+had was doing two jobs at once, the page's words and the sending; the
+sending is its own function now and both pages call it with their own
+words. On a phone it opens the phone's own share sheet; everywhere else
+it copies the link and says so on the button.
+
+One em dash was left in a sentence the site writes, in the line over
+the head to head table, and the two share titles used one as a
+separator where the tab titles use a middle dot. A check reads every
+em dash in the file and asks whether it is standing alone between tags
+or inside its own quotes, which is a mark for a value the sheet has not
+got, or sitting in the middle of a sentence, which is the thing Nikola
+does not write.

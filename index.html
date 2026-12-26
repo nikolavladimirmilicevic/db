@@ -1350,6 +1350,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <select id="h2h-b" class="h2h-sel" aria-label="Head to head, second player"></select>
   </div>
   <div id="h2h-result"></div>
+  <button class="share-btn" onclick="shareH2H(this)">Share this head to head</button>
 </section>
 </div>
 <div id="p-history" class="page" hidden>
@@ -2703,7 +2704,7 @@ function renderH2H(){
   const duelsHtml = tsh ? `<div class="perf-head">This season's meetings <span>tournaments where they were on different teams</span></div>
     <div class="h2h-duels">${duels.map(d=>`<div class="duel"><div class="dn">${tr(d.name)}<span class="dd">${d.date}</span></div><div class="dr"><span class="${d.win===a?'w-a':''}">${d.ca} ${(d.pa>=1&&d.pa<=3)?`<span class="rk rk-${d.pa}">${d.pa}</span>`:`<b class="pm pm-x">${ordinal(d.pa)}</b>`}</span><span class="dvs">vs</span><span class="${d.win===b?'w-b':''}">${d.cb} ${(d.pb>=1&&d.pb<=3)?`<span class="rk rk-${d.pb}">${d.pb}</span>`:`<b class="pm pm-x">${ordinal(d.pb)}</b>`}</span></div></div>`).join("")}</div>` : "";
   el.innerHTML = `<div class="h2h-score">${team(a,'a')}<div class="h2h-tally"><span class="a">${aw}</span><span class="sep">-</span><span class="b">${bw}</span></div>${team(b,'b')}</div>
-    <div class="h2h-note">${shared.length} shared season${shared.length===1?'':'s'} \u2014 who finished ahead by final table</div>
+    <div class="h2h-note">Who finished ahead by final table, across ${shared.length} shared season${shared.length===1?'':'s'}</div>
     ${compare}${table}${sub}${duelsHtml}`;
 }
 /* Two men picked out of a list, and no way to pass on which two: the
@@ -3630,13 +3631,22 @@ function renderPlayer(nick){
   document.getElementById("pp-season").innerHTML = seasonHtml;
 }
 function esc0(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function sharePlayer(btn){
-  const nick=(document.getElementById("pp-nick")||{}).textContent||"";
+/* Share whatever page is open, by its own address: the phone's own sheet
+   where there is one, the clipboard where there is not. */
+function shareThis(btn, title, text){
   const url=location.href;
-  if(navigator.share){ navigator.share({title:nick+" \u2014 Deaf Boys League", text:"Check out "+nick+" on the Deaf Boys League", url}).catch(()=>{}); return; }
+  if(navigator.share){ navigator.share({title, text, url}).catch(()=>{}); return; }
   const done=()=>{ const o=btn.textContent; btn.textContent="Link copied!"; setTimeout(()=>{btn.textContent=o;},1600); };
   const fb=()=>{ const ta=document.createElement("textarea"); ta.value=url; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){} document.body.removeChild(ta); };
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(fb); } else fb();
+}
+function sharePlayer(btn){
+  const nick=(document.getElementById("pp-nick")||{}).textContent||"";
+  shareThis(btn, nick+" \u00b7 Deaf Boys League", "Check out "+nick+" on the Deaf Boys League");
+}
+function shareH2H(btn){
+  const a=(document.getElementById("h2h-a")||{}).value||"", b=(document.getElementById("h2h-b")||{}).value||"";
+  shareThis(btn, a+" vs "+b+" \u00b7 Deaf Boys League", a+" against "+b+", season by season");
 }
 /* Seventy-seven pictures, and the only way through them was to close one
    and find the next in the grid behind. The lightbox carries the set it
