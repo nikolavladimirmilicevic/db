@@ -1731,6 +1731,23 @@ async function checkLive(ctx) {
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
+  /* Two ways of heading a block, and the rule between them kept slipping:
+     a section head starts a subject, an inline head names a block inside
+     one. Every inline head has to sit in a section that opened with a
+     section head, or it is a subject wearing the smaller hat. */
+  const headRule = await pg.evaluate(() => {
+    const bad = [];
+    document.querySelectorAll('.perf-head').forEach(ph => {
+      const sec = ph.closest('section, .page');
+      const sh = sec && sec.querySelector('.sec-head');
+      if (!sh || !(sh.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))
+        bad.push((ph.childNodes[0] || {}).textContent || '?');
+    });
+    return bad;
+  });
+  ok('an inline heading only ever names a block inside a section',
+     headRule.length === 0, headRule.join(' | '));
+
   /* Ten pages all called the same thing in the tab, in the back button's
      list and in whatever a man names a bookmark after. */
   const titles = [];

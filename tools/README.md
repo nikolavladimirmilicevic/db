@@ -2193,3 +2193,24 @@ rewrites. And the tournaments check counted `.tourn` across the whole
 document, which was right only while nothing in the run had ever opened
 a season page; the title check walks through a season on its way past,
 so the count is scoped to the tournaments page it is about.
+
+## One hat per kind of heading
+
+The site has two: the section head, a kicker over a big title with a
+line under it, and the inline head, a bold line with a grey tail. The
+rule they were meant to follow is that the first starts a subject and
+the second names a block inside one, and three places had drifted.
+
+The player page wore both for things of the same rank, which is fixed
+above. The current season page gave Top Performances and the Season
+Race the inline head, even though the season page gives the very same
+Top Performances table the full section head, so the same block was
+headed two ways on two pages. Both are subjects of their own now,
+each in its own section: PERFORMANCES and RACE. After a hundred and
+twenty rows of performances, the race needs the stronger break anyway.
+
+The four inline heads left are all genuinely inside a section: the
+points breakdown under the season's standings, the records under the
+all-time table, this season's meetings under the head-to-head result,
+and ad hoc under the tournaments. A check now walks every inline head
+and asks that a section head opened the section it sits in.
