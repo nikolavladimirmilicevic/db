@@ -2361,3 +2361,35 @@ not there. The all-time table and the squad between them are the list
 of who there is, and three checks ask that every hand-typed name is on
 it. Spelling Nino as Ninno in the roll of honour fails the first;
 inventing a kit for a man nobody has heard of fails the third.
+
+## Three hundred and twenty across
+
+Every sweep so far has been at 390, which is an iPhone of the last few
+years. The narrowest phone still in common use is 320, and nothing had
+ever been looked at there. The page itself never overflowed, which is
+what the old checks asked; what went wrong was inside the cards, where a
+box that hides its own overflow quietly cuts the end off whatever is in
+it.
+
+Three places were doing it. The scoreboard's three cells would not go
+below the width of their own contents, because a grid column does not
+unless it is told it may, so the board stood at 343 inside its own 272
+and the top scorer was sliced off at the card's edge; the columns may
+shrink now and a long name steps down a size rather than breaking across
+two lines in the middle of itself. The team of the season gave each name
+sixty pixels between two fixed columns of numbers, so every man in the
+eleven read "Vinciu..."; names take two lines there now. And the crew
+row was three pixels short of Golran\u010de while a player's clubs table was
+two short of its finishes column, both of which the gaps and the padding
+gave up.
+
+The check walks every page at 320 and asks of every element that hides
+its own overflow whether there is more in it than fits. Two do that on
+purpose and are named: the visually-hidden text screen readers get, and
+the star that shows a rating by how much of it is filled.
+
+One thing worth remembering from it: these rules sit at the very end of
+the stylesheet, after everything else. They correct rules of exactly the
+same specificity, so source order is the only thing deciding, and the
+first version of them was written next to the other phone rules halfway
+up the file and simply lost.

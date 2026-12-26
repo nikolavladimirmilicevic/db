@@ -718,7 +718,16 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
   nav.open{display:flex}
   nav a{padding:13px 2px;font-size:15px;border-bottom:1px solid var(--line)}
   nav a:last-child{border-bottom:none}
-  .scoreboard{grid-template-columns:1fr 1fr}
+  /* A grid column will not go below the width of what is in it unless it is
+     told it may, so on a narrow phone the three cells pushed the board out
+     to 343 inside its own 272 and the top scorer was cut off at the card's
+     edge. They may shrink, and a long name steps down a size rather than
+     running off. */
+  .scoreboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sb-cell{padding:16px 14px;min-width:0}
+  /* A name as long as a footballer's would rather step down a size than
+     break across two lines in the middle of itself. */
+  .sb-cell .val{font-size:clamp(17px,5.4vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sb-tag{grid-column:1/-1;justify-content:center;padding:12px;border-right:none;border-bottom:1px solid var(--line)}
   thead th.hide,tbody td.hide{display:none}
   .perf .hide{display:none}
@@ -1165,6 +1174,26 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   #draw-page .nat{font-size:0;gap:0}
 }
 @media (prefers-reduced-motion: reduce){#draw-page .group{animation:none;opacity:1;transform:none}}
+
+/* ---------- the narrowest phone still in use, 320 across ----------
+   These sit at the end on purpose: they are the same specificity as the
+   rules they correct, so source order is the only thing deciding, and an
+   earlier media query simply lost. */
+/* Two fixed columns of numbers and the gaps between them leave sixty pixels
+   for a name on the narrowest phone, and every name in the eleven came out
+   as "Vinciu...". A footballer's name takes two lines rather than none. */
+@media(max-width:370px){
+  .xl-row{grid-template-columns:18px minmax(0,1fr) 46px 54px;gap:6px;padding:8px}
+  .xl-who b,.xl-who small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+  /* Three pixels short of a name on the crew row, which is enough to turn
+     Golranče into Golran... The gaps and the seasons column give them up. */
+  .ov-mate{gap:7px;padding:9px 10px}
+  .ov-mate small{min-width:60px}
+  /* And two pixels short of the finishes column on a player's clubs, which
+     the card clips because its head has to stay put when you scroll. */
+  .table-card td,.table-card th{padding-left:8px;padding-right:8px}
+}
+
 </style>
 </head>
 <body>
@@ -5265,7 +5294,10 @@ document.addEventListener("DOMContentLoaded",function(){
   if(isNaN(d)||!d.getTime()) return;
   var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var p2=function(n){ return (n<10?"0":"")+n; };
-  el.textContent="Updated "+d.getDate()+" "+M[d.getMonth()]+" "+d.getFullYear()+", "+p2(d.getHours())+":"+p2(d.getMinutes());
+  /* This is when the page itself was last published, not when the numbers
+     on it were last fetched, and "Updated" read like the second. It matters
+     more now that the numbers can be yesterday's and say so at the top. */
+  el.textContent="Site updated "+d.getDate()+" "+M[d.getMonth()]+" "+d.getFullYear()+", "+p2(d.getHours())+":"+p2(d.getMinutes());
 });
 </script>
 </body>

@@ -1736,6 +1736,36 @@ async function checkLive(ctx) {
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
+  /* The narrowest phone still in use is 320 across, and the eleven's rows
+     gave their names sixty pixels of it: every one of them came out as
+     "Vinciu...". A box that hides its own overflow and has more in it than
+     fits is cutting something off, wherever it is. The two that do it on
+     purpose are the visually-hidden text and the star that fills by width. */
+  const narrow320 = await ctx.newPage({ viewport: { width: 320, height: 800 }, isMobile: true,
+                                        serviceWorkers: 'block' });
+  await serveFakeSheet(narrow320);
+  await narrow320.goto(ctx.base);
+  await narrow320.waitForTimeout(4500);
+  const cut = [];
+  for (const h of ['', '#season', '#tournaments', '#bestxi', '#squad', '#h2h', '#history',
+                   '#alltime', '#gallery', '#draw', '#tactics', '#player-Mili']) {
+    await narrow320.evaluate(x => { location.hash = x; }, h);
+    await narrow320.waitForTimeout(1100);
+    const bad = await narrow320.evaluate(() => [...document.querySelectorAll('.page:not([hidden]) *')]
+      .filter(e => {
+        const cls = String(e.className && e.className.baseVal !== undefined
+                           ? e.className.baseVal : e.className || '');
+        if (/\bvh\b|\bst-on\b/.test(cls)) return false;
+        if (!/hidden|clip/.test(getComputedStyle(e).overflowX)) return false;
+        return e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1;
+      })
+      .map(e => (e.textContent || '').trim().slice(0, 18) || e.tagName).slice(0, 3));
+    if (bad.length) cut.push((h || 'home') + ': ' + bad.join(', '));
+  }
+  await narrow320.close();
+  ok('nothing on a 320 phone is cut off by the box it is in',
+     cut.length === 0, cut.slice(0, 2).join(' | '));
+
   /* The board says "every season" and was built from the sheets the site
      has, so it quietly left out the one season that has a champion and no
      sheet. The hall of fame has always had it. */
