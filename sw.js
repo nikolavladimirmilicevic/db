@@ -19,9 +19,13 @@
    without being told is worse off than one reading no table at all; a
    visitor reading last week's table and told so is better off than both. */
 
-const CACHE = 'db-shell-v5';
+const CACHE = 'db-shell-v6';
+/* './' used to be in here next to 'index.html'. They are the same half
+   megabyte under two names, so a first visit fetched the page three times:
+   once to open it and once for each of these. The fetch handler already
+   answers a navigation with the cached index.html, so one name is enough. */
 const SHELL = [
-  './', 'index.html', 'manifest.webmanifest',
+  'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
   'apple-touch-icon.png', 'share.jpg', 'pes-players.txt', 'pics.txt'
 ];
@@ -43,6 +47,19 @@ self.addEventListener('activate', e => {
   );
 });
 
+/* The page is network first, because it is the app: a change published
+   has to arrive the next time somebody opens it, not the time after.
+
+   Everything else of ours is a file that changes only when the site is
+   published, and under network first every one of them was fetched again
+   on every visit, which on a phone meant a third of a megabyte of player
+   positions each time. Those come from the cupboard at once and are
+   fetched in the background for next time, so a second visit paints
+   immediately and is at worst one publish behind on a reference file. */
+function isPage(req, url) {
+  return req.mode === 'navigate' || /\.html$/.test(url.pathname) || url.pathname.endsWith('/');
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -52,19 +69,49 @@ self.addEventListener('fetch', e => {
      third party. Not touching it is also what keeps the live data live. */
   if (url.origin !== self.location.origin) return;
 
-  e.respondWith(
-    fetch(req)
-      .then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(req).then(hit =>
-          hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined)
+  if (isPage(req, url)) {
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req).then(hit =>
+            hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined)
+          )
         )
-      )
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then(hit => {
+      /* Asking again for a file that has not changed costs the same bytes
+         whether it is on the critical path or behind it, and on a phone on
+         mobile data that is most of a megabyte a visit. A copy taken in the
+         last six hours is taken as current and nothing is asked. */
+      if (hit && fresher(hit, 6 * 60 * 60 * 1000)) return hit;
+      const fresh = fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => hit);
+      return hit || fresh;
+    })
   );
 });
+
+function fresher(res, ms) {
+  const d = res.headers.get('date');
+  if (!d) return false;
+  const at = Date.parse(d);
+  return !!at && (Date.now() - at) < ms;
+}

@@ -873,6 +873,26 @@ async function checkOffline(ctx) {
   const served = await pg.evaluate(() => document.documentElement.dataset.check || '');
   ok('a published change is not served stale', served === ctx.marker, served || '(the old page)');
   ctx.swap = false;
+
+  /* Everything of ours that is not the page is a file that changes only
+     when the site is published, and under network first every one of them
+     was asked for again on every visit: a third of a megabyte of player
+     positions, every time, on a phone. The page stays network first. */
+  ctx.count = true;
+  ctx.counted = {};
+  await pg.reload({ waitUntil: 'load' });
+  await pg.waitForTimeout(5000);
+  ctx.counted = {};
+  await pg.reload({ waitUntil: 'load' });
+  await pg.waitForTimeout(5000);
+  const again = Object.assign({}, ctx.counted);
+  ctx.count = false;
+  const bytes = o => Object.values(o).reduce((n, v) => n + v, 0);
+  const asked = Object.keys(again).filter(k => k !== '/index.html' && k !== '/sw.js');
+  ok('a visit after the first asks for the page and nothing else',
+     asked.length === 0,
+     (asked.join(', ') || 'only the page') + ', ' + Math.round(bytes(again) / 1024) + 'KB');
+  ctx.swap = false;
   await c.close();
 }
 
@@ -2348,7 +2368,7 @@ const run = {
 };
 const chosen = want.length ? want : Object.keys(run);
 
-const ctx0 = { swap: false, marker: '' };
+const ctx0 = { swap: false, marker: '', count: false, counted: {} };
 const srv = await (async () => {
   const s = createServer((rq, rs) => {
     let p = rq.url.split('?')[0];
@@ -2364,6 +2384,7 @@ const srv = await (async () => {
       body = Buffer.from(String(body).replace('<html lang="en">',
         `<html lang="en" data-check="${ctx0.marker}">`));
     }
+    if (ctx0.count) ctx0.counted[p] = (ctx0.counted[p] || 0) + body.length;
     rs.writeHead(200, {
       'content-type': TYPES[p.slice(p.lastIndexOf('.'))] || 'application/octet-stream',
       'cache-control': 'no-store',
@@ -2386,6 +2407,8 @@ const ctx = {
   },
   get swap() { return ctx0.swap; }, set swap(v) { ctx0.swap = v; },
   get marker() { return ctx0.marker; }, set marker(v) { ctx0.marker = v; },
+  get count() { return ctx0.count; }, set count(v) { ctx0.count = v; },
+  get counted() { return ctx0.counted; }, set counted(v) { ctx0.counted = v; },
 };
 
 for (const name of chosen) {

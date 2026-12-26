@@ -2393,3 +2393,36 @@ the stylesheet, after everything else. They correct rules of exactly the
 same specificity, so source order is the only thing deciding, and the
 first version of them was written next to the other phone rules halfway
 up the file and simply lost.
+
+## What a visit costs
+
+A visit used to cost two and a half megabytes, every time, and most of
+that was the same files over and over.
+
+The page itself was in the worker's shell list twice, once as `./` and
+once as `index.html`, which are the same half megabyte under two names,
+so a first visit fetched it three times: once to open it and once for
+each entry. The fetch handler already answers a navigation with the
+cached index.html, so one name is enough.
+
+Everything of ours that is not the page is a file that changes only when
+the site is published, and network first asked for every one of them on
+every visit: a third of a megabyte of player positions, the squad
+photos, the list of pictures, each time somebody opened the app. Those
+come from the cupboard at once now and are fetched behind the scenes for
+next time, and a copy taken in the last six hours is taken as current
+and not asked about at all. The page stays network first, because the
+page is the app and a change published has to arrive the next time
+somebody opens it, not the time after.
+
+Measured on a phone-sized browser against a server that sends no 304s,
+which is the worst case: first visit 1.93 MB instead of 2.39, second
+0.71, and every visit after that 0.47, which is the page and the
+worker and nothing else. On GitHub Pages an unchanged page comes back
+304 and costs nothing at all, so the real steady state is smaller
+again.
+
+The check counts the bytes the server hands out across a settled visit
+and asks that nothing but the page and the worker is among them. Putting
+everything back on network first fails it with a megabyte and six files
+named.
