@@ -156,6 +156,9 @@ def check_painter(ok):
     raw = re.findall(r'fillStyle\s*=\s*tm\.(?:bg|fg)', body)
     ok('the picture of the draw inks its badges the way the page does',
        not raw and 'clubKit(' in body, ', '.join(raw[:3]))
+    # and the group list on the page itself, which was doing the same thing
+    markup = re.findall(r'background:\$\{t\.bg\}|color:\$\{t\.fg\}', t)
+    ok('and so does the group list on the page', not markup, ', '.join(markup[:2]))
 
 
 def main():

@@ -2466,8 +2466,15 @@ red on sky at 2.4, Napoli's white on light blue at 3.0. Three letters
 at badge size in any of those is a smudge, and the picture is the thing
 that actually gets sent round.
 
-The painter asks `clubKit` now, so the picture and the page agree.
+The painter asks `clubKit` now. So does the group list on the page,
+which turned out to be doing exactly the same thing: the check that was
+in place tested what `clubKit` returns, which was right all along, and
+neither of the two places that actually draw a badge was asking it.
 Celta's badge is still Celta's sky blue, with dark letters on it.
+
+Three badges stay a little under the bar, Arsenal at 4.49, Sunderland
+at 4.48 and Athletic at 4.26, and that is the right answer: neither
+white nor dark reaches 4.5 on those reds, and the colour is the club.
 
 A pixel check on the painted canvas was the obvious thing and is not
 worth having: locating a badge by scanning for runs of one colour finds

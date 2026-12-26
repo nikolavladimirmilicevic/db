@@ -4985,9 +4985,14 @@ function render(groups){
     const mini=g.map(t=>`<i style="background:var(--${t.nat.toLowerCase()})"></i>`).join('');
     let rows='';
     for(const t of g){
+      /* The pool's own pair is the club's, chosen to look like the club
+         rather than to be read, and some of them are two to one. The same
+         rule the rest of the site inks badges by: keep the colour the club
+         is known by, take the ink that can be read on it. */
+      const kit = (typeof clubKit==="function") ? clubKit(t.name||t.disp) : {bg:t.bg,fg:t.fg};
       rows+=`<div class="row nat-${t.nat}">
         <span class="pot">P${t.pot}</span>
-        <span class="badge" style="background:${t.bg};color:${t.fg}">${t.code}</span>
+        <span class="badge" style="background:${kit.bg};color:${kit.fg}">${t.code}</span>
         <span class="name">${t.disp||t.name}</span>
         <span class="nat"><img class="natflag" src="${FLAGDATA[t.nat]}" alt="${t.nat}"><b class="t-${t.nat}">${t.nat.toUpperCase()}</b></span>
       </div>`;
