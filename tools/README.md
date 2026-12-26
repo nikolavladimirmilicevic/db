@@ -2214,3 +2214,35 @@ points breakdown under the season's standings, the records under the
 all-time table, this season's meetings under the head-to-head result,
 and ad hoc under the tournaments. A check now walks every inline head
 and asks that a section head opened the section it sits in.
+
+## The stylesheet, audited two ways
+
+A hundred and fifty kilobytes of CSS is worth asking what of it still
+paints anything. I tried it in a browser first, with `tools/css_audit.mjs`:
+it drives every page, every tab, every state it can reach and asks after
+each one which selectors matched. It reported two hundred and eight
+selectors matching nothing, and almost all of them were alive. A rule
+only applies in a state the harness never reached (a printer, a draw
+actually drawn, a tactics plan opened) and the audit calls it dead. It
+stays in the tools folder because the list is worth reading, but it is
+an audit to judge by eye, never a check.
+
+Two things it did teach. A style rule now carries an empty `cssRules`
+of its own, because CSS nesting exists, so a walker that asks "has
+children?" before "has a selector?" sends every rule down the wrapper
+branch and finds nothing at all while reporting a clean sheet; that was
+the first version of it. And the honest question is textual, not
+visual: a class the sheet paints and the rest of the file never names
+is dead whatever state the page is in.
+
+The data check already asked that, and was letting a family through: it
+condemned a rule only when every class of every part of its selector
+was dead, so `.scorer .lab` survived, alive-looking on the strength of
+`.lab`, long after nothing was a `.scorer`. One dead class anywhere in
+a part is enough now, and the failure names which class. That found six
+leftovers from designs that are gone, `.scorer`, `.ovr`, `.attr`,
+`.sq-card`, `.stat` and `.capture-ready` (which the picture painter
+left behind when it stopped using html2canvas), plus `.tf-wrap` and
+`.tots-note`. About 1.2 KB, which is nothing; the point is that the
+sheet is now wholly live, and a name that stops being used fails a
+check the same day.

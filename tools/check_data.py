@@ -191,8 +191,12 @@ def main():
             continue
         parts = [x.strip() for x in sel.split(',')]
         cls = [set(re.findall(r'\.([A-Za-z][A-Za-z0-9_-]*)', x)) for x in parts]
-        if parts and all(c and c <= dead for c in cls):
-            doomed.append(sel)
+        # It used to ask that every class of every part of the selector be
+        # dead, which let a whole family through: '.scorer .lab' is a rule
+        # about nothing once nothing is a .scorer, however alive .lab is.
+        # One dead class anywhere in a part is enough to condemn it.
+        if any(c & dead for c in cls):
+            doomed.append(sel + ' [' + ','.join(sorted(set().union(*cls) & dead)) + ']')
     ok('no rule that can never apply', not doomed, '; '.join(doomed[:3]))
 
     # And the other direction: code nothing can reach. A function whose name
