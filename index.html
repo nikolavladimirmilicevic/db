@@ -1441,7 +1441,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="hero season-hero">
     <div class="hero-bg"></div>
     <div class="wrap">
-      <a class="back-link" href="#top">&larr; Overview</a>
+      <a class="back-link" href="#squad">&larr; Squad</a>
       <div class="pp-top">
         <div class="pp-photo" id="pp-photo"></div>
         <div class="pp-id">
@@ -1462,10 +1462,12 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
         <tbody id="pp-career"></tbody>
       </table>
     </div>
-    <div class="perf-head">Trophy cabinet <span id="pp-trophy-sub">league titles</span></div>
-    <div class="pp-trophies" id="pp-trophies"></div>
-    <div id="pp-season"></div>
   </section>
+  <section class="wrap">
+    <div class="sec-head"><div class="idx">HONOURS</div><div class="sec-title"><h2>Trophy Cabinet</h2><p id="pp-trophy-sub">league titles</p></div></div>
+    <div class="pp-trophies" id="pp-trophies"></div>
+  </section>
+  <section class="wrap" id="pp-season"></section>
 </div>
 
 <div id="img-lightbox" class="lightbox" hidden onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Picture">
@@ -2008,6 +2010,15 @@ function renderSquad(){
    nothing waits for it and nothing breaks if it never comes. 262 KB on disk,
    121 over the wire, asked for once and cached. */
 let PES_DB = null, PES_POS_ASKED = false, LAST_PLAYER = null, SEASON_REDRAW = null;
+/* Open a player's address straight off (which is what the menu's submenu and
+   any link somebody passes on both do) and the page drew before the season
+   had arrived, so its this-season block said the season could not be loaded
+   and then sat there saying it while the season quietly landed behind it.
+   Whatever lands redraws the man on the screen. */
+function redrawPlayer(){
+  const pp = document.getElementById("player-page");
+  if(pp && !pp.hidden && LAST_PLAYER && typeof renderPlayer === "function") renderPlayer(LAST_PLAYER);
+}
 const PES_POSN = ["GK","CB","LB","RB","DMF","CMF","LMF","RMF","AMF","LWF","RWF","SS","CF"];
 const PES_LINE = {GK:"GK",CB:"DF",LB:"DF",RB:"DF",DMF:"MF",CMF:"MF",LMF:"MF",RMF:"MF",AMF:"MF",LWF:"FW",RWF:"FW",SS:"FW",CF:"FW"};
 const PES_SIDE = {LB:-1,LMF:-1,LWF:-1,RB:1,RMF:1,RWF:1};
@@ -2074,8 +2085,7 @@ function loadPesPositions(){
       /* draw again whatever is on the screen that reads positions */
       if(typeof computeTOTS === "function") computeTOTS();
       if(typeof SEASON_REDRAW === "function") SEASON_REDRAW();
-      const pp = document.getElementById("player-page");
-      if(pp && !pp.hidden && LAST_PLAYER && typeof renderPlayer === "function") renderPlayer(LAST_PLAYER);
+      redrawPlayer();
     })
     .catch(() => {});
 }
@@ -3011,12 +3021,12 @@ async function tryLiveScorers(){
   LIVE_OK.scorers = true;
   const list = parse26i(await res.text());
   if(!list.length){
-    SCORERS_LIST = []; renderScorersView(); computeTOTS();
+    SCORERS_LIST = []; renderScorersView(); computeTOTS(); redrawPlayer();
     const sb1=document.getElementById("sb-scorer"), sb2=document.getElementById("sb-assist");
     if(sb1) sb1.innerHTML = "\u2014"; if(sb2) sb2.innerHTML = "\u2014";
     return;
   }
-  SCORERS_LIST = list; renderScorersView(); computeTOTS();
+  SCORERS_LIST = list; renderScorersView(); computeTOTS(); redrawPlayer();
   const surname = p => p.player.split(" ").pop();
   const topTotal   = list[0];
   const topGoals   = [...list].sort((a,b)=>b.g-a.g)[0];
@@ -3088,7 +3098,7 @@ async function tryLiveTournaments(){
   const list = await loadTournaments();
   LIVE_OK.tourns = true;
   UPCOMING_TOURNAMENTS = list.filter(t=>t.upcoming); CUR_TOURNAMENTS = list.filter(t=>!t.upcoming); renderTournsView(); renderLatest(); computeTOTS(); renderUpcoming(); if(window.drawsDataChanged) window.drawsDataChanged(); if(typeof fillOverview==="function") fillOverview();
-  if(document.getElementById("h2h-result")) renderH2H(); renderRace();
+  if(document.getElementById("h2h-result")) renderH2H(); renderRace(); redrawPlayer();
 }
 
 /* ---------- LIVE: all-time placings from the all-time feed ---------- */
@@ -3528,7 +3538,7 @@ function renderPlayer(nick){
   document.getElementById("pp-stats").innerHTML = stats;
   const T='<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12v3a5 5 0 0 1-4 4.9V15h2v2h-8v-2h2v-3.1A5 5 0 0 1 6 7V4Z"/></svg>';
   document.getElementById("pp-trophies").innerHTML = titles>0 ? T.repeat(titles) : `<span class="none">No league titles yet.</span>`;
-  document.getElementById("pp-trophy-sub").textContent = titles===1 ? "1 league title" : titles+" league titles";
+  document.getElementById("pp-trophy-sub").textContent = titles===1 ? "One league title." : (titles ? titles+" league titles." : "No league titles yet.");
   // this season: clubs used + footballers fielded (from current tournaments)
   const inTeam=(by,n)=>(by||"").split(" + ").map(x=>x.trim()).includes(n);
   const myT=(CUR_TOURNAMENTS||[]).filter(t=>t.teams.some(tm=>inTeam(tm.by,nick)));
@@ -3575,10 +3585,10 @@ function renderPlayer(nick){
     const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   let seasonHtml="";
-  if(xi.length) seasonHtml += `<div class="perf-head">Winning Eleven <span>best XI by points won, finishes and performances \u00b7 ${formation}</span></div>`
+  if(xi.length) seasonHtml += `<div class="sec-head"><div class="idx">THIS SEASON</div><div class="sec-title"><h2>Winning Eleven</h2><p>Best XI by points won, finishes and performances \u00b7 ${formation}</p></div></div>`
     + xiPitchHtml(XR, dot);
   const clubOrd=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
-  if(clubArr.length) seasonHtml += `<div class="perf-head">Clubs this season <span>points won, finishes and appearances</span></div>`
+  if(clubArr.length) seasonHtml += `<div class="sec-head"><div class="idx">CLUBS</div><div class="sec-title"><h2>Clubs This Season</h2><p>Points won, finishes and appearances.</p></div></div>`
     + `<div class="table-card"><table><thead><tr><th class="name">Club</th><th>Pts</th><th>Used</th><th class="club-fins-h">Finishes</th></tr></thead><tbody>`
     + clubArr.map(c=>{ const fins=c.g.map((n,i)=> n?(i<3?`${n}\u00d7<span class="rk rk-${i+1}">${i+1}</span>`:`${n}\u00d7${clubOrd[i]}`):"").filter(Boolean).join(" \u00b7 ")||"\u2014";
         return `<tr><td class="name-cell"><span class="nm">${c.c}</span></td><td class="pts">${nf(c.pts)}</td><td>${c.n}</td><td class="club-fins">${fins}</td></tr>`; }).join("")
@@ -3588,7 +3598,7 @@ function renderPlayer(nick){
      vanished, leaving the page ending on the trophy cabinet. */
   if(!seasonHtml){
     const loaded = typeof LIVE_OK!=="undefined" && (LIVE_OK.scorers || LIVE_OK.tourns);
-    seasonHtml = `<div class="perf-head">This season</div><div class="loading-cell">`
+    seasonHtml = `<div class="sec-head"><div class="idx">THIS SEASON</div><div class="sec-title"><h2>This Season</h2></div></div><div class="loading-cell">`
       + (loaded ? `${esc0(nick)} has not played a tournament this season yet.`
                 : `Could not load this season. ${RETRY}`) + `</div>`;
   }

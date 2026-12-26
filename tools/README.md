@@ -2131,3 +2131,32 @@ The check scrolls the wrapper 300 across and asserts the cell is still
 within two pixels of the wrapper's left edge, that its background is
 opaque, and that it still has a name in it. Removing `position:sticky`
 fails it with `held:false`.
+
+## The page about one man
+
+The player page had never been looked at with a season in front of it,
+and three things were wrong with it.
+
+Open a player's address cold, which is what the menu's own submenu and
+any link somebody passes on both do, and the page drew before the
+season had arrived. Its this-season block said the season could not be
+loaded and then sat there saying it while the season landed behind it:
+nothing redrew the page. The PES positions file already redrew it when
+that landed, so the fault showed or did not show depending on which of
+the two won the race. Both sheets now call `redrawPlayer()` when they
+land. The check holds the tournaments feed back by a second so the
+season certainly arrives last, and asserts the Winning Eleven is on the
+page at the end of it. Taking the redraw out fails it.
+
+Its blocks were headed two different ways: Career wore the kicker and
+title every other page uses, and the trophy cabinet, the eleven and the
+clubs wore the small inline sub-heading meant for a block inside a
+section. The season page gives all six of its blocks the full heading,
+so this one now does too, each in its own section: CAREER, HONOURS,
+THIS SEASON, CLUBS.
+
+Its back link said Overview, like every other page's, but a player is
+not reached from the overview: he is reached from the squad. It says
+Squad and goes to `#squad`. The check that every page goes back the
+same way now asks instead that every page goes back where it says it
+does, with the player page the one exception and exactly one of them.

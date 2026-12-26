@@ -335,12 +335,19 @@ async function checkPage(ctx) {
       .map(e => e.textContent.trim()),
     oddEyebrow: [...document.querySelectorAll('.page .eyebrow')].filter(e => !e.closest('.hero')).length,
     backs: [...document.querySelectorAll('.page .back-link')].map(a => a.textContent.trim()),
+    backTargets: [...document.querySelectorAll('.page .back-link')].map(a => a.getAttribute('href')),
   }));
   ok('no eyebrow is numbered any more', heads.numbered.length === 0, heads.numbered.slice(0, 3).join(' | '));
   ok('no page wears the older eyebrow', heads.oddEyebrow === 0, heads.oddEyebrow + ' left');
-  ok('and every page goes back the same way',
-     heads.backs.length >= 10 && new Set(heads.backs).size === 1,
-     [...new Set(heads.backs)].join(' | '));
+  /* Every page off the overview goes back to it. A player's page is the one
+     page that hangs off another: it is reached from the squad, so that is
+     where its back link says it goes and where it goes. */
+  const backPairs = heads.backs.map((label, i) => label + ' ' + heads.backTargets[i]);
+  ok('and every page goes back where it says it does',
+     heads.backs.length >= 10 &&
+     backPairs.every(s => s === '\u2190 Overview #top' || s === '\u2190 Squad #squad') &&
+     backPairs.filter(s => /Squad/.test(s)).length === 1,
+     [...new Set(backPairs)].join(' | '));
 
   /* The career table draws the field a man finished in: one rung for every
      man who played that season, his own lit. The picture has to agree with
@@ -1722,6 +1729,33 @@ async function checkLive(ctx) {
   ok('the head of a long table follows the bar down the page',
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
+
+  /* A player's address opened cold draws before the season has arrived.
+     It used to say the season could not be loaded and then sit there
+     saying it while the season landed behind it. */
+  const ppp = await ctx.newPage();
+  await serveFakeSheet(ppp);
+  /* Held back a second so the season certainly lands after the page has
+     drawn, which is the case the redraw exists for. */
+  await ppp.route('**/pub?gid=160889214*', async r => {
+    await new Promise(res => setTimeout(res, 1200)); await r.fallback();
+  });
+  await ppp.goto(ctx.base + '#player-Mili');
+  await ppp.waitForTimeout(6000);
+  const pls = await ppp.evaluate(() => {
+    const el = document.getElementById('pp-season');
+    return { txt: (el.textContent || '').trim(),
+             heads: [...document.querySelectorAll('#player-page .sec-head .idx')].map(e => e.textContent),
+             perfHeads: document.querySelectorAll('#player-page .perf-head').length,
+             back: (document.querySelector('#player-page .back-link') || {}).hash };
+  });
+  await ppp.close();
+  ok('a player page opened cold catches up when the season lands',
+     !/Could not load this season/.test(pls.txt) && /Winning Eleven/.test(pls.txt), pls.txt.slice(0, 70));
+  ok('every block of the player page is headed like every other page',
+     pls.heads.length === 4 && pls.perfHeads === 0, JSON.stringify(pls.heads) + ' perf:' + pls.perfHeads);
+  ok('a player page points back at the squad it came from',
+     pls.back === '#squad', String(pls.back));
 
   /* Ten seasons across and four hundred pixels of phone: scrolled right,
      the all-time table was a grid of medals with no way of telling whose
