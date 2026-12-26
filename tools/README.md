@@ -1893,3 +1893,30 @@ completed season's page, which the site sorts out by reading them. It also
 runs two more tournaments, an ad hoc and an annual, so all four category
 colours are exercised. The ad hoc section is checked both ways: filled when
 the tab answers, and saying so when a route is made to answer 404.
+
+### The same count, told three ways
+
+The number of titles a man has was worked out in three places from two
+sources. The squad card and the player page used `squadStats`, which until
+this morning counted first places in the all-time table. The board counted
+champions in the roll of honour. The head to head had a third count of its
+own, straight off the man's all-time row.
+
+The all-time table stops at its last completed season; the roll of honour
+runs to this one. So the man who won the most recent season was shown with
+one title on the board, none on his card, and none again beside his face in
+the head to head, on the same site, in the same minute. All three go
+through `squadStats` now, which counts the roll of honour, and a check
+reads the head to head's own words.
+
+### Dead CSS: a negative result
+
+The audit that looks for rules nothing can match gives candidates, not
+verdicts. With every tab of the sheet answered it is down from 330 selectors
+to 162, and nearly all of what is left is a state this workspace cannot
+reach rather than a rule nobody needs: the empty gallery, a season whose
+sheet failed, the breakdown's month columns, the spinner on the refresh
+button. The case that can be decided, a rule whose class never appears
+anywhere in the file, is already covered by "no rule that can never apply"
+in check_data.py, and it passes. Removing anything further would be removing
+things on a guess, so nothing was removed.

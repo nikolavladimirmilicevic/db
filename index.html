@@ -2565,9 +2565,12 @@ function renderH2H(){
     shared.push({yr,pa,pb,win});
   });
   const rank = n => rows.findIndex(r=>r.name===n)+1;
-  const titles = row => row.places.filter(p=>p===1).length;
+  /* The all-time table stops at its last season, so counting a man's
+     titles from his row alone leaves out whatever he has won since. The
+     squad card learned this already; the head to head had its own count. */
+  const titles = nick => squadStats(nick).titles;
   const fin = p => p===1?"pl-1":p===2?"pl-2":p===3?"pl-3":"pl-x";
-  const team = (nick,cls) => `<div class="h2h-team">${IMG[nick]?`<img class="ph" src="${IMG[nick]}" alt="${nick}">`:""}<div class="nm2 ${cls}">${plink(nick)}</div><div class="sub">All-Time #${rank(nick)} \u00b7 ${titles(nick===a?rowA:rowB)} ${titles(nick===a?rowA:rowB)===1?'title':'titles'}</div></div>`;
+  const team = (nick,cls) => `<div class="h2h-team">${IMG[nick]?`<img class="ph" src="${IMG[nick]}" alt="${nick}">`:""}<div class="nm2 ${cls}">${plink(nick)}</div><div class="sub">All-Time #${rank(nick)} \u00b7 ${titles(nick)} ${titles(nick)===1?'title':'titles'}</div></div>`;
   const table = shared.length ? `<div class="table-card" style="margin-top:6px"><table>
       <thead><tr><th class="name">Season</th><th>${a}</th><th>${b}</th><th>Ahead</th></tr></thead>
       <tbody class="h2h-tbody">${shared.map(r=>`<tr>
@@ -2581,7 +2584,7 @@ function renderH2H(){
   const avg=arr=>arr.length?arr.reduce((x,y)=>x+y,0)/arr.length:null;
   const avgA=avg(finsA), avgB=avg(finsB);
   const bestA=finsA.length?Math.min(...finsA):null, bestB=finsB.length?Math.min(...finsB):null;
-  const titA=titles(rowA), titB=titles(rowB);
+  const titA=titles(a), titB=titles(b);
   const cmp=(label,va,vb,aw2,bw2,fmt)=>`<div class="cmp"><span class="v va ${aw2?'win':''}">${va==null?'-':fmt(va)}</span><span class="k">${label}</span><span class="v vb ${bw2?'win':''}">${vb==null?'-':fmt(vb)}</span></div>`;
   const compare = shared.length ? `<div class="h2h-compare">
     ${cmp("Avg finish", avgA, avgB, avgA!=null&&avgB!=null&&avgA<avgB, avgA!=null&&avgB!=null&&avgB<avgA, v=>v.toFixed(1))}

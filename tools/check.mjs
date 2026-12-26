@@ -1697,6 +1697,25 @@ async function checkLive(ctx) {
   ok('a man who won the last completed season is shown with that title',
      nino && nino.titles >= 1 && nino.best === 1, JSON.stringify(nino));
 
+  /* The same count, in the third place it is shown. The head to head had
+     its own, straight off the all-time row, so a man's title from a season
+     after that table ends was missing from his name and from the row that
+     compares the two of them. */
+  await pg.goto(ctx.base + '#h2h');
+  await pg.waitForTimeout(2500);
+  const h2h = await pg.evaluate(() => {
+    const a = document.getElementById('h2h-a'), b = document.getElementById('h2h-b');
+    a.value = 'Mili'; a.dispatchEvent(new Event('change'));
+    b.value = 'Nino'; b.dispatchEvent(new Event('change'));
+    const el = document.getElementById('h2h-result');
+    const subs = [...el.querySelectorAll('.h2h-team .sub')].map(e => e.textContent.trim());
+    const rows = [...el.querySelectorAll('.h2h-stat, .h2h-compare .row, .h2h-mid div')]
+      .map(e => e.textContent.replace(/\s+/g, ' ').trim());
+    return { subs, titles: rows.filter(r => /title/i.test(r)) };
+  });
+  ok('the head to head counts titles the same way the rest of the site does',
+     h2h.subs.length === 2 && /1 title\b/.test(h2h.subs[1]), JSON.stringify(h2h.subs));
+
   /* The eleven was a pitch and nothing else: the only way to learn why a
      man was on it was to hover his badge, which a phone cannot do. */
   await pg.goto(ctx.base + '#bestxi');
