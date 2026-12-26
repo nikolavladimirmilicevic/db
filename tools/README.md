@@ -2078,3 +2078,19 @@ focuses one and opens it.
 
 Everything else came back clean: no stop is invisible, nothing on a hidden
 page can be tabbed to, and every stop draws the focus ring.
+
+### The pick order asked a question it could answer itself
+
+The pairs panel has always opened with all four men in it. The pick order
+panel next to it opened with nobody selected, so the first thing it said to
+anybody who pressed its button was "Select at least two competitors" —
+telling him off for not choosing before he had chosen anything, in a league
+of four where the answer is almost always all of them. It starts with
+everybody in it now, like its neighbour. A check presses both buttons
+straight off and fails if either answers with a complaint instead of a
+draw.
+
+The rest of the controls were gone over with a season in place and all
+work: the five tournament filters, the player filter, the six sortable
+columns on the performances table, the two head-to-head pickers and the
+four draw panels.

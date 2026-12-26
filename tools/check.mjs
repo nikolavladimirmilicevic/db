@@ -1830,8 +1830,33 @@ async function checkLive(ctx) {
      first > 0 && asked - first < 5, first + ' then ' + asked);
   await bare.close();
 
+  await pg.goto(ctx.base + '#draw');
+  await pg.waitForTimeout(3000);
+  /* The pairs panel starts with everybody in it. The pick order panel
+     started with nobody, so pressing its button told you off for not
+     choosing enough people before you had chosen anybody. */
+  const ready = await pg.evaluate(async () => {
+    const out = {};
+    for (const [panel, btn, res] of [['order', 'ordDraw', 'ordResult'], ['pairs', 'pairDraw', 'pairResult']]) {
+      document.querySelector('[data-panel="' + panel + '"]').click();
+      await new Promise(r => setTimeout(r, 200));
+      out[panel + 'Picked'] = document.querySelectorAll('.comp-chip.sel').length;
+      document.getElementById(btn).click();
+      await new Promise(r => setTimeout(r, 2600));
+      const e = document.getElementById(res);
+      out[panel] = e ? (e.textContent || '').trim().slice(0, 40) : '(none)';
+    }
+    return out;
+  });
+  ok('both draws start with everybody in them and draw at the first press',
+     ready.orderPicked > 1 && !/select at least/i.test(ready.order)
+       && !/select at least|pick four/i.test(ready.pairs),
+     JSON.stringify(ready));
+
   /* The tiles were divs with the click handled on the grid, so not one of
      seventy-seven pictures could be reached without a mouse. */
+  await pg.goto(ctx.base + '#gallery');
+  await pg.waitForTimeout(2500);
   const keys = await pg.evaluate(async () => {
     const tiles = [...document.querySelectorAll('#gallery-grid .gallery-item')];
     const named = tiles.filter(b => /picture \d+ of \d+/i.test(b.getAttribute('aria-label') || '')).length;

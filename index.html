@@ -5014,6 +5014,11 @@ function drawsSyncData(){
     const changed=list.join("|")!==ACTIVE.join("|");
     ACTIVE=list; ACTIVE_STATE="ok";
     if(ACTIVE.length===4 && pairsSel.size===0) ACTIVE.forEach(n=>pairsSel.add(n));
+    /* The pairs panel has always started with everybody in it. The pick
+       order panel started with nobody, so the first thing it said to
+       anybody who pressed its button was that he had not chosen enough
+       people, which is a question it could have answered itself. */
+    if(orderSel.size===0) ACTIVE.forEach(n=>orderSel.add(n));
     if(changed){ refreshOrder(); refreshPairs(); }
   }
   const ups=(typeof UPCOMING_TOURNAMENTS!=="undefined" && UPCOMING_TOURNAMENTS) ? UPCOMING_TOURNAMENTS : [];
