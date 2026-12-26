@@ -1723,6 +1723,31 @@ async function checkLive(ctx) {
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
+  /* Ten seasons across and four hundred pixels of phone: scrolled right,
+     the all-time table was a grid of medals with no way of telling whose
+     row was whose. */
+  const narrow = await ctx.newPage({ viewport: { width: 390, height: 844 }, isMobile: true,
+                                     serviceWorkers: 'block' });
+  await serveFakeSheet(narrow);
+  await narrow.goto(ctx.base + '#alltime');
+  await narrow.waitForTimeout(1500);
+  await narrow.waitForSelector('.alltime tbody td.pl', { timeout: 15000 });
+  const frozen = await narrow.evaluate(async () => {
+    const w = document.querySelector('.alltime-wrap');
+    w.scrollLeft = 300;
+    await new Promise(r => setTimeout(r, 300));
+    const cell = document.querySelector('.alltime tbody td.pl');
+    const cs = getComputedStyle(cell);
+    return { scrolled: w.scrollLeft,
+             held: Math.abs(cell.getBoundingClientRect().left - w.getBoundingClientRect().left) < 2,
+             opaque: !/rgba/.test(cs.backgroundColor),
+             name: (cell.textContent || '').trim() };
+  });
+  await narrow.close();
+  ok('the name stays at the edge when the all-time table is scrolled across',
+     frozen.scrolled > 100 && frozen.held && frozen.opaque && frozen.name.length > 1,
+     JSON.stringify(frozen));
+
   /* An address nobody can reach by clicking is still an address somebody
      can be sent. Every one of them has to land somewhere real. */
   const strays = {};

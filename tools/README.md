@@ -2113,3 +2113,21 @@ and a sticky head inside one sticks to the box rather than to the screen;
 `overflow:clip` clips the same corners without making a box of it. A check
 scrolls a long table past its head and fails if the head is not at the bar,
 not opaque, or back inside a box.
+
+## The name you are reading the row of
+
+The sticky head fixed one half of the all-time table and left the other
+half alone. On a phone the table is 620 pixels wide inside a 340 pixel
+wrapper, so scrolling right to reach 2017 scrolls the names off the
+left, and what is left is a grid of coloured circles with nothing to
+attach them to. The name column is now sticky at `left:0` with an
+opaque background (the surface colour, and the zebra colour on even
+rows, because a see-through sticky cell shows the medals sliding under
+it) and a hairline down its right side. The head cell is sticky both
+ways at once, which works because `position:sticky` takes its offsets
+independently.
+
+The check scrolls the wrapper 300 across and asserts the cell is still
+within two pixels of the wrapper's left edge, that its background is
+opaque, and that it still has a name in it. Removing `position:sticky`
+fails it with `held:false`.

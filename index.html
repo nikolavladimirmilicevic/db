@@ -307,6 +307,15 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 .alltime tbody td{padding:8px 6px;text-align:center;border-bottom:1px solid rgba(170,160,220,.11)}
 .alltime tbody tr:last-child td{border-bottom:none}
 .alltime td.pl{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;text-align:left;padding-left:20px;white-space:nowrap}
+/* Ten seasons across and four hundred pixels of phone: scrolled right,
+   the table was a grid of medals with no way of telling whose row was
+   whose. The name stays at the left edge where it belongs, with a line
+   down its side so the column reads as held rather than broken. */
+.alltime th.pl,.alltime td.pl{position:sticky;left:0;z-index:3;background:var(--surface);
+ box-shadow:1px 0 0 rgba(170,160,220,.16)}
+.alltime thead th.pl{z-index:6;background:#251f4f}
+.alltime tbody tr:nth-child(even) td.pl{background:#353066}
+
 .alltime td.tt{font-family:'Nunito',sans-serif;font-weight:900;color:#f5c518;font-size:14px}
 .cell{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800}
 .c1{background:#f5c518;color:#33260a;font-weight:800}
