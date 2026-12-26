@@ -54,10 +54,13 @@ export const TOURNAMENTS = [
   { name: 'Majski kup',      date: '17.05.2027.', cat: 'M', order: [0, 3, 2, 1] },
   { name: 'Letnji turnir',   date: '20.06.2027.', cat: 'Q', order: [1, 2, 0, 3] },
   { name: 'Septembarski kup',date: '13.09.2027.', cat: 'M', order: [0, 1, 3, 2] },
+  { name: 'Mali turnir',     date: '27.09.2027.', cat: 'D', order: [2, 3, 0, 1] },
   { name: 'Jesenji turnir',  date: '18.10.2027.', cat: 'Q', order: [3, 0, 1, 2] },
+  { name: 'Prvenstvo 2027',  date: '29.11.2027.', cat: 'Y', order: [0, 2, 3, 1] },
 ];
 
-const PTS = { M: [1000, 600, 360, 180], Q: [2000, 1200, 720, 360] };
+const PTS = { M: [1000, 600, 360, 180], Q: [2000, 1200, 720, 360],
+              D: [300, 180, 110, 60], Y: [4000, 2400, 1440, 720] };
 
 const csv = rows => rows.map(r => r.map(c => {
   const s = c == null ? '' : String(c);
@@ -137,10 +140,51 @@ function scorersCsv() {
   return csv(rows);
 }
 
+
+/* ---- the scoring tab, and the month's mini tournaments ----------------- */
+function scoringCsv() {
+  return csv([
+    ['Bodovanje 2027'], [],
+    ['Mesto', 'Mesečni (M)', 'Kvartalni (Q)', 'Ad hoc (D)', 'Godišnji (Y)'],
+    ['1', 1000, 2000, 300, 4000],
+    ['2', 600, 1200, 180, 2400],
+    ['3', 360, 720, 110, 1440],
+    ['4', 180, 360, 60, 720],
+  ]);
+}
+function adhocCsv() {
+  return csv([
+    ['Ad hoc - Oktobar 2027'], [],
+    ['Takmičar', 'Odigrano', 'Pobede', 'Bodovi'],
+    ['Ukupno', 12, 12, 1200],
+    ...CREW.map((n, i) => [n, 3, 3 - i > 0 ? 3 - i : 0, 300 - i * 60]),
+  ]);
+}
+
+/* ---- the per-season tabs ----------------------------------------------
+   Every completed season's page asks for four tabs and works out which is
+   which by reading them, so the same four shapes serve every year. The
+   gids come out of index.html, which is where the site keeps them. */
+function seasonGids() {
+  const src = readFileSync(join(HERE, '..', 'index.html'), 'utf8');
+  const block = src.slice(src.indexOf('const SEASON_GIDS'), src.indexOf('const LEGACY_GID'));
+  const out = {};
+  for (const m of block.matchAll(/(\d{4}):\s*\[([^\]]+)\]/g)) {
+    const gids = m[2].match(/"(\d+)"/g).map(s => s.replace(/"/g, ''));
+    gids.forEach((g, i) => { out[g] = [tableCsv, scorersCsv, tournamentsCsv, scoringCsv][i]; });
+  }
+  const legacy = src.slice(src.indexOf('const LEGACY_GID'), src.indexOf('\n', src.indexOf('const LEGACY_GID')));
+  for (const m of legacy.matchAll(/"(\d+)"/g)) out[m[1]] = scoringCsv;
+  return out;
+}
+
 const TABS = {
   '528457305': tableCsv,      // the table
   '160889214': tournamentsCsv,// the tournaments
   '1812145198': scorersCsv,   // the performances
+  '493895695': scoringCsv,    // how points are awarded
+  '279143934': adhocCsv,      // this month's mini tournaments
+  ...seasonGids(),            // every completed season's four tabs
 };
 
 /* Put this on a Playwright page or context and the site believes it has a

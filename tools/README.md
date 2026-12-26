@@ -1868,3 +1868,28 @@ written under the pitch now, a row a man in picking order: name, position
 and club, where his teams finished, apps, points and rating, with the
 captain marked. Eleven checks run against the made-up season, and each one
 was watched failing with its fix taken back out.
+
+### Hidden, and on the screen at the same time
+
+With every tab of the sheet answered, the season page of a completed season
+opened fully for the first time here: the final table with its form pips,
+the breakdown, every performance, the tournaments, the eleven and the
+scoring. Under the champion sat an empty bordered bar the width of the page.
+
+It was the failure box. `seasonOK` sets `hidden` on it and empties it, and
+`.sp-fail{display:flex}` beats the hidden attribute, because a display rule
+always does. So every season that loaded carried an empty box saying
+nothing, and the check that counts `.sp-fail:not([hidden])` was happy
+because the attribute really was set.
+
+`[hidden]{display:none!important}` at the top of the sheet, and a check that
+walks all thirteen pages and fails if anything carries `hidden` while its
+computed display says otherwise. That is the general form of the bug, so
+that is the form the check takes.
+
+The made-up season now covers every tab the site asks for: the scoring
+rules, this month's mini tournaments, and the four tabs behind each
+completed season's page, which the site sorts out by reading them. It also
+runs two more tournaments, an ad hoc and an annual, so all four category
+colours are exercised. The ad hoc section is checked both ways: filled when
+the tab answers, and saying so when a route is made to answer 404.

@@ -53,6 +53,12 @@
   --pitch-b:#2d561c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+/* A rule that sets display beats the hidden attribute, which is how the
+   season page came to carry an empty bordered bar under its champion on
+   every season that loaded: the failure box was hidden and displayed at
+   the same time, and flex won. Nothing the page has put away is on the
+   screen. */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--white);font-family:'Nunito',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}

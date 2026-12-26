@@ -1674,7 +1674,7 @@ async function checkLive(ctx) {
   ok('and the board draws it', home.bars === 4 && home.pitch && home.pips > 0,
      JSON.stringify({ bars: home.bars, pips: home.pips, pitch: home.pitch }));
   ok('and names the tournament last played',
-     /Jesenji turnir/.test(home.last) && /18\.10\.2027/.test(home.last), home.last.replace(/\s+/g, ' '));
+     /Prvenstvo 2027/.test(home.last) && /29\.11\.2027/.test(home.last), home.last.replace(/\s+/g, ' '));
 
   /* The live table writes the leader of the unfinished season into that
      year's champion, which the hall of fame prints under "Leader". The
@@ -1719,11 +1719,26 @@ async function checkLive(ctx) {
   await pg.waitForTimeout(3000);
   const tourn = await pg.evaluate(() => ({
     cards: document.querySelectorAll('.tourn').length,
-    adhoc: (document.getElementById('adhoc-table').textContent || '').trim(),
+    cats: [...new Set([...document.querySelectorAll('.tourn-cat')].map(e => e.textContent.trim()))].sort().join(),
+    adhoc: document.querySelectorAll('#adhoc-table tr').length,
   }));
-  ok('every tournament of the season is on its page', tourn.cards === 8, tourn.cards + ' cards');
-  ok('and a tab that does not answer says so instead of leaving a hole',
-     /could not load/i.test(tourn.adhoc) && /try again/i.test(tourn.adhoc), tourn.adhoc.slice(0, 50));
+  ok('every tournament of the season is on its page, of every kind',
+     tourn.cards === 10 && tourn.cats === 'Ad hoc,Annual,Monthly,Quarterly',
+     tourn.cards + ' cards: ' + tourn.cats);
+  ok('and this month\u2019s mini tournaments under them', tourn.adhoc >= 5, tourn.adhoc + ' rows');
+
+  /* That section used to return quietly on a bad answer, leaving a heading
+     with a rule under it and nothing else, which is the one shape this
+     site does not allow. */
+  await pg.route('**/docs.google.com/**gid=279143934**', r => r.fulfill({ status: 404, body: 'no' }));
+  /* the page is already here, and a goto to the same address only moves
+     the fragment: the tab is asked for again on a reload */
+  await pg.reload();
+  await pg.waitForTimeout(3500);
+  const gone = await pg.evaluate(() => (document.getElementById('adhoc-table').textContent || '').trim());
+  ok('and when that tab does not answer, it says so instead of leaving a hole',
+     /could not load/i.test(gone) && /try again/i.test(gone), gone.slice(0, 50));
+  await pg.unroute('**/docs.google.com/**gid=279143934**');
 
   /* The gallery used to learn its own contents from the GitHub API, which
      answers nothing at all anywhere but github.io and runs out sixty calls
@@ -1734,6 +1749,21 @@ async function checkLive(ctx) {
   const shown = await pg.evaluate(() => document.querySelectorAll('#gallery-grid .gallery-item img').length);
   ok('the gallery shows every picture in the repository without asking anybody',
      shown === pics && shown > 0, shown + ' of ' + pics);
+
+  /* A rule that sets display beats the hidden attribute. The season page
+     carried an empty bordered bar under its champion on every season that
+     loaded, because the failure box was hidden and flex at once. */
+  const ghosts = new Set();
+  for (const h of ['', '#season', '#tournaments', '#bestxi', '#squad', '#h2h', '#history',
+                   '#alltime', '#gallery', '#draw', '#tactics', '#season-2024', '#player-Mili']) {
+    await pg.goto(ctx.base + h);
+    await pg.waitForTimeout(h ? 1800 : 5000);
+    (await pg.evaluate(() => [...document.querySelectorAll('[hidden]')]
+      .filter(e => getComputedStyle(e).display !== 'none')
+      .map(e => e.id || e.className || e.tagName))).forEach(g => ghosts.add(g));
+  }
+  ok('nothing the page has put away is still on the screen',
+     ghosts.size === 0, [...ghosts].slice(0, 4).join(', '));
 
   ok('and none of it throws', errs.length === 0, errs[0] || '');
   await pg.close();
