@@ -90,7 +90,7 @@
   th,td{border-bottom:1px solid #ddd!important;color:#111!important}
   .xi-pitch,.pitch,.ov-bar i,.fp,.sk-p,.tourn-cat,.xi-dot{
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sec-head,h2,h3{break-after:avoid;page-break-after:avoid}
+  .sec-head,h1,h2,h3{break-after:avoid;page-break-after:avoid}
   @page{margin:14mm}
 }
 
@@ -168,8 +168,8 @@ section.wrap{padding-top:22px;padding-bottom:22px}
 .sec-head .idx{font-family:'Nunito',sans-serif;color:var(--muted);font-size:12px;letter-spacing:.2em;margin-bottom:8px}
 .sec-title{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 @media(max-width:760px){.sec-title{flex-direction:column;align-items:stretch;gap:6px}}
-.sec-title h2{flex:0 0 auto}
-.sec-head h2{font-family:'Nunito',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:.01em;margin:0}
+.sec-title h1,.sec-title h2{flex:0 0 auto}
+.sec-head h1,.sec-head h2{font-family:'Nunito',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:.01em;margin:0}
 .sec-head p{color:var(--muted);font-size:14px;flex:1 1 0;min-width:0;text-align:left;margin:0}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px;font-family:'Nunito',sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
@@ -703,8 +703,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .hero-h1{margin:0;font-size:0;line-height:0}
 .hero-logo{--lw:min(520px,74vw);width:var(--lw);height:auto;display:block;margin:2px 0 6px calc(var(--lw) * -.102);filter:drop-shadow(0 3px 16px rgba(6,4,20,.7))}
 .foot-pic{height:44px;opacity:.92;flex:none;margin-left:-8px}
-.sec-head h2,.year .yr,.pts,.pos,.sb-cell .val,.tt,.cell,.ttl-n,.eyebrow{font-family:'Fredoka',sans-serif}
-.sec-head h2,.year .yr{font-weight:600}
+.sec-head h1,.sec-head h2,.year .yr,.pts,.pos,.sb-cell .val,.tt,.cell,.ttl-n,.eyebrow{font-family:'Fredoka',sans-serif}
+.sec-head h1,.sec-head h2,.year .yr{font-weight:600}
 .nick,.ovr .n,.tourn-name,.perf .pn{font-family:'Nunito',sans-serif;font-weight:800}
 
 /* ---- tactics page ---- */
@@ -1226,7 +1226,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="season" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">RANKING</div>
-    <div class="sec-title"><h2>Current Season</h2><p>An ATP style points race. Finish high in each month's tournaments and the total climbs.</p></div>
+    <div class="sec-title"><h1>Current Season</h1><p>An ATP style points race. Finish high in each month's tournaments and the total climbs.</p></div>
   </div>
   <div id="latest"></div>
   <div class="legend">
@@ -1263,7 +1263,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="tournaments" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">RESULTS</div>
-    <div class="sec-title"><h2>Tournaments</h2><p>Every event this season, newest first. Who played, which club, where they finished and the points earned.</p></div>
+    <div class="sec-title"><h1>Tournaments</h1><p>Every event this season, newest first. Who played, which club, where they finished and the points earned.</p></div>
   </div>
   <div id="upcoming"></div>
   <div class="tourn-filter">
@@ -1286,7 +1286,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="squad" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">SQUAD</div>
-    <div class="sec-title"><h2>The Squad</h2><p>The active crew, ranked by all-time standing. Tap anyone for their full profile.</p></div>
+    <div class="sec-title"><h1>The Squad</h1><p>The active crew, ranked by all-time standing. Tap anyone for their full profile.</p></div>
   </div>
   <div class="squad" id="squad-grid"></div>
 </section>
@@ -1296,7 +1296,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="bestxi" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">BEST XI</div>
-    <div class="sec-title"><h2>Team of the Season</h2><p>The league's strongest eleven this season, picked across every competitor.</p></div>
+    <div class="sec-title"><h1>Team of the Season</h1><p>The league's strongest eleven this season, picked across every competitor.</p></div>
   </div>
   <div id="tots-pitch"></div>
   <div class="xi-list" id="tots-list"></div>
@@ -1307,7 +1307,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="alltime" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">ALL-TIME</div>
-    <div class="sec-title"><h2>All-Time</h2><p>Final league placing for every competitor, every completed season since 2017. Champions highlighted.</p></div>
+    <div class="sec-title"><h1>All-Time</h1><p>Final league placing for every competitor, every completed season since 2017. Champions highlighted.</p></div>
   </div>
   <div class="alltime-wrap"><table class="alltime" id="alltime-table"></table></div>
   <div class="alltime-key">
@@ -1323,7 +1323,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <div id="p-h2h" class="page" hidden>
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="h2h" class="wrap reveal">
-  <div class="sec-head"><div class="idx">HEAD TO HEAD</div><div class="sec-title"><h2>Head to Head</h2><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
+  <div class="sec-head"><div class="idx">HEAD TO HEAD</div><div class="sec-title"><h1>Head to Head</h1><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
   <div class="h2h-pick">
     <select id="h2h-a" class="h2h-sel" aria-label="Head to head, first player"></select>
     <span class="h2h-vs">vs</span>
@@ -1337,7 +1337,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="history" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">HALL OF FAME</div>
-    <div class="sec-title"><h2>History</h2><p>Champion and Player of the Season for every completed year.</p></div>
+    <div class="sec-title"><h1>History</h1><p>Champion and Player of the Season for every completed year.</p></div>
   </div>
   <div class="honours" id="honours"></div>
 </section>
@@ -1347,7 +1347,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section id="gallery" class="wrap reveal">
   <div class="sec-head">
     <div class="idx">GALLERY</div>
-    <div class="sec-title"><h2>Gallery</h2><p>Moments from the crew, shuffled fresh on every visit.</p></div>
+    <div class="sec-title"><h1>Gallery</h1><p>Moments from the crew, shuffled fresh on every visit.</p></div>
   </div>
   <div class="gallery-grid" id="gallery-grid"></div>
 </section>
@@ -1358,7 +1358,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <div class="wrap">
       <a class="back-link" href="#top">&larr; Overview</a>
       <div class="idx" id="sp-year">Season</div>
-      <h2 class="sp-title" id="sp-title">Season</h2>
+      <h1 class="sp-title" id="sp-title">Season</h1>
       <div class="sp-meta">
         <div class="sp-card"><div class="lab">Champion</div><div class="val" id="sp-champ">-</div></div>
         <div class="sp-card" id="sp-pots-card"><div class="lab">Player of the Season</div><div class="val" id="sp-pots">-</div></div>
@@ -1427,7 +1427,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
         <div class="pp-photo" id="pp-photo"></div>
         <div class="pp-id">
           <div class="idx" id="pp-eyebrow">Competitor</div>
-          <h2 class="sp-title" id="pp-nick">-</h2>
+          <h1 class="sp-title" id="pp-nick">-</h1>
           <div class="pp-role" id="pp-role"></div>
         </div>
       </div>
@@ -1461,7 +1461,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <section class="wrap reveal">
   <div class="sec-head">
     <div class="idx">DRAWS</div>
-    <div class="sec-title"><h2>Draws</h2><p>Random draws for the league, from pick order to the group stage.</p></div>
+    <div class="sec-title"><h1>Draws</h1><p>Random draws for the league, from pick order to the group stage.</p></div>
   </div>
   <div class="draw-tabs">
     <button class="draw-tab active" data-panel="order">Pick Order</button>
@@ -1511,7 +1511,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <section class="wrap reveal">
   <div class="sec-head">
     <div class="idx">GAME PLANS</div>
-    <div class="sec-title"><h2>Tactics</h2><p>A full game plan, ready to copy into PES 21.</p></div>
+    <div class="sec-title"><h1>Tactics</h1><p>A full game plan, ready to copy into PES 21.</p></div>
   </div>
 
   <div class="tc-top">

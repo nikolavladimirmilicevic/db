@@ -542,7 +542,8 @@ async function checkA11y(ctx) {
     const hs = [...document.querySelectorAll('h1,h2,h3,h4')].filter(vis);
     return {
       lang: document.documentElement.lang,
-      h1: document.querySelectorAll('h1').length,
+      /* every page carries its own now, and only one page is ever shown */
+      h1: [...document.querySelectorAll('h1')].filter(e => e.getClientRects().length).length,
       firstHeading: hs[0] ? hs[0].tagName : '',
       imgNoAlt: [...document.querySelectorAll('img')].filter(e => !e.hasAttribute('alt')).length,
       btnNoName: [...document.querySelectorAll('button')].filter(e => !name(e)).length,
@@ -561,7 +562,7 @@ async function checkA11y(ctx) {
     };
   });
   ok('html has a language', !!r.lang, r.lang);
-  ok('exactly one h1, and it comes first', r.h1 === 1 && r.firstHeading === 'H1');
+  ok('exactly one h1 on the screen, and it comes first', r.h1 === 1 && r.firstHeading === 'H1', r.h1 + ', first ' + r.firstHeading);
   ok('every image has alt text', r.imgNoAlt === 0);
   ok('every button has a name', r.btnNoName === 0);
   ok('every control has a label', r.ctlNoLabel === 0);
@@ -1968,6 +1969,31 @@ async function checkLive(ctx) {
   });
   ok('and a club badge is written in the better of ink and white',
      kits.n > 0 && kits.worse.length === 0, kits.n + ' clubs: ' + kits.worse.join('; '));
+
+  /* A page shown on its own used to start at h2, so somebody moving by
+     heading found no top level at all: twelve of the thirteen pages had
+     no h1 between them, because the only one was the logo on the first. */
+  const heads = {};
+  for (const h of ['', '#season', '#tournaments', '#bestxi', '#squad', '#h2h', '#history',
+                   '#alltime', '#gallery', '#draw', '#tactics', '#player-Mili', '#season-2024']) {
+    await pg.goto(ctx.base + h);
+    await pg.waitForTimeout(h ? 1500 : 4500);
+    heads[h || 'home'] = await pg.evaluate(() => {
+      const vis = el => el.getClientRects().length > 0;
+      const hs = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(vis)
+        .map(e => +e.tagName[1]);
+      let jump = 0;
+      for (let i = 1; i < hs.length; i++) if (hs[i] - hs[i - 1] > 1) jump++;
+      return { ones: hs.filter(n => n === 1).length, first: hs[0], jump };
+    });
+  }
+  const pages = Object.entries(heads);
+  ok('every page carries one heading of its own at the top',
+     pages.every(([, v]) => v.ones === 1 && v.first === 1),
+     pages.filter(([, v]) => v.ones !== 1 || v.first !== 1).map(([k, v]) => k + ' ' + JSON.stringify(v)).join(' '));
+  ok('and no page skips a heading level',
+     pages.every(([, v]) => v.jump === 0),
+     pages.filter(([, v]) => v.jump).map(([k]) => k).join(' '));
 
   ok('and none of it throws', errs.length === 0, errs[0] || '');
   await pg.close();

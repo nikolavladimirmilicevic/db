@@ -2047,3 +2047,21 @@ there is.
 
 Both are checks now: every word on every page clears what it needs, and
 all 355 clubs in the kit table are written in the better of ink and white.
+
+### A heading of its own
+
+Twelve of the thirteen pages began at h2. The only h1 in the file was the
+logo on the first page, and since showing a page hides the rest, somebody
+moving through a season page by heading found no top level on it at all.
+Each page's own title is an h1 now: the year on a season page, the man on
+a player page, the section name everywhere else. Nothing moved on the
+screen, because the styles follow the class and not the tag.
+
+Two checks over all thirteen: one heading at the top of each, and no page
+skipping a level. The older check that counted h1s in the file had to learn
+to count the ones on the screen, since there are thirteen in the file now
+and only ever one in front of you.
+
+The rest of the accessibility sweep over every page came back clean: every
+image has alt text, every button a name, every control a label, every table
+a header row.
