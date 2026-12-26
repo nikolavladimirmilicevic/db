@@ -61,6 +61,17 @@ def check_pics(ok):
             listed = [l.strip() for l in f if l.strip()]
     missing = [n for n in names if n not in listed]
     extra = [n for n in listed if n not in names]
+    thumbs = os.path.join(root, "thumbs")
+    have = set(os.listdir(thumbs)) if os.path.isdir(thumbs) else set()
+    nothumb = [n for n in names if os.path.splitext(n)[0] + ".webp" not in have]
+    spare = [n for n in sorted(have)
+             if n.endswith(".webp")
+             and n[:-5] not in {os.path.splitext(x)[0] for x in names}]
+    ok("every picture has a thumbnail and no thumbnail is spare",
+       bool(names) and not nothumb and not spare,
+       f"{len(have)} thumbs, {len(names)} pictures"
+       + (f", missing {nothumb[:3]}" if nothumb else "")
+       + (f", spare {spare[:3]}" if spare else ""))
     ok("pics.txt lists every picture in the folder and no others",
        bool(names) and not missing and not extra,
        f"{len(listed)} listed, {len(names)} on disk"

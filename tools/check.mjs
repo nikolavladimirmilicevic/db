@@ -68,7 +68,8 @@ async function open(pg, entry) {
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.txt': 'text/plain',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+  '.svg': 'image/svg+xml', '.txt': 'text/plain',
 };
 
 let fails = 0, checks = 0;
@@ -80,7 +81,10 @@ const group = n => console.log(`\n${n}`);
 
 function serve(port) {
   const s = createServer((rq, rs) => {
+    /* a picture named "Designer (4).png" arrives percent-encoded, and a
+       server that does not decode it answers 404 to a file that is there */
     let p = rq.url.split('?')[0];
+    try { p = decodeURIComponent(p); } catch (e) { /* leave it as it came */ }
     if (p === '/') p = '/index.html';
     const f = join(ROOT, p);
     if (!existsSync(f) || !f.startsWith(ROOT)) { rs.writeHead(404); return rs.end(); }
@@ -1787,10 +1791,31 @@ async function checkLive(ctx) {
   ok('the gallery shows every picture in the repository without asking anybody',
      shown === pics && shown > 0, shown + ' of ' + pics);
 
+  /* The grid was serving the originals, seventy-six megabytes of
+     photographs straight off a phone, for tiles a few hundred pixels
+     wide. It serves thumbnails; the original is what opens.
+
+     Read straight after a repaint, before any picture has had the chance
+     to fall back: with route interception on, this browser fails a handful
+     of requests whose names carry a space, which is a fault of the tool
+     and not of the page. */
+  const weigh = await pg.evaluate(() => {
+    paintGallery(GALLERY.slice());
+    const tiles = [...document.querySelectorAll('#gallery-grid img')];
+    return { n: tiles.length,
+             thumbs: tiles.filter(i => /^thumbs\//.test(i.getAttribute('src'))).length,
+             fulls: tiles.filter(i => /^pics\//.test(i.dataset.full || '')).length,
+             first: tiles[0].getAttribute('src') };
+  });
+  ok('the grid is thumbnails and the original is what opens',
+     weigh.n === pics && weigh.thumbs === pics && weigh.fulls === pics,
+     JSON.stringify(weigh));
+
   /* Seventy-seven pictures, and the only way to the next one was to close
      this one and find it in the grid behind. */
   const walk = await pg.evaluate(async () => {
     const wait = () => new Promise(r => setTimeout(r, 120));
+    closeLightbox();
     const at = () => ({ count: document.getElementById('lb-count').textContent,
                         src: (document.getElementById('lightbox-img').src || '').split('/').pop(),
                         open: !document.getElementById('img-lightbox').hidden });

@@ -1960,3 +1960,30 @@ side, a swipe on a phone, a count so you know where you are, and it comes
 round at either end. Opened with one picture and no set, which is how the
 draw opens it, there are no arrows and no count: two checks, one for each
 way of opening it.
+
+### Seventy-six megabytes of gallery
+
+The grid was serving the originals. Seventy-seven photographs straight off
+a phone, 76 MB of them, one of them 7 MB on its own, for tiles a few
+hundred pixels wide. The grid is lazy, so you only pay for what you scroll
+past, but scrolling past all of it costs more than every other thing on
+this site put together, and opening one loaded the same file again.
+
+`tools/mkthumbs.py` writes a 600px WebP of each, twice the widest a tile
+ever is: 2.1 MB for the whole grid, thirty-six times lighter. EXIF
+orientation is baked in, because a browser rotates a JPEG by its tag and a
+thumbnail written without that step comes out on its side. The original is
+still what opens in the lightbox, which is the one place anybody wants it.
+A picture added without the tool being run falls back to its own original
+rather than a broken tile.
+
+`check_data.py` fails if a picture has no thumbnail or a thumbnail has no
+picture. The site check reads the markup the gallery writes, straight after
+a repaint: with route interception on, this browser fails a handful of
+requests whose names carry a space, which is a fault of the tool and not of
+the page, and reading the markup before anything can fall back measures
+what the code does rather than what the harness manages to fetch.
+
+Two faults in the harness came out of this and are fixed: it answered 404
+to any name with a space because it never decoded the path, and it served
+WebP as application/octet-stream because the type was not in its table.

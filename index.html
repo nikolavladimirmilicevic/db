@@ -3267,6 +3267,13 @@ async function loadAdHoc(){
    being rebuilt. */
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 const picPath = n => "pics/" + n.split("/").map(encodeURIComponent).join("/");
+/* The grid was serving the originals: photographs straight off a phone,
+   seventy-six megabytes of them, one of them seven on its own, for tiles a
+   few hundred pixels wide. tools/mkthumbs.py writes a 600px WebP of each,
+   two megabytes for the whole grid, and the original is still what opens
+   when you tap one. A picture added without the tool being run falls back
+   to its original rather than a broken tile. */
+const thumbPath = n => "thumbs/" + encodeURIComponent(n.replace(/\.[^.]+$/, "") + ".webp");
 async function picsFromFile(){
   try{
     const res = await fetch("pics.txt", {cache:"no-cache"});
@@ -3288,14 +3295,18 @@ async function picsFromApi(){
     return data.filter(x=>x.type==="file" && /\.(jpe?g|png|gif|webp|avif)$/i.test(x.name)).map(x=>x.name);
   }catch(e){ return []; }
 }
+let GALLERY=[];
 function paintGallery(names){
   const grid=document.getElementById("gallery-grid"); if(!grid) return;
   if(!names.length){
+    GALLERY=[];
     grid.innerHTML='<p class="gallery-empty">There are no pictures in the gallery yet.</p>';
     return;
   }
-  grid.innerHTML=shuffle(names.slice()).map(n=>
-    `<div class="gallery-item"><img src="${picPath(n)}" alt="" loading="lazy"></div>`).join("");
+  GALLERY=shuffle(names.slice());
+  grid.innerHTML=GALLERY.map(n=>
+    `<div class="gallery-item"><img src="${thumbPath(n)}" data-full="${picPath(n)}" alt="" loading="lazy"`+
+    ` onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}"></div>`).join("");
 }
 async function loadGallery(){
   const grid=document.getElementById("gallery-grid"); if(!grid) return;
@@ -3309,8 +3320,9 @@ async function loadGallery(){
   }
   grid.addEventListener("click",e=>{
     const img=e.target.closest("img"); if(!img) return;
-    const all=[...grid.querySelectorAll("img")].map(i=>i.src);
-    openLightbox(img.src, all, all.indexOf(img.src));
+    const at=[...grid.querySelectorAll("img")].indexOf(img);
+    const full=GALLERY.map(picPath);
+    openLightbox(full[at], full, at);
   });
 }
 loadGallery();
