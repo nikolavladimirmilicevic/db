@@ -46,8 +46,8 @@
   --cyan-2:#43cdf3;
   --cyan-deep:#0090ba;
   --purple:#6060c8;
-  --purple-2:#8686de;
-  --steel:#6f7bc4;
+  --purple-2:#9a9ae8;   /* 3.89 on a card before, which is under AA for text */
+  --steel:#96a0dd;   /* 3.18 on a card before, which is under AA for text */
   --shadow:0 24px 60px -30px rgba(0,0,0,.6);
   --pitch-a:#35602a;
   --pitch-b:#2d561c;
@@ -274,7 +274,7 @@ footer .src{font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.04em}
 .tourn-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .tourn-cat{font-family:'Nunito',sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:5px;border:1px solid var(--line)}
 .cat-M{color:var(--cyan-2);border-color:rgba(0,184,232,.45);background:rgba(0,184,232,.09)}
-.cat-Q{color:var(--purple-2);border-color:rgba(134,134,222,.45);background:rgba(134,134,222,.10)}
+.cat-Q{color:var(--purple-2);border-color:rgba(154,154,232,.45);background:rgba(154,154,232,.10)}
 .cat-D{color:var(--steel);border-color:rgba(111,123,196,.45);background:rgba(111,123,196,.10)}
 .cat-Y{color:#f5c518;border-color:rgba(245,197,24,.45);background:rgba(245,197,24,.10)}
 .tourn-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.01em;flex:1;min-width:110px}
@@ -646,7 +646,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .xi-GK .xi-dot{background:var(--silver);color:var(--ink)}
 .xi-DF .xi-dot{background:#2f66d6;color:#fff}
 .xi-MF .xi-dot{background:var(--cyan);color:var(--ink)}
-.xi-FW .xi-dot{background:#f23e50;color:#fff}
+.xi-FW .xi-dot{background:#d83040;color:#fff}  /* #f23e50 was 3.76 with white on it */
 @media(max-width:620px){.xi-pitch{aspect-ratio:70/100}.xi-player{width:58px}.xi-dot{width:34px;height:34px;font-size:10px}.xi-dot.has-rt{font-size:12px}.xi-nm{font-size:10px}}
 .up-tourn{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
 .up-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -867,8 +867,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-form{display:flex;gap:3px}
 .ov-form .fp{width:17px;height:17px;border-radius:5px;display:flex;align-items:center;justify-content:center;
  font-family:'Nunito',sans-serif;font-weight:800;font-size:9.5px;font-style:normal;color:var(--ink)}
-.fp-1{background:#f5c518}.fp-2{background:#dfe3ef}.fp-3{background:#d8a26a}
-.fp-x{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.ov-form .fp-1{background:#f5c518}
+.ov-form .fp-2{background:#dfe3ef}
+.ov-form .fp-3{background:#d8a26a}
+/* One class could not beat the two in `.ov-form .fp`, so a fourth place
+   kept the ink colour meant for a gold pip and came out ink on ink: 1.28
+   to 1, which is a mark you cannot see. */
+.ov-form .fp-x{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .ov-rank{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
 .ov-who{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--silver);min-width:0}
 .ov-who i{width:8px;height:8px;border-radius:50%;flex:none}
@@ -2357,8 +2362,14 @@ function clubKit(club){
   if(!hit){ const src=k||"x"; let h=2166136261;
     for(let i=0;i<src.length;i++){ h^=src.charCodeAt(i); h=Math.imul(h,16777619); }
     hit={ bg:hslHex((h>>>0)%360, 0.44, 0.40), fg:"#ffffff" }; m[k]=hit; }
+  /* A club's own pair is kept while it is readable. When it is not, the
+     old rule swapped by a luminance threshold, which is a guess: it is
+     the better of ink and white now, measured, and the bar is the one
+     text has to clear rather than 3.2. Some club colours cannot reach it
+     either way, and then the best of the two is all there is. */
   let fg=hit.fg;
-  if(kitContrast(hit.bg,fg)<3.2) fg = relLum(hit.bg)>0.38 ? "#17132e" : "#ffffff";
+  if(kitContrast(hit.bg,fg)<4.5)
+    fg = kitContrast(hit.bg,"#17132e") >= kitContrast(hit.bg,"#ffffff") ? "#17132e" : "#ffffff";
   const ring = relLum(hit.bg)>0.55 ? "rgba(12,8,34,.22)" : "rgba(255,255,255,.18)";
   return { bg:hit.bg, fg, ring };
 }

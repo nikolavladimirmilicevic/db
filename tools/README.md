@@ -2018,3 +2018,32 @@ The check for it runs on a page of its own with the service worker turned
 off, because a request the worker answers never reaches the route that is
 counting, which is why the first three attempts at this check saw nothing
 at all.
+
+### Contrast, measured where it lands
+
+The palette itself was never the problem: muted, silver, cyan and gold all
+clear AA on both backgrounds, which is Nikola's doing. Measuring every word
+as it is actually rendered, on every page with a season in it, found four
+places where something else went wrong.
+
+**The pip for a fourth place was invisible.** `.ov-form .fp` sets the ink
+colour a gold pip needs, and `.fp-x` could not beat two classes with one:
+the fourth-place mark came out ink on ink, 1.28 to 1. Three characters of
+specificity.
+
+**A competitor's name in a table was 3.89.** `--purple-2` at `#8686de` is
+fine on the page background and short of AA on a card, which is exactly
+where names are written. `#9a9ae8` clears both.
+
+**The Ad hoc chip was 3.18.** `--steel` had the same trouble, worse.
+
+**A club badge was written in the worse of the two colours.** The badge
+takes the club's own pair, and when that is unreadable the page picks
+between ink and white. It was picking by a luminance threshold at 3.2,
+which is a guess, and getting Bournemouth and Manchester United wrong. It
+measures both now and takes the better, with the bar at 4.5. Some club
+reds cannot reach it either way, and then the better of the two is all
+there is.
+
+Both are checks now: every word on every page clears what it needs, and
+all 355 clubs in the kit table are written in the better of ink and white.

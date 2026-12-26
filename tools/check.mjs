@@ -1910,6 +1910,65 @@ async function checkLive(ctx) {
   ok('and nothing you cannot use on paper is printed', paper.furniture === 0,
      paper.furniture + ' left');
 
+  /* Text has to be readable against what is behind it. Measured on every
+     page with a season in it, not on a stylesheet: what matters is the
+     pair that ends up on the screen. The badges on the pitch are left out
+     of the sweep because their colours come from the clubs rather than
+     from this palette, and they are checked on their own terms below. */
+  const dim = {};
+  for (const h of ['', '#season', '#tournaments', '#bestxi', '#squad', '#h2h', '#history',
+                   '#alltime', '#gallery', '#draw', '#tactics', '#player-Mili', '#season-2024']) {
+    await pg.goto(ctx.base + h);
+    await pg.waitForTimeout(h ? 1800 : 5000);
+    const bad = await pg.evaluate(() => {
+      const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+      const lum = s => { const m = s.match(/[\d.]+/g); if (!m) return null;
+        if (m.length > 3 && parseFloat(m[3]) < 0.9) return null;
+        return 0.2126 * lin(+m[0]) + 0.7152 * lin(+m[1]) + 0.0722 * lin(+m[2]); };
+      const bgOf = el => { for (let e = el; e; e = e.parentElement) {
+          const cs = getComputedStyle(e);
+          if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+          const l = lum(cs.backgroundColor); if (l != null) return l; } return null; };
+      const out = [];
+      document.querySelectorAll('.page:not([hidden]) *').forEach(el => {
+        if (el.closest('.xi-dot')) return;
+        if (el.children.length && ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+        const txt = (el.textContent || '').trim(); if (!txt || txt.length > 300) return;
+        const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || +cs.opacity < 0.6) return;
+        const fg = lum(cs.color), bg = bgOf(el); if (fg == null || bg == null) return;
+        const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+        const px = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 600;
+        const need = (px >= 24 || (px >= 18.66 && bold)) ? 3 : 4.5;
+        if (ratio < need) out.push((el.className || el.tagName) + ' ' + Math.round(ratio * 100) / 100
+                                   + ' "' + txt.slice(0, 14) + '"');
+      });
+      return out;
+    });
+    bad.forEach(b => { dim[b.split(' "')[0]] = (dim[b.split(' "')[0]] || 0) + 1; });
+  }
+  ok('every word on the site clears the contrast it needs',
+     Object.keys(dim).length === 0, Object.keys(dim).slice(0, 3).join(', '));
+
+  /* A club's badge is coloured by the club, so the page cannot choose the
+     background: it can only choose the better of ink and white to write
+     on it, and for a while it chose by a luminance threshold instead. */
+  const kits = await pg.evaluate(() => {
+    const worse = [];
+    const names = Object.keys(clubKitMap()).slice(0, 400);
+    names.forEach(n => {
+      const k = clubKit(n);
+      const mine = kitContrast(k.bg, k.fg);
+      const best = Math.max(kitContrast(k.bg, '#17132e'), kitContrast(k.bg, '#ffffff'));
+      if (mine < 4.5 && mine < best - 0.01) worse.push(n + ' ' + Math.round(mine * 100) / 100
+                                                       + ' < ' + Math.round(best * 100) / 100);
+    });
+    return { n: names.length, worse: worse.slice(0, 3) };
+  });
+  ok('and a club badge is written in the better of ink and white',
+     kits.n > 0 && kits.worse.length === 0, kits.n + ' clubs: ' + kits.worse.join('; '));
+
   ok('and none of it throws', errs.length === 0, errs[0] || '');
   await pg.close();
 }
