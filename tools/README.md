@@ -2426,3 +2426,16 @@ The check counts the bytes the server hands out across a settled visit
 and asks that nothing but the page and the worker is among them. Putting
 everything back on network first fails it with a megabyte and six files
 named.
+
+## Held sideways
+
+The installed app was locked to portrait, which costs the all-time
+table: eleven seasons across is a sideways scroll on a phone held
+upright and fits whole on one held sideways, and the whole site is laid
+out down to 320 anyway, so there was nothing to protect. It may turn
+now. A long press on the icon offers the current season as well as the
+game plans and the draws; the season is what anybody opens the app for.
+
+Two checks on the app's own card: that every shortcut leads to a hash
+the page actually routes, so a long press never offers a way in that
+lands on the front page, and that it is not locked to portrait.

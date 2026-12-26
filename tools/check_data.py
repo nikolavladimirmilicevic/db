@@ -122,6 +122,26 @@ def check_people(ok):
        kits <= known, ', '.join(sorted(kits - known)))
 
 
+def check_manifest(ok):
+    """The installed app's own card: the shortcuts a long press on the icon
+    offers, and whether it is allowed to turn. Every shortcut has to lead
+    somewhere the page actually routes, or a long press offers a way in that
+    opens the front page instead. Locking it to portrait was costing the
+    all-time table, which on a phone held sideways shows every season at
+    once without a sideways scroll."""
+    man = json.load(io.open(os.path.join(D, '..', 'manifest.webmanifest'), encoding='utf-8'))
+    t = io.open(os.path.join(D, '..', 'index.html'), encoding='utf-8').read()
+    keys = set(re.findall(r'(\w+)\s*:\s*"(?:p-[\w-]+|[\w-]+-page)"', t[t.index('const PAGE_OF'):t.index('const PAGE_OF') + 400]))
+    bad = []
+    for s in man.get('shortcuts', []):
+        u = s.get('url', '')
+        if not u.startswith('./#') or u[3:].split('/')[0] not in keys:
+            bad.append(s.get('short_name') or u)
+    ok('every shortcut on the installed app leads to a page', not bad, ', '.join(bad))
+    ok('and the app may be turned sideways', man.get('orientation') != 'portrait-primary',
+       str(man.get('orientation')))
+
+
 def main():
     t = io.open(PAGE, encoding='utf-8').read()
     logs = json.load(open(os.path.join(D, 'match_logs.json')))
@@ -291,6 +311,9 @@ def main():
         prose.append(' '.join(html[max(0, m.start() - 45):m.end() + 45].split())[:70])
     ok('no em dash anywhere the site is writing a sentence', not prose,
        ' ;; '.join(prose[:3]))
+
+    print('\nthe installed app')
+    check_manifest(ok)
 
     print('\nwho the file names')
     check_people(ok)

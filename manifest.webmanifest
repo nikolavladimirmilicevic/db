@@ -5,7 +5,7 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#201b45",
   "theme_color": "#201b45",
   "icons": [
@@ -35,6 +35,12 @@
     "entertainment"
   ],
   "shortcuts": [
+    {
+      "name": "Current season",
+      "short_name": "Season",
+      "url": "./#season",
+      "description": "The table as it stands"
+    },
     {
       "name": "PES 21 game plans",
       "short_name": "Tactics",
