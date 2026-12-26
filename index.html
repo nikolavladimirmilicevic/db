@@ -331,6 +331,32 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
    left the reader hunting for which button was his. The page says it once,
    at the top, and puts the empty sections away until there is something to
    put in them. */
+/* the eleven written out, because a badge you have to hover is no use on a
+   phone and no use to anybody reading quickly */
+.xi-list:empty{display:none}
+.xi-list{margin:26px 0 4px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.xl-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);
+ font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white)}
+.xl-head span{font-family:'Inter',sans-serif;font-weight:400;font-size:12.5px;color:var(--muted)}
+.xl-rows{display:grid;gap:6px;margin-top:12px}
+.xl-row{display:grid;grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 58px 72px 64px;align-items:center;gap:12px;
+ padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+.xl-n{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
+.xl-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xl-who b{font-weight:600;font-size:14px;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl-who b em{display:inline-block;margin-left:6px;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink);
+ background:var(--gold);border-radius:4px;padding:1px 4px;vertical-align:middle}
+.xl-who small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl-fin{font-size:12px;color:var(--silver);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl-num{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-family:'Nunito',sans-serif;font-weight:800;
+ font-size:13px;color:var(--white)}
+.xl-num small{font-family:'Inter',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){
+  .xi-list{padding:16px}
+  .xl-row{grid-template-columns:20px minmax(0,1fr) 52px 60px;gap:8px;padding:8px 10px}
+  .xl-fin{display:none}
+  .xl-row .xl-num:last-child{display:none}
+}
 /* what the file knows about a season the sheet could not give us */
 .sp-known{margin:18px 0 4px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 .sk-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);
@@ -810,6 +836,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-year .yv{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white);line-height:1.2}
 .ov-year .yc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);line-height:1.2}
 .ov-year .yc i{width:7px;height:7px;border-radius:50%;flex:none}
+.ov-year .yc em{font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.04em}
 .ov-year.live{border-color:var(--gold);background:rgba(224,178,74,.07)}
 .ov-year.live .yv{color:var(--gold)}
 
@@ -1209,6 +1236,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <div class="sec-title"><h2>Team of the Season</h2><p>The league's strongest eleven this season, picked across every competitor.</p></div>
   </div>
   <div id="tots-pitch"></div>
+  <div class="xi-list" id="tots-list"></div>
 </section>
 </div>
 <div id="p-alltime" class="page" hidden>
@@ -1745,6 +1773,13 @@ function squadStats(nick){
   const row = idx>=0 ? VECNA.rows[idx] : null;
   let titles=0, seasons=0, best=null;
   if(row) row.places.forEach(p=>{ if(p!=null){ seasons++; if(p===1) titles++; if(best==null||p<best) best=p; } });
+  /* The all-time table stops where it stops; the roll of honour runs to
+     this season. Counting titles from the table alone had the man who won
+     the most recent completed season shown with none, on his own card,
+     next to a board that said he had one. */
+  const won = (HONOURS||[]).filter(h=>!h.current && h.champ && h.champ!=="?" && h.champ===nick).length;
+  if(won > titles) titles = won;
+  if(titles > 0) best = 1;
   const inCurrent = CURRENT_PTS[nick]!=null;
   return { titles, seasons, best, overall: idx>=0?idx+1:null, pts: CURRENT_PTS[nick] };
 }
@@ -2334,6 +2369,32 @@ function buildTOTS(TOURS, SCORERS, elId){
     const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
+
+  /* The page was a heading and a pitch, and the only way to learn why a man
+     was on it was to hover his badge, which a phone cannot do at all. The
+     same numbers the badge whispers are written out underneath, in the
+     order they were picked in. */
+  const list = document.getElementById("tots-list");
+  if(list){
+    if(!xi.length){ list.innerHTML = ""; }
+    else {
+      const byRank = [...xi].sort(cmp);
+      list.innerHTML = `<div class="xl-head">${xi.length===11?"The eleven":"The "+xi.length+" picked"}`+
+        ` <span>in the order they were picked</span></div>`+
+        `<div class="xl-rows">` + byRank.map((p,i)=>{
+          const fins = p.g.map((n,k)=> n?`${n}\u00d7${ordArr[k]}`:"").filter(Boolean).join(", ");
+          return `<div class="xl-row">`+
+            `<span class="xl-n">${i+1}</span>`+
+            `<span class="xl-who"><b>${p.name}${nn(p.name)===capKey?'<em>C</em>':''}</b>`+
+              `<small>${p.prim||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}</small></span>`+
+            `<span class="xl-fin">${fins||"\u2014"}</span>`+
+            `<span class="xl-num">${p.apps}<small>apps</small></span>`+
+            `<span class="xl-num">${nf(p.points)}<small>pts</small></span>`+
+            `<span class="xl-num">${p.rating?p.rating:"\u2014"}<small>rating</small></span>`+
+          `</div>`;
+        }).join("") + `</div>`;
+    }
+  }
 }
 function computeTOTS(){ buildTOTS(typeof CUR_TOURNAMENTS!=="undefined"?CUR_TOURNAMENTS:[], typeof SCORERS_LIST!=="undefined"?SCORERS_LIST:[], "tots-pitch"); }
 function ratNum(v){ const n=parseFloat(String(v||"").replace(",",".")); return isNaN(n)?null:n; }
@@ -3107,7 +3168,9 @@ async function loadAdHoc(){
   const el=document.getElementById("adhoc-table"); if(!el) return;
   try{
     const res=await fetch(csvUrl("279143934"), {mode:"cors"});
-    if(!res.ok) return;
+    /* a plain return here left the heading with a rule and nothing under
+       it, which is the one shape this site does not allow */
+    if(!res.ok) throw new Error("ad hoc unavailable");
     const text=await res.text();
     const rows=Papa.parse(text,{skipEmptyLines:false}).data;
     const title=(rows[0]||[]).map(c=>(c==null?"":String(c)).trim()).find(x=>x)||"";
@@ -3125,27 +3188,59 @@ async function loadAdHoc(){
   el.innerHTML = `<div class="loading-cell">Could not load this month's mini tournaments. ${RETRY}</div>`;
 }
 
-/* ---------- gallery: auto-read the /pics folder from the repo ---------- */
+/* ---------- gallery ----------
+   The list used to be fetched from the GitHub API at page load, which
+   allows sixty calls an hour from an address and answers nothing at all
+   anywhere that is not github.io. A visitor over that line, or offline, or
+   looking at a copy of the page, was told the gallery "fills in once the
+   site is live" with seventy-seven pictures sitting in the repository
+   beside the sentence. The listing is a fact about the repository, so it
+   is kept in the repository, written by tools/mkpics.py and cached by the
+   worker along with the rest of the shell. The API is still asked, second
+   and only on github.io, in case pictures were added without the file
+   being rebuilt. */
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-async function loadGallery(){
-  const grid=document.getElementById("gallery-grid"); if(!grid) return;
-  let files=[];
+const picPath = n => "pics/" + n.split("/").map(encodeURIComponent).join("/");
+async function picsFromFile(){
+  try{
+    const res = await fetch("pics.txt", {cache:"no-cache"});
+    if(!res.ok) return [];
+    return (await res.text()).split("\n").map(s=>s.trim())
+      .filter(n=>n && /\.(jpe?g|png|gif|webp|avif)$/i.test(n));
+  }catch(e){ return []; }
+}
+async function picsFromApi(){
   try{
     const host=location.hostname;
+    if(!/\.github\.io$/i.test(host)) return [];
     const parts=location.pathname.split("/").filter(Boolean);
-    if(/\.github\.io$/i.test(host)){
-      const user=host.split(".")[0];
-      const repo=parts[0] || `${user}.github.io`;
-      const res=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/pics`);
-      if(res.ok){
-        const data=await res.json();
-        files=data.filter(x=>x.type==="file" && /\.(jpe?g|png|gif|webp|avif)$/i.test(x.name))
-                  .map(x=>"pics/"+x.name.split("/").map(encodeURIComponent).join("/"));
-      }
-    }
-  }catch(e){}
-  if(!files.length){ grid.innerHTML='<p class="gallery-empty">The gallery fills in automatically once the site is live.</p>'; return; }
-  grid.innerHTML=shuffle(files).map(src=>`<div class="gallery-item"><img src="${src}" alt="" loading="lazy"></div>`).join("");
+    const user=host.split(".")[0];
+    const repo=parts[0] || `${user}.github.io`;
+    const res=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/pics`);
+    if(!res.ok) return [];
+    const data=await res.json();
+    return data.filter(x=>x.type==="file" && /\.(jpe?g|png|gif|webp|avif)$/i.test(x.name)).map(x=>x.name);
+  }catch(e){ return []; }
+}
+function paintGallery(names){
+  const grid=document.getElementById("gallery-grid"); if(!grid) return;
+  if(!names.length){
+    grid.innerHTML='<p class="gallery-empty">There are no pictures in the gallery yet.</p>';
+    return;
+  }
+  grid.innerHTML=shuffle(names.slice()).map(n=>
+    `<div class="gallery-item"><img src="${picPath(n)}" alt="" loading="lazy"></div>`).join("");
+}
+async function loadGallery(){
+  const grid=document.getElementById("gallery-grid"); if(!grid) return;
+  const known = await picsFromFile();
+  paintGallery(known);
+  if(typeof fillOverview==="function") fillOverview();
+  const extra = (await picsFromApi()).filter(n=>!known.includes(n));
+  if(extra.length){
+    paintGallery(known.concat(extra));
+    if(typeof fillOverview==="function") fillOverview();
+  }
   grid.addEventListener("click",e=>{ const img=e.target.closest("img"); if(img) openLightbox(img.src); });
 }
 loadGallery();
@@ -3554,11 +3649,16 @@ function fillOverview(){
   put("ov-years", years.map(y=>{
     const h = (HONOURS||[]).find(x=>x.yr===y) || {};
     const live = !!h.current;
-    const who = (h.champ && h.champ!=="?") ? h.champ : (live ? "in play" : "");
-    const dot = (h.champ && h.champ!=="?") ? `<i style="background:${kitColor(h.champ)}"></i>` : "";
+    /* The live table writes the current leader into this year's champion,
+       which the hall of fame prints under "Leader" and this tile was
+       printing exactly like a man who had won the thing. */
+    const named = h.champ && h.champ!=="?";
+    const who = named ? h.champ : (live ? "in play" : "");
+    const dot = named ? `<i style="background:${kitColor(h.champ)}"></i>` : "";
     const pod = podiumOf(y);
     return `<a class="ov-year${live?" live":""}" href="#season-${y}"${pod?` title="${pod}"`:""}>`+
-           `<span class="yv">${y}</span><span class="yc">${dot}${who}</span></a>`;
+           `<span class="yv">${y}</span><span class="yc">${dot}${who}`+
+           `${live && named ? '<em>leading</em>' : ''}</span></a>`;
   }).join(""));
 
   /* the crew, in the order the all-time table has them */

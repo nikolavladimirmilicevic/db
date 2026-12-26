@@ -1824,3 +1824,47 @@ months, invisible from here.
 Also: the head carried `twitter:card` twice, `summary_large_image` and then
 `summary`. The last one wins, so every link shared anywhere that reads
 Twitter cards was showing the small card with the big image wasted.
+
+### What the first look found
+
+Four things, all of them shipping for months, none of them visible from a
+workspace that cannot reach the sheet.
+
+**The leader of an unfinished season was printed like its champion.** The
+live table writes the man at the top of this year's table into that year's
+`champ`, which the hall of fame knows about and prints under "Leader". The
+board's year tile did not, so the tile for the season being played said
+"2027 Mili" in exactly the shape that says a man won it. It says *leading*
+now, in gold, beside his name.
+
+**A man's titles were counted from the all-time table alone.** That table
+stops at its last season; the roll of honour runs to this one. So the man
+who won the most recent completed season was shown on his own card with no
+titles and a best finish of second, next to a board that said he had one.
+`squadStats` counts titles from the roll of honour as well, and a man with
+a title has a best finish of first by definition.
+
+**A tab that answers 404 left a heading with nothing under it.** The ad hoc
+loader returned quietly on a bad response and only spoke up on a thrown
+error, so the section was a title, a rule and silence. It throws now, and
+says what it could not load with a Try again, like everything else here.
+
+**The gallery asked GitHub what was in the gallery.** At page load, over the
+unauthenticated API, which allows sixty calls an hour from an address and
+answers nothing at all anywhere that is not github.io. A visitor over that
+line, or offline, or looking at a copy, was told the gallery "fills in once
+the site is live" with seventy-seven pictures sitting in the repository
+beside the sentence. The listing is written to `pics.txt` by
+`tools/mkpics.py`, served from the repository, cached by the worker, and the
+API is still asked second in case a picture was added without the file being
+rebuilt. `check_data.py` fails if the file and the folder disagree.
+
+### The eleven, written out
+
+The Best XI page was a heading, a formation and a pitch. Everything about a
+man, why he was picked, what he scored, how often he played, was in the
+tooltip on his badge, which a phone cannot show at all. The same numbers are
+written under the pitch now, a row a man in picking order: name, position
+and club, where his teams finished, apps, points and rating, with the
+captain marked. Eleven checks run against the made-up season, and each one
+was watched failing with its fix taken back out.

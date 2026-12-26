@@ -30,11 +30,17 @@ const CLUBS = [
   ['Real Madrid', 'ESP'], ['Inter', 'ITA'], ['Arsenal', 'ENG'], ['Bayern', 'GER'],
   ['Porto', 'POR'], ['Napoli', 'ITA'], ['Chelsea', 'ENG'], ['Sevilla', 'ESP'],
 ];
+/* enough men, and enough of each position, that a full eleven can be
+   picked: the first draft had twelve and the site could only field ten,
+   which is a fault of the made-up season and not of the picking */
 const MEN = [
   ['Erling Haaland', 'FW'], ['Kylian Mbappé', 'FW'], ['Vinícius Júnior', 'FW'],
+  ['Bukayo Saka', 'FW'], ['Lautaro Martínez', 'FW'], ['Rafael Leão', 'FW'],
   ['Jude Bellingham', 'MF'], ['Rodri', 'MF'], ['Kevin De Bruyne', 'MF'],
+  ['Federico Valverde', 'MF'], ['Declan Rice', 'MF'], ['Pedri', 'MF'],
   ['Achraf Hakimi', 'DF'], ['Virgil van Dijk', 'DF'], ['Alphonso Davies', 'DF'],
-  ['Alisson', 'GK'], ['Gianluigi Donnarumma', 'GK'], ['Bukayo Saka', 'FW'],
+  ['Rúben Dias', 'DF'], ['Antonio Rüdiger', 'DF'], ['Theo Hernández', 'DF'],
+  ['Alisson', 'GK'], ['Gianluigi Donnarumma', 'GK'],
 ];
 
 /* Eight tournaments across the season, each with four of the crew in it and
@@ -96,11 +102,12 @@ function tournamentsCsv() {
       'Najbolji FW', '', 'Najbolji MF', '', 'Najbolji DF', '', 'Najbolji GK', '']);
     t.order.forEach((ci, place) => {
       const [club, nat] = CLUBS[(ti * 2 + place) % CLUBS.length];
-      const pick = n => MEN[(ti * 3 + place + n) % MEN.length];
-      const fw = MEN.filter(m => m[1] === 'FW')[(ti + place) % 4] || MEN[0];
-      const mf = MEN.filter(m => m[1] === 'MF')[(ti + place) % 3] || MEN[3];
-      const df = MEN.filter(m => m[1] === 'DF')[(ti + place) % 3] || MEN[6];
-      const gk = MEN.filter(m => m[1] === 'GK')[(ti + place) % 2] || MEN[9];
+      /* over the whole list for each position, not the first few of it:
+         cycling over a window left the picker with three defenders in the
+         entire season and an eleven that could only reach ten */
+      const of = p => MEN.filter(m => m[1] === p);
+      const nth = (p, n) => of(p)[(ti * 2 + place + n) % of(p).length];
+      const fw = nth('FW', 0), mf = nth('MF', 1), df = nth('DF', 2), gk = nth('GK', 0);
       rows.push([place + 1, PTS[t.cat][place], club, (4.5 + place * 0.1).toFixed(1),
         (82 - place).toString(), fw[0], mf[0], df[0],
         CREW[ci], '',

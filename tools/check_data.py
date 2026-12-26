@@ -45,6 +45,29 @@ def blocks(t):
     return out
 
 
+def check_pics(ok):
+    """The gallery's listing is a fact about the repository, so it is kept
+    in the repository. If a picture is added and tools/mkpics.py is not
+    run, the page shows every picture but that one and nobody notices."""
+    root = os.path.dirname(D)
+    pics = os.path.join(root, "pics")
+    names = sorted(n for n in os.listdir(pics)
+                   if n.lower().endswith((".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif"))
+                   and not n.startswith(".")) if os.path.isdir(pics) else []
+    listed = []
+    path = os.path.join(root, "pics.txt")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            listed = [l.strip() for l in f if l.strip()]
+    missing = [n for n in names if n not in listed]
+    extra = [n for n in listed if n not in names]
+    ok("pics.txt lists every picture in the folder and no others",
+       bool(names) and not missing and not extra,
+       f"{len(listed)} listed, {len(names)} on disk"
+       + (f", missing {missing[:3]}" if missing else "")
+       + (f", gone {extra[:3]}" if extra else ""))
+
+
 def main():
     t = io.open(PAGE, encoding='utf-8').read()
     logs = json.load(open(os.path.join(D, 'match_logs.json')))
@@ -180,6 +203,9 @@ def main():
     ids = re.findall(r'\sid="([A-Za-z][\w-]*)"', t)
     dupe = sorted(set(i for i in ids if ids.count(i) > 1))
     ok('no id is used twice in the markup', not dupe, ', '.join(dupe[:4]))
+
+    print('\nthe gallery')
+    check_pics(ok)
 
     print('\nan independent re-derivation')
     for pid in DERIVED:

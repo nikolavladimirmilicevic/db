@@ -20,6 +20,7 @@ import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { serveFakeSheet } from './fake-sheet.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -1645,10 +1646,103 @@ async function checkDraw(ctx) {
   await ios.close();
 }
 
+
+/* ---- the site with a season in it --------------------------------------
+   Everything above this runs against a site whose sheet never answers,
+   which is the one state this workspace can reach by itself and the one
+   state a visitor almost never sees. These run against a season made up in
+   tools/fake-sheet.mjs, so the renderers that only exist when the feed
+   answers are looked at too. */
+async function checkLive(ctx) {
+  group('live');
+  const pg = await ctx.newPage({ viewport: { width: 1180, height: 1400 } });
+  await serveFakeSheet(pg);
+  const errs = [];
+  pg.on('pageerror', e => errs.push(String(e).slice(0, 140)));
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(6500);
+
+  const home = await pg.evaluate(() => ({
+    rows: document.querySelectorAll('#standings tr').length,
+    bars: document.querySelectorAll('.ov-bar i').length,
+    pips: document.querySelectorAll('.ov-form .fp').length,
+    last: (document.getElementById('ov-last').textContent || '').trim(),
+    pitch: !!document.querySelector('#ov-pitch .xi-pitch'),
+    leader: (document.getElementById('sb-leader') || {}).textContent || '',
+  }));
+  ok('with a season in the sheet the table fills', home.rows === 4, home.rows + ' rows');
+  ok('and the board draws it', home.bars === 4 && home.pitch && home.pips > 0,
+     JSON.stringify({ bars: home.bars, pips: home.pips, pitch: home.pitch }));
+  ok('and names the tournament last played',
+     /Jesenji turnir/.test(home.last) && /18\.10\.2027/.test(home.last), home.last.replace(/\s+/g, ' '));
+
+  /* The live table writes the leader of the unfinished season into that
+     year's champion, which the hall of fame prints under "Leader". The
+     board's tile was printing him exactly like a man who had won it. */
+  const tile = await pg.evaluate(() => {
+    const e = document.querySelector('.ov-year.live');
+    return { text: (e.textContent || '').trim(), em: (e.querySelector('em') || {}).textContent || '' };
+  });
+  ok('the season being played says its man is leading, not that he won',
+     /leading/i.test(tile.em), tile.text);
+
+  /* The all-time table stops at the last season in it; the roll of honour
+     runs to this one. A man's titles were counted from the table alone. */
+  await pg.goto(ctx.base + '#squad');
+  await pg.waitForTimeout(2500);
+  const nino = await pg.evaluate(() => {
+    const s = (typeof squadStats === 'function') ? squadStats('Nino') : null;
+    return s ? { titles: s.titles, best: s.best } : null;
+  });
+  ok('a man who won the last completed season is shown with that title',
+     nino && nino.titles >= 1 && nino.best === 1, JSON.stringify(nino));
+
+  /* The eleven was a pitch and nothing else: the only way to learn why a
+     man was on it was to hover his badge, which a phone cannot do. */
+  await pg.goto(ctx.base + '#bestxi');
+  await pg.waitForTimeout(3000);
+  const xi = await pg.evaluate(() => ({
+    dots: document.querySelectorAll('#tots-pitch .xi-dot').length,
+    rows: document.querySelectorAll('.xl-row').length,
+    caps: document.querySelectorAll('.xl-who b em').length,
+    numbered: [...document.querySelectorAll('.xl-n')].map(e => +e.textContent).join(),
+  }));
+  ok('the eleven is written out under the pitch, a row a man',
+     xi.rows === xi.dots && xi.rows >= 10, xi.rows + ' rows, ' + xi.dots + ' on the pitch');
+  ok('in picking order, with one captain',
+     xi.caps === 1 && xi.numbered === [...Array(xi.rows)].map((_, i) => i + 1).join(),
+     xi.caps + ' captains, ' + xi.numbered);
+
+  /* A tab that answers 404 used to return quietly here, leaving a heading
+     with a rule under it and nothing else. */
+  await pg.goto(ctx.base + '#tournaments');
+  await pg.waitForTimeout(3000);
+  const tourn = await pg.evaluate(() => ({
+    cards: document.querySelectorAll('.tourn').length,
+    adhoc: (document.getElementById('adhoc-table').textContent || '').trim(),
+  }));
+  ok('every tournament of the season is on its page', tourn.cards === 8, tourn.cards + ' cards');
+  ok('and a tab that does not answer says so instead of leaving a hole',
+     /could not load/i.test(tourn.adhoc) && /try again/i.test(tourn.adhoc), tourn.adhoc.slice(0, 50));
+
+  /* The gallery used to learn its own contents from the GitHub API, which
+     answers nothing at all anywhere but github.io and runs out sixty calls
+     an hour where it does. */
+  await pg.goto(ctx.base + '#gallery');
+  await pg.waitForTimeout(2500);
+  const pics = readFileSync(join(ROOT, 'pics.txt'), 'utf8').split('\n').filter(Boolean).length;
+  const shown = await pg.evaluate(() => document.querySelectorAll('#gallery-grid .gallery-item img').length);
+  ok('the gallery shows every picture in the repository without asking anybody',
+     shown === pics && shown > 0, shown + ' of ' + pics);
+
+  ok('and none of it throws', errs.length === 0, errs[0] || '');
+  await pg.close();
+}
+
 const run = {
   page: checkPage, code: checkCode, layout: checkLayout, a11y: checkA11y,
   states: checkStates, offline: checkOffline, tactics: checkTactics,
-  eleven: checkEleven, draw: checkDraw,
+  eleven: checkEleven, draw: checkDraw, live: checkLive,
 };
 const chosen = want.length ? want : Object.keys(run);
 
