@@ -1753,6 +1753,26 @@ async function checkLive(ctx) {
     says: (document.getElementById('stale-bar').textContent || '').trim(),
     live: (document.getElementById('sb-tag-word') || {}).textContent,
     leader: (document.querySelector('#standings .nm') || {}).textContent }));
+  /* The warning bar sits under the header, and a long table's column names
+     stick under the header too: they stuck straight behind the very bar
+     that was put there to be read. */
+  await kept.setViewportSize({ width: 390, height: 844 });
+  await kept.evaluate(() => { location.hash = '#season'; });
+  await kept.waitForTimeout(1500);
+  await kept.evaluate(() => window.scrollTo(0, 2600));
+  await kept.waitForTimeout(600);
+  const clears = await kept.evaluate(() => {
+    const bar = document.getElementById('stale-bar').getBoundingClientRect();
+    const th = [...document.querySelectorAll('.page:not([hidden]) thead th')]
+      .map(e => e.getBoundingClientRect())
+      .filter(r => r.height > 0 && r.y > -10 && r.y < 400)[0];
+    return { barBottom: Math.round(bar.y + bar.height),
+             head: th ? Math.round(th.y) : null };
+  });
+  await kept.setViewportSize({ width: 1280, height: 900 });
+  ok('and a long table\u2019s column names stick below the warning, not behind it',
+     clears.head !== null && clears.head >= clears.barBottom - 1, JSON.stringify(clears));
+
   /* A season's four feeds, every older season anybody opens, the ad hoc
      table: left alone the cupboard grows until the browser refuses every
      write, which means nothing is ever kept at all. */

@@ -2320,3 +2320,14 @@ instead of nothing, and that the page says so with the hour rather than
 calling it live. Each fails on its own when its half is removed, and the
 middle one fails exactly the way the original reasoning feared when the
 telling is taken out and the keeping is left in.
+
+### And the warning does not hide the names
+
+The bar sits under the header, and a long table's column names stick
+under the header too, so they stuck straight behind the very bar put
+there to be read: scrolling the hundred and twenty performances with no
+signal gave numbers with nothing to read them against. Everything that
+sticks now sticks at `--stick`, which is 64 by itself and the bar's own
+measured height more when the bar is up. Measured, not guessed: the
+sentence wraps to two lines on a phone and to one on a desktop, and it
+is measured again when the window changes.

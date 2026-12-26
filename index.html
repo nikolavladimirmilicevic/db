@@ -186,7 +186,10 @@ section.wrap{padding-top:22px;padding-bottom:22px}
    overflow of hidden makes a scrolling box of the card, and a head inside
    one sticks to the box instead of to the screen. */
 .table-card{overflow:clip}
-.table-card thead th{position:sticky;top:64px;z-index:4}
+/* The header is 64 tall, and when the warning bar is up it sits under the
+   header and the column names stuck underneath it, out of sight behind
+   the very bar that was put there to be read. They stick below both. */
+.table-card thead th{position:sticky;top:var(--stick,64px);z-index:4}
 .table-card thead th:first-child{border-top-left-radius:16px}
 .table-card thead th:last-child{border-top-right-radius:16px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -1718,9 +1721,19 @@ function sayStale(at){
   bar.innerHTML = `The sheet could not be reached, so this is the league as it was on ${when}. ` +
     '<button type="button" class="retry-live">Try again</button>';
   bar.hidden = false;
+  stickBelowBar();
 }
+/* The bar's height depends on whether its sentence wraps, so it is measured
+   rather than guessed, and measured again when the window changes. */
+function stickBelowBar(){
+  const bar = document.getElementById("stale-bar");
+  const h = (bar && !bar.hidden) ? bar.offsetHeight : 0;
+  document.documentElement.style.setProperty("--stick", (64 + h) + "px");
+}
+window.addEventListener("resize", stickBelowBar);
 function clearStale(){
   STALE_AT = 0;
+  document.documentElement.style.setProperty("--stick", "64px");
   const word = document.getElementById("sb-tag-word");
   if(word) word.textContent = "LIVE";
   const tag = document.getElementById("sb-tag");
