@@ -313,8 +313,10 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
    down its side so the column reads as held rather than broken. */
 .alltime th.pl,.alltime td.pl{position:sticky;left:0;z-index:3;background:var(--surface);
  box-shadow:1px 0 0 rgba(170,160,220,.16)}
+/* The sticky cell has to be painted or the medals slide along under it, and
+   it has to be painted exactly what its row is painted or the column reads
+   as a highlight down the left. This table has no banding, so one colour. */
 .alltime thead th.pl{z-index:6;background:#251f4f}
-.alltime tbody tr:nth-child(even) td.pl{background:#353066}
 
 .alltime td.tt{font-family:'Nunito',sans-serif;font-weight:900;color:#f5c518;font-size:14px}
 .cell{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800}

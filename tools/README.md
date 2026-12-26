@@ -2160,3 +2160,17 @@ not reached from the overview: he is reached from the squad. It says
 Squad and goes to `#squad`. The check that every page goes back the
 same way now asks instead that every page goes back where it says it
 does, with the player page the one exception and exactly one of them.
+
+### A stripe that was never there
+
+Painting the frozen name cell needed a colour, and I gave the even rows
+a banding colour the table does not have: the other tables band their
+rows at two per cent white, the all-time table does not band at all.
+The result was a lighter rectangle down the left of the table that
+stopped dead at the column edge, which reads as a highlight on half the
+competitors. One colour for every row now. The check resolves what
+actually paints each cell by walking up until it finds a background
+that is not transparent, and asks that the frozen cell and its
+neighbour come out the same; the first version of it compared the two
+cells directly, passed because the neighbour is transparent and proved
+nothing.

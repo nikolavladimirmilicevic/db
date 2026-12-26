@@ -1770,16 +1770,30 @@ async function checkLive(ctx) {
     const w = document.querySelector('.alltime-wrap');
     w.scrollLeft = 300;
     await new Promise(r => setTimeout(r, 300));
-    const cell = document.querySelector('.alltime tbody td.pl');
+    const cells = [...document.querySelectorAll('.alltime tbody td.pl')].slice(0, 6);
+    const cell = cells[0];
     const cs = getComputedStyle(cell);
-    return { scrolled: w.scrollLeft,
+    /* Painted exactly what the row beside it is painted, or the frozen
+       column reads as a stripe of highlight down the left of the table. */
+    const painted = el => {
+      for (let e = el; e; e = e.parentElement) {
+        const bg = getComputedStyle(e).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+      }
+      return '';
+    };
+    const same = cells.every(c => {
+      const sib = c.parentElement.querySelector('td:not(.pl)');
+      return sib && painted(c) === painted(sib);
+    });
+    return { scrolled: w.scrollLeft, same,
              held: Math.abs(cell.getBoundingClientRect().left - w.getBoundingClientRect().left) < 2,
              opaque: !/rgba/.test(cs.backgroundColor),
              name: (cell.textContent || '').trim() };
   });
   await narrow.close();
   ok('the name stays at the edge when the all-time table is scrolled across',
-     frozen.scrolled > 100 && frozen.held && frozen.opaque && frozen.name.length > 1,
+     frozen.scrolled > 100 && frozen.held && frozen.opaque && frozen.same && frozen.name.length > 1,
      JSON.stringify(frozen));
 
   /* An address nobody can reach by clicking is still an address somebody
