@@ -1920,3 +1920,13 @@ button. The case that can be decided, a rule whose class never appears
 anywhere in the file, is already covered by "no rule that can never apply"
 in check_data.py, and it passes. Removing anything further would be removing
 things on a guess, so nothing was removed.
+
+### Addresses that mean nothing
+
+An address nobody can reach by clicking is still an address somebody can be
+sent, and five of them were tried. Four fall back to the overview, which is
+right. `#player-Nobody` opened the player page anyway: no photo, no name, no
+numbers, a page about nobody. A season the site has no sheet for has fallen
+back to the current one for a while; a man it has never heard of falls back
+to the squad, where every man it has heard of is. A check walks all five
+and fails if any of them lands on a page with nothing on it.

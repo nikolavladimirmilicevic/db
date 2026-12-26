@@ -1697,6 +1697,24 @@ async function checkLive(ctx) {
   ok('a man who won the last completed season is shown with that title',
      nino && nino.titles >= 1 && nino.best === 1, JSON.stringify(nino));
 
+  /* An address nobody can reach by clicking is still an address somebody
+     can be sent. Every one of them has to land somewhere real. */
+  const strays = {};
+  for (const h of ['#rubbish', '#player-Nobody', '#player-', '#season-1999', '#season-abc']) {
+    await pg.goto(ctx.base + h);
+    await pg.waitForTimeout(1800);
+    strays[h] = await pg.evaluate(() => {
+      const on = [...document.querySelectorAll('.page')].filter(e => !e.hidden).map(e => e.id);
+      const main = document.querySelector('.page:not([hidden])');
+      return { on, words: (main ? main.innerText : '').trim().split(/\s+/).length };
+    });
+  }
+  ok('an address that means nothing lands on a page that means something',
+     Object.values(strays).every(s => s.on.length === 1 && s.words > 20),
+     JSON.stringify(strays));
+  ok('and a man the league has never heard of lands on the squad',
+     strays['#player-Nobody'].on[0] === 'p-squad', strays['#player-Nobody'].on.join());
+
   /* The same count, in the third place it is shown. The head to head had
      its own, straight off the all-time row, so a man's title from a season
      after that table ends was missing from his name and from the row that

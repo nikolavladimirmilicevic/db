@@ -3519,6 +3519,16 @@ function showPage(id){
   return want;
 }
 function showPlayer(nick){
+  /* An address with a name nobody in the league has opened the player page
+     anyway, with no photo, no name and no numbers on it: a page about
+     nobody. A season the site has no sheet for has fallen back to the
+     current one for a while; a man it has never heard of falls back to the
+     squad, where every man it has heard of is. */
+  const known = n => !!n && (
+    (typeof activeNicks === "function" && activeNicks().includes(n)) ||
+    (VECNA.rows || []).some(r => r.name === n) ||
+    (typeof KNOWN_NICKS !== "undefined" && KNOWN_NICKS.has && KNOWN_NICKS.has(n)));
+  if(!known(nick)){ showPage("p-squad"); return; }
   showPage("player-page");
   renderPlayer(nick);
 }
