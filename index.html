@@ -178,9 +178,19 @@ section.wrap{padding-top:22px;padding-bottom:22px}
 .legend .tier::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan)}
 .legend .tier.q::before{background:var(--silver)}
 
-.table-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.table-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+/* Every list shows all of itself now, which is what was asked for, and a
+   hundred rows of numbers with the column names scrolled off the top is a
+   puzzle. The head of a table follows the bar down the page. It has to be
+   opaque to do that, and the card has to clip rather than hide: an
+   overflow of hidden makes a scrolling box of the card, and a head inside
+   one sticks to the box instead of to the screen. */
+.table-card{overflow:clip}
+.table-card thead th{position:sticky;top:64px;z-index:4}
+.table-card thead th:first-child{border-top-left-radius:16px}
+.table-card thead th:last-child{border-top-right-radius:16px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.13em;color:var(--silver);text-align:center;padding:15px 8px;border-bottom:2px solid rgba(170,160,220,.28);background:rgba(14,10,32,.35)}
+thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.13em;color:var(--silver);text-align:center;padding:15px 8px;border-bottom:2px solid rgba(170,160,220,.28);background:#251f4f}
 thead th.name{text-align:left;padding-left:22px}
 tbody td{padding:15px 8px;text-align:center;border-bottom:1px solid rgba(170,160,220,.11)}
 tbody tr:last-child td{border-bottom:none}
@@ -257,7 +267,7 @@ footer .src{font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.04em}
 .perf-head{margin:40px 0 14px;font-family:'Nunito',sans-serif;font-weight:900;text-transform:uppercase;font-size:19px;letter-spacing:.02em;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .perf-head span{font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.03em;color:var(--muted);text-transform:none;font-weight:400}
 .perf{width:100%;border-collapse:collapse;font-size:14px}
-.perf thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.13em;color:var(--silver);text-align:center;padding:14px 8px;border-bottom:2px solid rgba(170,160,220,.28);background:rgba(14,10,32,.35)}
+.perf thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.13em;color:var(--silver);text-align:center;padding:14px 8px;border-bottom:2px solid rgba(170,160,220,.28);background:#251f4f}
 .perf thead th.name{text-align:left;padding-left:22px}
 .perf tbody td{padding:12px 8px;text-align:center;border-bottom:1px solid rgba(170,160,220,.11)}
 .perf th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
@@ -292,7 +302,7 @@ footer .src{font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.04em}
 .tr-pts.zero{color:var(--muted);font-weight:400}
 .alltime-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
 table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
-.alltime thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;color:var(--silver);text-align:center;padding:14px 6px;border-bottom:2px solid rgba(170,160,220,.28);background:rgba(14,10,32,.35)}
+.alltime thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;color:var(--silver);text-align:center;padding:14px 6px;border-bottom:2px solid rgba(170,160,220,.28);background:#251f4f}
 .alltime thead th.pl{text-align:left;padding-left:20px}
 .alltime tbody td{padding:8px 6px;text-align:center;border-bottom:1px solid rgba(170,160,220,.11)}
 .alltime tbody tr:last-child td{border-bottom:none}

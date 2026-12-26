@@ -1702,6 +1702,27 @@ async function checkLive(ctx) {
   ok('a man who won the last completed season is shown with that title',
      nino && nino.titles >= 1 && nino.best === 1, JSON.stringify(nino));
 
+  /* Every list shows all of itself now, and a hundred rows of numbers with
+     the column names scrolled off the top is a puzzle. A head that follows
+     the bar has to be opaque, and the card has to clip rather than hide:
+     an overflow of hidden makes a scrolling box of the card, and a head
+     inside one sticks to the box instead of to the screen. */
+  await pg.goto(ctx.base + '#season');
+  await pg.waitForTimeout(4500);
+  const head = await pg.evaluate(async () => {
+    const tb = document.querySelector('#scorers table');
+    scrollTo(0, tb.getBoundingClientRect().top + scrollY + 1200);
+    await new Promise(r => setTimeout(r, 400));
+    const th = document.querySelector('#scorers thead th');
+    const cs = getComputedStyle(th), r = th.getBoundingClientRect();
+    const rows = document.querySelectorAll('#scorers tbody tr').length;
+    return { top: Math.round(r.top), bg: cs.backgroundColor, z: cs.zIndex, rows,
+             clipped: getComputedStyle(document.getElementById('scorers')).overflow };
+  });
+  ok('the head of a long table follows the bar down the page',
+     head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
+     JSON.stringify(head));
+
   /* An address nobody can reach by clicking is still an address somebody
      can be sent. Every one of them has to land somewhere real. */
   const strays = {};

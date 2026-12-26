@@ -2094,3 +2094,22 @@ The rest of the controls were gone over with a season in place and all
 work: the five tournament filters, the player filter, the six sortable
 columns on the performances table, the two head-to-head pickers and the
 four draw panels.
+
+## The afternoon: refinements (26 Dec)
+
+### The head of a table follows the bar
+
+Every list shows all of itself since this morning, which is what was asked
+for and the right answer, but a hundred and twenty rows of numbers with the
+column names scrolled off the top is a puzzle. Each table's head stays with
+the bar now.
+
+Two things had to change for it. The head's background was declared four
+times at the same strength, all of it translucent, so whichever came last
+won and the rows showed straight through a head that was meant to sit over
+them: one opaque colour, the blend the four of them were making anyway.
+And the card said `overflow:hidden`, which turns it into a scrolling box,
+and a sticky head inside one sticks to the box rather than to the screen;
+`overflow:clip` clips the same corners without making a box of it. A check
+scrolls a long table past its head and fails if the head is not at the bar,
+not opaque, or back inside a box.
