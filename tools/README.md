@@ -2246,3 +2246,27 @@ left behind when it stopped using html2canvas), plus `.tf-wrap` and
 `.tots-note`. About 1.2 KB, which is nothing; the point is that the
 sheet is now wholly live, and a name that stops being used fails a
 check the same day.
+
+## An argument you can pass on
+
+Head to head is the page that settles who finished ahead of whom, and
+until now it could only be shown to somebody standing next to you: the
+address said `#h2h` whoever was in the two boxes, so there was nothing
+to send. The pair is in the address now, `#h2h/Mili/Nino`, the page
+opens on the two men it names, picking two writes them in, and the tab
+says "Mili vs Nino". A name nobody in the league has falls back to
+somebody who does rather than showing an empty comparison, the same way
+a player address nobody answers to falls back to the squad.
+
+The one trap in it: the function that writes the address is also called
+when the all-time feed lands, which can be while a man is reading
+somebody's player page, and the first version threw him off it and onto
+the head to head. It writes nothing unless the head to head is the page
+on screen. Taking that guard out fails eight checks, which is about
+right for a page that rewrites your address from under you.
+
+The tactics page also opened on two sentences saying the same thing,
+the section's own blurb and an instruction under it, with a row of
+controls between them that is hidden on the index and was spending its
+margin anyway. One sentence each now, and a row that costs nothing
+while it shows nothing.

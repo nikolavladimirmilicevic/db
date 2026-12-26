@@ -1731,6 +1731,46 @@ async function checkLive(ctx) {
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
+  /* The page that settles an argument could not be passed to the man you
+     were having it with: the address said #h2h whoever was in the boxes. */
+  const h2hPage = await ctx.newPage();
+  await serveFakeSheet(h2hPage);
+  await h2hPage.goto(ctx.base + '#h2h/Srki/Laki');
+  await h2hPage.waitForTimeout(4500);
+  const opened = await h2hPage.evaluate(() => ({
+    a: document.getElementById('h2h-a').value, b: document.getElementById('h2h-b').value }));
+  await h2hPage.selectOption('#h2h-b', 'Nino');
+  await h2hPage.waitForTimeout(500);
+  const afterPick = await h2hPage.evaluate(() => location.hash);
+  /* A name nobody in the league has falls back rather than showing nothing.
+     The query is there to force a real load: changing only the fragment
+     navigates nothing and the page would answer with what it already had. */
+  await h2hPage.goto(ctx.base + '?cold=1#h2h/Nobody/Laki');
+  await h2hPage.waitForTimeout(3500);
+  const unknown = await h2hPage.evaluate(() => ({
+    a: document.getElementById('h2h-a').value, b: document.getElementById('h2h-b').value,
+    rows: document.querySelectorAll('#h2h-result tr').length }));
+  await h2hPage.close();
+  ok('a head to head opens on the two men its address names',
+     opened.a === 'Srki' && opened.b === 'Laki', JSON.stringify(opened));
+  ok('and picking two puts them in the address',
+     afterPick === '#h2h/Srki/Nino', afterPick);
+  /* Writing the address from a page nobody is looking at threw a man off
+     whatever he was reading when the all-time feed landed. */
+  const elsewhere = await ctx.newPage();
+  await serveFakeSheet(elsewhere);
+  await elsewhere.goto(ctx.base + '#player-Nino');
+  await elsewhere.waitForTimeout(5000);
+  const stillThere = await elsewhere.evaluate(() => ({
+    hash: location.hash, on: (document.querySelector('.page:not([hidden])') || {}).id }));
+  await elsewhere.close();
+  ok('and no other page is thrown off its own address by it',
+     stillThere.hash === '#player-Nino' && stillThere.on === 'player-page',
+     JSON.stringify(stillThere));
+  ok('a name nobody in the league has falls back to somebody who does',
+     unknown.a && unknown.a !== 'Nobody' && unknown.b === 'Laki' && unknown.rows > 0,
+     JSON.stringify(unknown));
+
   /* Two ways of heading a block, and the rule between them kept slipping:
      a section head starts a subject, an inline head names a block inside
      one. Every inline head has to sit in a section that opened with a

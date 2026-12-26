@@ -745,7 +745,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 #tactics-page .tc-card b em{font-style:normal;font-size:14px;color:var(--muted)}
 #tactics-page .tcc-stat{font-size:12.5px;color:var(--silver);line-height:1.45}
 #tactics-page .tcc-by{margin-top:auto;padding-top:4px;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted)}
-#tactics-page .tc-empty{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:62ch;margin:22px 0 0}
+#tactics-page /* Both the back button and the detail switch are hidden on the index, so
+   this row is nothing but its own margin there, and the page opened on a
+   gap. Nothing shown, nothing spent. */
+.tc-top:not(:has(> :not([hidden]))){margin:0}
+.tc-empty{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:62ch;margin:22px 0 0}
 #tactics-page .tc-by{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:12.5px;color:var(--muted);margin:0 0 14px}
   #tactics-page .tc-by b{color:var(--white);font-weight:800}
   #tactics-page .tc-summary{color:var(--silver);max-width:74ch;font-size:14.5px;line-height:1.65;margin:0 0 22px}
@@ -1529,7 +1533,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <section class="wrap reveal">
   <div class="sec-head">
     <div class="idx">GAME PLANS</div>
-    <div class="sec-title"><h1>Tactics</h1><p>A full game plan, ready to copy into PES 21.</p></div>
+    <div class="sec-title"><h1>Tactics</h1><p>Full game plans, ready to copy into PES 21.</p></div>
   </div>
 
   <div class="tc-top">
@@ -1542,7 +1546,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       </select>
     </div>
   </div>
-  <p class="tc-empty" id="tc-empty">Pick a game plan to see the formations, where every player stands, and the full list of settings to enter in PES 21.</p>
+  <p class="tc-empty" id="tc-empty">Pick one to see its formations, where every player stands, and every setting to enter.</p>
   <div class="tc-index" id="tc-index"></div>
   <p class="tc-by" id="tc-by" hidden></p>
   <p class="tc-summary" id="tc-summary" hidden></p>
@@ -2702,15 +2706,39 @@ function renderH2H(){
     <div class="h2h-note">${shared.length} shared season${shared.length===1?'':'s'} \u2014 who finished ahead by final table</div>
     ${compare}${table}${sub}${duelsHtml}`;
 }
+/* Two men picked out of a list, and no way to pass on which two: the
+   address said #h2h whoever was in the boxes, so the argument this page
+   settles could only be shown to somebody sitting next to you. The pair
+   is in the address now, #h2h/Mili/Nino, and the page opens on it. */
+function h2hFromHash(){
+  const parts = (location.hash||"").replace(/^#/,"").split("/");
+  if(parts[0] !== "h2h") return null;
+  return [decodeURIComponent(parts[1]||""), decodeURIComponent(parts[2]||"")];
+}
+function h2hToHash(){
+  /* This is called when the boxes change and again whenever the all-time
+     feed lands, which can be while a man is reading somebody's player page.
+     Writing the address from a page nobody is looking at threw him off it. */
+  const pg = document.getElementById("p-h2h");
+  if(!pg || pg.hidden) return;
+  const a=document.getElementById("h2h-a"), b=document.getElementById("h2h-b");
+  if(!a||!b||!a.value||!b.value) return;
+  const want = "#h2h/" + encodeURIComponent(a.value) + "/" + encodeURIComponent(b.value);
+  if(location.hash !== want) history.replaceState(null, "", want);
+  if(typeof setTitle === "function") setTitle(a.value + " vs " + b.value);
+}
 function fillH2H(){
   const a=document.getElementById("h2h-a"), b=document.getElementById("h2h-b"); if(!a||!b) return;
   const names=(VECNA.rows||[]).map(r=>r.name);
   const opts=names.map(n=>`<option>${n}</option>`).join("");
-  const av=a.value, bv=b.value;
+  const asked = h2hFromHash() || ["",""];
+  const av = names.includes(asked[0]) ? asked[0] : a.value;
+  const bv = names.includes(asked[1]) ? asked[1] : b.value;
   a.innerHTML=opts; b.innerHTML=opts;
   a.value = names.includes(av)?av:(names[0]||"");
   b.value = names.includes(bv)?bv:(names[1]||names[0]||"");
   renderH2H();
+  h2hToHash();
 }
 function renderRecords(){
   const el=document.getElementById("records"); if(!el) return;
@@ -3190,8 +3218,8 @@ renderRecords();
 fillH2H();
 fillTournPlayers();
 setupTournFilter();
-document.getElementById("h2h-a").addEventListener("change", renderH2H);
-document.getElementById("h2h-b").addEventListener("change", renderH2H);
+document.getElementById("h2h-a").addEventListener("change", ()=>{ renderH2H(); h2hToHash(); });
+document.getElementById("h2h-b").addEventListener("change", ()=>{ renderH2H(); h2hToHash(); });
 
 /* try live, each part independent and quiet on failure. POTS deferred slightly. */
 tryLiveTable().catch(()=>console.info("Standings not loaded."));
@@ -3897,7 +3925,10 @@ function routeSeason(){
   else if(sm && (SEASON_GIDS[sm[1]] || LEGACY_GID[sm[1]])){ showSeason(parseInt(sm[1],10)); }
   else if(key === "draw" && typeof showDraws === "function"){ showDraws(); }
   else if(key === "tactics" && typeof showTactics === "function"){ showTactics(); }
-  else if(PAGE_OF[key]){ showPage(PAGE_OF[key]); }
+  else if(PAGE_OF[key]){
+    showPage(PAGE_OF[key]);
+    if(key === "h2h" && typeof fillH2H === "function") fillH2H();
+  }
   else { showPage("home"); }
 }
 window.addEventListener("hashchange", routeSeason);
