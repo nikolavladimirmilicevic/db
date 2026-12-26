@@ -1987,3 +1987,19 @@ what the code does rather than what the harness manages to fetch.
 Two faults in the harness came out of this and are fixed: it answered 404
 to any name with a space because it never decoded the path, and it served
 WebP as application/octet-stream because the type was not in its table.
+
+### What a first visit weighs
+
+Measured on a phone-sized window with the made-up season answering: 2.7 MB,
+and the two biggest lines in it were not what anybody would guess. The page
+itself is 458 KB, fetched three times over, because the worker caches the
+shell on install; on a real host that second fetch comes back 304, so it is
+left alone. `pes-players.txt` is 343 KB, twice for the same reason, and it
+is what the whole eleven's positions are read out of.
+
+The third was one photograph. `players/pedja.jpg` was 1536px wide and
+407 KB, against 680px and 60 KB for the other three, for a card the same
+size as theirs. Resized to match: 66 KB, 340 KB saved on every first visit
+and nothing to see for it. A check fails if anything in `players/` goes
+over 160 KB or a thumbnail over 300 KB, because a picture creeping back up
+is exactly the kind of thing nobody notices.

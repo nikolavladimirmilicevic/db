@@ -215,6 +215,20 @@ def main():
     dupe = sorted(set(i for i in ids if ids.count(i) > 1))
     ok('no id is used twice in the markup', not dupe, ', '.join(dupe[:4]))
 
+    print('\nwhat the page weighs')
+    heavy = []
+    for folder, cap in (("players", 160), ("thumbs", 300)):
+        d = os.path.join(os.path.dirname(D), folder)
+        if not os.path.isdir(d):
+            continue
+        for n in sorted(os.listdir(d)):
+            f = os.path.join(d, n)
+            kb = os.path.getsize(f) / 1024
+            if kb > cap:
+                heavy.append("%s/%s %dKB" % (folder, n, kb))
+    ok("no picture the page loads by itself is oversized", not heavy,
+       "; ".join(heavy[:3]))
+
     print('\nthe gallery')
     check_pics(ok)
 
