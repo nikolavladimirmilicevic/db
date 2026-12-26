@@ -361,7 +361,7 @@ table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
 @media(max-width:1000px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.gallery-grid{grid-template-columns:1fr}}
-.gallery-item{aspect-ratio:1/1;overflow:hidden;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;position:relative;background:var(--surface)}
+.gallery-item{aspect-ratio:1/1;overflow:hidden;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;position:relative;background:var(--surface);padding:0;display:block;width:100%;font:inherit;color:inherit}
 .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
 .gallery-item:hover img{transform:scale(1.05)}
 .gallery-empty{color:var(--muted);font-size:14px;font-style:italic}
@@ -3315,9 +3315,13 @@ function paintGallery(names){
     return;
   }
   GALLERY=shuffle(names.slice());
-  grid.innerHTML=GALLERY.map(n=>
-    `<div class="gallery-item"><img src="${thumbPath(n)}" data-full="${picPath(n)}" alt="" loading="lazy"`+
-    ` onerror="if(!this.dataset.fellBack){this.dataset.fellBack=1;this.src=this.dataset.full}"></div>`).join("");
+  /* The tiles were divs with the click handled on the grid, so a keyboard
+     could not reach a single one of seventy-seven pictures. They are
+     buttons, each saying which picture it is. */
+  grid.innerHTML=GALLERY.map((n,i)=>
+    `<button type="button" class="gallery-item" aria-label="Picture ${i+1} of ${GALLERY.length}">`+
+    `<img src="${thumbPath(n)}" data-full="${picPath(n)}" alt="" loading="lazy"`+
+    ` onerror="if(!this.dataset.fellBack){this.dataset.fellBack=1;this.src=this.dataset.full}"></button>`).join("");
 }
 async function loadGallery(){
   const grid=document.getElementById("gallery-grid"); if(!grid) return;
@@ -3330,8 +3334,8 @@ async function loadGallery(){
     if(typeof fillOverview==="function") fillOverview();
   }
   grid.addEventListener("click",e=>{
-    const img=e.target.closest("img"); if(!img) return;
-    const at=[...grid.querySelectorAll("img")].indexOf(img);
+    const tile=e.target.closest(".gallery-item"); if(!tile) return;
+    const at=[...grid.querySelectorAll(".gallery-item")].indexOf(tile);
     const full=GALLERY.map(picPath);
     openLightbox(full[at], full, at);
   });

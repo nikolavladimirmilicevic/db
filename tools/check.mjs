@@ -1830,6 +1830,24 @@ async function checkLive(ctx) {
      first > 0 && asked - first < 5, first + ' then ' + asked);
   await bare.close();
 
+  /* The tiles were divs with the click handled on the grid, so not one of
+     seventy-seven pictures could be reached without a mouse. */
+  const keys = await pg.evaluate(async () => {
+    const tiles = [...document.querySelectorAll('#gallery-grid .gallery-item')];
+    const named = tiles.filter(b => /picture \d+ of \d+/i.test(b.getAttribute('aria-label') || '')).length;
+    closeLightbox();
+    tiles[0].focus();
+    const got = document.activeElement === tiles[0];
+    tiles[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 200));
+    const open = !document.getElementById('img-lightbox').hidden;
+    closeLightbox();
+    return { n: tiles.length, buttons: tiles.filter(b => b.tagName === 'BUTTON').length, named, got, open };
+  });
+  ok('a keyboard can reach every picture and open one',
+     keys.buttons === keys.n && keys.named === keys.n && keys.got && keys.open,
+     JSON.stringify(keys));
+
   /* Seventy-seven pictures, and the only way to the next one was to close
      this one and find it in the grid behind. */
   const walk = await pg.evaluate(async () => {

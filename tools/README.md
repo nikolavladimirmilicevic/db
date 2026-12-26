@@ -2065,3 +2065,16 @@ and only ever one in front of you.
 The rest of the accessibility sweep over every page came back clean: every
 image has alt text, every button a name, every control a label, every table
 a header row.
+
+### Seventy-seven pictures no keyboard could reach
+
+Tabbing through every page found one hole, and it was a big one: the
+gallery had no focusable thing in it at all. The tiles were divs and the
+click was handled on the grid, so a keyboard or a screen reader could open
+none of the seventy-seven. They are buttons now, each named "Picture 12 of
+77", and Enter opens the one you are on; the arrow keys then walk the set
+as they do for a mouse. A check counts the buttons, reads their names,
+focuses one and opens it.
+
+Everything else came back clean: no stop is invisible, nothing on a hidden
+page can be tabbed to, and every stop draws the focus ring.
