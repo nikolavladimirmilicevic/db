@@ -2003,3 +2003,18 @@ size as theirs. Resized to match: 66 KB, 340 KB saved on every first visit
 and nothing to see for it. A check fails if anything in `players/` goes
 over 160 KB or a thumbnail over 300 KB, because a picture creeping back up
 is exactly the kind of thing nobody notices.
+
+### The fallback that never stopped
+
+The tile that falls back from a missing thumbnail to its own original
+guarded itself with `if (this.src !== this.dataset.full)`. Reading `.src`
+gives the absolute URL and the attribute holds a relative path, so the two
+never match: with both the thumbnail and the picture missing, every tile
+asked the server for the same file again and again for as long as the page
+was open. Planted back, the count goes past three and a half thousand
+requests and keeps climbing; a flag on the element stops it at one.
+
+The check for it runs on a page of its own with the service worker turned
+off, because a request the worker answers never reaches the route that is
+counting, which is why the first three attempts at this check saw nothing
+at all.

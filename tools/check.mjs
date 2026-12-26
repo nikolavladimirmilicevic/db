@@ -1811,6 +1811,24 @@ async function checkLive(ctx) {
      weigh.n === pics && weigh.thumbs === pics && weigh.fulls === pics,
      JSON.stringify(weigh));
 
+  /* A tile whose thumbnail is missing falls back to its own original. If
+     that is missing too the handler has to stop, and the first version of
+     it compared an absolute src with a relative path, which never matched:
+     it asked the server for the same picture for as long as the page was
+     open. The worker is turned off for this one, because a request it
+     answers never reaches the route that is counting. */
+  const bare = await ctx.newPage({ viewport: { width: 1180, height: 1400 }, serviceWorkers: 'block' });
+  await serveFakeSheet(bare);
+  let asked = 0;
+  await bare.route(/\/(pics|thumbs)\//, r => { asked++; return r.fulfill({ status: 404, body: '' }); });
+  await bare.goto(ctx.base + '#gallery');
+  await bare.waitForTimeout(3500);
+  const first = asked;
+  await bare.waitForTimeout(2500);
+  ok('a picture that is not there is asked for twice at most, not for ever',
+     first > 0 && asked - first < 5, first + ' then ' + asked);
+  await bare.close();
+
   /* Seventy-seven pictures, and the only way to the next one was to close
      this one and find it in the grid behind. */
   const walk = await pg.evaluate(async () => {

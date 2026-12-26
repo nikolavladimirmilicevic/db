@@ -3306,7 +3306,7 @@ function paintGallery(names){
   GALLERY=shuffle(names.slice());
   grid.innerHTML=GALLERY.map(n=>
     `<div class="gallery-item"><img src="${thumbPath(n)}" data-full="${picPath(n)}" alt="" loading="lazy"`+
-    ` onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}"></div>`).join("");
+    ` onerror="if(!this.dataset.fellBack){this.dataset.fellBack=1;this.src=this.dataset.full}"></div>`).join("");
 }
 async function loadGallery(){
   const grid=document.getElementById("gallery-grid"); if(!grid) return;
