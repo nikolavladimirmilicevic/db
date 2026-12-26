@@ -161,6 +161,27 @@ def check_painter(ok):
     ok('and so does the group list on the page', not markup, ', '.join(markup[:2]))
 
 
+def check_years(ok):
+    """A year typed into the markup is right until it is not, and nothing
+    tells you the day it stops being right: the footer read "2017 to 2027"
+    and the line over the logo said ten seasons when the roll of honour had
+    eleven. The founding year is the one that never moves. Scripts, styles
+    and comments are not markup; a points value like 2000 is not a year,
+    so only 2017 and later count."""
+    t = io.open(os.path.join(D, '..', 'index.html'), encoding='utf-8').read()
+    m = re.sub(r'<script\b[\s\S]*?</script>', '', t)
+    m = re.sub(r'<style\b[\s\S]*?</style>', '', m)
+    m = re.sub(r'<!--[\s\S]*?-->', '', m)
+    found = []
+    for g in re.finditer(r'\b20(?:1[7-9]|[2-9][0-9])\b', m):
+        if g.group(0) == '2017':
+            continue
+        a = max(0, g.start() - 50)
+        found.append(' '.join(m[a:g.end() + 20].split())[-60:])
+    ok('no year but the founding one is typed into the markup',
+       not found, ' ;; '.join(found[:2]))
+
+
 def main():
     t = io.open(PAGE, encoding='utf-8').read()
     logs = json.load(open(os.path.join(D, 'match_logs.json')))
@@ -330,6 +351,9 @@ def main():
         prose.append(' '.join(html[max(0, m.start() - 45):m.end() + 45].split())[:70])
     ok('no em dash anywhere the site is writing a sentence', not prose,
        ' ;; '.join(prose[:3]))
+
+    print('\nyears')
+    check_years(ok)
 
     print('\nthe picture of the draw')
     check_painter(ok)

@@ -2495,3 +2495,24 @@ It is worked out from the one place the current year is written down.
 The span is left empty in the markup on purpose: with the answer still
 sitting in it the check passed whether or not anything filled it in,
 which is the same trap as the tile count compared against the menu.
+
+## Numbers that go wrong on their own schedule
+
+Three sentences on the front page carried facts typed in when they were
+true. The footer said the league ran "2017 to 2027". The line over the
+logo opened "Ten seasons, four rivals", and the roll of honour has had
+eleven in it for a while. Each of them goes wrong on a different day
+and nothing on the site says so.
+
+All three are counted now, from the roll of honour, the squad and the
+one place the current year is written down, and the two counts are
+spelled out because the line is a sentence: "Eleven seasons, four
+rivals, one ranking."
+
+The live check compares each against what it is counted from, which
+catches a miscount but cannot catch a literal that happens to be right
+today: typing 2027 back into the footer passes it, because 2027 is what
+the year is. So the textual check does that half. Scripts, styles and
+comments stripped, the markup may hold no year but 2017, the one that
+never moves. The pattern starts at 2017 so that the 2000 in the
+quarterly points tier is not mistaken for a date.

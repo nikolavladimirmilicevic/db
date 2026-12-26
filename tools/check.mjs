@@ -1882,10 +1882,27 @@ async function checkLive(ctx) {
   ok('a sheet that answers is put by and nothing is served from the cupboard',
      fresh.rows > 2 && fresh.bar === true && fresh.live === 'LIVE' &&
      fresh.hero === 'live' && fresh.put > 3, JSON.stringify(fresh));
-  /* The season over the logo was two numbers typed into the markup. */
-  ok('and the season over the logo is worked out, not typed in',
-     /^\d{4}\/\d{2} Season$/.test(fresh.season || '') &&
-     fresh.season === cold.season, String(fresh.season));
+  /* The season over the logo was two numbers typed into the markup, and so
+     were the seasons and rivals in the line under it and the year in the
+     footer. Each of them goes wrong on its own schedule. */
+  const typed = await pg.evaluate(() => ({
+    season: (document.getElementById('hero-season') || {}).textContent,
+    kicker: (document.getElementById('hero-kicker') || {}).textContent,
+    foot: (document.getElementById('foot-year') || {}).textContent,
+    seasons: (typeof HONOURS !== 'undefined') ? HONOURS.length : -1,
+    rivals: (typeof activeNicks === 'function') ? activeNicks().length : -1,
+    year: (typeof CURRENT_YEAR !== 'undefined') ? CURRENT_YEAR : -1,
+  }));
+  const W = ['no','one','two','three','four','five','six','seven','eight','nine','ten',
+             'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen',
+             'eighteen','nineteen','twenty'];
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  ok('and nothing over the logo is a number somebody typed',
+     /^\d{4}\/\d{2} Season$/.test(typed.season || '') &&
+     typed.season === String(typed.year - 1) + '/' + String(typed.year).slice(2) + ' Season' &&
+     (typed.kicker || '').startsWith(cap(W[typed.seasons]) + ' seasons, ' + W[typed.rivals] + ' rivals') &&
+     typed.foot === String(typed.year),
+     typed.season + ' | ' + (typed.kicker || '').slice(0, 34) + ' | \u00a9 to ' + typed.foot);
   ok('and with the sheet gone the last table is there instead of nothing',
      cold.rows === fresh.rows && !!cold.leader, JSON.stringify(cold).slice(0, 90));
   ok('and the page says so, with the hour, rather than calling it live',
