@@ -2174,3 +2174,22 @@ that is not transparent, and asks that the frozen cell and its
 neighbour come out the same; the first version of it compared the two
 cells directly, passed because the neighbour is transparent and proved
 nothing.
+
+## What the tab says
+
+Every one of the ten pages, every season and every player sat under the
+one title, "Deaf Boys League". That is the tab, it is the line in the
+back button's list of where you have been, and it is what a bookmark or
+a home-screen shortcut is named after, so a man with three of them had
+three of the same name. `showPage` now names the page it is showing and
+the two pages that are about a thing rather than a list name the thing:
+"Mili · Deaf Boys League", "Season 2022 · Deaf Boys League".
+
+Two checks had been leaning on things this changed. The staleness check
+served a changed page by swapping a marker into the title and then read
+the title back, which the new naming overwrote a moment after load; the
+marker goes into an attribute on `<html>` instead, which nothing
+rewrites. And the tournaments check counted `.tourn` across the whole
+document, which was right only while nothing in the run had ever opened
+a season page; the title check walks through a season on its way past,
+so the count is scoped to the tournaments page it is about.

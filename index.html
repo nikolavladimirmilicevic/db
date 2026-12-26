@@ -3675,9 +3675,20 @@ document.addEventListener("keydown", e=>{
    them: every new page would have had to be added to every older one, and
    whichever list somebody forgot would have left two pages on screen at
    once. */
+/* Ten pages all called "Deaf Boys League" in the tab, in the back button's
+   list and in whatever a man names a bookmark after. The page says which
+   page it is; the title says so too. The two pages that are about a thing
+   rather than a list name the thing, so a player's address shared in a chat
+   arrives with his name on it. */
+const SITE_NAME = "Deaf Boys League";
+const PAGE_NAME = { home:"", "p-season":"Current Season", "p-tournaments":"Tournaments",
+  "p-bestxi":"Best XI", "p-squad":"Squad", "p-h2h":"Head to Head", "p-history":"History",
+  "p-alltime":"All-Time", "p-gallery":"Gallery", "draw-page":"Draw", "tactics-page":"Tactics" };
+function setTitle(name){ document.title = name ? name + " \u00b7 " + SITE_NAME : SITE_NAME; }
 function showPage(id){
   const want = document.getElementById(id);
   if(!want) return null;
+  setTitle(PAGE_NAME[id] || "");
   document.querySelectorAll(".page").forEach(e=>{ e.hidden = (e !== want); });
   want.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
   document.querySelectorAll(".top nav a[data-page]").forEach(a=>{
@@ -3700,6 +3711,7 @@ function showPlayer(nick){
     (typeof KNOWN_NICKS !== "undefined" && KNOWN_NICKS.has && KNOWN_NICKS.has(n)));
   if(!known(nick)){ showPage("p-squad"); return; }
   showPage("player-page");
+  setTitle(nick);
   renderPlayer(nick);
 }
 function showSeason(year){
@@ -3710,6 +3722,7 @@ function showSeason(year){
   if(!(SEASON_GIDS[year] || LEGACY_GID[year])) year = CURRENT_YEAR;
   const legacy = !!LEGACY_GID[year];
   showPage("season-page");
+  setTitle("Season " + year);
   document.getElementById("sp-year").textContent = "Season " + year;
   document.getElementById("sp-title").textContent = year;
   seasonOK(year);

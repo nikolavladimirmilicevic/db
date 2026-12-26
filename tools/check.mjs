@@ -865,7 +865,8 @@ async function checkOffline(ctx) {
   ctx.swap = true;
   await pg.reload({ waitUntil: 'domcontentloaded' });
   await pg.waitForTimeout(400);
-  ok('a published change is not served stale', (await pg.title()).includes(ctx.marker));
+  const served = await pg.evaluate(() => document.documentElement.dataset.check || '');
+  ok('a published change is not served stale', served === ctx.marker, served || '(the old page)');
   ctx.swap = false;
   await c.close();
 }
@@ -1730,6 +1731,23 @@ async function checkLive(ctx) {
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
+  /* Ten pages all called the same thing in the tab, in the back button's
+     list and in whatever a man names a bookmark after. */
+  const titles = [];
+  for (const h of ['', '#season', '#squad', '#alltime', '#tactics', '#draw',
+                   '#player-Mili', '#season-2022', '#gallery', '#h2h']) {
+    await pg.evaluate(x => { location.hash = x; }, h);
+    await pg.waitForTimeout(400);
+    titles.push(await pg.title());
+  }
+  await pg.evaluate(() => { location.hash = ''; });
+  await pg.waitForTimeout(300);
+  ok('every page says in the tab which page it is',
+     titles[0] === 'Deaf Boys League' &&
+     new Set(titles).size === titles.length &&
+     titles.slice(1).every(s => / \u00b7 Deaf Boys League$/.test(s)),
+     titles.slice(5, 8).join(' | '));
+
   /* A player's address opened cold draws before the season has arrived.
      It used to say the season could not be loaded and then sit there
      saying it while the season landed behind it. */
@@ -1853,9 +1871,12 @@ async function checkLive(ctx) {
      with a rule under it and nothing else. */
   await pg.goto(ctx.base + '#tournaments');
   await pg.waitForTimeout(3000);
+  /* Counted across the whole document this found the season page's cards
+     too, once anything in the run had opened a season. The page it is
+     about is the one to count. */
   const tourn = await pg.evaluate(() => ({
-    cards: document.querySelectorAll('.tourn').length,
-    cats: [...new Set([...document.querySelectorAll('.tourn-cat')].map(e => e.textContent.trim()))].sort().join(),
+    cards: document.querySelectorAll('#p-tournaments .tourn').length,
+    cats: [...new Set([...document.querySelectorAll('#p-tournaments .tourn-cat')].map(e => e.textContent.trim()))].sort().join(),
     adhoc: document.querySelectorAll('#adhoc-table tr').length,
   }));
   ok('every tournament of the season is on its page, of every kind',
@@ -2153,8 +2174,11 @@ const srv = await (async () => {
     let body = readFileSync(f);
     /* the staleness check needs a changed page without touching the repo */
     if (ctx0.swap && p === '/index.html') {
-      body = Buffer.from(String(body).replace('<title>Deaf Boys League</title>',
-        `<title>${ctx0.marker}</title>`));
+      /* The marker used to go in the title, until the page started naming
+         itself in the tab and overwrote it a moment after load. It goes
+         somewhere nothing on the page rewrites. */
+      body = Buffer.from(String(body).replace('<html lang="en">',
+        `<html lang="en" data-check="${ctx0.marker}">`));
     }
     rs.writeHead(200, {
       'content-type': TYPES[p.slice(p.lastIndexOf('.'))] || 'application/octet-stream',
