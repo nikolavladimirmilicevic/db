@@ -2516,3 +2516,18 @@ the year is. So the textual check does that half. Scripts, styles and
 comments stripped, the markup may hold no year but 2017, the one that
 never moves. The pattern starts at 2017 so that the 2000 in the
 quarterly points tier is not mistaken for a date.
+
+## The page where every empty state shows at once
+
+A man who is in the all-time record and not in the squad any more,
+Duca, has a page like anybody else, and it is the one page where every
+empty state is on screen together: no photo, no role, no titles, no
+tournament this season. That makes it the page to look at after any
+change to how the player page is laid out.
+
+Looking at it found one of this morning's own changes: giving the
+trophy cabinet a proper heading gave it a line under the title, which
+says how many titles a man has, and the cabinet's own empty line was
+still saying "No league titles yet." underneath it. Said once now. The
+check reads every leaf of text on that page and asks that no sentence
+appears twice.

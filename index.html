@@ -3728,7 +3728,10 @@ function renderPlayer(nick){
   if(cur && cur.form && cur.form.length) stats += card("Form", `<span class="form">${cur.form.map(p=>`<span class="${p===1?"f-1":p===2?"f-2":p===3?"f-3":"f-x"}">${p}</span>`).join("")}</span>`);
   document.getElementById("pp-stats").innerHTML = stats;
   const T='<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12v3a5 5 0 0 1-4 4.9V15h2v2h-8v-2h2v-3.1A5 5 0 0 1 6 7V4Z"/></svg>';
-  document.getElementById("pp-trophies").innerHTML = titles>0 ? T.repeat(titles) : `<span class="none">No league titles yet.</span>`;
+  /* The cabinet's own empty line and the line under its heading were both
+     saying "No league titles yet.", one under the other, since the heading
+     grew a line of its own this morning. The heading says it. */
+  document.getElementById("pp-trophies").innerHTML = titles>0 ? T.repeat(titles) : "";
   document.getElementById("pp-trophy-sub").textContent = titles===1 ? "One league title." : (titles ? titles+" league titles." : "No league titles yet.");
   // this season: clubs used + footballers fielded (from current tournaments)
   const inTeam=(by,n)=>(by||"").split(" + ").map(x=>x.trim()).includes(n);

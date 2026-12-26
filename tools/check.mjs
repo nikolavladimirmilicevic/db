@@ -1984,6 +1984,30 @@ async function checkLive(ctx) {
      titles.slice(1).every(s => / \u00b7 Deaf Boys League$/.test(s)),
      titles.slice(5, 8).join(' | '));
 
+  /* A man in the all-time record who is not in the squad any more still
+     has a page, and it is the page where every empty state shows at once.
+     Nothing on it should say the same thing twice. */
+  const leftPg = await ctx.newPage();
+  await serveFakeSheet(leftPg);
+  await leftPg.goto(ctx.base + '#player-Duca');
+  await leftPg.waitForTimeout(6000);
+  const old = await leftPg.evaluate(() => {
+    const txt = [...document.querySelectorAll('#player-page p, #player-page span, #player-page div')]
+      .filter(e => !e.children.length)
+      .map(e => (e.textContent || '').trim())
+      .filter(s => s.length > 12);
+    const seen = {}, twice = [];
+    txt.forEach(s => { seen[s] = (seen[s] || 0) + 1; if (seen[s] === 2) twice.push(s); });
+    return { on: (document.querySelector('.page:not([hidden])') || {}).id,
+             nick: (document.getElementById('pp-nick') || {}).textContent,
+             rows: document.querySelectorAll('#pp-career tr').length, twice };
+  });
+  await leftPg.close();
+  ok('a man who has left the squad still has his record',
+     old.on === 'player-page' && old.nick === 'Duca' && old.rows > 0, JSON.stringify(old).slice(0, 80));
+  ok('and nothing on his page says the same thing twice',
+     old.twice.length === 0, old.twice.slice(0, 2).join(' | '));
+
   /* A player's address opened cold draws before the season has arrived.
      It used to say the season could not be loaded and then sit there
      saying it while the season landed behind it. */
