@@ -1842,16 +1842,23 @@ async function checkLive(ctx) {
   await kept.evaluate(() => window.scrollTo(0, 2600));
   await kept.waitForTimeout(600);
   const clears = await kept.evaluate(() => {
+    const top = document.querySelector('.top').getBoundingClientRect();
     const bar = document.getElementById('stale-bar').getBoundingClientRect();
     const th = [...document.querySelectorAll('.page:not([hidden]) thead th')]
       .map(e => e.getBoundingClientRect())
       .filter(r => r.height > 0 && r.y > -10 && r.y < 400)[0];
-    return { barBottom: Math.round(bar.y + bar.height),
+    return { headerBottom: Math.round(top.bottom), barTop: Math.round(bar.y),
+             barBottom: Math.round(bar.y + bar.height),
              head: th ? Math.round(th.y) : null };
   });
   await kept.setViewportSize({ width: 1280, height: 900 });
+  /* Exactly adjacent, not merely clear of it: the header is a pixel taller
+     than the round number anybody would write down, and a sticky offset
+     short by one leaves a sliver of the table sliding behind its own
+     column names. Nothing here is a number typed by hand any more. */
   ok('and a long table\u2019s column names stick below the warning, not behind it',
-     clears.head !== null && clears.head >= clears.barBottom - 1, JSON.stringify(clears));
+     clears.head !== null && clears.barTop === clears.headerBottom &&
+     clears.head === clears.barBottom, JSON.stringify(clears));
 
   /* A season's four feeds, every older season anybody opens, the ad hoc
      table: left alone the cupboard grows until the browser refuses every

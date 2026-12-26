@@ -2439,3 +2439,15 @@ game plans and the draws; the season is what anybody opens the app for.
 Two checks on the app's own card: that every shortcut leads to a hash
 the page actually routes, so a long press never offers a way in that
 lands on the front page, and that it is not locked to portrait.
+
+### Nothing sticks at a number somebody typed
+
+Everything that sticks to the top of the screen was doing it at 64,
+which is what the header looks like it is and not what it measures: it
+is 65, because of the line under it. A sticky offset short by one leaves
+a sliver of the table sliding behind its own column names. The header
+and the warning bar are both measured now, on load and whenever the
+window changes, and the two variables they set are what everything else
+sticks at. The check asks for exact adjacency rather than merely
+clearing: the bar's top equals the header's bottom, and the column names
+sit exactly on the bar's bottom. Typing 64 back in fails it by one.

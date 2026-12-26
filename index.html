@@ -445,7 +445,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
    is on the screen is the last answer the sheet gave, and when. */
 .sb-tag.stale{background:rgba(245,197,24,.12);color:#f0d9a0}
 .sb-tag.stale .dot{background:#f5c518}
-.stale-bar{position:sticky;top:64px;z-index:30;background:#3a2f1a;border-bottom:1px solid #6b5420;
+.stale-bar{position:sticky;top:var(--top-h,64px);z-index:30;background:#3a2f1a;border-bottom:1px solid #6b5420;
  color:#f0d9a0;font-family:'Nunito',sans-serif;font-size:13px;line-height:1.5;
  padding:10px 24px;text-align:center}
 .stale-bar .retry-live{color:#f5c518;border-color:#6b5420;margin-left:10px;padding:3px 11px}
@@ -1756,22 +1756,30 @@ function sayStale(at){
   bar.hidden = false;
   stickBelowBar();
 }
-/* The bar's height depends on whether its sentence wraps, so it is measured
-   rather than guessed, and measured again when the window changes. */
+/* How far down the page a thing has to stick to clear what is above it:
+   the header, and the warning bar when it is up. Both are measured rather
+   than guessed, because the bar's sentence wraps on a phone and the header
+   is a pixel taller than the round number anybody would write down, which
+   left a sliver of the table sliding behind its own column names. */
 function stickBelowBar(){
+  const top = document.querySelector(".top");
   const bar = document.getElementById("stale-bar");
-  const h = (bar && !bar.hidden) ? bar.offsetHeight : 0;
-  document.documentElement.style.setProperty("--stick", (64 + h) + "px");
+  const th = top ? top.offsetHeight : 64;
+  document.documentElement.style.setProperty("--top-h", th + "px");
+  document.documentElement.style.setProperty("--stick",
+    (th + ((bar && !bar.hidden) ? bar.offsetHeight : 0)) + "px");
 }
 window.addEventListener("resize", stickBelowBar);
+window.addEventListener("load", stickBelowBar);
+stickBelowBar();
 function clearStale(){
   STALE_AT = 0;
-  document.documentElement.style.setProperty("--stick", "64px");
   const word = document.getElementById("sb-tag-word");
   if(word) word.textContent = "LIVE";
   const tag = document.getElementById("sb-tag");
   if(tag) tag.classList.remove("stale");
   const bar = document.getElementById("stale-bar"); if(bar) bar.hidden = true;
+  stickBelowBar();
 }
 async function fetchCsv(gid){
   try{
