@@ -1,0 +1,163 @@
+/* A sheet that is not there.
+
+   The site reads everything it shows from a published Google Sheet, and
+   nothing in this workspace can reach docs.google.com. For months that meant
+   the only state anybody here could see was the one where the sheet is down:
+   a page of "could not load" notices. Half the stylesheet and most of the
+   interesting rendering had never once been looked at.
+
+   This answers those requests with a season made up here. It is not the real
+   league and is not meant to be: it is a season shaped exactly like a real
+   one, so every renderer runs, every table fills, and the parts of the site
+   that only exist when the feed answers can be seen and checked.
+
+   The CSV layouts below are reverse-engineered from the parsers in
+   index.html, which is the only specification of them there is: parse26ta
+   for the table, parse26tu for the tournaments, parse26i for performances.
+   If a parser changes, this has to change with it, and the checks that use
+   it will say so by failing.                                               */
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PAPA = join(HERE, '..', '..', 'work', 'node_modules', 'papaparse', 'papaparse.min.js');
+
+export const CREW = ['Mili', 'Nino', 'Golranče', 'Peđa'];
+
+const CLUBS = [
+  ['Real Madrid', 'ESP'], ['Inter', 'ITA'], ['Arsenal', 'ENG'], ['Bayern', 'GER'],
+  ['Porto', 'POR'], ['Napoli', 'ITA'], ['Chelsea', 'ENG'], ['Sevilla', 'ESP'],
+];
+const MEN = [
+  ['Erling Haaland', 'FW'], ['Kylian Mbappé', 'FW'], ['Vinícius Júnior', 'FW'],
+  ['Jude Bellingham', 'MF'], ['Rodri', 'MF'], ['Kevin De Bruyne', 'MF'],
+  ['Achraf Hakimi', 'DF'], ['Virgil van Dijk', 'DF'], ['Alphonso Davies', 'DF'],
+  ['Alisson', 'GK'], ['Gianluigi Donnarumma', 'GK'], ['Bukayo Saka', 'FW'],
+];
+
+/* Eight tournaments across the season, each with four of the crew in it and
+   a finishing order that moves about, so the table, the form and the
+   all-time counters all have something to chew on. */
+export const TOURNAMENTS = [
+  { name: 'Januarski kup',   date: '18.01.2027.', cat: 'M', order: [0, 1, 2, 3] },
+  { name: 'Februarski kup',  date: '15.02.2027.', cat: 'M', order: [1, 0, 3, 2] },
+  { name: 'Prolećni turnir', date: '21.03.2027.', cat: 'Q', order: [0, 2, 1, 3] },
+  { name: 'Aprilski kup',    date: '19.04.2027.', cat: 'M', order: [2, 0, 1, 3] },
+  { name: 'Majski kup',      date: '17.05.2027.', cat: 'M', order: [0, 3, 2, 1] },
+  { name: 'Letnji turnir',   date: '20.06.2027.', cat: 'Q', order: [1, 2, 0, 3] },
+  { name: 'Septembarski kup',date: '13.09.2027.', cat: 'M', order: [0, 1, 3, 2] },
+  { name: 'Jesenji turnir',  date: '18.10.2027.', cat: 'Q', order: [3, 0, 1, 2] },
+];
+
+const PTS = { M: [1000, 600, 360, 180], Q: [2000, 1200, 720, 360] };
+
+const csv = rows => rows.map(r => r.map(c => {
+  const s = c == null ? '' : String(c);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}).join(',')).join('\r\n');
+
+/* ---- the standings tab -------------------------------------------------
+   Three header rows: a month row carrying Rang, Takmičar and Σ, a sub row
+   carrying M/Q markers over each tournament column, then a row per man. */
+function tableCsv() {
+  const month = ['', 'Rang', 'Takmičar', 'Σ'];
+  const sub = ['', '', '', ''];
+  TOURNAMENTS.forEach(t => { month.push(t.date.slice(3, 10)); sub.push(t.cat + t.date.slice(0, 2)); });
+  const total = {};
+  CREW.forEach(n => (total[n] = { pts: 0, cells: [] }));
+  TOURNAMENTS.forEach(t => {
+    CREW.forEach((n, ci) => {
+      const place = t.order.indexOf(ci);
+      const p = place >= 0 ? PTS[t.cat][place] : 0;
+      total[n].pts += p;
+      total[n].cells.push(p || '');
+    });
+  });
+  const ranked = [...CREW].sort((a, b) => total[b].pts - total[a].pts);
+  const rows = [
+    ['Tabela 2027'], [], month, sub,
+    ...ranked.map((n, i) => ['', i + 1, n, total[n].pts, ...total[n].cells]),
+  ];
+  return csv(rows);
+}
+
+/* ---- the tournaments tab ----------------------------------------------
+   One block per tournament: a label row with Naziv, an info row under it,
+   a team header row, then one row per team. */
+function tournamentsCsv() {
+  const rows = [];
+  [...TOURNAMENTS].reverse().forEach((t, ti) => {
+    rows.push(['Naziv', 'Datum', 'Kategorija']);
+    rows.push([t.name, t.date, t.cat]);
+    rows.push(['Mesto', 'Bodovi', 'Tim', 'Zvezdice', 'Prosek', 'FW', 'MF', 'DF',
+      'Takmičar 1', 'Takmičar 2',
+      'Najbolji FW', '', 'Najbolji MF', '', 'Najbolji DF', '', 'Najbolji GK', '']);
+    t.order.forEach((ci, place) => {
+      const [club, nat] = CLUBS[(ti * 2 + place) % CLUBS.length];
+      const pick = n => MEN[(ti * 3 + place + n) % MEN.length];
+      const fw = MEN.filter(m => m[1] === 'FW')[(ti + place) % 4] || MEN[0];
+      const mf = MEN.filter(m => m[1] === 'MF')[(ti + place) % 3] || MEN[3];
+      const df = MEN.filter(m => m[1] === 'DF')[(ti + place) % 3] || MEN[6];
+      const gk = MEN.filter(m => m[1] === 'GK')[(ti + place) % 2] || MEN[9];
+      rows.push([place + 1, PTS[t.cat][place], club, (4.5 + place * 0.1).toFixed(1),
+        (82 - place).toString(), fw[0], mf[0], df[0],
+        CREW[ci], '',
+        fw[0], (8.6 - place * 0.2).toFixed(1), mf[0], (8.3 - place * 0.1).toFixed(1),
+        df[0], (8.1 - place * 0.1).toFixed(1), gk[0], (7.9 + place * 0.1).toFixed(1)]);
+    });
+    rows.push([]);
+  });
+  return csv(rows);
+}
+
+/* ---- the performances tab --------------------------------------------- */
+function scorersCsv() {
+  const rows = [['Igrač', 'Datum', 'Tim', 'Takmičar 1', 'Takmičar 2', 'Golovi', 'Asistencije', 'Ukupno']];
+  TOURNAMENTS.forEach((t, ti) => {
+    t.order.forEach((ci, place) => {
+      const [club] = CLUBS[(ti * 2 + place) % CLUBS.length];
+      for (let k = 0; k < 3; k++) {
+        const m = MEN[(ti * 4 + place * 2 + k) % MEN.length];
+        const g = Math.max(0, 4 - place - k);
+        const a = Math.max(0, 3 - k);
+        if (!g && !a) continue;
+        rows.push([m[0], t.date, club, CREW[ci], '', g, a, g + a]);
+      }
+    });
+  });
+  return csv(rows);
+}
+
+const TABS = {
+  '528457305': tableCsv,      // the table
+  '160889214': tournamentsCsv,// the tournaments
+  '1812145198': scorersCsv,   // the performances
+};
+
+/* Put this on a Playwright page or context and the site believes it has a
+   sheet. Tabs that are not faked answer 404, which is what the site already
+   knows how to survive, and the fonts and the CSV parser come from here
+   rather than from a network this workspace does not have. */
+export async function serveFakeSheet(target) {
+  await target.route('**/cdnjs.cloudflare.com/**', route => {
+    if (/papaparse/i.test(route.request().url())) {
+      return route.fulfill({ status: 200, contentType: 'application/javascript',
+                             body: readFileSync(PAPA, 'utf8') });
+    }
+    return route.fulfill({ status: 200, contentType: 'text/plain', body: '' });
+  });
+  await target.route('**/fonts.googleapis.com/**', route =>
+    route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+  await target.route('**/fonts.gstatic.com/**', route =>
+    route.fulfill({ status: 200, contentType: 'font/woff2', body: '' }));
+  await target.route('**/docs.google.com/**', route => {
+    const gid = (route.request().url().match(/[?&]gid=(\d+)/) || [])[1];
+    const make = TABS[gid];
+    if (!make) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'no such tab' });
+    return route.fulfill({ status: 200, contentType: 'text/csv', body: make() });
+  });
+}
+
+export const FAKE = { TOURNAMENTS, CREW, tableCsv, tournamentsCsv, scorersCsv };

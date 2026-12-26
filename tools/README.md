@@ -1796,3 +1796,31 @@ Each page carries one subject, so there were no sections left to reorder
 inside them. The season page runs final table, then performances, then the
 eleven, which is the order they are derived in; the player page runs who he
 is, his numbers, his career, his trophies.
+
+## A sheet that is not there (26 Dec)
+
+Everything the site shows comes from a published Google Sheet, and nothing
+in this workspace can reach docs.google.com. For months that meant the only
+state anybody could look at here was the one where the sheet is down: a page
+of "could not load" notices. Half the stylesheet and most of the rendering
+had never once been seen, so every judgement about how the site looks was
+made about its failure state.
+
+`tools/fake-sheet.mjs` answers those requests with a season made up here:
+eight tournaments across 2027, four men finishing in an order that moves
+about, three performances a team. It also serves the CSV parser and the
+fonts, which come from the same network this workspace does not have. The
+CSV layouts are reverse-engineered from the parsers in index.html, which is
+the only specification of them there is, so if a parser changes this has to
+change with it.
+
+It is not the real league and is not meant to be. It is a season shaped like
+a real one, so every renderer runs and the parts of the site that exist only
+when the feed answers can be looked at and checked.
+
+The first look found four faults, each of which had been shipping for
+months, invisible from here.
+
+Also: the head carried `twitter:card` twice, `summary_large_image` and then
+`summary`. The last one wins, so every link shared anywhere that reads
+Twitter cards was showing the small card with the big image wasted.
