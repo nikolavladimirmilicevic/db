@@ -1823,6 +1823,8 @@ async function checkLive(ctx) {
     rows: document.querySelectorAll('#standings tr').length,
     bar: document.getElementById('stale-bar').hidden,
     live: (document.getElementById('sb-tag-word') || {}).textContent,
+    hero: (document.getElementById('hero-live') || {}).textContent,
+    season: (document.getElementById('hero-season') || {}).textContent,
     put: Object.keys(localStorage).filter(k => k.indexOf('db-csv-') === 0).length }));
   await kept.route('**/docs.google.com/**', r => r.abort());
   await kept.reload();
@@ -1832,6 +1834,8 @@ async function checkLive(ctx) {
     bar: document.getElementById('stale-bar').hidden,
     says: (document.getElementById('stale-bar').textContent || '').trim(),
     live: (document.getElementById('sb-tag-word') || {}).textContent,
+    hero: (document.getElementById('hero-live') || {}).textContent,
+    season: (document.getElementById('hero-season') || {}).textContent,
     leader: (document.querySelector('#standings .nm') || {}).textContent }));
   /* The warning bar sits under the header, and a long table's column names
      stick under the header too: they stuck straight behind the very bar
@@ -1876,14 +1880,18 @@ async function checkLive(ctx) {
   ok('and the cupboard throws out the oldest rather than filling up',
      pruned.mb < 2.1 && pruned.newest, JSON.stringify(pruned));
   ok('a sheet that answers is put by and nothing is served from the cupboard',
-     fresh.rows > 2 && fresh.bar === true && fresh.live === 'LIVE' && fresh.put > 3,
-     JSON.stringify(fresh));
+     fresh.rows > 2 && fresh.bar === true && fresh.live === 'LIVE' &&
+     fresh.hero === 'live' && fresh.put > 3, JSON.stringify(fresh));
+  /* The season over the logo was two numbers typed into the markup. */
+  ok('and the season over the logo is worked out, not typed in',
+     /^\d{4}\/\d{2} Season$/.test(fresh.season || '') &&
+     fresh.season === cold.season, String(fresh.season));
   ok('and with the sheet gone the last table is there instead of nothing',
      cold.rows === fresh.rows && !!cold.leader, JSON.stringify(cold).slice(0, 90));
   ok('and the page says so, with the hour, rather than calling it live',
      cold.bar === false && /as it was on \d/.test(cold.says) && /Try again/.test(cold.says)
-       && cold.live === 'LAST SEEN',
-     cold.says.slice(0, 80) + ' | board says ' + cold.live);
+       && cold.live === 'LAST SEEN' && cold.hero === 'last seen',
+     cold.says.slice(0, 60) + ' | board ' + cold.live + ' | hero ' + cold.hero);
 
   /* The page that settles an argument could not be passed to the man you
      were having it with: the address said #h2h whoever was in the boxes. */

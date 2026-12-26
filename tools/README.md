@@ -2482,3 +2482,16 @@ the nation flags just as happily, and the first version of it reported
 the Spanish flag as a contrast failure. The check that stays reads the
 painter: it must not set a fill from the pool's own `tm.bg` or `tm.fg`,
 and it must call `clubKit`. The page's side of it was already checked.
+
+### And the hero stops saying live too
+
+The board over the fold was not the only thing claiming the numbers
+were live: the line over the logo says so as well, and it was left
+standing when the sheet could not be reached. Both change together now.
+
+The season in that line was two numbers typed into the markup, so the
+day the league rolls over somebody has to remember to edit the page.
+It is worked out from the one place the current year is written down.
+The span is left empty in the markup on purpose: with the answer still
+sitting in it the check passed whether or not anything filled it in,
+which is the same trap as the tile count compared against the menu.
