@@ -53,6 +53,47 @@
   --pitch-b:#2d561c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+/* ---------- on paper ----------
+   There was nothing here, and a browser drops background colours when it
+   prints: every page came out as pale grey text on white, which is to say
+   blank. The whole palette is defined in one block of variables, so turning
+   the site inside out is a matter of turning that block inside out. The
+   furniture that cannot be used on paper goes, every address behind a link
+   is written out after it, and the pitch keeps its green because a diagram
+   without it is a page of circles. */
+@media print{
+  :root{
+    --ink:#fff; --ink-2:#fff; --surface:#fff; --surface-2:#fff;
+    --line:#c9c9d4; --white:#111; --muted:#5a5a6a; --silver:#222;
+    --cyan:#0b4f66; --cyan-2:#0b4f66; --cyan-deep:#0b4f66;
+    --purple:#444; --purple-2:#555; --steel:#555;
+    --shadow:none; --gold:#8a6a10;
+  }
+  html,body{background:#fff!important;color:#111!important}
+  .top,footer,.skip-link,.back-link,.refresh-btn,.retry-live,.tc-back,
+  .sub-toggle,#img-lightbox,.share-btn,#shareGroups,.tf-wrap,.ov-more-link,
+  .tc-mode,#tc-reset,#tc-detail:not(.tc-detail-live),.tc-close{display:none!important}
+  /* the pitch keeps its green, so the names on it keep their white */
+  .xi-nm,.xi-dot,.tc-pl,.pitch .nm{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important}
+  .hero{padding:0 0 12px!important;min-height:0!important}
+  .hero-logo{width:200px!important;margin-left:0!important;filter:none!important}
+  .hero::before,.hero::after,.hero-bg{display:none!important}
+  section.wrap{padding:8px 0!important}
+  .wrap{max-width:none!important;padding:0!important}
+  a{color:#111!important;text-decoration:none}
+  main a[href^="#"]::after{content:""}
+  .table-card,.ov-block,.ov-tile,.ov-year,.ov-mate,.xi-list,.xl-row,.tourn,.year,
+  .sq-card,.stat,.card,.sp-known,.sk-row,.tc-card{
+    background:#fff!important;box-shadow:none!important;border-color:#c9c9d4!important;
+    break-inside:avoid;page-break-inside:avoid}
+  table{border-collapse:collapse!important;width:100%}
+  th,td{border-bottom:1px solid #ddd!important;color:#111!important}
+  .xi-pitch,.pitch,.ov-bar i,.fp,.sk-p,.tourn-cat,.xi-dot{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sec-head,h2,h3{break-after:avoid;page-break-after:avoid}
+  @page{margin:14mm}
+}
+
 /* A rule that sets display beats the hidden attribute, which is how the
    season page came to carry an empty bordered bar under its champion on
    every season that loaded: the failure box was hidden and displayed at

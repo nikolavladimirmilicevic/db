@@ -1802,6 +1802,36 @@ async function checkLive(ctx) {
   ok('nothing the page has put away is still on the screen',
      ghosts.size === 0, [...ghosts].slice(0, 4).join(', '));
 
+  /* There were no print styles at all, and a browser drops background
+     colours when it prints: every page came out as pale grey text on
+     white, which is to say blank. A game plan beside the console is the
+     one thing here somebody would actually print. */
+  await pg.goto(ctx.base + '#tactics');
+  await pg.waitForTimeout(2200);
+  await pg.click('.tc-card');
+  await pg.waitForTimeout(900);
+  await pg.emulateMedia({ media: 'print' });
+  const paper = await pg.evaluate(() => {
+    const lum = c => { const m = c.match(/\d+/g); return m ? (+m[0] * .299 + +m[1] * .587 + +m[2] * .114) : null; };
+    const body = getComputedStyle(document.body);
+    const text = [...document.querySelectorAll('#tc-rows td, .tc-set b, .sec-title h2')]
+      .slice(0, 12).map(e => lum(getComputedStyle(e).color)).filter(v => v != null);
+    const names = [...document.querySelectorAll('.tc-pl, .xi-nm')].slice(0, 6)
+      .map(e => lum(getComputedStyle(e).color)).filter(v => v != null);
+    const furniture = ['.top', 'footer', '.tc-mode', '#tc-reset']
+      .map(s => document.querySelector(s)).filter(Boolean)
+      .filter(e => getComputedStyle(e).display !== 'none').length;
+    return { page: lum(body.backgroundColor), text, names, furniture };
+  });
+  await pg.emulateMedia({ media: 'screen' });
+  ok('on paper the page is dark on white, not pale on white',
+     paper.page > 240 && paper.text.length > 2 && paper.text.every(v => v < 120),
+     `page ${paper.page}, text ${paper.text.slice(0, 4).join()}`);
+  ok('and the names on the pitch stay light, because the pitch stays green',
+     paper.names.length > 0 && paper.names.every(v => v > 200), paper.names.slice(0, 3).join());
+  ok('and nothing you cannot use on paper is printed', paper.furniture === 0,
+     paper.furniture + ' left');
+
   ok('and none of it throws', errs.length === 0, errs[0] || '');
   await pg.close();
 }

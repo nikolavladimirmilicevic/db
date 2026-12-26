@@ -1930,3 +1930,23 @@ numbers, a page about nobody. A season the site has no sheet for has fallen
 back to the current one for a while; a man it has never heard of falls back
 to the squad, where every man it has heard of is. A check walks all five
 and fails if any of them lands on a page with nothing on it.
+
+### On paper
+
+There were no print styles, and a browser drops background colours when it
+prints: every page came out as pale grey text on white, which is to say
+blank. The one thing here anybody would actually print is a game plan, to
+have beside the console while setting it.
+
+The whole palette is one block of variables, so turning the site inside out
+is a matter of turning that block inside out: ink becomes white, white
+becomes ink, the lines go grey. The furniture that cannot be used on paper
+goes with it, the bar, the footer, the retry buttons, the detail switch and
+Clear ticks. The three pitches keep their green, because a formation
+diagram without it is a page of circles, and the names on them keep their
+white. Cards and rows are told not to break across a page.
+
+Three checks, run with the browser put into print mode: the page is dark on
+white rather than pale on white, the names on the pitch are light, and
+nothing unusable is still printed. Taking the whole block out fails two of
+them.
