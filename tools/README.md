@@ -2348,3 +2348,16 @@ One check had been comparing the board's tile count to the menu's, which
 was a proxy that happened to hold while both were built from the same
 list. It compares the board to the roll of honour now, which is what the
 block actually claims.
+
+## Names typed by hand
+
+Three places in the file name a man by his nickname rather than by
+pointing at him: the champion of each season in the roll of honour, the
+key of each face in the photos, and the key of each kit colour. One
+letter wrong in any of them and the site does not complain: it gives
+him a grey kit, no photo, and a link that lands on the squad instead of
+on his page, which is exactly what it does for somebody who really is
+not there. The all-time table and the squad between them are the list
+of who there is, and three checks ask that every hand-typed name is on
+it. Spelling Nino as Ninno in the roll of honour fails the first;
+inventing a kit for a man nobody has heard of fails the third.

@@ -79,6 +79,49 @@ def check_pics(ok):
        + (f", gone {extra[:3]}" if extra else ""))
 
 
+def check_people(ok):
+    """Every man the file names has to be a man the file knows. A champion
+    in the roll of honour, a face in the photos, a colour in the kits: each
+    of those is a nickname typed by hand, and a nickname typed one letter
+    wrong gives a grey kit, no photo and a link that lands on the squad
+    instead of on him. The all-time table and the squad between them are
+    the list of who there is."""
+    t = io.open(os.path.join(D, '..', 'index.html'), encoding='utf-8').read()
+
+    def block(start, open_ch, close_ch):
+        i = t.index(start)
+        j = t.index(open_ch, i)
+        d = 0
+        for k in range(j, len(t)):
+            if t[k] == open_ch:
+                d += 1
+            elif t[k] == close_ch:
+                d -= 1
+                if d == 0:
+                    return t[j:k + 1]
+        return ''
+
+    def unesc(s):
+        return re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), s)
+
+    vecna = block('const VECNA', '{', '}')
+    squad = block('const SQUAD', '[', ']')
+    known = set(map(unesc, re.findall(r'name:\s*"([^"]+)"', vecna)))
+    known |= set(map(unesc, re.findall(r'nick:\s*"([^"]+)"', squad)))
+
+    honours = block('const HONOURS', '[', ']')
+    champs = set(map(unesc, re.findall(r'champ:\s*"([^"]+)"', honours))) - {'?', ''}
+    img = set(map(unesc, re.findall(r'"([^"]+)"\s*:', block('const IMG', '{', '}'))))
+    kits = set(map(unesc, re.findall(r'"([^"]+)"\s*:', block('const KITS', '{', '}'))))
+
+    ok('every champion in the roll of honour is a man the site knows',
+       champs <= known, ', '.join(sorted(champs - known)))
+    ok('every face in the photos belongs to one of them',
+       img <= known, ', '.join(sorted(img - known)))
+    ok('and so does every kit colour',
+       kits <= known, ', '.join(sorted(kits - known)))
+
+
 def main():
     t = io.open(PAGE, encoding='utf-8').read()
     logs = json.load(open(os.path.join(D, 'match_logs.json')))
@@ -248,6 +291,9 @@ def main():
         prose.append(' '.join(html[max(0, m.start() - 45):m.end() + 45].split())[:70])
     ok('no em dash anywhere the site is writing a sentence', not prose,
        ' ;; '.join(prose[:3]))
+
+    print('\nwho the file names')
+    check_people(ok)
 
     print('\nthe gallery')
     check_pics(ok)
