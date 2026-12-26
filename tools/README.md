@@ -2331,3 +2331,20 @@ sticks now sticks at `--stick`, which is 64 by itself and the bar's own
 measured height more when the bar is up. Measured, not guessed: the
 sentence wraps to two lines on a phone and to one on a desktop, and it
 is measured again when the window changes.
+
+## The season the board forgot
+
+The front board's block says "Every season, champions, newest first" and
+it was built from the sheets the site has, so it had ten tiles while the
+hall of fame had eleven. 2017 has a champion and no sheet behind it, and
+the hall of fame has always shown it, correctly, as a card you cannot
+click into. The board takes its seasons from the roll of honour now and
+asks the sheets only whether each one opens: the ones that do are links,
+the one that does not is a plain tile that does not pretend to be a way
+in. The menu's own list of seasons is left alone, because a menu holds
+pages and that season has none.
+
+One check had been comparing the board's tile count to the menu's, which
+was a proxy that happened to hold while both were built from the same
+list. It compares the board to the roll of honour now, which is what the
+block actually claims.

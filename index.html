@@ -924,6 +924,10 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-pitch .tots-form,.ov-pitch .xi-legend{display:none}
 
 /* every season on record, the one in play lit */
+/* A season with no sheet behind it is still a season; it just has nowhere
+   to go, so it does not pretend to be a way in. */
+.ov-year.flat{cursor:default}
+.ov-year.flat:hover{border-color:var(--line);background:var(--surface);transform:none}
 .ov-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
 .ov-year{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;
  background:rgba(255,255,255,.015);transition:border-color .18s ease,background .18s ease}
@@ -3910,6 +3914,9 @@ function fillSubmenus(){
   const sq = document.getElementById("sub-squad");
   if(sq) sq.innerHTML = crew.map(n =>
     `<a href="#player-${encodeURIComponent(n)}"><span class="sm-kit" style="background:${kitColor(n)}"></span>${n}</a>`).join("");
+  /* The menu holds pages, so it holds the seasons that have one. A season
+     with a champion and no sheet, as 2017 is, is on the board and in the
+     hall of fame; there is simply nowhere for the menu to send anybody. */
   const years = Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
     .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
   const hs = document.getElementById("sub-history");
@@ -3988,9 +3995,15 @@ function fillOverview(){
   const f = src && src.querySelector(".tots-form");
   put("ov-xi-form", f ? f.textContent.replace(/^Formation\s*/i,"") : "the best of every tournament played");
 
-  /* every season on record, each with the man who won it */
-  const years = Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
-    .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
+  /* Every season on record, each with the man who won it. Taken from the
+     sheets the site has, this quietly left out 2017, which has no sheet and
+     a champion all the same: the hall of fame has eleven seasons in it and
+     the board that says "every season" had ten. The roll of honour decides
+     which seasons there were; a sheet decides which of them open. */
+  const years = (HONOURS||[]).map(h=>h.yr)
+    .concat(Object.keys(SEASON_GIDS).map(Number), Object.keys(LEGACY_GID).map(Number))
+    .filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
+  const hasSheet = y => !!(SEASON_GIDS[y] || LEGACY_GID[y]);
   /* The tile has room for the champion and no more, but the podium of every
      completed season is in the file, so hovering one gives all three. */
   const podiumOf = y => {
@@ -4010,9 +4023,11 @@ function fillOverview(){
     const who = named ? h.champ : (live ? "in play" : "");
     const dot = named ? `<i style="background:${kitColor(h.champ)}"></i>` : "";
     const pod = podiumOf(y);
-    return `<a class="ov-year${live?" live":""}" href="#season-${y}"${pod?` title="${pod}"`:""}>`+
+    const tag = hasSheet(y) ? "a" : "span";
+    const href = hasSheet(y) ? ` href="#season-${y}"` : "";
+    return `<${tag} class="ov-year${live?" live":""}${hasSheet(y)?"":" flat"}"${href}${pod?` title="${pod}"`:""}>`+
            `<span class="yv">${y}</span><span class="yc">${dot}${who}`+
-           `${live && named ? '<em>leading</em>' : ''}</span></a>`;
+           `${live && named ? '<em>leading</em>' : ''}</span></${tag}>`;
   }).join(""));
 
   /* the crew, in the order the all-time table has them */

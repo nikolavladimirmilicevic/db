@@ -146,6 +146,7 @@ async function checkPage(ctx) {
     crew: (typeof activeNicks === 'function') ? activeNicks().length : -1,
     years: Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
       .filter((v, i, a) => a.indexOf(v) === i).length,
+    roll: (typeof HONOURS !== 'undefined') ? HONOURS.length : -1,
   }));
   ok('the squad in the menu holds every competitor',
      subs.squad.length === subs.crew && subs.squad.every(h => h.startsWith('#player-')),
@@ -186,9 +187,13 @@ async function checkPage(ctx) {
   /* The board was ten cards of title and sentence. It draws the league now,
      and everything on it that does not need the sheet has to be there before
      the sheet answers, which in here it never does. */
+  /* The board holds every season there has been; the menu holds the ones
+     with a page to send anybody to, which is one fewer. Comparing the two
+     counts to each other was a proxy that went wrong the day the board
+     started showing the season that has a champion and no sheet. */
   ok('which draws every season, each with its champion',
-     first.years === subs.years && first.champs === first.years,
-     first.years + ' tiles, ' + first.champs + ' named');
+     first.years === subs.roll && first.champs === first.years,
+     first.years + ' tiles of ' + subs.roll + ' seasons, ' + first.champs + ' named');
   ok('and the whole squad in their colours', first.chips === subs.crew, first.chips + ' chips');
   ok('and says something under every tile', first.tiles === 6, first.tiles + ' tiles');
   const tileOrder = await pg.evaluate(() =>
@@ -1730,6 +1735,31 @@ async function checkLive(ctx) {
   ok('the head of a long table follows the bar down the page',
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
+
+  /* The board says "every season" and was built from the sheets the site
+     has, so it quietly left out the one season that has a champion and no
+     sheet. The hall of fame has always had it. */
+  await pg.evaluate(() => { location.hash = ''; });
+  await pg.waitForTimeout(900);
+  const everySeason = await pg.evaluate(() => {
+    const roll = (typeof HONOURS !== 'undefined') ? HONOURS.map(h => String(h.yr)) : [];
+    const tiles = [...document.querySelectorAll('#ov-years .ov-year')]
+      .map(e => (e.querySelector('.yv') || {}).textContent);
+    const flat = [...document.querySelectorAll('#ov-years .ov-year')]
+      .filter(e => e.tagName === 'SPAN').map(e => (e.querySelector('.yv') || {}).textContent);
+    const sheeted = y => !!(SEASON_GIDS[y] || LEGACY_GID[y]);
+    return { roll: roll.length, tiles: tiles.length,
+             missing: roll.filter(y => tiles.indexOf(y) < 0),
+             flatAreSheetless: flat.every(y => !sheeted(y)),
+             linkedAllHaveSheets: [...document.querySelectorAll('#ov-years a.ov-year')]
+               .every(a => sheeted(a.getAttribute('href').replace('#season-', ''))) };
+  });
+  ok('the board holds every season the roll of honour does',
+     everySeason.tiles >= everySeason.roll && everySeason.missing.length === 0,
+     JSON.stringify(everySeason));
+  ok('and only the ones with a sheet behind them are a way in',
+     everySeason.flatAreSheetless && everySeason.linkedAllHaveSheets,
+     JSON.stringify(everySeason));
 
   /* The shell opens with no signal, and used to open empty: the sheet was
      deliberately never kept, on the grounds that a man reading last week's
