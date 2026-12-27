@@ -2262,6 +2262,49 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The team of the season is picked by an algorithm, so a check that
+     runs the algorithm proves nothing. What can be asked is that the
+     eleven it picks are eleven men who actually played: every name on
+     that pitch has to appear in the season's own list of performances,
+     and the list written under the pitch has to be the same eleven. */
+  const bestXi = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                     serviceWorkers: 'block' });
+  await serveFakeSheet(bestXi);
+  await bestXi.goto(ctx.base + '#bestxi');
+  await bestXi.waitForTimeout(6500);
+  const eleven = await bestXi.evaluate(() => {
+    const strip = s => (s || '').replace(/\s+/g, ' ').trim();
+    const onPitch = [...document.querySelectorAll('#p-bestxi .xi-nm')].map(e => strip(e.textContent));
+    const listed = [...document.querySelectorAll('#p-bestxi .xl-who b')].map(e => {
+      const em = e.querySelector('em');
+      const c = em ? strip(em.textContent) : '';
+      return strip(e.textContent).replace(new RegExp(c + '$'), '').trim();
+    });
+    /* The eleven is picked from the best players recorded against each
+       tournament, not from the list of performances: that list only ranks
+       them. Checking against the wrong one passes whatever happens. */
+    const named = new Set();
+    (typeof CUR_TOURNAMENTS !== 'undefined' ? CUR_TOURNAMENTS : []).forEach(t => {
+      const all = (t.allBest && t.allBest.length)
+        ? t.allBest : [].concat(...(t.teams || []).map(tm => tm.best || []));
+      all.forEach(b => { if (b && b.name) named.add(strip(b.name)); });
+    });
+    return { onPitch, listed, played: named.size,
+             strangers: listed.filter(n => !named.has(n)) };
+  });
+  await bestXi.close();
+  /* the pitch shows surnames, the list shows full names, so they are
+     matched by the pitch name being the tail of the listed one */
+  const sameMen = eleven.onPitch.length === 11 && eleven.listed.length === 11 &&
+    eleven.onPitch.every(short =>
+      eleven.listed.some(full => full === short || full.endsWith(' ' + short) ||
+                                 full.split(' ').pop() === short.split(' ').pop()));
+  ok('the eleven on the pitch is the eleven written under it',
+     sameMen, eleven.onPitch.slice(0, 3) + ' vs ' + eleven.listed.slice(0, 3));
+  ok('and every one of them was named best in a tournament this season',
+     eleven.played > 10 && eleven.strangers.length === 0,
+     eleven.strangers.slice(0, 3).join(', ') || (eleven.played + ' men named'));
+
   /* The tournaments page filters by kind and by man. */
   const filt = await ctx.newPage({ viewport: { width: 1280, height: 900 },
                                    serviceWorkers: 'block' });

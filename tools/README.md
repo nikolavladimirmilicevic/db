@@ -2830,3 +2830,24 @@ friends and makes the filter visible: Peđa missed one, Nino missed
 another, and picking either shows nine. Both checks fail when their
 filter is made to do nothing, the man one with a card that does not
 mention the man it is supposed to be about.
+
+## The team of the season, and checking against the wrong list
+
+An algorithm picks the eleven, so a check that runs the algorithm proves
+only that it agrees with itself. What can be asked of it from outside:
+the eleven drawn on the pitch is the eleven written in the list under
+it, and nobody in it is a man the season never saw.
+
+The second one took two goes. The obvious list to check against is the
+season's performances, and that passes whatever happens, because the
+performances only rank the eleven: the men themselves come from the
+best players recorded against each tournament. Mangling the names the
+page picks from left the check green, which is how I found out I was
+checking against the wrong list. It asks the tournaments now.
+
+Worth saying plainly: that second check is a guard rather than a proven
+detector. Every fault I could inject into the picking either left the
+names alone or emptied the eleven altogether, and an empty eleven has
+no strangers in it. Four other checks fail loudly in that case, so the
+hole is covered; this one is waiting for a bug that puts a name on the
+pitch that is not in the data.
