@@ -3067,24 +3067,30 @@ function renderBreakdown(csvText, targetId, ctx={}){
   const ncol=Math.max(monthRow.length, subRow.length, ...rows.slice(mIdx+2).map(r=>r.length));
   let lastCol=monthRow.findIndex(c=>c==="\u03a3"||normHeader(c)==="\u03c3");
   if(lastCol<0) lastCol=ncol-1;
-  const groups=[]; let c=2;
+  /* The first two columns used to be assumed to be the rank and the man.
+     The sheet puts an empty column in front of both, so the heading read
+     Rank, Rank, Player and every row was shifted one to the left of its
+     own heading. They are found, and the months start after them. */
+  const pCol = Math.max(0, monthRow.findIndex(c=>normHeader(c)==="takmicar"));
+  const rCol = pCol>0 ? pCol-1 : 0;
+  const groups=[]; let c=pCol+1;
   while(c<lastCol){
     let span=1, d=c+1;
     while(d<lastCol && !monthRow[d]){ span++; d++; }
     groups.push({label:monthRow[c]||"", start:c, span}); c=d;
   }
   const palette=6;
-  const trMonth = `<th rowspan="2" class="bd-fix">${tr(monthRow[0]||"Rank")}</th>`
-    + `<th rowspan="2" class="bd-name">${tr(monthRow[1]||"Player")}</th>`
+  const trMonth = `<th rowspan="2" class="bd-fix">${tr(monthRow[rCol]||"Rank")}</th>`
+    + `<th rowspan="2" class="bd-name">${tr(monthRow[pCol]||"Player")}</th>`
     + groups.map((g,i)=>`<th colspan="${g.span}" class="bd-month bd-m${i%palette}">${tr(g.label)}</th>`).join("")
     + `<th rowspan="2" class="bd-fix bd-total-h">\u03a3</th>`;
   const trSub = groups.map(g=>{ let out=""; for(let k=g.start;k<g.start+g.span;k++) out+=`<th class="bd-sub">${tr(subRow[k]||"")}</th>`; return out; }).join("");
   const itCol = {};
   for(const g of groups){ for(let k=g.start;k<g.start+g.span;k++) itCol[k] = breakdownItalic(subRow[k], ctx.year, ctx.tournaments||[]); }
   const body=rows.slice(mIdx+2).filter(r=>r.some(x=>x)).map(r=>{
-    const rk=parseInt((r[0]||"").replace(/[^\d]/g,""),10);
+    const rk=parseInt((r[rCol]||"").replace(/[^\d]/g,""),10);
     const pcls=(rk>=1&&rk<=3)?" p"+rk:"";
-    let cells=`<td class="bd-fix bd-rank${pcls}">${rk>=1&&rk<=3?rankMark(rk):(r[0]||"")}</td><td class="bd-name">${r[1]||""}</td>`;
+    let cells=`<td class="bd-fix bd-rank${pcls}">${rk>=1&&rk<=3?rankMark(rk):(r[rCol]||"")}</td><td class="bd-name">${r[pCol]||""}</td>`;
     for(const g of groups){ for(let k=g.start;k<g.start+g.span;k++){ const it = itCol[k] && (r[k]||"")!==""; cells+=`<td class="${it?'bd-it':''}">${r[k]||""}</td>`; } }
     cells+=`<td class="bd-total${pcls}">${r[lastCol]||""}</td>`;
     return `<tr>${cells}</tr>`;
@@ -3996,7 +4002,9 @@ function showSeason(year){
   const legacy = !!LEGACY_GID[year];
   showPage("season-page");
   setTitle("Season " + year);
-  document.getElementById("sp-year").textContent = "Season " + year;
+  /* The kicker over the title is a category on every other page, and here
+     it was the title again in longer words: "Season 2022" over "2022". */
+  document.getElementById("sp-year").textContent = "Season";
   document.getElementById("sp-title").textContent = year;
   seasonOK(year);
   ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring","sp-legacy"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });

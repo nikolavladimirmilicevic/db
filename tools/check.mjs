@@ -2233,6 +2233,35 @@ async function checkLive(ctx) {
      titles.slice(1).every(s => / \u00b7 Deaf Boys League$/.test(s)),
      titles.slice(5, 8).join(' | '));
 
+  /* The full points breakdown took the rank from the first column and the
+     man from the second. The sheet puts an empty column in front of both,
+     so the heading read Rank, Rank, Player and every row sat one column to
+     the left of the heading above it. */
+  const past = await ctx.newPage();
+  await serveFakeSheet(past);
+  await past.goto(ctx.base + '#season-2022');
+  await past.waitForTimeout(6500);
+  const bd = await past.evaluate(() => {
+    const el = document.getElementById('sp-breakdown');
+    const heads = [...el.querySelectorAll('thead th')].slice(0, 3).map(e => e.textContent.trim());
+    const first = [...el.querySelectorAll('tbody tr')][0];
+    const cells = first ? [...first.children].slice(0, 2).map(e => e.textContent.trim()) : [];
+    const lead = (document.querySelector('#sp-standings .nm') || {}).textContent;
+    return { heads, cells, lead,
+             kicker: (document.getElementById('sp-year') || {}).textContent,
+             title: (document.getElementById('sp-title') || {}).textContent };
+  });
+  await past.close();
+  ok('the points breakdown names its first two columns once each',
+     bd.heads.length >= 2 && bd.heads[0] !== bd.heads[1] && /rank/i.test(bd.heads[0]) &&
+     /player/i.test(bd.heads[1]), JSON.stringify(bd.heads));
+  ok('and the man in the first row of it is the man who won the season',
+     bd.cells.length === 2 && bd.cells[1] === bd.lead && !!bd.lead,
+     JSON.stringify(bd.cells) + ' vs ' + bd.lead);
+  ok('and the kicker over a season is a category, not the title again',
+     bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
+     bd.kicker + ' / ' + bd.title);
+
   /* A man in the all-time record who is not in the squad any more still
      has a page, and it is the page where every empty state shows at once.
      Nothing on it should say the same thing twice. */

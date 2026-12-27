@@ -2734,3 +2734,27 @@ trouble with a rule that matches nothing. The data check that asks
 whether every class the stylesheet paints is one the page uses caught
 it the same minute: `no rule that can never apply .tc-sec,.tc-row,.tc-chk
 [tc-sec]`. They are `.tc-step`.
+
+## The breakdown was a column to the left of its own heading
+
+Every completed season has a full points breakdown under its table: one
+row a man, one column a tournament. It took the rank from the first
+column of the sheet and the man from the second. The sheet puts an empty
+column in front of both, so the heading row read Rank, Rank, Player, and
+every row of numbers sat one column to the left of the heading above it.
+The rank column showed nothing and the player column showed the rank.
+
+The standings table above it reads the same tab and has always been
+right, because it finds its columns by their headings rather than
+counting from the left. The breakdown does that too now: it finds the
+column headed Takmičar, takes the rank from the one before it, and
+starts the months after it.
+
+Two checks: the first two columns are named once each, and the man in
+the first row of the breakdown is the man at the top of the standings.
+Counting from the left again fails both, the first with
+`["Rank","Rank","Player"]` and the second with an empty cell.
+
+While there: the kicker over a season read "Season 2022" and the title
+under it read "2022". Every other page puts a category over its title.
+This one says "Season".
