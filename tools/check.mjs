@@ -20,6 +20,7 @@ import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { SWEEP } from './clipping.mjs';
 import { serveFakeSheet } from './fake-sheet.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -2318,6 +2319,38 @@ async function checkLive(ctx) {
   const leaked = sheetHeads.filter(h => serbian.test(h));
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
+
+  /* The sweep that found the last few of these by itself: every page at a
+     phone width and a desktop one, asking three questions of everything on
+     it. Is its text cut off. Does it stick out past the page. Is it a
+     bordered box with a strip of nothing at the bottom. Clipping meant on
+     purpose says so, by a screen-reader class or an inline width. */
+  const sweepPg = await ctx.newPage({ serviceWorkers: 'block' });
+  await serveFakeSheet(sweepPg);
+  const found = [];
+  /* Three widths, not two. The Best XI placings were whole on a phone,
+     where that column is not shown at all, and whole on a wide screen,
+     where it has the room; they were cut in between. The middle is where
+     a layout runs out of room, so the middle has to be looked at. */
+  for (const w of [390, 760, 1440]) {
+    await sweepPg.setViewportSize({ width: w, height: 1000 });
+    await sweepPg.goto(ctx.base + '/index.html');
+    await sweepPg.waitForTimeout(6500);
+    for (const h of ['', '#season', '#tournaments', '#squad', '#bestxi', '#alltime',
+                     '#h2h', '#history', '#gallery', '#draw', '#tactics',
+                     '#player-Mili', '#season-2024']) {
+      await sweepPg.evaluate(x => { location.hash = x; window.scrollTo(0, 0); }, h);
+      await sweepPg.waitForTimeout(1400);
+      const r = await sweepPg.evaluate(SWEEP);
+      [['cut', r.cut], ['over the edge', r.wide], ['a hole in it', r.void]]
+        .forEach(([what, list]) => list.slice(0, 2).forEach(c =>
+          found.push(w + 'px ' + (h || '#home') + ' ' + what + ': ' + c.at +
+                     ' "' + c.t + '"')));
+    }
+  }
+  await sweepPg.close();
+  ok('nothing on any page is cut, over the edge, or holed',
+     found.length === 0, found.slice(0, 5).join(' | ') || 'thirteen pages, three widths');
 
   /* The button offering to share the draw as a picture sat under the empty
      state, where there is no draw to share. */

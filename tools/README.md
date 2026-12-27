@@ -3174,3 +3174,34 @@ Measured with a range over the text rather than scrollWidth, which rounds
 to a whole pixel: "Athletic Bilbao" was a fraction too wide, measured the
 same as the box it did not fit in, and stopped one step early. Four widths
 are checked and all thirty-two names have to be whole at every one.
+
+## A sweep for the whole family
+
+Everything in the last few sections was found the same way: by looking at a
+screenshot until something seemed off. Text cut short, a box wider than the
+page, a bordered card with a strip of nothing at the bottom. Three shapes,
+and all three can be measured, so `tools/clipping.mjs` walks every page at
+several widths and asks them of everything on it.
+
+Measuring takes care. Text is measured with a range over the text itself,
+not scrollWidth, which rounds to a whole pixel. Something inside a sideways
+scroller is meant to be past the edge. And two kinds of clipping are the
+point rather than a fault: text kept for a screen reader and hidden from
+the eye, and an overlay sized by hand to show a fraction of something,
+which is how a half star is drawn. Both say so, one by its class and one by
+an inline width, so both are skipped.
+
+Room above and below in equal measure is not a hole either, it is content
+sitting in the middle of a box taller than it needs. That distinction is
+the whole of it: the board's tiles were flagged, their words were sitting
+at the top with sixty pixels of nothing under them, and the fix was to put
+the words in the middle of the room they were already being given.
+
+Three widths, not two. The Best XI placings are whole on a phone, where
+that column is not shown at all, and whole on a wide screen, where it has
+the room. They were cut in between, so eight of the eleven never showed
+their fourth places. The middle is where a layout runs out of room.
+
+The suite runs the same sweep and requires nothing found. All three
+questions were proved by breaking one thing each: the placings back to one
+line, the tiles back to top-aligned, and a tile pushed off the side.
