@@ -2531,3 +2531,39 @@ says how many titles a man has, and the cabinet's own empty line was
 still saying "No league titles yet." underneath it. Said once now. The
 check reads every leaf of text on that page and asks that no sentence
 appears twice.
+
+## A two hundred is not an answer
+
+Every loader on the site is written for a sheet that is gone: a 404, a
+dead network, a phone with no signal. None of them was written for the
+sheet that answers. When a published Google sheet is unpublished,
+renamed or throttled, Google serves its own sign-in or error page with
+a two hundred and a content type of HTML, and that is the failure that
+actually happens to a site like this one.
+
+Fed that, the site sat on "Loading..." for good. Not a crash, not an
+error in the console, nothing anybody could act on: the table, the
+performances and the three cells over the fold simply never arrived,
+and the race chart said "the race chart appears once tournaments are
+played", which is a lie told confidently. The same for a body that is
+empty, and for a tab that has its heading row and nothing under it.
+
+Two causes, both fixed. The flags that tell the watchdog a load went
+fine were set the moment the response arrived rather than once
+something had been read out of it, so the watchdog that exists exactly
+to replace a stuck "Loading..." thought there was nothing to replace.
+And nothing anywhere asked whether the body was a sheet at all: it is
+now, in `fetchCsv`, where a body that is empty or starts with a tag
+counts as a failure. A sheet's CSV is neither.
+
+That second one earns something better than an error message. A
+failure in `fetchCsv` falls back to the copy put by earlier, so Google
+having a bad minute no longer takes the table off the screen: the crew
+sees the last table with the warning bar over it, which is what they
+would want.
+
+Four checks: a sign-in page, an empty body, a heading with nothing
+under it, and the rescue. Taking the sniff out fails three of them;
+putting the flags back before the parse fails the fourth. The probe
+that found all this is `tools/fake-sheet.mjs`'s new second argument, a
+`mangle(gid, csv)` that corrupts each tab on its way out.

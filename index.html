@@ -1786,11 +1786,22 @@ function clearStale(){
   const bar = document.getElementById("stale-bar"); if(bar) bar.hidden = true;
   stickBelowBar();
 }
+/* A two hundred is not an answer. When a published sheet is unpublished,
+   renamed or throttled, Google serves its own sign-in or error page with a
+   two hundred and a content type of HTML, and the page used to take that
+   as a table with nothing in it: every loader sat on "Loading..." for good,
+   and the race chart said no tournaments had been played. A sheet's CSV
+   never starts with a tag and is never empty, so neither counts. */
+function looksLikeCsv(txt){
+  const s = String(txt || "").replace(/^\uFEFF/, "").trimStart();
+  return !!s && s[0] !== "<";
+}
 async function fetchCsv(gid){
   try{
     const res = await fetch(csvUrl(gid), {mode:"cors"});
     if(res && res.ok){
       const txt = await res.text();
+      if(!looksLikeCsv(txt)) throw new Error("the sheet answered with something that is not a sheet");
       keepCsv(gid, txt);
       return new Response(txt, {status:200});
     }
@@ -3146,11 +3157,17 @@ const LIVE_OK = {};
    on a phone where it is a small icon several screens up. Every message that
    reports a failure carries this, and it retries in place. */
 const RETRY = '<button type="button" class="retry-live">Try again</button>';
+/* The sheet answering is not the sheet answering with something in it.
+   Google serves its own sign-in or error page with a two hundred when a
+   published sheet is unpublished or throttled, and these flags used to be
+   set the moment the response arrived, which told the watchdog below that
+   the load had gone fine and left "Loading..." on the screen for good.
+   A load counts as a load once something has been read out of it. */
 async function tryLiveTable(){
   const res = await fetchCsv(GID.table);
   if(!res.ok) throw new Error("table unavailable");
-  LIVE_OK.standings = true;
   const base = parse26ta(await res.text());
+  LIVE_OK.standings = true;
   if(!base.length){
     renderStandings([]);
     document.getElementById("standings").innerHTML =
@@ -3208,8 +3225,8 @@ function parse26i(csvText){
 async function tryLiveScorers(){
   const res = await fetchCsv(GID.scorers);
   if(!res.ok) throw new Error("scorers unavailable");
-  LIVE_OK.scorers = true;
   const list = parse26i(await res.text());
+  LIVE_OK.scorers = true;
   if(!list.length){
     SCORERS_LIST = []; renderScorersView(); computeTOTS(); redrawPlayer();
     const sb1=document.getElementById("sb-scorer"), sb2=document.getElementById("sb-assist");

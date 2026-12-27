@@ -191,7 +191,7 @@ const TABS = {
    sheet. Tabs that are not faked answer 404, which is what the site already
    knows how to survive, and the fonts and the CSV parser come from here
    rather than from a network this workspace does not have. */
-export async function serveFakeSheet(target) {
+export async function serveFakeSheet(target, mangle) {
   await target.route('**/cdnjs.cloudflare.com/**', route => {
     if (/papaparse/i.test(route.request().url())) {
       return route.fulfill({ status: 200, contentType: 'application/javascript',
@@ -207,7 +207,11 @@ export async function serveFakeSheet(target) {
     const gid = (route.request().url().match(/[?&]gid=(\d+)/) || [])[1];
     const make = TABS[gid];
     if (!make) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'no such tab' });
-    return route.fulfill({ status: 200, contentType: 'text/csv', body: make() });
+    /* A sheet that is gone is the failure every loader is written for. A
+       sheet that answers two hundred with the wrong thing in it is the one
+       nobody writes for, so pass a mangle(gid, csv) and find out. */
+    const body = mangle ? mangle(gid, make()) : make();
+    return route.fulfill({ status: 200, contentType: 'text/csv', body: String(body) });
   });
 }
 

@@ -1837,6 +1837,74 @@ async function checkLive(ctx) {
     hero: (document.getElementById('hero-live') || {}).textContent,
     season: (document.getElementById('hero-season') || {}).textContent,
     leader: (document.querySelector('#standings .nm') || {}).textContent }));
+  /* A two hundred is not an answer. When a published sheet is unpublished,
+     renamed or throttled, Google serves its own sign-in page with a two
+     hundred, and the site used to read that as a table with nothing in it:
+     every loader sat on "Loading..." for good and the race chart said no
+     tournaments had been played yet. */
+  for (const [what, body] of [['a sign-in page', '<!DOCTYPE html><html><body>Sign in</body></html>'],
+                              ['nothing at all', '']]) {
+    /* A context of its own: with the cupboard from an earlier check in it,
+       the last good copy stands in and the failure never shows, which is
+       right behaviour and the wrong thing to be testing here. */
+    const lying = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                      serviceWorkers: 'block' });
+    await serveFakeSheet(lying, () => body);
+    await lying.goto(ctx.base + '#season');
+    await lying.waitForTimeout(6000);
+    const said = await lying.evaluate(() => {
+      const t = id => { const e = document.getElementById(id);
+        return e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
+      return { standings: t('standings'), scorers: t('scorers'), race: t('race-chart') };
+    });
+    await lying.close();
+    ok('a sheet that answers with ' + what + ' is a sheet that did not answer',
+       /Could not load the table/.test(said.standings) &&
+       /Could not load performances/.test(said.scorers) &&
+       !/appears once tournaments are played/.test(said.race),
+       JSON.stringify(said).slice(0, 110));
+  }
+
+  /* And a body that is shaped like a sheet but has nothing readable in it:
+     the flags that tell the watchdog a load went fine used to be set the
+     moment the response arrived rather than once something had been read
+     out of it, which left the same "Loading..." on the screen for good. */
+  const halfRead = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                       serviceWorkers: 'block' });
+  await serveFakeSheet(halfRead, (gid, csv) => csv.split('\n')[0]);
+  await halfRead.goto(ctx.base + '#season');
+  await halfRead.waitForTimeout(6000);
+  const nothingIn = await halfRead.evaluate(() => {
+    const t = id => { const e = document.getElementById(id);
+      return e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
+    return { standings: t('standings'), scorers: t('scorers') };
+  });
+  await halfRead.close();
+  ok('a sheet with a heading and nothing under it does not hang on Loading',
+     !/Loading/.test(nothingIn.standings) && !/Loading/.test(nothingIn.scorers),
+     JSON.stringify(nothingIn).slice(0, 100));
+
+  /* And when there is a copy from earlier, that is what it falls back to:
+     Google having a bad minute should not take the table off the screen. */
+  const rescued = await ctx.newPage();
+  await serveFakeSheet(rescued);
+  await rescued.goto(ctx.base + '#season');
+  await rescued.waitForTimeout(5500);
+  const before = await rescued.evaluate(() => document.querySelectorAll('#standings tbody tr, #standings tr').length);
+  await rescued.unroute('**/docs.google.com/**');
+  await rescued.route('**/docs.google.com/**', r =>
+    r.fulfill({ status: 200, contentType: 'text/html', body: '<html>Sign in</html>' }));
+  await rescued.reload();
+  await rescued.waitForTimeout(6000);
+  const after = await rescued.evaluate(() => ({
+    rows: document.querySelectorAll('#standings tbody tr, #standings tr').length,
+    stale: !document.getElementById('stale-bar').hidden,
+    leader: (document.querySelector('#standings .nm') || {}).textContent }));
+  await rescued.close();
+  ok('and the last good copy stands in for it, with the warning up',
+     before > 2 && after.rows === before && after.stale && !!after.leader,
+     before + ' rows before, ' + JSON.stringify(after));
+
   /* The warning bar sits under the header, and a long table's column names
      stick under the header too: they stuck straight behind the very bar
      that was put there to be read. */
