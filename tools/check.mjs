@@ -2146,6 +2146,11 @@ async function checkLive(ctx) {
              'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen',
              'eighteen','nineteen','twenty'];
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const sub = await pg.evaluate(() => (document.getElementById('ov-sub') || {}).textContent);
+  ok('and the overview counts the seasons behind rather than being told',
+     (sub || '').trim() === 'Where it stands, who is in it, and ' +
+       W[typed.seasons - 1] + ' seasons of it behind.',
+     (sub || '') + ' | ' + typed.seasons + ' in the roll of honour');
   ok('and nothing over the logo is a number somebody typed',
      /^\d{4}\/\d{2} Season$/.test(typed.season || '') &&
      typed.season === String(typed.year - 1) + '/' + String(typed.year).slice(2) + ' Season' &&

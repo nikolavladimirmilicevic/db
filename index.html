@@ -1297,7 +1297,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section class="wrap ov reveal">
   <div class="sec-head">
     <div class="idx">OVERVIEW</div>
-    <div class="sec-title"><h2>The league at a glance</h2><p>Where it stands, who is in it, and ten seasons of it behind.</p></div>
+    <div class="sec-title"><h2>The league at a glance</h2><p id="ov-sub">Where it stands, who is in it, and the seasons behind it.</p></div>
   </div>
 
   <div class="ov-board">
@@ -4141,6 +4141,13 @@ function fillHeroSeason(){
   const word = n => (n >= 0 && n < W.length) ? W[n] : String(n);
   const seasons = (HONOURS || []).length;
   const rivals = (typeof activeNicks === "function") ? activeNicks().length : 0;
+  /* "ten seasons of it behind" was typed next to a line that counts eleven,
+     because one counts the season being played and the other does not.
+     Both are worked out now, from the same roll of honour. */
+  const done = (HONOURS || []).filter(h => !h.current).length;
+  const sub = document.getElementById("ov-sub");
+  if(sub && done) sub.textContent = "Where it stands, who is in it, and " +
+    word(done) + " season" + (done===1?"":"s") + " of it behind.";
   const k = document.getElementById("hero-kicker");
   if(k && seasons && rivals){
     const lead = word(seasons).charAt(0).toUpperCase() + word(seasons).slice(1);

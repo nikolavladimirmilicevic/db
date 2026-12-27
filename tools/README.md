@@ -3104,3 +3104,16 @@ test, and the men the PES list does not hold carry a rating of nought, so
 the old code quietly showed their position instead. Routing everything
 through one decimal-fixing function turned those into "0.0" on the pitch.
 A match rating of nought is not a rating, and the function says so now.
+
+## Ten seasons and eleven, on the same screen
+
+The line under the logo says eleven seasons and the one under "The league
+at a glance" said ten. Both were right: one counts the season being played
+and one counts the seasons behind it. On the same screen, a page and a half
+apart, they read as a mistake.
+
+The second was typed into the markup, which is the older problem: it would
+have gone wrong next September whatever it said. It is counted now, from
+the same roll of honour as the first, and it says "ten seasons of it
+behind" because ten of the eleven are finished. Stopping it being counted
+fails the check.
