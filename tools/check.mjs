@@ -2319,6 +2319,37 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* The button offering to share the draw as a picture sat under the empty
+     state, where there is no draw to share. */
+  const dr = await ctx.newPage({ viewport: { width: 1440, height: 1100 },
+                                 serviceWorkers: 'block' });
+  await serveFakeSheet(dr);
+  await dr.goto(ctx.base + '#draw');
+  await dr.waitForTimeout(5500);
+  const shareSeen = () => dr.evaluate(() => {
+    const b = document.getElementById('shareGroups');
+    return b ? b.offsetParent !== null : 'no button';
+  });
+  await dr.evaluate(() => {
+    const b = [...document.querySelectorAll('#draw-page .chip,#draw-page button')]
+      .find(x => /group draw/i.test(x.textContent));
+    if (b) b.click();
+  });
+  await dr.waitForTimeout(1200);
+  const beforeDraw = await shareSeen();
+  await dr.evaluate(() => {
+    const b = [...document.querySelectorAll('#draw-page button')]
+      .find(x => /draw groups/i.test(x.textContent));
+    if (b) b.click();
+  });
+  await dr.waitForTimeout(5000);
+  const afterDraw = await shareSeen();
+  const drawn = await dr.evaluate(() => document.querySelectorAll('#grid .g-head').length);
+  await dr.close();
+  ok('nothing offers to share a draw that has not happened',
+     beforeDraw === false && afterDraw === true && drawn === 8,
+     'before ' + beforeDraw + ', after ' + afterDraw + ', ' + drawn + ' groups');
+
   /* A tournament three men played was being stretched to the height of the
      four beside it, and the empty strip at the bottom of the card read as
      something that had failed to load. A card ends where its results end. */

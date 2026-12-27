@@ -3150,3 +3150,11 @@ the reason, and the server decodes now.
 
 The page itself was never at fault. GitHub Pages decodes, and the pictures
 have always been there for anybody visiting the site.
+
+## Offering to share nothing
+
+The draw page opens on an empty state that says no draw yet and asks you to
+press the button. Under it sat a second button offering to share the draw
+as a picture, with no draw to share. It now appears when there is one and
+goes again if the pool is changed to something that cannot be drawn.
+Leaving it always on fails the check.

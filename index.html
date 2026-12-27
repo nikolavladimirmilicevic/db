@@ -1629,7 +1629,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <span class="rule" data-k="pair"><span class="mark">✓</span>Six groups with one country twice</span>
   </div>
   <div class="grid" id="grid"></div>
-  <button class="share-btn" id="shareGroups">Share as image</button>
+  <button class="share-btn" id="shareGroups" hidden>Share as image</button>
   <div class="foot">
     <div>Pool: <b>12</b> English · <b>9</b> Spanish · <b>9</b> Italian · <b>1</b> French · <b>1</b> Dutch. Two groups draw four different countries, the other six draw one country twice plus two others.</div>
     <div class="mono" id="seed">—</div>
@@ -5204,6 +5204,12 @@ legendEl.innerHTML=['Eng','Esp','Ita','Fra','Ned'].map(n=>
   `<span class="leg"><img src="${FLAGDATA[n]}" alt="${NAT_NAME[n]}">${n.toUpperCase()} · ${NAT_NAME[n]}</span>`).join('');
 
 let LAST_DRAW=null, LAST_SEED='';
+/* The button offering to share the draw as a picture was sitting under the
+   empty state, where there is no draw to share. It appears with one. */
+function showShare(){
+  const b=document.getElementById("shareGroups");
+  if(b) b.hidden = !(LAST_DRAW && LAST_DRAW.length);
+}
 function render(groups){
   LAST_DRAW=groups;
   grid.innerHTML='';
@@ -5233,9 +5239,12 @@ function render(groups){
   const c=checks(groups);
   rulesEl.querySelectorAll('.rule').forEach(r=>r.classList.toggle('on',!!c[r.dataset.k]));
   seedEl.textContent='#'+rndId(6); LAST_SEED=seedEl.textContent;
+  showShare();
 }
 
 function emptyState(){
+  LAST_DRAW=null;
+  showShare();
   grid.innerHTML=`<div class="empty"><div>
     <div class="empty-ball"></div>
     <p class="empty-t">No draw yet</p>
@@ -5247,6 +5256,7 @@ function emptyState(){
 
 function cannotDraw(){
   LAST_DRAW=null;
+  showShare();
   if(typeof invalidateShareImage==="function") invalidateShareImage();
   grid.innerHTML=`<div class="empty"><div>
     <p class="empty-t">These clubs cannot be drawn</p>
