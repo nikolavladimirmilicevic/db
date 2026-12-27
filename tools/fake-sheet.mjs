@@ -53,16 +53,16 @@ const MEN = [
    everything, picking a name and picking nobody gave the same ten cards
    and a filter that did nothing would have looked exactly the same. */
 export const TOURNAMENTS = [
-  { name: 'Januarski kup',   date: '18.01.2027.', cat: 'M', order: [0, 1, 2, 3] },
-  { name: 'Februarski kup',  date: '15.02.2027.', cat: 'M', order: [1, 0, 3, 2] },
-  { name: 'Prolećni turnir', date: '21.03.2027.', cat: 'Q', order: [0, 2, 1, 3] },
-  { name: 'Aprilski kup',    date: '19.04.2027.', cat: 'M', order: [2, 0, 1] },
-  { name: 'Majski kup',      date: '17.05.2027.', cat: 'M', order: [0, 3, 2, 1] },
-  { name: 'Letnji turnir',   date: '20.06.2027.', cat: 'Q', order: [1, 2, 0, 3] },
-  { name: 'Septembarski kup',date: '13.09.2027.', cat: 'M', order: [0, 1, 3, 2] },
-  { name: 'Mali turnir',     date: '27.09.2027.', cat: 'D', order: [2, 3, 0] },
-  { name: 'Jesenji turnir',  date: '18.10.2027.', cat: 'Q', order: [3, 0, 1, 2] },
-  { name: 'Prvenstvo 2027',  date: '29.11.2027.', cat: 'Y', order: [0, 2, 3, 1] },
+  { name: 'Septembarski kup',date: '14.09.2026.', cat: 'M', code: 'M9',  order: [0, 1, 2, 3] },
+  { name: 'Oktobarski kup',  date: '12.10.2026.', cat: 'M', code: 'M10', order: [1, 0, 3, 2] },
+  { name: 'Jesenji turnir',  date: '23.11.2026.', cat: 'Q', code: 'Q4',  order: [0, 2, 1, 3] },
+  { name: 'Mali turnir',     date: '28.12.2026.', cat: 'D', code: 'D12', order: [2, 3, 0] },
+  { name: 'Januarski kup',   date: '18.01.2027.', cat: 'M', code: 'M1',  order: [0, 3, 2, 1] },
+  { name: 'Februarski kup',  date: '15.02.2027.', cat: 'M', code: 'M2',  order: [1, 2, 0, 3] },
+  { name: 'Prolećni turnir', date: '21.03.2027.', cat: 'Q', code: 'Q1',  order: [0, 1, 3, 2] },
+  { name: 'Aprilski kup',    date: '19.04.2027.', cat: 'M', code: 'M4',  order: [2, 0, 1] },
+  { name: 'Letnji turnir',   date: '20.06.2027.', cat: 'Q', code: 'Q2',  order: [3, 0, 1, 2] },
+  { name: 'Prvenstvo 2027',  date: '11.07.2027.', cat: 'Y', code: 'Y',   order: [0, 2, 3, 1] },
 ];
 
 const PTS = { M: [1000, 600, 360, 180], Q: [2000, 1200, 720, 360],
@@ -85,7 +85,13 @@ const csv = rows => rows.map(r => r.map(c => {
 function tableCsv() {
   const month = ['', 'Rang', 'Takmičar'];
   const sub = ['', '', ''];
-  TOURNAMENTS.forEach(t => { month.push(t.date.slice(3, 10)); sub.push(t.cat + t.date.slice(0, 2)); });
+  /* The sub-row code is the category and the month, or the quarter for a
+     quarterly: M9 is September's monthly, Q4 the autumn quarter. It used
+     to be the day of the month here, which is not a thing the page can
+     read: it works out whether a tournament is still to come by taking
+     those digits as a month, so M18 became a date in the following July
+     and the italics on the breakdown never settled. */
+  TOURNAMENTS.forEach(t => { month.push(t.date.slice(3, 10)); sub.push(t.code); });
   month.push('Σ'); sub.push('');
   const total = {};
   CREW.forEach(n => (total[n] = { pts: 0, cells: [] }));

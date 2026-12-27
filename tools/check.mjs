@@ -1893,7 +1893,7 @@ async function checkLive(ctx) {
   ok('and the board draws it', home.bars === 4 && home.pitch && home.pips > 0,
      JSON.stringify({ bars: home.bars, pips: home.pips, pitch: home.pitch }));
   ok('and names the tournament last played',
-     /Prvenstvo 2027/.test(home.last) && /29\.11\.2027/.test(home.last), home.last.replace(/\s+/g, ' '));
+     /Prvenstvo 2027/.test(home.last) && /11\.07\.2027/.test(home.last), home.last.replace(/\s+/g, ' '));
 
   /* The live table writes the leader of the unfinished season into that
      year's champion, which the hall of fame prints under "Leader". The

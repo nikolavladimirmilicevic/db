@@ -2879,3 +2879,37 @@ clicking inside each one is random. And the race chart's own links are
 SVG anchors, which have no `click()` to call, so the first version died
 on `e.click is not a function` rather than reporting anything. They get
 a dispatched event.
+
+## The season runs September to August
+
+Running the site with the clock set to five different dates found no
+crash and no nonsense, but it did find the harness wrong a second time,
+in the same tab as before, and this one hid a whole feature.
+
+Each tournament column in the sheet carries a code in its second heading
+row. The fake sheet wrote the day of the month into it: `M18` for a
+tournament on the 18th. The page reads those digits as a **month**, and
+one line gives the game away:
+
+    const my = m >= 9 ? year - 1 : year;
+
+Months nine to twelve belong to the year before. The season runs
+September to August, which is also what "2026/27 Season" over the logo
+has been saying all along. So `M9` is September's monthly, `Q4` the
+autumn quarter, and `M18` is a date in the following July, which is why
+the italics on the breakdown never settled no matter what date I set.
+
+The fake season now runs September 2026 to July 2027 with codes by month
+and quarter, and the behaviour it was hiding is visible: a column whose
+tournament has not been played yet shows last season's points in italics
+(this is an ATP-style table, so points are held until they are defended)
+and the italics clear as each one is played. At the end of the season
+there are none left.
+
+One quirk worth knowing rather than fixing: an ad hoc tournament that
+has been played keeps its italics until its month is out, because the
+played-check is written for monthlies only. An ad hoc can happen twice
+in a month, so that is arguably right.
+
+`tools/clock.mjs` is the tool: it runs the site at a list of dates and
+prints what each one shows.
