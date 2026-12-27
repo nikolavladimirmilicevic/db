@@ -3088,3 +3088,19 @@ belongs to the sheet; one typed into the page by hand drifts away from it
 and nothing notices. There is now a check that every name printed on a game
 plan card is one the sheet knows, letter for letter. Typing the plain form
 back in fails it.
+
+## The race buried under the whole season
+
+The current season page ran ranking, then every performance of the season,
+then the race chart. The performances are the long part: nearly eight
+thousand pixels of them on a phone, because the page shows the lot rather
+than making you ask for more. So the race, which is a picture of the table
+at the top and four hundred pixels tall, sat below all of it and nobody
+would ever have scrolled that far. It now comes straight after the ranking
+it illustrates, and the full list of performances closes the page.
+
+One thing broke on the way. Ratings had been printed with a plain truthy
+test, and the men the PES list does not hold carry a rating of nought, so
+the old code quietly showed their position instead. Routing everything
+through one decimal-fixing function turned those into "0.0" on the pitch.
+A match rating of nought is not a rating, and the function says so now.

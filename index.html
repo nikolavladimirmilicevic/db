@@ -1370,13 +1370,16 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
   <p class="note">Points carry over from last season and are defended until each tournament is played again. TTL, F and SF count titles, finals and semi-finals.</p>
 </section>
-<section class="wrap">
-  <div class="sec-head"><div class="idx">PERFORMANCES</div><div class="sec-title"><h2>Top Performances</h2><p>Best single games by goals and assists.</p></div></div>
-  <div class="table-card" id="scorers"></div>
-</section>
+<!-- The race is a picture of the table above it and belongs beside it. The
+     performances are the whole season, every game of it, and ran to nearly
+     eight thousand pixels on a phone: the race was buried under them. -->
 <section class="wrap">
   <div class="sec-head"><div class="idx">RACE</div><div class="sec-title"><h2>Season Race</h2><p>Cumulative points through the season’s tournaments.</p></div></div>
   <div class="race-wrap" id="race-chart"></div>
+</section>
+<section class="wrap">
+  <div class="sec-head"><div class="idx">PERFORMANCES</div><div class="sec-title"><h2>Top Performances</h2><p>Best single games by goals and assists.</p></div></div>
+  <div class="table-card" id="scorers"></div>
 </section>
 </div>
 <div id="p-tournaments" class="page" hidden>
@@ -2650,7 +2653,7 @@ function xiClubStat(a, club, pts, place){
 }
 /* A rating of exactly 8 was printed "8" beside an "8.6" and an "8.1", so a
    column of them came out ragged. Match ratings carry one decimal, always. */
-function ratOne(v){ const n=parseFloat(v); return isNaN(n)?"":n.toFixed(1); }
+function ratOne(v){ const n=parseFloat(v); return (isNaN(n)||n<=0)?"":n.toFixed(1); }
 function xiDotHtml(p, isCap, tip){
   const kit=clubKit(p.club||"");
   const rt = ratOne(p.rating);
