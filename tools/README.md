@@ -3131,3 +3131,22 @@ thing and wrong for cards that hold a list. They sit at their own height
 now. The check measures them: every card with the same number of results is
 the same height, and a card with fewer is shorter than one with more.
 Letting them stretch again fails it.
+
+## Three pictures that were never there
+
+Three of the seventy-seven pictures are named with a space in them, and a
+browser asks for those names percent-encoded. There are two little servers
+in the check file. One decodes the name before looking for the file. The
+other, the one that serves every live check, did not. So every run of the
+suite since those servers were written has been looking at a gallery with
+three broken tiles in it, and the note in the file blamed the browser's
+route interception for it, which was a guess and was wrong.
+
+What found it was a check written to test that excuse rather than repeat
+it: a page with no interception at all, every tile told to load now instead
+of when it scrolls into view, the grid walked to the bottom, and all
+seventy-seven required to arrive with a width. It went red, the server was
+the reason, and the server decodes now.
+
+The page itself was never at fault. GitHub Pages decodes, and the pictures
+have always been there for anybody visiting the site.

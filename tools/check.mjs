@@ -3055,9 +3055,10 @@ async function checkLive(ctx) {
      wide. It serves thumbnails; the original is what opens.
 
      Read straight after a repaint, before any picture has had the chance
-     to fall back: with route interception on, this browser fails a handful
-     of requests whose names carry a space, which is a fault of the tool
-     and not of the page. */
+     to fall back. A handful of requests whose names carry a space used to
+     fail here, and the note in this place blamed route interception for
+     it. That was wrong: the server below was not decoding the names, and
+     it decodes now. The check under this one holds it. */
   const weigh = await pg.evaluate(() => {
     paintGallery(GALLERY.slice());
     const tiles = [...document.querySelectorAll('#gallery-grid img')];
@@ -3069,6 +3070,43 @@ async function checkLive(ctx) {
   ok('the grid is thumbnails and the original is what opens',
      weigh.n === pics && weigh.thumbs === pics && weigh.fulls === pics,
      JSON.stringify(weigh));
+
+  /* The note above is an excuse until somebody checks it, so here it is
+     checked: a page with no route interception on it at all, every tile
+     told to load now rather than when it scrolls into view, and the whole
+     grid walked to the bottom. All seventy-seven have to arrive. Three of
+     the names carry a space, which is the thing that goes wrong, and it
+     goes wrong in servers that forget to decode rather than in the page. */
+  const plain = await ctx.newPage({ viewport: { width: 1440, height: 2400 },
+                                    serviceWorkers: 'block' });
+  const refused = [];
+  plain.on('response', r => { if (r.status() >= 400) refused.push(r.status() + ' ' + r.url()); });
+  await plain.goto(ctx.base + '#gallery');
+  await plain.waitForTimeout(3500);
+  await plain.evaluate(() => {
+    document.querySelectorAll('#gallery-grid img').forEach(i => { i.loading = 'eager'; });
+  });
+  for (let y = 0; y < 14; y++) {
+    await plain.evaluate(k => window.scrollTo(0, k * 1800), y);
+    await plain.waitForTimeout(320);
+  }
+  await plain.waitForTimeout(2200);
+  const every = await plain.evaluate(() => {
+    const im = [...document.querySelectorAll('#gallery-grid img')];
+    return {
+      total: im.length,
+      loaded: im.filter(i => i.complete && i.naturalWidth > 0).length,
+      broken: im.filter(i => i.complete && i.naturalWidth === 0)
+                .map(i => decodeURIComponent(i.getAttribute('src'))).slice(0, 4),
+    };
+  });
+  await plain.close();
+  const lost = refused.filter(u => /thumbs\/|pics\//.test(u));
+  ok('and every one of them arrives, spaces in the name and all',
+     every.total === pics && every.loaded === pics && lost.length === 0,
+     every.loaded + ' of ' + every.total +
+     (every.broken.length ? ' | ' + every.broken.join(', ') : '') +
+     (lost.length ? ' | ' + lost.slice(0, 2).join(', ') : ''));
 
   /* A tile whose thumbnail is missing falls back to its own original. If
      that is missing too the handler has to stop, and the first version of
@@ -3311,6 +3349,11 @@ const ctx0 = { swap: false, marker: '', count: false, counted: {}, patch: null }
 const srv = await (async () => {
   const s = createServer((rq, rs) => {
     let p = rq.url.split('?')[0];
+    /* Three pictures are named with a space in them, and the browser asks
+       for those names percent-encoded. The other server in this file
+       decodes; this one did not, so every live check has been running
+       against a page with three broken tiles in its gallery. */
+    try { p = decodeURIComponent(p); } catch (e) { /* leave it as it came */ }
     if (p === '/') p = '/index.html';
     const f = join(ROOT, p);
     if (!existsSync(f) || !f.startsWith(ROOT)) { rs.writeHead(404); return rs.end(); }
