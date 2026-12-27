@@ -40,13 +40,13 @@
   --surface-2:#3d3479;
   --line:rgba(170,160,220,.16);
   --white:#f4f3fc;
-  --muted:#a49dcf;
+  --muted:#a8a1d3;   /* 4.40 on the darkest card it is used on, just under AA */
   --silver:#cfcbe9;
   --cyan:#00b8e8;
   --cyan-2:#43cdf3;
   --cyan-deep:#0090ba;
   --purple:#6060c8;
-  --purple-2:#9a9ae8;   /* 3.89 on a card before, which is under AA for text */
+  --purple-2:#a2a2f0;   /* 3.89, then 4.17 on the tinted chip: both under AA */
   --steel:#96a0dd;   /* 3.18 on a card before, which is under AA for text */
   --shadow:0 24px 60px -30px rgba(0,0,0,.6);
   --pitch-a:#35602a;
@@ -743,7 +743,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .up-club{font-family:'Nunito',sans-serif;font-weight:800;font-size:14.5px;color:var(--white)}
 .up-stars{display:inline-flex;gap:1px;flex:0 0 auto;white-space:nowrap;line-height:1}
 .st{position:relative;display:inline-block;width:14px;height:14px;font-size:14px;line-height:14px}
-.st-off{color:rgba(255,255,255,.16)}
+/* The unfilled half of a star rating was 1.6 to 1 against the card, which
+   is to say invisible, so a rating of three read as three stars rather
+   than three of five. The track meets the 3 to 1 the standard asks of a
+   graphic that means something. */
+.st-off{color:rgba(255,255,255,.37)}
 .st-on{position:absolute;left:0;top:0;overflow:hidden;color:#f5c518;text-shadow:0 0 6px rgba(245,197,24,.45)}
 .rt{font-weight:800;font-variant-numeric:tabular-nums}
 .rt.r-90{color:#f5c518}
@@ -2754,10 +2758,14 @@ function rateCls(v){ const n=ratNum(v); if(n==null) return "";
   if(n>=90) return "r-90"; if(n>=80) return "r-80"; if(n>=70) return "r-70";
   if(n>=60) return "r-60"; if(n>=50) return "r-50"; if(n>=40) return "r-40"; return "r-30"; }
 function rate(v){ const s=ratOne(v); return s?`<b class="rt ${rateCls(v)}">${s}</b>`:""; }
+/* Ten star glyphs in a row, read out one after another, are noise to
+   anybody listening to the page rather than looking at it. The row says
+   what it means once and the glyphs themselves are hidden from it. */
 function starRow(v){ const n=ratNum(v); if(n==null) return "";
   let h=""; for(let i=1;i<=5;i++){ const f=Math.max(0,Math.min(1,n-(i-1)));
-    h+=`<span class="st"><span class="st-off">\u2605</span><span class="st-on" style="width:${f*100}%">\u2605</span></span>`; }
-  return `<span class="up-stars" title="${String(v)} stars">${h}</span>`; }
+    h+=`<span class="st" aria-hidden="true"><span class="st-off">\u2605</span><span class="st-on" style="width:${f*100}%">\u2605</span></span>`; }
+  const said=`${String(v)} stars out of 5`;
+  return `<span class="up-stars" role="img" aria-label="${said}" title="${said}">${h}</span>`; }
 function renderUpcoming(){
   const el=document.getElementById("upcoming"); if(!el) return;
   const list=(UPCOMING_TOURNAMENTS||[]).filter(t=>t.date && String(t.date).trim()).sort((a,b)=> tournKey(a.date)-tournKey(b.date) || a.idx-b.idx);

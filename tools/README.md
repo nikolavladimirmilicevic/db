@@ -3205,3 +3205,36 @@ their fourth places. The middle is where a layout runs out of room.
 The suite runs the same sweep and requires nothing found. All three
 questions were proved by breaking one thing each: the placings back to one
 line, the tiles back to top-aligned, and a tile pushed off the side.
+
+## Can the words be read
+
+The badges in the draw were fixed once because somebody looked at them and
+could not read two of thirty-two. `tools/contrast.mjs` asks that of
+everything at once: it works out what colour each piece of text actually
+is, what it actually sits on, and whether the ratio between them meets what
+the standard asks. 4.5 to 1 for ordinary text, 3 to 1 for large or bold.
+
+Working out what text sits on is most of the work. A background can be
+transparent, in which case it has to be mixed with whatever is behind it,
+which may itself be transparent. Behind a picture or a gradient it cannot
+be read off at all, and guessing would be worse than saying nothing, so
+those are left alone.
+
+Three things came up. The muted grey was 4.40 against the year cards, the
+purple on the Quarterly chip 4.17 against its own tint, both a hair under
+and both fixed by a few points of lightness. The third was worth more: the
+unfilled half of a star rating sat at 1.6 to 1, which is to say invisible,
+so a rating of three looked like three stars rather than three out of five.
+It is at 3 to 1 now and the scale reads.
+
+That last one also had to be argued with the sweep, which wanted 4.5 of it
+as text. An empty star is not text. What settles it is whether the page
+hides the thing from a screen reader: if it does, it is being looked at
+rather than read, and the standard asks 3 to 1 of a graphic. So the star
+glyphs are now hidden from screen readers, which they should always have
+been, the row says "4.5 stars out of 5" once instead of reading ten star
+characters aloud, and the sweep holds anything hidden that way to the
+graphic rule.
+
+The suite walks the pages once and asks both questions at each stop.
+Putting the muted grey back fails it.

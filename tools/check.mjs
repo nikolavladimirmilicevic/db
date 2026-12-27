@@ -21,6 +21,7 @@ import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { SWEEP } from './clipping.mjs';
+import { READ_COLOURS } from './contrast.mjs';
 import { serveFakeSheet } from './fake-sheet.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -2327,7 +2328,8 @@ async function checkLive(ctx) {
      purpose says so, by a screen-reader class or an inline width. */
   const sweepPg = await ctx.newPage({ serviceWorkers: 'block' });
   await serveFakeSheet(sweepPg);
-  const found = [];
+  const found = [], faint = [];
+  let seenText = 0;
   /* Three widths, not two. The Best XI placings were whole on a phone,
      where that column is not shown at all, and whole on a wide screen,
      where it has the room; they were cut in between. The middle is where
@@ -2346,11 +2348,24 @@ async function checkLive(ctx) {
         .forEach(([what, list]) => list.slice(0, 2).forEach(c =>
           found.push(w + 'px ' + (h || '#home') + ' ' + what + ': ' + c.at +
                      ' "' + c.t + '"')));
+      /* The same walk answers a second question while it is there: can the
+         words be read. 4.5 to 1 for text, 3 to 1 for large or bold text
+         and for a glyph hidden from a screen reader, which is a graphic
+         however it is spelt. */
+      const col = await sweepPg.evaluate(READ_COLOURS);
+      const once = new Map();
+      col.bad.forEach(b => { if (!once.has(b.at + b.got)) once.set(b.at + b.got, b); });
+      [...once.values()].slice(0, 2).forEach(b =>
+        faint.push(w + 'px ' + (h || '#home') + ' ' + b.at + ' "' + b.t +
+                   '" ' + b.got + ':1 wants ' + b.want));
+      seenText += col.seen;
     }
   }
   await sweepPg.close();
   ok('nothing on any page is cut, over the edge, or holed',
      found.length === 0, found.slice(0, 5).join(' | ') || 'thirteen pages, three widths');
+  ok('and every word on them has the contrast to be read',
+     faint.length === 0, faint.slice(0, 4).join(' | ') || seenText + ' pieces of text');
 
   /* The button offering to share the draw as a picture sat under the empty
      state, where there is no draw to share. */
