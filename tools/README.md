@@ -2935,3 +2935,21 @@ to come on either date. Changing `m >= 9 ? year - 1 : year` to plain
 December, puts the autumn back in the future on both dates: at 25 April
 it has September, October and December still to come and the annual
 already played.
+
+## A tournament arranged but not played
+
+The sheet can list a tournament's teams before anybody has played it:
+names in, no places against them. The page has code for that, puts them
+in an upcoming block with their stars and ratings so you can see who is
+on offer, and keeps them out of the points. None of it had ever run in a
+test, because nothing in the harness produced such a block.
+
+With a season stopped partway, the one after the cutoff now goes in that
+way. The upcoming block names it, it stays out of the played list, and
+the table counts eight tournaments rather than nine. Letting an unplayed
+tournament into the played list fails the check.
+
+Whether Nikola's own sheet ever has one of these is another matter: he
+has said the next tournament is not knowable, so in practice the block
+may always say nothing is scheduled. The path is tested either way, and
+the day somebody does arrange one in advance, it will work.

@@ -2262,6 +2262,49 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* A tournament the sheet has arranged but nobody has played yet: teams
+     listed, no places against them. It belongs in the upcoming block and
+     nowhere near the points. Nothing in the harness produced one of these
+     before, so this whole path had never run. */
+  const soon = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                   serviceWorkers: 'block' });
+  await serveFakeSheet(soon, null, { until: '20270425' });
+  await soon.goto(ctx.base + '#tournaments');
+  await soon.waitForTimeout(6500);
+  const ahead = await soon.evaluate(() => {
+    const strip = s => (s || '').replace(/\s+/g, ' ').trim();
+    return {
+      block: strip((document.getElementById('upcoming') || {}).textContent),
+      named: (typeof UPCOMING_TOURNAMENTS !== 'undefined')
+        ? UPCOMING_TOURNAMENTS.map(t => t.name) : [],
+      played: (typeof CUR_TOURNAMENTS !== 'undefined')
+        ? CUR_TOURNAMENTS.map(t => t.name) : [],
+      cards: document.querySelectorAll('#p-tournaments .tourn').length,
+    };
+  });
+  await soon.evaluate(() => { location.hash = '#season'; });
+  await soon.waitForTimeout(1800);
+  const counted = await soon.evaluate(() => {
+    const num = s => Number(String(s || '').replace(/[^\d.-]/g, '')) || 0;
+    let pts = 0, played = 0;
+    document.querySelectorAll('#standings tr').forEach(tr => {
+      const p = tr.querySelector('.pts'); if (p) pts += num(p.textContent);
+      const cells = [...tr.children];
+      if (cells[2]) played = Math.max(played, num(cells[2].textContent));
+    });
+    return { pts, mostPlayed: played };
+  });
+  await soon.close();
+  ok('a tournament arranged but not played is named as upcoming',
+     ahead.named.length === 1 && ahead.block.includes(ahead.named[0]) &&
+     !ahead.played.includes(ahead.named[0]),
+     ahead.named.join(', ') + ' | played ' + ahead.played.length);
+  ok('and it counts for nothing until it is',
+     ahead.cards === ahead.played.length && counted.mostPlayed <= ahead.played.length &&
+     counted.pts > 0,
+     ahead.cards + ' cards, ' + ahead.played.length + ' played, most games ' +
+     counted.mostPlayed);
+
   /* This is an ATP-style table: points are held from last season until
      the tournament that won them is played again, and a column still to
      come shows them in italics to say they are not defended yet. Which

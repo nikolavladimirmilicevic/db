@@ -125,8 +125,29 @@ function playedSoFar() {
   const key = d => { const [dd, mm, yy] = String(d).split('.'); return yy + mm + dd; };
   return TOURNAMENTS.filter(t => key(t.date) <= PLAYED_UNTIL);
 }
+/* The one after the cutoff goes in with its teams listed and no places
+   against them, which is how the sheet says a tournament is arranged but
+   not yet played. Nothing in the harness produced one of those before, so
+   the whole upcoming path on the page had never run. */
+function nextUp() {
+  if (!PLAYED_UNTIL) return null;
+  const done = playedSoFar();
+  return TOURNAMENTS[done.length] || null;
+}
 function tournamentsCsv() {
   const rows = [];
+  const soon = nextUp();
+  if (soon) {
+    rows.push(['Naziv', 'Datum', 'Kategorija']);
+    rows.push([soon.name, soon.date, soon.cat]);
+    rows.push(['Mesto', 'Bodovi', 'Tim', 'Zvezdice', 'Prosek', 'FW', 'MF', 'DF',
+      'Takmičar 1', 'Takmičar 2']);
+    soon.order.forEach((ci, k) => {
+      const [club] = CLUBS[k % CLUBS.length];
+      rows.push(['', '', club, '', '', '', '', '', CREW[ci], '']);
+    });
+    rows.push([]);
+  }
   [...playedSoFar()].reverse().forEach((t, ti) => {
     rows.push(['Naziv', 'Datum', 'Kategorija']);
     rows.push([t.name, t.date, t.cat]);
