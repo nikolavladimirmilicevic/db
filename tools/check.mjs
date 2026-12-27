@@ -2262,6 +2262,54 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The race chart is the one place the season is drawn rather than
+     written, and a drawing can disagree with the table above it without
+     anybody noticing. Each man's name is painted at the end of his own
+     line, in his own colour, so the two can be matched up and the order
+     down the chart compared with the order down the table. */
+  const race = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                   serviceWorkers: 'block' });
+  await serveFakeSheet(race);
+  await race.goto(ctx.base + '#season');
+  await race.waitForTimeout(6500);
+  const chart = await race.evaluate(() => {
+    const num = s => Number(String(s || '').replace(/[^\d.-]/g, '')) || 0;
+    const order = [];
+    document.querySelectorAll('#standings tr').forEach(tr => {
+      const nm = (tr.querySelector('.nm') || {}).textContent;
+      const p = tr.querySelector('.pts');
+      if (nm && p) order.push({ name: nm.trim(), pts: num(p.textContent) });
+    });
+    const svg = document.querySelector('#race-chart svg');
+    if (!svg) return { order, lines: [], labels: [] };
+    const key = c => String(c || '').replace(/\s/g, '').toLowerCase();
+    const lines = [...svg.querySelectorAll('polyline')].map(e => {
+      const pts = (e.getAttribute('points') || '').trim().split(/\s+/);
+      return { col: key(e.getAttribute('stroke') || getComputedStyle(e).stroke),
+               y: +((pts[pts.length - 1] || '0,0').split(',')[1]), n: pts.length };
+    });
+    const names = order.map(o => o.name);
+    const labels = [...svg.querySelectorAll('text')]
+      .filter(e => names.includes(e.textContent.trim()))
+      .map(e => ({ name: e.textContent.trim(), y: +(e.getAttribute('y') || 0),
+                   col: key(e.getAttribute('fill') || getComputedStyle(e).fill) }));
+    return { order, lines, labels };
+  });
+  await race.close();
+  const matched = chart.labels.map(l => {
+    const mine = chart.lines.find(x => x.col === l.col);
+    return { name: l.name, y: mine ? mine.y : null, near: mine ? Math.abs(mine.y - l.y) < 12 : false };
+  });
+  const byChart = matched.filter(m => m.y != null).sort((a, b) => a.y - b.y).map(m => m.name);
+  const byTable = chart.order.map(o => o.name);
+  ok('every man on the race chart has his name at the end of his own line',
+     matched.length === byTable.length && matched.every(m => m.near) &&
+     chart.lines.every(l => l.n > 3),
+     JSON.stringify(matched));
+  ok('and the chart finishes in the order the table does',
+     byChart.length > 2 && byChart.join() === byTable.join(),
+     byChart.join(' > ') + '  vs table  ' + byTable.join(' > '));
+
   /* The head to head is arithmetic over the all-time table and nothing
      else: who finished ahead in each season they both played, and what
      each of them averaged across those. Counted again here. */

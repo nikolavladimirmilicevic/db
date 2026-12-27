@@ -2803,3 +2803,15 @@ Worth noting what did not work as a proof: counting a tie as a win
 changes nothing, because two men cannot share a place in a season, so
 there are no ties to count. A fault injection that cannot fire is not a
 proof, however satisfying the diff looks.
+
+### And the race chart, which is drawn rather than written
+
+The season race is the one place the table is drawn instead of printed,
+and a drawing can disagree with the numbers above it without anybody
+noticing. Each man's name is painted at the end of his own line in his
+own kit colour, so the two can be matched by colour: his label has to
+sit within a dozen pixels of where his line ends, and the order down
+the chart has to be the order down the table.
+
+Both hold. Sorting the end labels the other way round fails the first
+with three of the four names beside somebody else's line.
