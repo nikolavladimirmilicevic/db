@@ -501,7 +501,16 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .lightbox .lb-nav:hover{background:rgba(10,8,26,.9)}
 .lightbox .lb-prev{left:16px}
 .lightbox .lb-next{right:16px}
-.lightbox .lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:'Nunito',sans-serif;
+.lightbox /* A way out that can be seen and a way out that can be tabbed to. Clicking
+   the backdrop has always closed it, which is not something anybody can
+   see, and with a single picture there was nothing in the dialog to hold
+   the keyboard at all. */
+.lb-close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;
+ display:grid;place-items:center;font-size:26px;line-height:1;
+ background:rgba(14,10,32,.62);color:#fff;border:1px solid rgba(255,255,255,.22);
+ border-radius:999px;cursor:pointer}
+.lb-close:hover{background:rgba(14,10,32,.86);border-color:rgba(255,255,255,.46)}
+.lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:'Nunito',sans-serif;
  font-weight:800;font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.75)}
 @media(max-width:620px){.lightbox .lb-nav{width:44px;height:44px;font-size:26px}
  .lightbox .lb-prev{left:6px}.lightbox .lb-next{right:6px}}
@@ -1200,7 +1209,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <!-- Five thousand pixels of page behind a nav: without this, reaching the
      table by keyboard means tabbing through every link in the header on
      every page. It stays out of sight until it is focused. -->
-<a class="skip-link" href="#home">Skip to the content</a>
+<a class="skip-link" href="#home" onclick="skipToContent(event)">Skip to the content</a>
 
 <header class="top">
   <div class="wrap">
@@ -1524,6 +1533,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 </div>
 
 <div id="img-lightbox" class="lightbox" hidden onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Picture">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close" onclick="closeLightbox()">&times;</button>
   <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous picture" onclick="stepLightbox(event,-1)">&#8249;</button>
   <img id="lightbox-img" alt="">
   <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next picture" onclick="stepLightbox(event,1)">&#8250;</button>
@@ -3846,13 +3856,20 @@ function paintLightbox(){
   if(c){ c.hidden=!many; c.textContent = many ? `${LB_AT+1} / ${LB_SET.length}` : ""; }
   if(im) im.src = LB_AT>=0 ? LB_SET[LB_AT] : "";
 }
+/* Who had the keyboard when the picture opened, so it can be given back.
+   Seventy-seven tiles in the grid: being dropped at the top of the page
+   on Escape means finding your place again by eye. */
+let LB_OPENER=null;
 function openLightbox(src, set, at){
   const lb=document.getElementById("img-lightbox"); if(!lb||!src) return;
+  LB_OPENER = (document.activeElement && document.activeElement !== document.body)
+    ? document.activeElement : null;
   LB_SET = (set && set.length) ? set.slice() : [src];
   LB_AT = (at!=null && at>=0) ? at : Math.max(0, LB_SET.indexOf(src));
   paintLightbox();
   lb.hidden=false; document.body.style.overflow="hidden";
   const b=document.getElementById("lb-next"); if(b && !b.hidden) b.focus();
+  else { const c=document.getElementById("lb-close"); if(c) c.focus(); }
 }
 function stepLightbox(e, by){
   if(e){ e.stopPropagation(); e.preventDefault(); }
@@ -3866,6 +3883,8 @@ function closeLightbox(e){
   lb.hidden=true; LB_SET=[]; LB_AT=-1;
   const im=document.getElementById("lightbox-img"); if(im) im.src="";
   document.body.style.overflow="";
+  if(LB_OPENER && document.contains(LB_OPENER)){ try{ LB_OPENER.focus(); }catch(err){} }
+  LB_OPENER=null;
 }
 document.addEventListener("keydown", e=>{
   const lb=document.getElementById("img-lightbox");
@@ -3873,6 +3892,19 @@ document.addEventListener("keydown", e=>{
   if(e.key==="Escape") closeLightbox();
   else if(e.key==="ArrowRight") stepLightbox(e, 1);
   else if(e.key==="ArrowLeft") stepLightbox(e, -1);
+  else if(e.key==="Tab"){
+    /* The picture covers the page, and Tab used to walk straight out of it
+       into the gallery behind, which is still there and still scrolls. */
+    const able=[...lb.querySelectorAll("button, [href], [tabindex]")].filter(el=>{
+      const r=el.getBoundingClientRect();
+      return !el.hidden && !el.disabled && r.width>0 && r.height>0;
+    });
+    if(!able.length) return;
+    const first=able[0], last=able[able.length-1];
+    const here=document.activeElement;
+    if(e.shiftKey && (here===first || !lb.contains(here))){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (here===last || !lb.contains(here))){ e.preventDefault(); first.focus(); }
+  }
 });
 /* a thumb goes left and right before it looks for a button */
 (function(){
@@ -4187,7 +4219,40 @@ if('serviceWorker' in navigator){ window.addEventListener('load', function(){ na
 window.addEventListener('load', function(){ if(typeof fillOverview==='function') fillOverview(); });
 </script>
 <script>
+/* Following the link set the address and left the keyboard exactly where
+   it was, at the top of the page, which is the one thing a skip link is
+   for. The target is not focusable by itself, so it is made so for the
+   moment it needs to be. */
+function skipToContent(e){
+  const main = document.querySelector(".page:not([hidden])") || document.getElementById("home");
+  if(!main) return;
+  if(e) e.preventDefault();
+  closeMenu(false);
+  main.setAttribute("tabindex","-1");
+  main.focus({preventScroll:false});
+  main.addEventListener("blur", ()=>main.removeAttribute("tabindex"), {once:true});
+}
 function toggleMenu(btn){ const n=document.querySelector(".top nav"); const o=n.classList.toggle("open"); if(btn) btn.setAttribute("aria-expanded", o?"true":"false"); }
+/* The menu covers most of a phone's screen and Escape did nothing to it:
+   the only way out from the keyboard was to tab through every page of the
+   site and every season and every competitor under them. */
+function closeMenu(giveBack){
+  const n=document.querySelector(".top nav"); if(!n || !n.classList.contains("open")) return false;
+  n.classList.remove("open");
+  n.querySelectorAll(".nav-item.open").forEach(it=>{
+    it.classList.remove("open");
+    const c=it.querySelector(".sub-toggle"); if(c) c.setAttribute("aria-expanded","false");
+  });
+  const b=document.querySelector(".menu-toggle");
+  if(b){ b.setAttribute("aria-expanded","false"); if(giveBack) b.focus(); }
+  return true;
+}
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Escape") return;
+  const lb=document.getElementById("img-lightbox");
+  if(lb && !lb.hidden) return;          /* the picture answers Escape first */
+  closeMenu(true);
+});
 document.querySelectorAll(".top nav a").forEach(a=>a.addEventListener("click",()=>{ const n=document.querySelector(".top nav"); n.classList.remove("open"); const b=document.querySelector(".menu-toggle"); if(b) b.setAttribute("aria-expanded","false"); }));
 </script>
 <script>

@@ -545,6 +545,67 @@ async function checkLayout(ctx) {
 /* ---- a11y: can every control be named out loud ---- */
 async function checkA11y(ctx) {
   group('accessibility');
+
+  /* Three things a keyboard finds that a reading of the markup does not.
+     The skip link set the address and left the keyboard at the top of the
+     page, which is the one thing a skip link exists to avoid. Escape did
+     nothing to the phone menu, so the only way out of it was to tab
+     through every page of the site and every season under them. And the
+     picture, which covers the page, let Tab walk straight out of itself
+     into the gallery behind and dropped the keyboard on the body when it
+     closed, which in a grid of seventy-seven is losing your place. */
+  {
+    const kb = await ctx.newPage({ viewport: { width: 390, height: 844 }, isMobile: true,
+                                   serviceWorkers: 'block' });
+    await serveFakeSheet(kb);
+    const who = () => kb.evaluate(() => {
+      const e = document.activeElement;
+      return e ? e.tagName + (e.id ? '#' + e.id : '') + '.' + String(e.className || '').split(' ')[0] : 'none';
+    });
+    await kb.goto(ctx.base);
+    await kb.waitForTimeout(4500);
+
+    await kb.keyboard.press('Tab');
+    const firstStop = await who();
+    await kb.keyboard.press('Enter');
+    await kb.waitForTimeout(400);
+    const afterSkip = await who();
+    ok('the skip link puts the keyboard in the content, not back on the body',
+       /skip-link/.test(firstStop) && /^DIV#/.test(afterSkip), firstStop + ' then ' + afterSkip);
+
+    await kb.click('.menu-toggle');
+    await kb.waitForTimeout(400);
+    const opened = await kb.evaluate(() => document.querySelector('.menu-toggle').getAttribute('aria-expanded'));
+    await kb.keyboard.press('Escape');
+    await kb.waitForTimeout(400);
+    const shut = await kb.evaluate(() => ({
+      aria: document.querySelector('.menu-toggle').getAttribute('aria-expanded'),
+      open: document.querySelector('.top nav').classList.contains('open'),
+      focus: (document.activeElement || {}).className || '' }));
+    ok('Escape closes the menu and hands the keyboard back to the button',
+       opened === 'true' && shut.aria === 'false' && !shut.open && /menu-toggle/.test(shut.focus),
+       JSON.stringify(shut));
+
+    await kb.evaluate(() => { location.hash = '#gallery'; });
+    await kb.waitForTimeout(2500);
+    await kb.evaluate(() => document.querySelectorAll('.gallery-item')[2].focus());
+    const tile = await who();
+    await kb.keyboard.press('Enter');
+    await kb.waitForTimeout(600);
+    const inside = [];
+    for (let i = 0; i < 5; i++) { await kb.keyboard.press('Tab'); await kb.waitForTimeout(120);
+      inside.push(await kb.evaluate(() => {
+        const lb = document.getElementById('img-lightbox');
+        return lb.contains(document.activeElement); })); }
+    await kb.keyboard.press('Escape');
+    await kb.waitForTimeout(500);
+    const back = await who();
+    await kb.close();
+    ok('the open picture keeps the keyboard and gives it back to the tile',
+       inside.every(Boolean) && back === tile && /gallery-item/.test(back),
+       'inside ' + inside.filter(Boolean).length + '/5, back on ' + back);
+  }
+
   const pg = await ctx.newPage();
   await pg.goto(ctx.base);
   await pg.waitForTimeout(4200);

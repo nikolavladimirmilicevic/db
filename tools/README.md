@@ -2624,3 +2624,34 @@ then gives up and `render(null)` threw, leaving the button disabled on
 "Drawing..." for good. It says what happened instead. The check serves
 the page with four all-different groups asked for, which no pool of this
 shape can give.
+
+## What a keyboard finds that a reading does not
+
+The static side of this was already in good order: every page has one
+h1, no heading level is skipped, every image carries an alt, and every
+control that can be focused has a name. Actually pressing Tab found
+three things none of that catches.
+
+The skip link set the address and left the keyboard exactly where it
+was, at the top of the page. That is the one thing a skip link exists to
+avoid. A div is not focusable, so it now takes a tabindex of minus one
+for the moment it needs one, and gives it back on blur. It also skips to
+the page you are on rather than to the front page, which is what "skip
+to the content" means when the content is whichever page is open.
+
+Escape did nothing to the menu. On a phone the menu covers most of the
+screen, so the only way out of it from a keyboard was to tab through
+every page of the site and every season and every competitor under
+them. Escape closes it, shuts any submenu that was expanded, and hands
+the keyboard back to the button that opened it. The picture answers
+Escape first, so the two do not fight.
+
+The open picture covers the page, and Tab walked straight out of it into
+the gallery behind, which is still there and still scrolls. It holds the
+keyboard now and, on Escape, gives it back to the tile that opened it:
+in a grid of seventy-seven, being dropped on the body means finding your
+place again by eye. That needed something to hold, because with a single
+picture both arrows are hidden and the dialog had nothing focusable in
+it at all, so the picture has a close button now. It is also the only
+visible way out: clicking the backdrop has always worked and is not
+something anybody can see.
