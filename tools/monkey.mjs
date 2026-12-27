@@ -13,10 +13,12 @@ import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 const { serveFakeSheet } = await import('/home/claude/db/tools/fake-sheet.mjs');
+const MISSED = [];
 const ROOT = '/home/claude/db';
 const TYPES = {'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.html':'text/html','.js':'text/javascript','.txt':'text/plain'};
 const s = createServer((rq, rs) => {
   let p = rq.url.split('?')[0]; try { p = decodeURIComponent(p); } catch (e) {}
+  if (!existsSync(join(ROOT, p === '/' ? '/index.html' : p))) MISSED.push(p);
   if (p === '/') p = '/index.html';
   const f = join(ROOT, p); if (!existsSync(f)) { rs.writeHead(404); return rs.end(); }
   rs.writeHead(200, {'content-type': TYPES[p.slice(p.lastIndexOf('.'))] || 'application/octet-stream'});
@@ -75,5 +77,6 @@ for (let k = 0; k < steps; k++) {
 }
 console.log(W + 'px: ' + clicks + ' clicks');
 console.log('thrown:', errs.length ? [...new Set(errs)].slice(0, 5).join(' | ') : 'nothing');
+console.log('asked for and not there:', MISSED.length ? [...new Set(MISSED)].slice(0,6).join(', ') : 'nothing');
 console.log('broken states:', bad.length ? bad.slice(0, 4).join('\n  ') : 'none');
 await br.close(); s.close();

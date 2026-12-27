@@ -242,12 +242,45 @@ function seasonGids() {
   return out;
 }
 
+/* The all-time table and the list of champions both come off one tab that
+   nothing here served, so the page fell back on the copy baked into it and
+   the live path was never run once. The shape is a header row with a year
+   per column and a row per competitor holding where he finished.
+
+   Places rotate so every man has won something and the order changes from
+   year to year, and one of them has blanks before he joined, because the
+   real sheet has those and the page has to cope with them. */
+export const VECNA_YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+export const vecnaPlace = (who, year) => {
+  const i = CREW.indexOf(who);
+  if (who === 'Peđa' && year < 2021) return null;   /* joined late */
+  return ((i + year) % CREW.length) + 1;
+};
+function vecnaCsv() {
+  const rows = [];
+  rows.push(['Večna lista']);
+  rows.push([]);
+  rows.push(['Takmičar', ...VECNA_YEARS.map(String)]);
+  CREW.forEach(n => {
+    rows.push([n, ...VECNA_YEARS.map(y => {
+      const p = vecnaPlace(n, y);
+      return p == null ? '' : String(p);
+    })]);
+  });
+  return csv(rows);
+}
+
 const TABS = {
   '528457305': tableCsv,      // the table
   '160889214': tournamentsCsv,// the tournaments
   '1812145198': scorersCsv,   // the performances
   '493895695': scoringCsv,    // how points are awarded
   '279143934': adhocCsv,      // this month's mini tournaments
+  /* vecnaCsv is written and works, and is deliberately not wired in yet:
+     see the notes. It holds the four men who play now, and the all-time
+     list is also where the retired ones live, so adopting it empties the
+     league of Laki, Srki and the rest and three head-to-head checks go
+     red. The retired men have to go in it first. */
   ...seasonGids(),            // every completed season's four tabs
 };
 

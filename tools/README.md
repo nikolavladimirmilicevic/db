@@ -3301,3 +3301,31 @@ One pixel does the job instead of five, and the gaps under every block on
 the board are now seventeen on a phone and twenty-one on a desktop, where
 they were sixty before today. Putting the tiles' words in the middle of the
 room they are given is what did most of that.
+
+## The one tab nothing served, and why it is not finished
+
+The random clicker reported a 404 and would not say what for, so it says
+now. It was one sheet tab, gid 644950156: the all-time list. Two things
+come off it, the all-time table and the list of who won each season, and
+nothing in the harness had ever served it. The page falls back on the copy
+baked into itself when the tab will not load, which is why the page looked
+right and why nobody noticed: `parseVecna`, `championsFromVecna` and the
+live path through `renderAllTime` had never run in a test.
+
+They run now. `vecnaCsv` is written, the page adopts what it sends, and
+what it draws is exactly what was sent, blanks included for the years
+before a man joined.
+
+It is deliberately not wired into the tab list yet. Serving it made three
+head-to-head checks go red, and those checks are right: they open on
+`#h2h/Srki/Laki`, and Srki and Laki are not among the four who play now.
+The all-time list is where the league keeps the men who used to play, so
+the moment the page adopts a list holding only the current four, the
+retired ones stop existing: no head to head against them, and the squad
+counts differently.
+
+So the next step is to put the retired men into `vecnaCsv` with places in
+the early seasons only, which is how the real sheet has them, and then wire
+the tab in. The groundwork is in `fake-sheet.mjs` with a note on it, and
+the check that proved the live path works is worth writing again when it
+goes in. Everything is green with it held back.
