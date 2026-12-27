@@ -1,3 +1,38 @@
+# What is in this folder
+
+Two bodies of work share it, and these notes run in the order things were
+done, newest at the bottom. If you are looking for something specific:
+
+**The site's checks.** `check.mjs` is the suite: it runs the page in a real
+browser against a fake sheet and asserts what a reader should see. `node
+tools/check.mjs` runs everything, `node tools/check.mjs live` runs only the
+group that needs a browser session of its own. `check_data.py` is the
+cheaper pass over the file itself: dead CSS, page weight, names typed by
+hand, em dashes. `fake-sheet.mjs` is the sheet the browser gets instead of
+Google's: `serveFakeSheet(target, mangle, opts)`, where `mangle` corrupts a
+reply to see what the page does with it and `opts.until` stops the season
+partway so the tournaments still to come can be tested.
+
+**Looking for trouble.** `monkey.mjs` clicks about the site at random.
+`css_audit.mjs` reads the stylesheet two ways. `draw_fairness.mjs` runs the
+draw thousands of times and counts what comes out, on a copy of the draw's
+own code that `extract_draw.py` lifts out of the page. `clock.mjs` moves the
+clock to see what the page says on a different day.
+
+**The PES game plans.** Everything else, and most of the notes above the
+line below: reading average-position graphics (`avgpos*.py`, `run*.py`),
+working out the shapes and settings from them (`derive*.py`, `bands.py`,
+`styles.py`, `settings.py`), rebuilding every plan from nothing
+(`rebuild.py`, `build*.py`, `verify_plan.py`), and writing the result back
+into the page in one pass (`apply.py`). The `*_avg.json` and `*.json` files
+beside them are the readings and the derived plans.
+
+A check is only worth having if it fails when the thing it watches breaks,
+so every one of them here was proved by breaking that thing on purpose and
+watching it go red. Where a fault proved nothing, the notes say so.
+
+---
+
 # Average positions from Sofascore graphics
 
 `avgpos.py` finds the pitch rectangles in a Sofascore average-positions
