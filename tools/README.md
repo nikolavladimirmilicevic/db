@@ -2858,3 +2858,24 @@ Same idea, one line long: the number a squad card calls Current Pts has
 to be the number the table gives that man. Inflating the card's figure
 by one per cent fails it with all four men named and both numbers
 printed.
+
+## Clicking about
+
+Targeted checks look where somebody thought to look. This one does not:
+it goes to each page in turn and then clicks five things at random on
+whatever is in front of it, and after every click exactly one page has
+to be showing with something in it, and nothing may throw. The long
+version is `tools/monkey.mjs`, which takes a width and a number of
+clicks and runs hundreds; the seed is fixed, so a run repeats exactly.
+
+Two hundred and eighty clicks across a phone and a desktop found
+nothing, which is the answer I wanted and not much of a story.
+
+Getting the check to be worth its time took two corrections. Left to
+click purely at random on a phone it stayed in the small neighbourhood
+the collapsed menu reaches, so a page that breaks on arrival was never
+arrived at: the tour goes round every page in order now and only the
+clicking inside each one is random. And the race chart's own links are
+SVG anchors, which have no `click()` to call, so the first version died
+on `e.click is not a function` rather than reporting anything. They get
+a dispatched event.

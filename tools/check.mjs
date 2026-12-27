@@ -2262,6 +2262,63 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* Forty clicks taken at random across whatever is on the screen. After
+     every one of them exactly one page has to be showing and it has to
+     have something in it. The long version of this lives in
+     tools/monkey.mjs and takes hundreds. */
+  const mk = await ctx.newPage({ viewport: { width: 390, height: 844 }, isMobile: true,
+                                 serviceWorkers: 'block' });
+  await serveFakeSheet(mk);
+  const thrown = [];
+  mk.on('pageerror', e => thrown.push(String(e).split('\n')[0].slice(0, 70)));
+  await mk.goto(ctx.base);
+  await mk.waitForTimeout(5000);
+  let seed = 20260101;
+  const broke = [];
+  /* Left to itself on a phone, forty clicks stay in the small
+     neighbourhood the collapsed menu reaches, and a page that breaks is
+     never visited. Every fifth click starts somewhere else. */
+  const WHERE = ['', '#season', '#tournaments', '#bestxi', '#squad', '#h2h',
+                 '#history', '#alltime', '#gallery', '#draw', '#tactics'];
+  /* Taken at random the jumps missed pages, and a page that breaks when
+     you arrive at it is only found by arriving at it. They go round the
+     list in order, so every page is visited; the clicking inside each
+     one stays random. */
+  for (let k = 0; k < WHERE.length * 5; k++) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    if (k % 5 === 0) {
+      await mk.evaluate(h => { location.hash = h; }, WHERE[k / 5]);
+      await mk.waitForTimeout(320);
+    }
+    const what = await mk.evaluate(r => {
+      const all = [...document.querySelectorAll(
+        '.page:not([hidden]) a[href], .page:not([hidden]) button, .top a, .top button')]
+        .filter(e => { const b = e.getBoundingClientRect();
+          return b.width > 4 && b.height > 4 && !e.disabled; });
+      if (!all.length) { location.hash = ''; return '(nothing to click)'; }
+      const e = all[r % all.length];
+      const label = (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 22);
+      /* The race chart's own links are SVG anchors, and an SVG element has
+         no click() to call: they take a dispatched event instead. */
+      if (typeof e.click === 'function') e.click();
+      else e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      return label || e.tagName;
+    }, seed);
+    await mk.waitForTimeout(240);
+    const state = await mk.evaluate(() => {
+      const on = [...document.querySelectorAll('.page')].filter(e => !e.hidden);
+      return { showing: on.length, id: on[0] ? on[0].id : '(none)',
+               len: on[0] ? (on[0].textContent || '').trim().length : 0 };
+    });
+    if (state.showing !== 1 || state.len < 40)
+      broke.push('after "' + what + '": ' + JSON.stringify(state));
+    if (broke.length > 2) break;
+  }
+  await mk.close();
+  ok('a clicking tour of every page leaves one page showing, every time',
+     broke.length === 0, broke.slice(0, 2).join(' | '));
+  ok('and none of them throws', thrown.length === 0, [...new Set(thrown)].slice(0, 2).join(' | '));
+
   /* The squad cards and the table are two views of the same season, and
      the number that has to agree is the one the card calls Current Pts. */
   const sq = await ctx.newPage({ viewport: { width: 1280, height: 900 },
