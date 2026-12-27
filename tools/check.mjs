@@ -2345,7 +2345,31 @@ async function checkLive(ctx) {
   await dr.waitForTimeout(5000);
   const afterDraw = await shareSeen();
   const drawn = await dr.evaluate(() => document.querySelectorAll('#grid .g-head').length);
+  /* Four of the thirty-two clubs are long enough to be cut off in the
+     picture people pass around: Real Sociedad came out "Real Socied...".
+     They are set a step smaller until they fit. Measured by a range over
+     the text, because scrollWidth rounds to a whole pixel and a name a
+     fraction too wide measures the same as the box it does not fit in. */
+  const clubNames = {};
+  for (const w of [1440, 1100, 760, 390]) {
+    await dr.setViewportSize({ width: w, height: 1100 });
+    await dr.waitForTimeout(500);
+    clubNames[w] = await dr.evaluate(() => {
+      const cut = [];
+      document.querySelectorAll('#grid .row .name').forEach(el => {
+        const r = document.createRange(); r.selectNodeContents(el);
+        if (r.getBoundingClientRect().width > el.getBoundingClientRect().width - 0.4) {
+          cut.push(el.textContent);
+        }
+      });
+      return { total: document.querySelectorAll('#grid .row .name').length, cut };
+    });
+  }
   await dr.close();
+  ok('and no club in the drawn groups is cut short of its name',
+     Object.values(clubNames).every(v => v.total === 32 && v.cut.length === 0),
+     Object.entries(clubNames).map(([w, v]) =>
+       w + 'px ' + v.total + (v.cut.length ? ' cut ' + v.cut.join('/') : ' whole')).join(', '));
   ok('nothing offers to share a draw that has not happened',
      beforeDraw === false && afterDraw === true && drawn === 8,
      'before ' + beforeDraw + ', after ' + afterDraw + ', ' + drawn + ' groups');

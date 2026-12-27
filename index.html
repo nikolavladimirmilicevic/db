@@ -5239,8 +5239,31 @@ function render(groups){
   const c=checks(groups);
   rulesEl.querySelectorAll('.rule').forEach(r=>r.classList.toggle('on',!!c[r.dataset.k]));
   seedEl.textContent='#'+rndId(6); LAST_SEED=seedEl.textContent;
+  fitNames();
   showShare();
 }
+/* Four of the thirty-two are long enough to be cut off: Real Sociedad came
+   out "Real Socied...", Atletico Madrid "Atletico Ma...". A club shortened
+   to nothing in the picture people pass around is no use, so the few that
+   do not fit are set a step smaller until they do. */
+function fitNames(){
+  /* scrollWidth is rounded to a whole pixel, and a name a fraction too wide
+     measures the same as the box it does not fit in, so "Athletic Bilbao"
+     stopped a step early and stayed cut. A range over the text itself
+     measures what is actually drawn. */
+  const wide = el => {
+    const r=document.createRange(); r.selectNodeContents(el);
+    return r.getBoundingClientRect().width;
+  };
+  grid.querySelectorAll('.row .name').forEach(el=>{
+    el.style.fontSize='';
+    const room = () => el.getBoundingClientRect().width - 0.5;
+    for(let px=15; px>=11 && wide(el) > room(); px-=0.5){
+      el.style.fontSize=(px-0.5)+'px';
+    }
+  });
+}
+window.addEventListener('resize', ()=>{ if(LAST_DRAW) fitNames(); });
 
 function emptyState(){
   LAST_DRAW=null;

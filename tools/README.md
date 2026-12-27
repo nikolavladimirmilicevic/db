@@ -3158,3 +3158,19 @@ press the button. Under it sat a second button offering to share the draw
 as a picture, with no draw to share. It now appears when there is one and
 goes again if the pool is changed to something that cannot be drawn.
 Leaving it always on fails the check.
+
+## Five clubs cut short in the picture people pass around
+
+Real Sociedad came out "Real Socied...", Atlético Madrid "Atlético Ma...",
+and three more with them. The group cards hold a pot number, a badge, the
+name and a flag, and on a wide screen four cards share the row, so the name
+gets about a hundred pixels. Five of the thirty-two want a little more than
+that. A club shortened to nothing is no use in a picture whose whole point
+is to be sent to the other four.
+
+Those few are set half a point smaller at a time until they fit, down to
+eleven if it comes to that; in practice the worst needs a point and a half.
+Measured with a range over the text rather than scrollWidth, which rounds
+to a whole pixel: "Athletic Bilbao" was a fraction too wide, measured the
+same as the box it did not fit in, and stopped one step early. Four widths
+are checked and all thirty-two names have to be whole at every one.
