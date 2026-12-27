@@ -319,6 +319,19 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .tr-pts{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--cyan-2);min-width:36px;text-align:right}
 .tr-pts.zero{color:var(--muted);font-weight:400}
 .alltime-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+/* A table wider than the phone gave no sign there was more of it to the
+   right. The rows are opaque, so a shadow painted on the scroller itself
+   disappears behind them; it goes on a sleeve around the scroller instead,
+   and shows at whichever edge still has something past it. */
+.sx{position:relative}
+.sx-edge{position:absolute;top:1px;bottom:1px;width:34px;pointer-events:none;
+ opacity:0;transition:opacity .18s ease;z-index:7}
+.sx-edge.on{opacity:1}
+.sx-edge.l{left:1px;border-radius:15px 0 0 15px;
+ background:linear-gradient(to right,rgba(8,5,24,.5),rgba(8,5,24,0))}
+.sx-edge.r{right:1px;border-radius:0 15px 15px 0;
+ background:linear-gradient(to left,rgba(8,5,24,.5),rgba(8,5,24,0))}
+@media print{.sx-edge{display:none}}
 table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
 .alltime thead th{font-family:'Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;color:var(--silver);text-align:center;padding:14px 6px;border-bottom:2px solid rgba(170,160,220,.28);background:#251f4f}
 .alltime thead th.pl{text-align:left;padding-left:20px}
@@ -3012,6 +3025,7 @@ function renderAllTime(data){
     return `<tr><td class="pl">${plink(r.name)}</td><td class="tt">${titles||''}</td>${cells}</tr>`;
   }).join("");
   document.getElementById("alltime-table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+  edgeHints();
 }
 function tournKey(d){ const p=(d||"").split(".").map(x=>parseInt(x,10)); return (p[2]||0)*10000+(p[1]||0)*100+(p[0]||0); }
 function renderTournaments(list, target="tourns", opts={}){
@@ -3105,6 +3119,34 @@ function renderBreakdown(csvText, targetId, ctx={}){
   el.innerHTML=`<table class="raw breakdown"><thead><tr>${trMonth}</tr><tr>${trSub}</tr></thead><tbody>${body}</tbody></table>`;
 }
 /* generic renderer: shows an entire tab (used for the scoring / bodovanje tab) */
+/* Put a sleeve round anything that scrolls sideways and shade the edge that
+   still has table behind it. Called again after every render, because the
+   sheet tables are rebuilt from scratch each time. */
+function edgeHints(){
+  document.querySelectorAll(".alltime-wrap,.raw-wrap").forEach(w=>{
+    let sx = w.parentElement;
+    if(!sx || !sx.classList.contains("sx")){
+      sx = document.createElement("div");
+      sx.className = "sx";
+      w.parentNode.insertBefore(sx, w);
+      sx.appendChild(w);
+      const l = document.createElement("span"); l.className = "sx-edge l"; l.setAttribute("aria-hidden","true");
+      const r = document.createElement("span"); r.className = "sx-edge r"; r.setAttribute("aria-hidden","true");
+      sx.appendChild(l); sx.appendChild(r);
+      w.addEventListener("scroll", ()=>paintEdges(w), {passive:true});
+    }
+    paintEdges(w);
+  });
+}
+function paintEdges(w){
+  const sx = w.parentElement; if(!sx) return;
+  const l = sx.querySelector(".sx-edge.l"), r = sx.querySelector(".sx-edge.r");
+  const room = w.scrollWidth - w.clientWidth;
+  if(l) l.classList.toggle("on", room > 1 && w.scrollLeft > 1);
+  if(r) r.classList.toggle("on", room > 1 && w.scrollLeft < room - 1);
+}
+window.addEventListener("resize", edgeHints);
+
 function renderSheetTable(csvText, targetId, opts={}){
   const el = document.getElementById(targetId); if(!el) return;
   if(!csvText){ el.innerHTML=""; return; }
@@ -3126,6 +3168,7 @@ function renderSheetTable(csvText, targetId, opts={}){
         return `<td>${v}</td>`;
       }).join("")}</tr>`;
     }).join("")}</tbody></table>`;
+  edgeHints();
 }
 
 /* ---------- LIVE: read the standings feed and show the ranking ----------
@@ -3983,6 +4026,9 @@ function showPage(id){
     if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
   window.scrollTo(0,0);
+  /* A hidden scroller measures as nothing, so the edges are worked out
+     again once the page it is on is the one being shown. */
+  if(typeof edgeHints === "function") edgeHints();
   return want;
 }
 function showPlayer(nick){

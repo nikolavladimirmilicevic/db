@@ -3034,3 +3034,22 @@ A copyright is about the calendar, not the league, so it takes the calendar
 year now. The footer also said 2017 three times over; the tagline no longer
 repeats it, and the mark sits beside its own words instead of wrapping onto
 a line of its own.
+
+## The table that went off the side without saying so
+
+The all-time table holds a column per season and is wider than a phone. It
+scrolls, and the competitor's name stays pinned, but nothing told you there
+were more years past the right edge: it simply looked like the table ended
+at 2023.
+
+The usual trick is to paint two shadows on the scroller itself and let a
+pair of cover layers travel with the content, so each edge is shaded only
+while something is past it. It is pure CSS and it does not work here: the
+rows are opaque and paint straight over it. The shadow goes on a sleeve
+around the scroller instead, outside the scrolling box, and a scroll
+listener decides which of the two edges is shaded. At the start it is the
+right one, at the far end the left, and a table that fits gets neither.
+
+Every sheet table gets the same sleeve, and the sleeve is built once and
+reused, because those tables are thrown away and rebuilt on every load.
+Making the left edge never shade fails the check.

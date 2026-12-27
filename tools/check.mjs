@@ -2314,6 +2314,45 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* A table wider than the phone gave no sign there was more of it to the
+     right, and a shadow painted on the scroller itself hid behind the rows,
+     which are opaque. The edge that still has table behind it is shaded. */
+  const edges = await ctx.newPage({ viewport: { width: 390, height: 844 },
+                                    serviceWorkers: 'block' });
+  await serveFakeSheet(edges);
+  await edges.goto(ctx.base + '#alltime');
+  await edges.waitForTimeout(6500);
+  const edgeAt = () => edges.evaluate(() => {
+    const w = document.querySelector('#p-alltime .alltime-wrap');
+    const sx = w && w.parentElement;
+    if (!sx || !sx.classList.contains('sx')) return null;
+    const on = c => sx.querySelector('.sx-edge.' + c).classList.contains('on');
+    return { l: on('l'), r: on('r'), room: w.scrollWidth - w.clientWidth };
+  });
+  const atStart = await edgeAt();
+  await edges.evaluate(() => {
+    const w = document.querySelector('#p-alltime .alltime-wrap');
+    w.scrollLeft = w.scrollWidth;
+  });
+  await edges.waitForTimeout(500);
+  const atEnd = await edgeAt();
+  await edges.evaluate(() => { location.hash = '#tournaments'; });
+  await edges.waitForTimeout(2500);
+  const fits = await edges.evaluate(() => {
+    const w = document.getElementById('adhoc-table');
+    const sx = w && w.parentElement;
+    if (!sx || !sx.classList.contains('sx')) return null;
+    const on = c => sx.querySelector('.sx-edge.' + c).classList.contains('on');
+    return { l: on('l'), r: on('r') };
+  });
+  await edges.close();
+  ok('a table with more of it off the side says so at that edge',
+     !!atStart && atStart.room > 1 && atStart.r === true && atStart.l === false &&
+     !!atEnd && atEnd.r === false && atEnd.l === true,
+     JSON.stringify(atStart) + ' then ' + JSON.stringify(atEnd));
+  ok('and a table that fits says nothing at either edge',
+     !!fits && fits.l === false && fits.r === false, JSON.stringify(fits));
+
   /* A table of three or four columns was being held open to 520px, so the
      ad hoc standings scrolled sideways on a phone with room to spare. */
   const slimPg = await ctx.newPage({ viewport: { width: 390, height: 844 },
