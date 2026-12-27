@@ -3061,3 +3061,15 @@ number into a string, which is fine for 8.6 and wrong for 8: it came out
 "8" in a column of 8.1s and 8.6s, on the pitch, in the eleven beside it and
 in the tooltip. They all go through one function now and always carry the
 decimal. Rounding without fixing the decimal fails the check.
+
+## The hole under the early champions
+
+The hall of fame cards were asked to be all one height, which they are. The
+seasons before the performance sheets existed have nobody down as player of
+the season, and their card simply left that half of itself empty: a
+champion, then a void where a name should be. Four of eleven looked broken.
+
+They say "not recorded" now, in quiet italic, which is both true and the
+right shape for the card. Two checks hold it: every season names a champion
+and a performer, and all eleven cards still measure the same height.
+Dropping the line again fails the first.

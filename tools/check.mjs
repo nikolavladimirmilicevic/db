@@ -2314,6 +2314,29 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* The hall of fame cards are all one height, so the early seasons, which
+     have nobody down as player of the season, showed a champion and then a
+     visible hole. Every card names both, and says when one is missing. */
+  await pg.evaluate(() => { location.hash = '#history'; });
+  await pg.waitForTimeout(2200);
+  const hof = await pg.evaluate(() => {
+    const cards = [...document.querySelectorAll('#p-history .year')];
+    return cards.map(c => ({
+      yr: (c.querySelector('.yr') || {}).textContent,
+      rows: c.querySelectorAll('.row').length,
+      blank: [...c.querySelectorAll('.row')].some(r =>
+        !((r.querySelector('.v') || {}).textContent || '').trim()),
+      h: Math.round(c.getBoundingClientRect().height),
+    }));
+  });
+  ok('every season in the hall of fame names a champion and a performer',
+     hof.length > 8 && hof.every(c => c.rows === 2 && !c.blank),
+     hof.filter(c => c.rows !== 2 || c.blank).map(c => c.yr).join(', ') ||
+     hof.length + ' seasons');
+  ok('and the cards are all one height, as they were asked to be',
+     new Set(hof.map(c => c.h)).size === 1,
+     [...new Set(hof.map(c => c.h))].join(', '));
+
   /* A rating of exactly 8 came out "8" in a column of 8.6 and 8.1, on the
      pitch and in the list beside it. Match ratings carry one decimal. */
   await pg.evaluate(() => { location.hash = '#bestxi'; });

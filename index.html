@@ -379,6 +379,7 @@ a.year{text-decoration:none;color:inherit;display:block}
 .year.clickable:hover{transform:translateY(-3px);border-color:var(--cyan)}
 .tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
+.year .row.none .v{color:var(--muted);font-weight:400;font-style:italic}
 .raw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table.raw{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 table.raw.slim{min-width:0}
@@ -3011,7 +3012,12 @@ function renderHonours(){
       ${icon}
       <div class="yr">${yr}</div>
       <div class="row"><div class="k">${champLabel}</div><div class="v">${plink(h.champ)}</div></div>
-      ${(h.pots && h.pots!=="?") ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${potsHtml(h.pots)}</div></div>` : ""}
+      ${(h.pots && h.pots!=="?")
+        ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${potsHtml(h.pots)}</div></div>`
+        /* The cards are all one height, so a season with nobody recorded
+           left a visible hole under the champion. Say what is missing
+           rather than leaving the reader to wonder. */
+        : `<div class="row none"><div class="k">${potsLabel}</div><div class="v">not recorded</div></div>`}
     </div>`;
   }).join("");
 }
