@@ -2790,3 +2790,16 @@ says what that count says.
 
 It does. Changing the page to count a podium as a top two fails it with
 "Most Podiums Mili 7 podiums" against a hand count of nine.
+
+### And the head to head
+
+Same treatment. Who finished ahead in each season they both played, and
+what each averaged across those, counted again in the check from the
+places in the all-time table. Six to two over eight shared seasons, 1.5
+against 2.4. Reversing the comparison on the page fails it with two to
+six.
+
+Worth noting what did not work as a proof: counting a tie as a win
+changes nothing, because two men cannot share a place in a season, so
+there are no ties to count. A fault injection that cannot fire is not a
+proof, however satisfying the diff looks.

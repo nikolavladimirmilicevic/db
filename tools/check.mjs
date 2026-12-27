@@ -2262,6 +2262,37 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The head to head is arithmetic over the all-time table and nothing
+     else: who finished ahead in each season they both played, and what
+     each of them averaged across those. Counted again here. */
+  const duel = await ctx.newPage();
+  await serveFakeSheet(duel);
+  await duel.goto(ctx.base + '#h2h/Mili/Nino');
+  await duel.waitForTimeout(6500);
+  const d = await duel.evaluate(() => {
+    const rows = (typeof VECNA !== 'undefined' ? VECNA.rows : []);
+    const a = rows.find(r => r.name === 'Mili'), b = rows.find(r => r.name === 'Nino');
+    let aw = 0, bw = 0, shared = 0, asum = 0, bsum = 0;
+    (VECNA.seasons || []).forEach((y, i) => {
+      const x = a.places[i], z = b.places[i];
+      if (x == null || z == null || x === '' || z === '') return;
+      shared++; asum += Number(x); bsum += Number(z);
+      if (Number(x) < Number(z)) aw++; else if (Number(z) < Number(x)) bw++;
+    });
+    const txt = (document.getElementById('h2h-result').textContent || '')
+      .replace(/\s+/g, ' ').trim();
+    return { txt, aw, bw, shared,
+             aavg: (asum / shared).toFixed(1), bavg: (bsum / shared).toFixed(1) };
+  });
+  await duel.close();
+  ok('the head to head score is what the all-time table says it is',
+     d.shared > 4 && d.txt.includes(d.aw + '-' + d.bw) &&
+     d.txt.includes('across ' + d.shared + ' shared seasons'),
+     d.aw + '-' + d.bw + ' over ' + d.shared + ' :: ' + d.txt.slice(0, 60));
+  ok('and so are the two average finishes',
+     d.txt.includes(d.aavg + 'Avg finish' + d.bavg),
+     d.aavg + ' / ' + d.bavg);
+
   /* The records strip over the all-time table makes four claims about
      who has the most of something. They are worked out by the same
      function the squad cards use, so a check that calls that function
