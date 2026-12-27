@@ -2262,6 +2262,44 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The squad cards and the table are two views of the same season, and
+     the number that has to agree is the one the card calls Current Pts. */
+  const sq = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                 serviceWorkers: 'block' });
+  await serveFakeSheet(sq);
+  await sq.goto(ctx.base + '#season');
+  await sq.waitForTimeout(6500);
+  const inTable = await sq.evaluate(() => {
+    const o = {};
+    document.querySelectorAll('#standings tr').forEach(tr => {
+      const n = (tr.querySelector('.nm') || {}).textContent;
+      const p = tr.querySelector('.pts');
+      if (n && p) o[n.trim()] = p.textContent.trim();
+    });
+    return o;
+  });
+  await sq.evaluate(() => { location.hash = '#squad'; });
+  await sq.waitForTimeout(1800);
+  const onCards = await sq.evaluate(() => {
+    const o = {};
+    document.querySelectorAll('#p-squad .card').forEach(c => {
+      const nick = (c.querySelector('.nick') || {}).textContent;
+      const cells = [...c.querySelectorAll('.squad-stats > *')];
+      const pts = cells.find(e => /current pts/i.test(e.textContent));
+      if (nick && pts) o[nick.trim()] =
+        pts.textContent.replace(/current pts/i, '').replace(/\s+/g, ' ').trim();
+    });
+    return o;
+  });
+  await sq.close();
+  const whoTable = Object.keys(inTable);
+  const disagree = whoTable.filter(n => onCards[n] !== inTable[n]);
+  ok('every squad card carries the points the table gives that man',
+     whoTable.length > 2 && Object.keys(onCards).length >= whoTable.length &&
+     disagree.length === 0,
+     disagree.map(n => n + ': card ' + onCards[n] + ' vs table ' + inTable[n]).join(', ') ||
+     JSON.stringify(inTable));
+
   /* The team of the season is picked by an algorithm, so a check that
      runs the algorithm proves nothing. What can be asked is that the
      eleven it picks are eleven men who actually played: every name on

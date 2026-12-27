@@ -2851,3 +2851,10 @@ names alone or emptied the eleven altogether, and an empty eleven has
 no strangers in it. Four other checks fail loudly in that case, so the
 hole is covered; this one is waiting for a bug that puts a name on the
 pitch that is not in the data.
+
+### And the squad cards
+
+Same idea, one line long: the number a squad card calls Current Pts has
+to be the number the table gives that man. Inflating the card's figure
+by one per cent fails it with all four men named and both numbers
+printed.
