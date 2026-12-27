@@ -2725,3 +2725,12 @@ them, and not sticky at all, because nothing scrolls on paper.
 
 Two checks, both in print emulation: three formations on the paper and
 inside its edges, and a table's column names on white.
+
+### And a class I invented
+
+The print rule that keeps a settings block whole named `.tc-sec`,
+which is not what they are called. Nothing happened, which is the
+trouble with a rule that matches nothing. The data check that asks
+whether every class the stylesheet paints is one the page uses caught
+it the same minute: `no rule that can never apply .tc-sec,.tc-row,.tc-chk
+[tc-sec]`. They are `.tc-step`.
