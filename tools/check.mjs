@@ -2262,6 +2262,64 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The tournaments page filters by kind and by man. */
+  const filt = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                   serviceWorkers: 'block' });
+  await serveFakeSheet(filt);
+  await filt.goto(ctx.base + '#tournaments');
+  await filt.waitForTimeout(6500);
+  const listed = () => filt.evaluate(() => {
+    const cards = [...document.querySelectorAll('#p-tournaments .tourn')]
+      .filter(e => e.offsetParent !== null);
+    return { n: cards.length,
+             cats: [...new Set(cards.map(c => {
+               const t = c.querySelector('.tourn-cat'); return t ? t.textContent.trim() : '?'; }))],
+             texts: cards.map(c => c.textContent) };
+  });
+  const byKind = {};
+  for (const label of ['All', 'Monthly', 'Quarterly', 'Ad hoc', 'Annual']) {
+    await filt.evaluate(l => {
+      const b = [...document.querySelectorAll('#p-tournaments button')]
+        .find(e => e.textContent.trim() === l);
+      if (b) b.click();
+    }, label);
+    await filt.waitForTimeout(450);
+    const r = await listed();
+    byKind[label] = { n: r.n, cats: r.cats };
+  }
+  ok('each kind of tournament shows only its own, and together they are all of them',
+     byKind.All.n > 6 && byKind.All.n ===
+       byKind.Monthly.n + byKind.Quarterly.n + byKind['Ad hoc'].n + byKind.Annual.n &&
+     ['Monthly', 'Quarterly', 'Ad hoc', 'Annual'].every(k =>
+       byKind[k].cats.length === 1 && byKind[k].cats[0] === k),
+     JSON.stringify(byKind));
+
+  /* And by man. Two of the ten are short of somebody, which is the only
+     reason this can be told apart from no filter at all. */
+  await filt.evaluate(() => {
+    const b = [...document.querySelectorAll('#p-tournaments button')]
+      .find(e => e.textContent.trim() === 'All');
+    if (b) b.click();
+  });
+  await filt.waitForTimeout(400);
+  const all = await listed();
+  const byMan = {};
+  const names = await filt.evaluate(() =>
+    [...document.querySelectorAll('#tf-player option')].map(o => o.value).filter(v => v !== 'all'));
+  for (const n of names) {
+    await filt.selectOption('#tf-player', n);
+    await filt.waitForTimeout(400);
+    const r = await listed();
+    byMan[n] = { n: r.n, missingHim: r.texts.filter(x => !x.includes(n)).length };
+  }
+  await filt.close();
+  const counts = names.map(n => byMan[n].n);
+  ok('picking a man shows the tournaments he was in and no others',
+     names.length > 2 &&
+     names.every(n => byMan[n].missingHim === 0 && byMan[n].n <= all.n) &&
+     Math.min(...counts) < all.n,
+     JSON.stringify(byMan));
+
   /* The race chart is the one place the season is drawn rather than
      written, and a drawing can disagree with the table above it without
      anybody noticing. Each man's name is painted at the end of his own

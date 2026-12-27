@@ -2815,3 +2815,18 @@ the chart has to be the order down the table.
 
 Both hold. Sorting the end labels the other way round fails the first
 with three of the four names beside somebody else's line.
+
+## The filters, and a harness that could not tell
+
+The tournaments page filters by kind and by man. The kind filter is easy
+to check: the four kinds have to add up to all of them and each has to
+show only its own. The man filter was not checkable at all, because
+every one of the four was in every one of the ten tournaments in the
+fake season, so picking a name and picking nobody gave the same ten
+cards. A filter that did nothing would have looked exactly the same.
+
+Two of the ten are short of a man now, which is ordinary in a league of
+friends and makes the filter visible: Peđa missed one, Nino missed
+another, and picking either shows nine. Both checks fail when their
+filter is made to do nothing, the man one with a card that does not
+mention the man it is supposed to be about.

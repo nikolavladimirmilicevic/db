@@ -43,18 +43,24 @@ const MEN = [
   ['Alisson', 'GK'], ['Gianluigi Donnarumma', 'GK'],
 ];
 
-/* Eight tournaments across the season, each with four of the crew in it and
-   a finishing order that moves about, so the table, the form and the
-   all-time counters all have something to chew on. */
+/* Ten tournaments across the season with a finishing order that moves
+   about, so the table, the form and the all-time counters all have
+   something to chew on.
+
+   Two of them are short of a man, which is ordinary in a league of
+   friends and is also the only way to tell whether the "all players"
+   filter on the tournaments page filters anything: while everybody was in
+   everything, picking a name and picking nobody gave the same ten cards
+   and a filter that did nothing would have looked exactly the same. */
 export const TOURNAMENTS = [
   { name: 'Januarski kup',   date: '18.01.2027.', cat: 'M', order: [0, 1, 2, 3] },
   { name: 'Februarski kup',  date: '15.02.2027.', cat: 'M', order: [1, 0, 3, 2] },
   { name: 'Prolećni turnir', date: '21.03.2027.', cat: 'Q', order: [0, 2, 1, 3] },
-  { name: 'Aprilski kup',    date: '19.04.2027.', cat: 'M', order: [2, 0, 1, 3] },
+  { name: 'Aprilski kup',    date: '19.04.2027.', cat: 'M', order: [2, 0, 1] },
   { name: 'Majski kup',      date: '17.05.2027.', cat: 'M', order: [0, 3, 2, 1] },
   { name: 'Letnji turnir',   date: '20.06.2027.', cat: 'Q', order: [1, 2, 0, 3] },
   { name: 'Septembarski kup',date: '13.09.2027.', cat: 'M', order: [0, 1, 3, 2] },
-  { name: 'Mali turnir',     date: '27.09.2027.', cat: 'D', order: [2, 3, 0, 1] },
+  { name: 'Mali turnir',     date: '27.09.2027.', cat: 'D', order: [2, 3, 0] },
   { name: 'Jesenji turnir',  date: '18.10.2027.', cat: 'Q', order: [3, 0, 1, 2] },
   { name: 'Prvenstvo 2027',  date: '29.11.2027.', cat: 'Y', order: [0, 2, 3, 1] },
 ];
