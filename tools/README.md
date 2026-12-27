@@ -2655,3 +2655,41 @@ picture both arrows are hidden and the dialog had nothing focusable in
 it at all, so the picture has a close button now. It is also the only
 visible way out: clicking the backdrop has always worked and is not
 something anybody can see.
+
+## Ninety kilobytes of pictures inside the page
+
+The page is network first, because it is the app: a change published has
+to arrive the next time somebody opens the site, not the time after.
+That makes anything inside the page something every visitor pays for
+every visit, and anything beside it something they pay for once.
+
+Nineteen per cent of index.html was pictures written into it as base64.
+The photograph behind the hero was fifty-nine kilobytes of it, at a
+twentieth of its strength behind everything else on the screen. The
+wordmark was in there twice, once for the masthead and once for the
+hero, seven and a half kilobytes each time. The mark was in there twice
+as well, as the favicon and as the picture in the footer.
+
+All three are files now. The photograph was also re-encoded at 1024
+across instead of 1280: composited at the five per cent it is actually
+shown at, the worst pixel in the whole frame differs by six parts in two
+hundred and fifty-five from the original, and the average by a tenth of
+one. Forty-four kilobytes down to twenty-seven.
+
+    index.html   492KB -> 394KB
+    first visit  1.93MB -> 1.82MB
+    second       0.71MB -> 0.66MB
+    settled      0.47MB -> 0.39MB
+
+A trap worth remembering, because it cost me a wrong-looking masthead:
+a `width` attribute on an image is a presentational hint, and it applies
+wherever the stylesheet does not set a width. `.brand-logo` sets a
+height and lets the width follow, so the attribute took over and the
+masthead went five hundred pixels wide on a phone. The space is reserved
+with `aspect-ratio` in the stylesheet instead, where it cannot fight the
+rule doing the sizing.
+
+Two checks: the page stays under 440KB, and carries no more than a few
+kilobytes of pictures inside it. The five that are left are the national
+flags, which stay inline on purpose: they are a few hundred bytes each
+and they are drawn into the canvas that makes the shareable picture.

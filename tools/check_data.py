@@ -336,6 +336,19 @@ def main():
     ok("no picture the page loads by itself is oversized", not heavy,
        "; ".join(heavy[:3]))
 
+    # The page is fetched afresh every time anybody opens the site, because
+    # it is the app and a change published has to arrive at once. Anything
+    # inside it is paid for on every visit; anything beside it is paid for
+    # once. Ninety kilobytes of pictures used to be inside it.
+    root = os.path.dirname(D)
+    page_kb = os.path.getsize(os.path.join(root, 'index.html')) / 1024
+    inline = re.findall(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]+)', 
+                        io.open(os.path.join(root, 'index.html'), encoding='utf-8').read())
+    inline_kb = sum(len(b) for b in inline) / 1024
+    ok("the page itself stays under 440KB", page_kb < 440, "%dKB" % page_kb)
+    ok("and carries no more than a few KB of pictures inside it",
+       inline_kb < 8, "%.1fKB in %d inline images" % (inline_kb, len(inline)))
+
     # Nikola does not write with em dashes and neither does the site. A
     # lone dash standing for a value the sheet has not got is another
     # thing: that is a mark in a table, not a sentence, and it is marked
