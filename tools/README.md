@@ -13,11 +13,18 @@ Google's: `serveFakeSheet(target, mangle, opts)`, where `mangle` corrupts a
 reply to see what the page does with it and `opts.until` stops the season
 partway so the tournaments still to come can be tested.
 
-**Looking for trouble.** `monkey.mjs` clicks about the site at random.
-`css_audit.mjs` reads the stylesheet two ways. `draw_fairness.mjs` runs the
+**Looking for trouble.** Three sweeps walk every page and ask one kind of
+question of everything on it: `clipping.mjs` whether text is cut off, a box
+sticks out past the page, or a card has a strip of nothing at the bottom;
+`contrast.mjs` whether the words have the contrast to be read;
+`tapping.mjs` whether what you tap is big enough, goes somewhere, and can
+be spoken. Each runs on its own and prints what it finds; the check suite
+imports all three and walks the pages once, asking all of them at each
+stop. Beside them, `monkey.mjs` clicks about the site at random,
+`css_audit.mjs` reads the stylesheet two ways, `draw_fairness.mjs` runs the
 draw thousands of times and counts what comes out, on a copy of the draw's
-own code that `extract_draw.py` lifts out of the page. `clock.mjs` moves the
-clock to see what the page says on a different day.
+own code that `extract_draw.py` lifts out of the page, and `clock.mjs`
+moves the clock to see what the page says on a different day.
 
 **The PES game plans.** Everything else, and most of the notes above the
 line below: reading average-position graphics (`avgpos*.py`, `run*.py`),
@@ -3281,3 +3288,16 @@ That "same thing, elsewhere, big enough" is the standard's own let-off for
 a small target, and the sweep now applies it: a link too small to hit is
 forgiven when another link to the same place on the same page is big
 enough. Without it, a chart scaled down to a phone could never pass.
+
+## Five pixels in the wrong place
+
+Padding the overview's "the whole table" link out to twenty-four pixels
+added five to its block, which pulled that row of the board taller, which
+left the Best XI block beside it with a sixty-one pixel hole under its
+contents. An older check caught it at sixty, which is the first time one of
+these measurements has caught a regression rather than an original fault.
+
+One pixel does the job instead of five, and the gaps under every block on
+the board are now seventeen on a phone and twenty-one on a desktop, where
+they were sixty before today. Putting the tiles' words in the middle of the
+room they are given is what did most of that.
