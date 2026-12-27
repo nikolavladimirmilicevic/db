@@ -3053,3 +3053,11 @@ right one, at the far end the left, and a table that fits gets neither.
 Every sheet table gets the same sleeve, and the sleeve is built once and
 reused, because those tables are thrown away and rebuilt on every load.
 Making the left edge never shade fails the check.
+
+## A rating of exactly eight
+
+Match ratings were printed by rounding to one decimal and then turning the
+number into a string, which is fine for 8.6 and wrong for 8: it came out
+"8" in a column of 8.1s and 8.6s, on the pitch, in the eleven beside it and
+in the tooltip. They all go through one function now and always carry the
+decimal. Rounding without fixing the decimal fails the check.

@@ -2646,9 +2646,12 @@ function xiClubStat(a, club, pts, place){
   const s=(a.cl[club]=a.cl[club]||{pts:0,g:[0,0,0,0,0,0,0,0],n:0});
   s.pts+=(pts||0); s.n++; if(place>=1&&place<=8) s.g[place-1]++;
 }
+/* A rating of exactly 8 was printed "8" beside an "8.6" and an "8.1", so a
+   column of them came out ragged. Match ratings carry one decimal, always. */
+function ratOne(v){ const n=parseFloat(v); return isNaN(n)?"":n.toFixed(1); }
 function xiDotHtml(p, isCap, tip){
   const kit=clubKit(p.club||"");
-  const rt = p.rating ? String(Math.round(p.rating*10)/10) : "";
+  const rt = ratOne(p.rating);
   const style=`background:${kit.bg};color:${kit.fg};box-shadow:0 3px 12px rgba(6,4,20,.45),inset 0 0 0 2px ${kit.ring}`;
   return `<div class="xi-player xi-${p.slot}" title="${tip}"><div class="xi-dot${rt?" has-rt":""}" style="${style}">${rt||p.pes||PES_PLAIN[p.slot]||p.slot}${isCap?'<span class="xi-cap">C</span>':''}</div><div class="xi-nm">${p.name}</div></div>`;
 }
@@ -2699,7 +2702,7 @@ function buildTOTS(TOURS, SCORERS, elId){
   const ordArr=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
   const capKey=xi.length?nn([...xi].sort(cmp)[0].name):"";
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", "); const isCap=nn(p.name)===capKey;
-    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
+    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+ratOne(p.rating):""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
 
@@ -2723,7 +2726,7 @@ function buildTOTS(TOURS, SCORERS, elId){
             `<span class="xl-fin">${fins||"\u2014"}</span>`+
             `<span class="xl-num">${p.apps}<small>apps</small></span>`+
             `<span class="xl-num">${nf(p.points)}<small>pts</small></span>`+
-            `<span class="xl-num">${p.rating?p.rating:"\u2014"}<small>rating</small></span>`+
+            `<span class="xl-num">${ratOne(p.rating)||"\u2014"}<small>rating</small></span>`+
           `</div>`;
         }).join("") + `</div>`;
     }
@@ -2734,7 +2737,7 @@ function ratNum(v){ const n=parseFloat(String(v||"").replace(",",".")); return i
 function rateCls(v){ const n=ratNum(v); if(n==null) return "";
   if(n>=90) return "r-90"; if(n>=80) return "r-80"; if(n>=70) return "r-70";
   if(n>=60) return "r-60"; if(n>=50) return "r-50"; if(n>=40) return "r-40"; return "r-30"; }
-function rate(v){ return v?`<b class="rt ${rateCls(v)}">${v}</b>`:""; }
+function rate(v){ const s=ratOne(v); return s?`<b class="rt ${rateCls(v)}">${s}</b>`:""; }
 function starRow(v){ const n=ratNum(v); if(n==null) return "";
   let h=""; for(let i=1;i<=5;i++){ const f=Math.max(0,Math.min(1,n-(i-1)));
     h+=`<span class="st"><span class="st-off">\u2605</span><span class="st-on" style="width:${f*100}%">\u2605</span></span>`; }
@@ -3882,7 +3885,7 @@ function renderPlayer(nick){
   const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", ");
     const isCap = nn(p.name)===capKey;
     p.club=bestClubOf(p.cl);
-    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+p.rating:""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
+    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+ratOne(p.rating):""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   let seasonHtml="";
   if(xi.length) seasonHtml += `<div class="sec-head"><div class="idx">THIS SEASON</div><div class="sec-title"><h2>Winning Eleven</h2><p>Best XI by points won, finishes and performances \u00b7 ${formation}</p></div></div>`

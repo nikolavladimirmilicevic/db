@@ -2314,6 +2314,25 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* A rating of exactly 8 came out "8" in a column of 8.6 and 8.1, on the
+     pitch and in the list beside it. Match ratings carry one decimal. */
+  await pg.evaluate(() => { location.hash = '#bestxi'; });
+  await pg.waitForTimeout(2200);
+  const rats = await pg.evaluate(() => {
+    const out = [];
+    document.querySelectorAll('#p-bestxi .xi-dot.has-rt').forEach(d => {
+      out.push((d.firstChild && d.firstChild.textContent || '').trim());
+    });
+    document.querySelectorAll('#p-bestxi .xl-num').forEach(x => {
+      const s = (x.textContent || '').trim();
+      if (/rating$/.test(s)) out.push(s.replace(/rating$/, ''));
+    });
+    return out.filter(s => s && s !== '\u2014');
+  });
+  ok('every rating on the page carries one decimal',
+     rats.length >= 11 && rats.every(s => /^\d{1,2}\.\d$/.test(s)),
+     rats.filter(s => !/^\d{1,2}\.\d$/.test(s)).join(', ') || rats.length + ' ratings');
+
   /* A table wider than the phone gave no sign there was more of it to the
      right, and a shadow painted on the scroller itself hid behind the rows,
      which are opaque. The edge that still has table behind it is shaded. */
