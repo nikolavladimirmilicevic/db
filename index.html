@@ -5065,6 +5065,17 @@ function emptyState(){
   seedEl.textContent='—';
 }
 
+function cannotDraw(){
+  LAST_DRAW=null;
+  if(typeof invalidateShareImage==="function") invalidateShareImage();
+  grid.innerHTML=`<div class="empty"><div>
+    <p class="empty-t">These clubs cannot be drawn</p>
+    <p class="empty-s">No arrangement of the thirty-two satisfies all the rules at once.
+      Someone has changed the pool and the rules no longer fit it.</p>
+  </div></div>`;
+  rulesEl.querySelectorAll('.rule').forEach(r=>r.classList.remove('on'));
+  seedEl.textContent='\u2014';
+}
 let busy=false;
 function draw(){
   if(busy)return; busy=true;
@@ -5073,7 +5084,13 @@ function draw(){
   btn.disabled=true; btn.classList.add('spinning'); btnLabel.textContent='Drawing...';
   const delay=reduce?0:420;
   setTimeout(()=>{
-    render(solve());
+    /* The solver gives up after three hundred attempts. With this pool that
+       has never happened and by the arithmetic never will, but the pool is
+       a list in the file: change the clubs and the rules can become
+       impossible to satisfy, and a button that does nothing at all when
+       pressed is the worst way to find that out. */
+    const g = solve();
+    if(g) render(g); else cannotDraw();
     btn.disabled=false; btn.classList.remove('spinning'); btnLabel.textContent='Redraw';
     busy=false;
     if(typeof buildShareImage==="function") setTimeout(buildShareImage,reduce?0:1200);
@@ -5270,6 +5287,11 @@ function paintGroups(){
 }
 /* the checks need a way in: the page itself never calls these */
 window.drawPaint=paintGroups;
+/* A test hook, like drawPaint above it: the draw can be run ten thousand
+   times from outside the page and the results counted, which is the only
+   way to see whether a backtracking draw is even-handed or quietly keeps
+   two clubs apart. */
+window.drawSolve=solve;
 function invalidateShareImage(){ SHARE_FILE=null; if(SHARE_URL){ URL.revokeObjectURL(SHARE_URL); SHARE_URL=null; } }
 function buildShareImage(){
   if(!LAST_DRAW || SHARE_BUSY) return Promise.resolve(false);

@@ -2567,3 +2567,60 @@ under it, and the rescue. Taking the sniff out fails three of them;
 putting the flags back before the parse fails the fourth. The probe
 that found all this is `tools/fake-sheet.mjs`'s new second argument, a
 `mangle(gid, csv)` that corrupts each tab on its way out.
+
+## Is the draw even-handed?
+
+The group draw is a backtracking search: shuffle a pot, try to place each
+club, give up after three thousand nodes and start again, up to three
+hundred times. Nothing about that guarantees it comes out legal, and
+nothing about it guarantees it is even-handed either, so it was worth
+running a few thousand times and counting. `tools/extract_draw.py` lifts
+the solver out of the page into a module Node can import, and
+`tools/draw_fairness.mjs` runs it. Two and a half thousand draws, seven
+minutes:
+
+    rule breaks: none at all
+    worst club is 16.8% off an even spread across the eight group letters
+    all-different group: least Aston Villa 10.3%, most Ajax 100%
+    pairs of clubs that could meet and never did: 1 (Ajax and PSG)
+
+Ajax in an all-different group every single time, and Ajax and PSG never
+drawn together, look like a broken draw and are nothing of the kind.
+They follow from the pool by arithmetic.
+
+Twelve English clubs, nine Spanish, nine Italian, one French, one Dutch,
+in eight groups of four, with no group allowed three of a country and
+every group either all-different or one country twice. Write a for the
+groups with an English pair and c for those with no English at all:
+2a + (8 - a - c) = 12, so a = 4 + c. The same for Spain and Italy gives
+one pair each plus their own c. Every group holds exactly one pair or
+none, so pairs = 8 - mixed, and putting those together gives
+mixed = 2 - (c_eng + c_esp + c_ita).
+
+So two all-different groups is the most the pool can give, and the code
+asks for exactly two, which forces every one of the eight groups to hold
+at least one English, one Spanish and one Italian club. The remaining
+slot is the second of a pair, or France, or the Netherlands. The two
+all-different groups are therefore always {Eng, Esp, Ita, Fra} and
+{Eng, Esp, Ita, Ned}: PSG and Ajax are each always in one, and never in
+the same one.
+
+Aston Villa's 10.3% is the same arithmetic one step further. PSG is in
+pot one, so the French group's pot-one slot is taken and Villa, an
+English pot-one club, can only ever be the English club of the Dutch
+group: a third of the chance the other English clubs have, and a third
+of 16.7% is 11.1% against 10.3% observed.
+
+None of that is the solver's doing. Given the structure it is forced
+into, it looks unbiased. Worth knowing all the same, because it says the
+draw is less varied than it appears, and a change to the pots would
+change it: it is the pool that decides, not the rule.
+
+Two checks came out of it. Sixty draws in a row have to be legal, and
+the shape has to be the forced one, four English pairs and one each of
+Spanish and Italian. And the pool is a list in the file, so somebody
+changing the clubs can make the rules impossible to satisfy: the solver
+then gives up and `render(null)` threw, leaving the button disabled on
+"Drawing..." for good. It says what happened instead. The check serves
+the page with four all-different groups asked for, which no pool of this
+shape can give.

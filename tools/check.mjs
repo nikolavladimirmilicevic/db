@@ -1638,6 +1638,70 @@ async function checkDraw(ctx) {
   await pg.click('#drawBtn');
   await pg.waitForTimeout(2600);
 
+  /* The draw is a backtracking search with a node budget and a restart, so
+     it is not obvious that it always comes out legal. Run it enough times
+     to notice. Sixty is about ten seconds and has caught nothing in a long
+     while; the study that ran it thousands of times lives in the notes. */
+  const legal = await pg.evaluate(n => {
+    const bad = [];
+    for (let k = 0; k < n; k++) {
+      const g = window.drawSolve();
+      if (!g) { bad.push('no solution at all'); continue; }
+      if (g.length !== 8) bad.push('groups: ' + g.length);
+      let mixed = 0, pairs = { };
+      for (const grp of g) {
+        if (grp.map(t => t.pot).sort().join() !== '1,2,3,4') bad.push('pots: ' + grp.map(t => t.pot));
+        const c = {}; for (const t of grp) c[t.nat] = (c[t.nat] || 0) + 1;
+        const v = Object.values(c).sort((a, b) => b - a);
+        if (v[0] >= 3) bad.push('three of ' + Object.keys(c).find(k2 => c[k2] >= 3));
+        if (v.filter(x => x === 2).length >= 2) bad.push('two pairs');
+        if (v.join('') === '1111') mixed++;
+        else if (v.join('') === '211') {
+          const n2 = Object.keys(c).find(k2 => c[k2] === 2); pairs[n2] = (pairs[n2] || 0) + 1;
+        } else bad.push('shape ' + v.join(''));
+      }
+      if (mixed !== 2) bad.push('mixed groups: ' + mixed);
+      /* Twelve English, nine Spanish, nine Italian clubs in eight groups of
+         four leaves exactly one arrangement of shapes: four English pairs,
+         one Spanish, one Italian, two groups all different. */
+      if (pairs.Eng !== 4 || pairs.Esp !== 1 || pairs.Ita !== 1)
+        bad.push('pairs ' + JSON.stringify(pairs));
+      if (bad.length > 3) break;
+    }
+    return bad;
+  }, 60);
+  ok('sixty draws in a row and every one of them legal', legal.length === 0,
+     legal.slice(0, 3).join(' | '));
+
+  /* The pool is a list in the file. Change the clubs and the rules can stop
+     fitting it, and the solver gives up: the button used to do nothing at
+     all when pressed, which is the worst way to find that out. Four
+     all-different groups is impossible with any pool of this shape. */
+  ctx.patch = ['const MIXED = 2;', 'const MIXED = 4;'];
+  const stuck = await ctx.newPage({ viewport: { width: 1180, height: 1100 },
+                                    serviceWorkers: 'block' });
+  const stuckErrs = [];
+  stuck.on('pageerror', e => stuckErrs.push(String(e).split('\n')[0].slice(0, 70)));
+  await stuck.goto(ctx.base + '#draw');
+  await stuck.waitForTimeout(2500);
+  await stuck.click('[data-panel="groups"]');
+  await stuck.waitForTimeout(300);
+  await stuck.click('#drawBtn');
+  await stuck.waitForTimeout(4000);
+  const told = await stuck.evaluate(() => ({
+    says: (document.getElementById('grid').textContent || '').replace(/\s+/g, ' ').trim(),
+    groups: document.querySelectorAll('#grid .group').length,
+    btn: (document.getElementById('btnLabel') || {}).textContent,
+    disabled: document.getElementById('drawBtn').disabled,
+  }));
+  await stuck.close();
+  ctx.patch = null;
+  ok('a pool the rules cannot fit says so instead of doing nothing',
+     /cannot be drawn/.test(told.says) && told.groups === 0 && !told.disabled &&
+     stuckErrs.length === 0,
+     JSON.stringify(told).slice(0, 100) + (stuckErrs.length ? ' errors: ' + stuckErrs[0] : ''));
+
+
   const shot = await pg.evaluate(() => {
     const cv = window.drawPaint();
     if (!cv) return null;
@@ -2492,7 +2556,7 @@ const run = {
 };
 const chosen = want.length ? want : Object.keys(run);
 
-const ctx0 = { swap: false, marker: '', count: false, counted: {} };
+const ctx0 = { swap: false, marker: '', count: false, counted: {}, patch: null };
 const srv = await (async () => {
   const s = createServer((rq, rs) => {
     let p = rq.url.split('?')[0];
@@ -2507,6 +2571,14 @@ const srv = await (async () => {
          somewhere nothing on the page rewrites. */
       body = Buffer.from(String(body).replace('<html lang="en">',
         `<html lang="en" data-check="${ctx0.marker}">`));
+    }
+    /* Serve the page with one string swapped for another, so a check can
+       put the site in a state the file itself is never left in. */
+    if (ctx0.patch && p === '/index.html') {
+      const [from, to] = ctx0.patch;
+      const s0 = String(body);
+      if (!s0.includes(from)) throw new Error('patch not found: ' + from.slice(0, 40));
+      body = Buffer.from(s0.replace(from, to));
     }
     if (ctx0.count) ctx0.counted[p] = (ctx0.counted[p] || 0) + body.length;
     rs.writeHead(200, {
@@ -2532,6 +2604,7 @@ const ctx = {
   get swap() { return ctx0.swap; }, set swap(v) { ctx0.swap = v; },
   get marker() { return ctx0.marker; }, set marker(v) { ctx0.marker = v; },
   get count() { return ctx0.count; }, set count(v) { ctx0.count = v; },
+  get patch() { return ctx0.patch; }, set patch(v) { ctx0.patch = v; },
   get counted() { return ctx0.counted; }, set counted(v) { ctx0.counted = v; },
 };
 
