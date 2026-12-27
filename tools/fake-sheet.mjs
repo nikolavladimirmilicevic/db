@@ -70,10 +70,17 @@ const csv = rows => rows.map(r => r.map(c => {
 /* ---- the standings tab -------------------------------------------------
    Three header rows: a month row carrying Rang, Takmičar and Σ, a sub row
    carrying M/Q markers over each tournament column, then a row per man. */
+/* The Σ column goes after the tournaments, not before them. It sat before
+   them here for a while and nothing complained, because the parser that
+   reads the standings finds every column by its name; but the breakdown
+   under a season builds its month columns as everything between the man
+   and the Σ, so with Σ second it had no months to show and a quarter of
+   that page was quietly missing from every test. */
 function tableCsv() {
-  const month = ['', 'Rang', 'Takmičar', 'Σ'];
-  const sub = ['', '', '', ''];
+  const month = ['', 'Rang', 'Takmičar'];
+  const sub = ['', '', ''];
   TOURNAMENTS.forEach(t => { month.push(t.date.slice(3, 10)); sub.push(t.cat + t.date.slice(0, 2)); });
+  month.push('Σ'); sub.push('');
   const total = {};
   CREW.forEach(n => (total[n] = { pts: 0, cells: [] }));
   TOURNAMENTS.forEach(t => {
@@ -87,7 +94,7 @@ function tableCsv() {
   const ranked = [...CREW].sort((a, b) => total[b].pts - total[a].pts);
   const rows = [
     ['Tabela 2027'], [], month, sub,
-    ...ranked.map((n, i) => ['', i + 1, n, total[n].pts, ...total[n].cells]),
+    ...ranked.map((n, i) => ['', i + 1, n, ...total[n].cells, total[n].pts]),
   ];
   return csv(rows);
 }

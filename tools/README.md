@@ -2758,3 +2758,22 @@ Counting from the left again fails both, the first with
 While there: the kicker over a season read "Season 2022" and the title
 under it read "2022". Every other page puts a category over its title.
 This one says "Season".
+
+### And a quarter of that page had never been tested
+
+The fake sheet put the Σ column right after the man's name, before the
+tournaments. The real one puts it at the end, which is what the page
+assumes when it builds the breakdown: the month columns are everything
+between the man and the Σ. With Σ second there was nothing between
+them, so every test of that page for however long has been looking at a
+breakdown with no breakdown in it, three columns wide.
+
+Nothing complained, because the parser that reads the standings off the
+same tab finds every column by its name and does not care what order
+they come in. That is the right way to read a sheet and it is also why
+the harness could be wrong for months without anybody noticing.
+
+With the column where it belongs the breakdown has its ten months, and a
+new check adds each row up: the per-tournament cells have to equal the Σ
+beside them, and that Σ has to equal the points in the table above. Put
+Σ back in front and the check fails with zero months and zero cells.

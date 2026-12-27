@@ -2262,6 +2262,36 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The breakdown is the table's own arithmetic shown term by term, so the
+     terms have to add up to the total beside them, and that total has to
+     be the number in the table above. Anything else and one of the two is
+     lying to whoever is reading it. */
+  const adds = await ctx.newPage();
+  await serveFakeSheet(adds);
+  await adds.goto(ctx.base + '#season-2022');
+  await adds.waitForTimeout(6500);
+  const sums = await adds.evaluate(() => {
+    const num = s => Number(String(s || '').replace(/[^\d.-]/g, '')) || 0;
+    const table = {};
+    document.querySelectorAll('#sp-standings tr').forEach(tr => {
+      const nm = (tr.querySelector('.nm') || {}).textContent;
+      const pts = tr.querySelector('.pts');
+      if (nm && pts) table[nm.trim()] = num(pts.textContent);
+    });
+    return [...document.querySelectorAll('#sp-breakdown tbody tr')].map(tr => {
+      const c = [...tr.children];
+      return { name: c[1].textContent.trim(),
+               total: num(c[c.length - 1].textContent),
+               cells: c.slice(2, -1).reduce((n, e) => n + num(e.textContent), 0),
+               table: table[c[1].textContent.trim()],
+               months: c.length - 3 };
+    });
+  });
+  await adds.close();
+  ok('every row of the breakdown adds up, and agrees with the table above it',
+     sums.length > 2 && sums.every(r => r.months > 3 && r.cells === r.total && r.total === r.table),
+     JSON.stringify(sums.slice(0, 2)));
+
   /* A man in the all-time record who is not in the squad any more still
      has a page, and it is the page where every empty state shows at once.
      Nothing on it should say the same thing twice. */
