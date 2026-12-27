@@ -2150,7 +2150,7 @@ async function checkLive(ctx) {
      /^\d{4}\/\d{2} Season$/.test(typed.season || '') &&
      typed.season === String(typed.year - 1) + '/' + String(typed.year).slice(2) + ' Season' &&
      (typed.kicker || '').startsWith(cap(W[typed.seasons]) + ' seasons, ' + W[typed.rivals] + ' rivals') &&
-     typed.foot === String(typed.year),
+     typed.foot === String(new Date().getFullYear()),
      typed.season + ' | ' + (typed.kicker || '').slice(0, 34) + ' | \u00a9 to ' + typed.foot);
   ok('and with the sheet gone the last table is there instead of nothing',
      cold.rows === fresh.rows && !!cold.leader, JSON.stringify(cold).slice(0, 90));
@@ -2295,6 +2295,47 @@ async function checkLive(ctx) {
     return { pts, mostPlayed: played };
   });
   await soon.close();
+  /* The sheet is written in Serbian and the site is written in English, so
+     every heading that comes out of a sheet goes through tr(). Two of the ad
+     hoc table's four did not: the page said ODIGRANO and POBEDE. A heading
+     is the one piece of a table the reader has to understand. */
+  const sheetHeads = await pg.evaluate(() => {
+    const out = [];
+    document.querySelectorAll('.page').forEach(pane => {
+      pane.querySelectorAll('th').forEach(th => {
+        const s = (th.textContent || '').trim();
+        if (s) out.push(s);
+      });
+    });
+    return [...new Set(out)];
+  });
+  const serbian = /[čćžšđČĆŽŠĐ]|^(odigrano|pobede|poraz[i]?|bodovi|poeni|igrac|rang|datum|naziv|mesto|golovi|ukupno|tim|zvezdice|prosek|kategorija|termin)$/i;
+  const leaked = sheetHeads.filter(h => serbian.test(h));
+  ok('every heading that came out of the sheet is in English',
+     leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
+
+  /* A table of three or four columns was being held open to 520px, so the
+     ad hoc standings scrolled sideways on a phone with room to spare. */
+  const slimPg = await ctx.newPage({ viewport: { width: 390, height: 844 },
+                                     serviceWorkers: 'block' });
+  await serveFakeSheet(slimPg);
+  await slimPg.goto(ctx.base + '#tournaments');
+  await slimPg.waitForTimeout(6500);
+  const slim = await slimPg.evaluate(() => {
+    const out = [];
+    document.querySelectorAll('.raw-wrap').forEach(w => {
+      const tb = w.querySelector('table');
+      if (!tb) return;
+      out.push({ cols: tb.querySelectorAll('thead th').length,
+                 over: w.scrollWidth > w.clientWidth + 1 });
+    });
+    return out;
+  });
+  await slimPg.close();
+  ok('and a table of four columns fits a phone instead of scrolling sideways',
+     slim.length > 0 && slim.every(x => x.cols > 4 || !x.over),
+     JSON.stringify(slim));
+
   ok('a tournament arranged but not played is named as upcoming',
      ahead.named.length === 1 && ahead.block.includes(ahead.named[0]) &&
      !ahead.played.includes(ahead.named[0]),

@@ -279,6 +279,7 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 footer{border-top:1px solid var(--line);padding:44px 0;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 footer .src{font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.04em}
+footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .note{margin-top:12px;font-size:12px;color:var(--muted);font-style:italic}
 
 .perf-head{margin:40px 0 14px;font-family:'Nunito',sans-serif;font-weight:900;text-transform:uppercase;font-size:19px;letter-spacing:.02em;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -367,6 +368,8 @@ a.year{text-decoration:none;color:inherit;display:block}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
 .raw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table.raw{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+table.raw.slim{min-width:0}
+table.raw.slim td,table.raw.slim th{padding-left:8px;padding-right:8px}
 table.raw th{font-family:'Nunito',sans-serif;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.07em;color:var(--silver);text-align:center;padding:11px 12px;border-bottom:2px solid rgba(170,160,220,.28);background:rgba(14,10,32,.35);white-space:nowrap}
 table.raw td{padding:9px 12px;border-bottom:1px solid rgba(170,160,220,.11);white-space:nowrap;color:var(--white)}
 table.raw tbody tr:last-child td{border-bottom:none}
@@ -1692,11 +1695,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 </div>
 <footer id="site-footer">
   <div class="wrap">
-    <img class="foot-pic" src="mark.png" alt="" loading="lazy">
-    <div>
-      <div>Deaf Boys &copy; 2017 to <span id="foot-year"></span></div>
-      <div class="note">Friends, rivals and one league, since 2017.</div>
-      <div class="note" id="app-updated"></div>
+    <div class="foot-id">
+      <img class="foot-pic" src="mark.png" alt="" loading="lazy">
+      <div>
+        <div>Deaf Boys &copy; 2017 to <span id="foot-year"></span></div>
+        <div class="note">Friends, rivals and one league.</div>
+        <div class="note" id="app-updated"></div>
+      </div>
     </div>
     <div class="src">EST. 2017</div>
   </div>
@@ -1942,7 +1947,9 @@ const TR = {
   "datum":"Date","naziv":"Name","predlozio":"Proposed by",
   "tim":"Team","zvezdice":"Stars","prosek":"Average",
   "najbolji fw":"Best FW","najbolji mf":"Best MF","najbolji df":"Best DF","najbolji gk":"Best GK",
-  "mesto":"Place","bodovi":"Points","golovi":"Goals",
+  "mesto":"Place","bodovi":"Points","poeni":"Points","golovi":"Goals",
+  "odigrano":"Played","odigranih":"Played","pobede":"Wins","pobeda":"Wins",
+  "porazi":"Losses","poraz":"Loss","nereseno":"Drawn","izgubljeno":"Lost",
   "asistencije":"Assists","asistencija":"Assists","ukupno":"Total",
   "sep":"Sep","okt":"Oct","nov":"Nov","dec":"Dec","jan":"Jan","feb":"Feb",
   "mart":"Mar","apr":"Apr","maj":"May","jun":"Jun","jul":"Jul","avg":"Aug",
@@ -1967,7 +1974,7 @@ const TR_WORDS = {
   "svaki":"each","bod":"point","boda":"points","bodova":"points","grupi":"group","grupa":"group",
   "grupe":"group","za":"for","po":"per","svi":"all","svih":"all","takmicar":"competitor",
   "takmicari":"competitors","takmicara":"competitors","reprezentacije":"national teams",
-  "reprezentacija":"national team","pobednik":"winner","finalista":"finalist","polufinalista":"semi-finalist","broj":"Number","ucesnika":"participants","ucesnik":"participant","grupna":"group","faza":"stage","runda":"round","kolo":"round","sezona":"season","sezone":"season","nedelja":"week","mesec":"month"
+  "reprezentacija":"national team","pobednik":"winner","finalista":"finalist","polufinalista":"semi-finalist","broj":"Number","ucesnika":"participants","ucesnik":"participant","grupna":"group","faza":"stage","odigrano":"played","pobede":"wins","poeni":"points","mesecni":"Monthly","kvartalni":"Quarterly","godisnji":"Annual","ad":"Ad","hoc":"hoc","runda":"round","kolo":"round","sezona":"season","sezone":"season","nedelja":"week","mesec":"month"
 };
 function tr(text){
   if(text==null) return text;
@@ -3110,7 +3117,7 @@ function renderSheetTable(csvText, targetId, opts={}){
   const looksSub = h2.length && h2.some((c,i)=>c && !h1[i]) && h2.filter(x=>x).length>=2;
   const headers=[]; for(let i=0;i<ncol;i++) headers.push(looksSub ? (h1[i]||h2[i]||"") : (h1[i]||""));
   const body = rows.slice(looksSub ? start+2 : start+1);
-  el.innerHTML = `<table class="raw"><thead><tr>${headers.map(h=>`<th>${tr(h)}</th>`).join("")}</tr></thead><tbody>${
+  el.innerHTML = `<table class="raw${headers.length<=4?" slim":""}"><thead><tr>${headers.map(h=>`<th>${tr(h)}</th>`).join("")}</tr></thead><tbody>${
     body.map((r,ri)=>{
       const total = opts.totalRow && ri===0;
       return `<tr class="${total?'sheet-total':''}">${headers.map((_,i)=>{
@@ -4061,7 +4068,11 @@ function fillHeroSeason(){
   const el = document.getElementById("hero-season");
   if(el) el.textContent = (CURRENT_YEAR - 1) + "/" + String(CURRENT_YEAR).slice(2) + " Season";
   const fy = document.getElementById("foot-year");
-  if(fy) fy.textContent = String(CURRENT_YEAR);
+  /* The season is called 2027 from September 2026 onwards, so taking the
+     copyright year from it had the footer claiming a year that had not
+     happened yet, directly above a line saying the site was updated in
+     December 2026. A copyright is about the calendar. */
+  if(fy) fy.textContent = String(new Date().getFullYear());
   /* "Ten seasons, four rivals" was typed into the markup when both were
      true, and the roll of honour has had eleven in it for a while. Counted,
      and spelled out, because the sentence is a sentence. */

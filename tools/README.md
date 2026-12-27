@@ -3006,3 +3006,31 @@ once they did stop, they stopped for the finished seasons too, which took
 the Player of the Season off years that have one. A cutoff is about the
 season being played: the newest year's tabs honour it, every earlier year
 hands over its whole season, goals and tournaments alike.
+
+## Headings the reader could not read
+
+The sheet is written in Serbian and the site in English, so everything that
+comes out of a sheet goes through `tr()`. Three headings did not make it:
+the ad hoc standings said ODIGRANO and POBEDE, and the scoring table said
+Mesečni (M) and Godišnji (Y). The whole-string dictionary had the bare
+words but not the ones with a letter in brackets after them, and the
+per-word fallback had never been given them.
+
+A heading is the one part of a table a reader has to understand, so there
+is now a check that walks every heading on every page and fails on any that
+still looks Serbian. It needed no fault injected to prove it: it went red
+the first time it ran, on four real ones.
+
+Beside it, the ad hoc table was being held open to 520px and scrolled
+sideways on a phone with three narrow columns in it. A sheet table of four
+columns or fewer now sizes itself and fits.
+
+## The footer claimed a year that had not happened
+
+The season is called 2027 from September 2026 onwards, and the copyright
+line was taking its year from the season. So in December 2026 the footer
+read "Deaf Boys © 2017 to 2027" directly above "Site updated 27 Dec 2026".
+A copyright is about the calendar, not the league, so it takes the calendar
+year now. The footer also said 2017 three times over; the tagline no longer
+repeats it, and the mark sits beside its own words instead of wrapping onto
+a line of its own.
