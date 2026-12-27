@@ -134,9 +134,9 @@ function nextUp() {
   const done = playedSoFar();
   return TOURNAMENTS[done.length] || null;
 }
-function tournamentsCsv() {
+function tournamentsCsv(whole) {
   const rows = [];
-  const soon = nextUp();
+  const soon = whole ? null : nextUp();
   if (soon) {
     rows.push(['Naziv', 'Datum', 'Kategorija']);
     rows.push([soon.name, soon.date, soon.cat]);
@@ -148,7 +148,7 @@ function tournamentsCsv() {
     });
     rows.push([]);
   }
-  [...playedSoFar()].reverse().forEach((t, ti) => {
+  [...(whole ? TOURNAMENTS : playedSoFar())].reverse().forEach((t, ti) => {
     rows.push(['Naziv', 'Datum', 'Kategorija']);
     rows.push([t.name, t.date, t.cat]);
     rows.push(['Mesto', 'Bodovi', 'Tim', 'Zvezdice', 'Prosek', 'FW', 'MF', 'DF',
@@ -174,9 +174,15 @@ function tournamentsCsv() {
 }
 
 /* ---- the performances tab --------------------------------------------- */
-function scorersCsv() {
+/* The goals have to stop at the cutoff too. They did not, so a season with
+   nothing played still had a top performer, and the empty state on the
+   history and Best XI pages was only half-tested. The cutoff is about this
+   season only: a finished season keeps all of its goals, so the tabs for
+   past years ask for the whole thing. */
+function scorersCsv(whole) {
   const rows = [['Igrač', 'Datum', 'Tim', 'Takmičar 1', 'Takmičar 2', 'Golovi', 'Asistencije', 'Ukupno']];
-  TOURNAMENTS.forEach((t, ti) => {
+  const done = new Set((whole ? TOURNAMENTS : playedSoFar()).map(t => t.name));
+  TOURNAMENTS.filter(t => done.has(t.name)).forEach((t, ti) => {
     t.order.forEach((ci, place) => {
       const [club] = CLUBS[(ti * 2 + place) % CLUBS.length];
       for (let k = 0; k < 3; k++) {
@@ -220,9 +226,16 @@ function seasonGids() {
   const src = readFileSync(join(HERE, '..', 'index.html'), 'utf8');
   const block = src.slice(src.indexOf('const SEASON_GIDS'), src.indexOf('const LEGACY_GID'));
   const out = {};
-  for (const m of block.matchAll(/(\d{4}):\s*\[([^\]]+)\]/g)) {
+  const found = [...block.matchAll(/(\d{4}):\s*\[([^\]]+)\]/g)];
+  /* A cutoff is about the season being played, not the ones already in the
+     books. The newest year's tabs stop at it; every earlier year hands over
+     its whole season, goals and tournaments alike. */
+  const now = Math.max(...found.map(m => Number(m[1])));
+  for (const m of found) {
+    const whole = Number(m[1]) !== now;
     const gids = m[2].match(/"(\d+)"/g).map(s => s.replace(/"/g, ''));
-    gids.forEach((g, i) => { out[g] = [tableCsv, scorersCsv, tournamentsCsv, scoringCsv][i]; });
+    gids.forEach((g, i) => { out[g] = [tableCsv, () => scorersCsv(whole),
+      () => tournamentsCsv(whole), scoringCsv][i]; });
   }
   const legacy = src.slice(src.indexOf('const LEGACY_GID'), src.indexOf('\n', src.indexOf('const LEGACY_GID')));
   for (const m of legacy.matchAll(/"(\d+)"/g)) out[m[1]] = scoringCsv;

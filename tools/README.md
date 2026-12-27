@@ -2988,3 +2988,21 @@ Whether Nikola's own sheet ever has one of these is another matter: he
 has said the next tournament is not knowable, so in practice the block
 may always say nothing is scheduled. The path is tested either way, and
 the day somebody does arrange one in advance, it will work.
+
+## A season where nothing has been played yet
+
+Every September the sheet holds a season with no results in it, and the
+page has an empty state for each place that would otherwise name somebody:
+the race says the first result appears here, the Best XI says the eleven is
+picked once the first tournament is played, the hall of fame names a leader
+and no top performer. Setting the cutoff before the first tournament puts
+the page in exactly that state. It holds up: nothing thrown, every empty
+state in the right words, and the ranking still shows the points carried
+over from last season, which is what an ATP table does.
+
+Two things in the harness were wrong about it. The goals did not stop at
+the cutoff, so a season with nothing played still had a top performer. And
+once they did stop, they stopped for the finished seasons too, which took
+the Player of the Season off years that have one. A cutoff is about the
+season being played: the newest year's tabs honour it, every earlier year
+hands over its whole season, goals and tournaments alike.
