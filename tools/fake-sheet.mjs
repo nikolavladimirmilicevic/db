@@ -114,9 +114,20 @@ function tableCsv() {
 /* ---- the tournaments tab ----------------------------------------------
    One block per tournament: a label row with Naziv, an info row under it,
    a team header row, then one row per team. */
+/* A season in progress: the tournaments tab holds only what has been
+   played, while the table keeps last season's points in the columns that
+   are still to come. That is the real mid-season state, and without it
+   the italics on the breakdown can never be reached, because a season
+   where everything has been played has nothing left to come. */
+let PLAYED_UNTIL = null;
+function playedSoFar() {
+  if (!PLAYED_UNTIL) return TOURNAMENTS;
+  const key = d => { const [dd, mm, yy] = String(d).split('.'); return yy + mm + dd; };
+  return TOURNAMENTS.filter(t => key(t.date) <= PLAYED_UNTIL);
+}
 function tournamentsCsv() {
   const rows = [];
-  [...TOURNAMENTS].reverse().forEach((t, ti) => {
+  [...playedSoFar()].reverse().forEach((t, ti) => {
     rows.push(['Naziv', 'Datum', 'Kategorija']);
     rows.push([t.name, t.date, t.cat]);
     rows.push(['Mesto', 'Bodovi', 'Tim', 'Zvezdice', 'Prosek', 'FW', 'MF', 'DF',
@@ -210,7 +221,9 @@ const TABS = {
    sheet. Tabs that are not faked answer 404, which is what the site already
    knows how to survive, and the fonts and the CSV parser come from here
    rather than from a network this workspace does not have. */
-export async function serveFakeSheet(target, mangle) {
+export async function serveFakeSheet(target, mangle, opts) {
+  /* until: 'YYYYMMDD', the day the season has been played up to. */
+  PLAYED_UNTIL = (opts && opts.until) || null;
   await target.route('**/cdnjs.cloudflare.com/**', route => {
     if (/papaparse/i.test(route.request().url())) {
       return route.fulfill({ status: 200, contentType: 'application/javascript',

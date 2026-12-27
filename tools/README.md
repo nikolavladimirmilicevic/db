@@ -2913,3 +2913,25 @@ in a month, so that is arguably right.
 
 `tools/clock.mjs` is the tool: it runs the site at a list of dates and
 prints what each one shows.
+
+### And now the italics can be tested
+
+Knowing the season's shape is not enough to test what depends on it. The
+fake season has all ten tournaments played, and a season with nothing
+left to come has no italics to show, so fixing the dates only moved the
+check from wrong to vacuous.
+
+`serveFakeSheet` takes an `until` now: the tournaments tab holds only
+what had been played by that day, while the table keeps its carried
+points in the columns still ahead. That is the real mid-season state,
+and with the clock fixed to the same day the feature finally shows:
+
+    20 Oct 2026: played M9, M10; still to come Q4, D12, M1, M2, Q1, M4, Q2, Y
+    25 Apr 2027: played eight of them; still to come only Q2 and the annual
+
+Two faults prove it. Making the italic test always say no leaves nothing
+to come on either date. Changing `m >= 9 ? year - 1 : year` to plain
+`year`, which is what the code would say if the season ran January to
+December, puts the autumn back in the future on both dates: at 25 April
+it has September, October and December still to come and the annual
+already played.

@@ -2262,6 +2262,48 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* This is an ATP-style table: points are held from last season until
+     the tournament that won them is played again, and a column still to
+     come shows them in italics to say they are not defended yet. Which
+     columns those are depends on the date, so the date is fixed here.
+     The codes in the sheet are months, and the season runs September to
+     August, which is the arithmetic this rests on. */
+  for (const [when, until, played, pending] of [
+        ['2026-10-20', '20261020', ['M9', 'M10'], ['M1', 'Q1', 'Y']],
+        ['2027-04-25', '20270425', ['M9', 'M10', 'Q4', 'M1', 'M2', 'Q1', 'M4'], ['Q2', 'Y']]]) {
+    const clock = await ctx.newPage({ viewport: { width: 1280, height: 900 },
+                                      serviceWorkers: 'block' });
+    await serveFakeSheet(clock, null, { until });
+    await clock.addInitScript(`{
+      const fixed = new Date('${when}T12:00:00Z').getTime();
+      const Real = Date;
+      class Fixed extends Real {
+        constructor(...a) { if (!a.length) super(fixed); else super(...a); }
+        static now() { return fixed; }
+      }
+      window.Date = Fixed;
+    }`);
+    await clock.goto(ctx.base + '#season-2027');
+    await clock.waitForTimeout(6500);
+    const cols = await clock.evaluate(() => {
+      const head = [...document.querySelectorAll('#sp-breakdown thead tr')][1];
+      const codes = head ? [...head.children].map(e => e.textContent.trim()) : [];
+      const body = [...document.querySelectorAll('#sp-breakdown tbody tr')];
+      const italic = codes.map((c, i) => body.some(r => {
+        const cell = r.children[i + 2];
+        return cell && cell.classList.contains('bd-it');
+      }));
+      return codes.map((c, i) => ({ code: c, italic: italic[i] }));
+    });
+    await clock.close();
+    const toCome = cols.filter(c => c.italic).map(c => c.code);
+    const done = cols.filter(c => !c.italic).map(c => c.code);
+    ok('on ' + when + ' the breakdown italicises only what is still to come',
+       cols.length > 6 && played.every(c => done.includes(c)) &&
+       pending.every(c => toCome.includes(c)),
+       'to come ' + JSON.stringify(toCome) + ', played ' + JSON.stringify(done));
+  }
+
   /* Forty clicks taken at random across whatever is on the screen. After
      every one of them exactly one page has to be showing and it has to
      have something in it. The long version of this lives in
