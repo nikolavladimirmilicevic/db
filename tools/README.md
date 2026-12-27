@@ -3117,3 +3117,17 @@ have gone wrong next September whatever it said. It is counted now, from
 the same roll of honour as the first, and it says "ten seasons of it
 behind" because ten of the eleven are finished. Stopping it being counted
 fails the check.
+
+## A card stretched past its own results
+
+Two of the season's tournaments were short of a man, and their card was
+being pulled up to the height of the four-man cards beside it in the grid.
+What you saw was a bordered box with the three results at the top and an
+empty strip under them, which reads as something that failed to load rather
+than as a tournament three people played.
+
+Grid items stretch by default, which is right for cards that hold the same
+thing and wrong for cards that hold a list. They sit at their own height
+now. The check measures them: every card with the same number of results is
+the same height, and a card with fewer is shorter than one with more.
+Letting them stretch again fails it.

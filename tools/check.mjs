@@ -2319,6 +2319,30 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* A tournament three men played was being stretched to the height of the
+     four beside it, and the empty strip at the bottom of the card read as
+     something that had failed to load. A card ends where its results end. */
+  const wide = await ctx.newPage({ viewport: { width: 1440, height: 900 },
+                                   serviceWorkers: 'block' });
+  await serveFakeSheet(wide);
+  await wide.goto(ctx.base + '#tournaments');
+  await wide.waitForTimeout(6500);
+  const cards = await wide.evaluate(() =>
+    [...document.querySelectorAll('#p-tournaments .tourn')].map(c => ({
+      n: ((c.querySelector('.tourn-name') || {}).textContent || '').trim(),
+      rows: c.querySelectorAll('.tr').length,
+      h: Math.round(c.getBoundingClientRect().height),
+    })));
+  await wide.close();
+  const byRows = {};
+  cards.forEach(c => { (byRows[c.rows] = byRows[c.rows] || []).push(c.h); });
+  const sizes = Object.keys(byRows).map(Number).sort((a, b) => a - b);
+  ok('a tournament fewer played ends where its results end',
+     cards.length > 6 && sizes.length > 1 &&
+     sizes.every(k => new Set(byRows[k]).size === 1) &&
+     Math.max(...byRows[sizes[0]]) < Math.min(...byRows[sizes[sizes.length - 1]]),
+     sizes.map(k => k + ' played \u2192 ' + [...new Set(byRows[k])].join('/') + 'px').join(', '));
+
   /* Two game plans rest on no logged matches and their card left that line
      blank, and one author's name was typed without its diacritic, so the
      same man was Golranče everywhere else and Golrance here. Names that
