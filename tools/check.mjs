@@ -2262,6 +2262,42 @@ async function checkLive(ctx) {
      bd.kicker === 'Season' && /^\d{4}$/.test(bd.title || ''),
      bd.kicker + ' / ' + bd.title);
 
+  /* The records strip over the all-time table makes four claims about
+     who has the most of something. They are worked out by the same
+     function the squad cards use, so a check that calls that function
+     proves nothing. These are counted again here, from the places in the
+     all-time table, by hand. */
+  const recs = await ctx.newPage();
+  await serveFakeSheet(recs);
+  await recs.goto(ctx.base + '#alltime');
+  await recs.waitForTimeout(6500);
+  const claim = await recs.evaluate(() => {
+    const rows = (typeof VECNA !== 'undefined' ? VECNA.rows : []).map(r => ({
+      name: r.name,
+      seasons: r.places.filter(p => p != null && p !== '').length,
+      titles: r.places.filter(p => Number(p) === 1).length,
+      podiums: r.places.filter(p => Number(p) >= 1 && Number(p) <= 3).length,
+    }));
+    const top = key => rows.reduce((a, b) => (b[key] > a[key] ? b : a), rows[0]);
+    const strip = [...document.querySelectorAll('#records > *')]
+      .map(e => (e.textContent || '').replace(/\s+/g, ' ').trim());
+    return {
+      strip,
+      titles: top('titles'), podiums: top('podiums'), seasons: top('seasons'),
+      rows: rows.length,
+    };
+  });
+  await recs.close();
+  const said = (label, who, n, unit) =>
+    (claim.strip.find(s => s.startsWith(label)) || '') ===
+    label + who + n + ' ' + unit;
+  ok('the records over the all-time table are what the table itself says',
+     claim.rows > 3 &&
+     said('Most Titles', claim.titles.name, claim.titles.titles, 'titles') &&
+     said('Most Podiums', claim.podiums.name, claim.podiums.podiums, 'podiums') &&
+     said('Most Seasons', claim.seasons.name, claim.seasons.seasons, 'seasons'),
+     claim.strip.slice(0, 3).join(' | '));
+
   /* The breakdown is the table's own arithmetic shown term by term, so the
      terms have to add up to the total beside them, and that total has to
      be the number in the table above. Anything else and one of the two is

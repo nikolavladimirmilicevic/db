@@ -2777,3 +2777,16 @@ With the column where it belongs the breakdown has its ten months, and a
 new check adds each row up: the per-tournament cells have to equal the Σ
 beside them, and that Σ has to equal the points in the table above. Put
 Σ back in front and the check fails with zero months and zero cells.
+
+## Counting the claims again, by hand
+
+The strip over the all-time table makes four claims: most titles, most
+podiums, most seasons, current leader. The checks that covered it called
+the same function the page calls, which proves the function agrees with
+itself. The check counts them again now, from the places in the all-time
+table, in the check's own code: a title is a one, a podium is a one, two
+or three, a season is any place at all. Then it asks whether the strip
+says what that count says.
+
+It does. Changing the page to count a podium as a top two fails it with
+"Most Podiums Mili 7 podiums" against a hand count of nine.
