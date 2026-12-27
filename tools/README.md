@@ -2693,3 +2693,35 @@ Two checks: the page stays under 440KB, and carries no more than a few
 kilobytes of pictures inside it. The five that are left are the national
 flags, which stay inline on purpose: they are a few hundred bytes each
 and they are drawn into the canvas that makes the shareable picture.
+
+## On paper
+
+Somebody printing a game plan to have beside the television while he
+sets it up in PES is the most plausible reason this site gets printed,
+so it was worth printing one and looking.
+
+Most of it was already right: the stylesheet inverts the palette, the
+checkboxes come out as boxes you can tick, and the whole list of
+settings reads well on white. Three things were not.
+
+The three formations are a swipe-across carousel on a narrow screen,
+and a sheet of A4 is narrow. The row was wider than the page and the
+second and third formations were off the edge of it, so a page headed
+"three formations, side by side" printed one. Undoing that for print
+needs more than the columns: the carousel sets a grid flow, an auto
+column width and an overflow, and the selector has to carry the page's
+id to outrank the rule that sets them. They stack now, each whole, none
+split by a page break.
+
+A card frame was printing at the foot of a page with its contents on the
+next, because the figure inside it could break and the frame could not.
+Same for a section heading: the kicker printed at the bottom of one page
+with its own title at the top of the next.
+
+And the column names, which were given an opaque dark bar yesterday so
+they can stay put while a long table is scrolled, printed as a block of
+ink across the page. On paper they are black on white with a rule under
+them, and not sticky at all, because nothing scrolls on paper.
+
+Two checks, both in print emulation: three formations on the paper and
+inside its edges, and a table's column names on white.

@@ -91,6 +91,29 @@
   .xi-pitch,.pitch,.ov-bar i,.fp,.sk-p,.tourn-cat,.xi-dot{
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sec-head,h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  /* A heading is one thing: the kicker printed at the foot of a page with
+     its own title and everything under it on the next. */
+  .sec-head{break-inside:avoid;page-break-inside:avoid}
+  /* The column names got an opaque dark bar when they were made to stay
+     put while a long table scrolls, which on paper is a block of ink. */
+  thead th,.perf thead th,.alltime thead th{
+    background:#fff!important;color:#111!important;
+    border-bottom:2px solid #555!important;position:static!important}
+  /* The three formations sit side by side on a screen, in a row as wide as
+     they need. On paper the row is as wide as the sheet and the second and
+     third were simply off the edge of it: the page says three formations
+     and printed one. They stack, at a size that puts two on a sheet, and
+     neither is ever cut in half by a page break. */
+  /* On a narrow screen the three are a swipe-across carousel, which on
+     paper is a row wider than the sheet with two of them off the edge.
+     The selector has to carry the page's id to outrank the rule that sets
+     that up, and the carousel's flow and overflow have to be undone too,
+     not only its columns. */
+  #tactics-page .tc-pitches{grid-template-columns:1fr!important;grid-auto-flow:row!important;
+    grid-auto-columns:auto!important;overflow:visible!important;gap:10px!important}
+  #tactics-page .tc-pitches>.tc-fig{overflow:visible!important;min-width:0!important}
+  .tc-fig{break-inside:avoid;page-break-inside:avoid;max-width:470px;margin:0 auto}
+  .tc-sec,.tc-row,.tc-chk{break-inside:avoid;page-break-inside:avoid}
   @page{margin:14mm}
 }
 

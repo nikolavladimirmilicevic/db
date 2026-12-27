@@ -1167,6 +1167,62 @@ async function checkTactics(ctx) {
   ok('and it walks them in every time you flick back', again[1] === false, JSON.stringify(again));
   await pg.setViewportSize({ width: 1180, height: 1400 });
   await pg.close();
+  /* On paper. The three formations are a swipe-across carousel on a narrow
+     screen, and a sheet of A4 is narrow: the row was wider than the page
+     and two of the three were off the edge of it, so a page that says
+     three formations printed one. */
+  {
+    const paper = await ctx.newPage({ viewport: { width: 718, height: 1048 },
+                                      serviceWorkers: 'block' });
+    await paper.goto(ctx.base + '#tactics');
+    await paper.waitForTimeout(3000);
+    await paper.evaluate(() => document.querySelectorAll('.tc-card')[0].click());
+    await paper.waitForTimeout(1500);
+    await paper.emulateMedia({ media: 'print' });
+    await paper.waitForTimeout(500);
+    const sheet = await paper.evaluate(() => {
+      const box = document.getElementById('tc-pitches');
+      const r = box.getBoundingClientRect();
+      const figs = [...box.children].map(e => {
+        const f = e.getBoundingClientRect();
+        return { w: Math.round(f.width), h: Math.round(f.height),
+                 inside: f.left >= r.left - 1 && f.right <= r.right + 1 };
+      });
+      return { figs, stacked: Math.round(r.height) > 3 * (figs[0] ? figs[0].h : 0) - 40 };
+    });
+    await paper.emulateMedia({ media: 'screen' });
+    await paper.close();
+    ok('all three formations are on the paper, none off the edge of it',
+       sheet.figs.length === 3 && sheet.figs.every(f => f.inside && f.w > 300 && f.h > 300) &&
+       sheet.stacked, JSON.stringify(sheet.figs));
+  }
+
+  /* The column names were given an opaque dark bar so they could stay put
+     while a long table is scrolled. On paper that is a block of ink. */
+  {
+    const paper = await ctx.newPage({ viewport: { width: 718, height: 1048 },
+                                      serviceWorkers: 'block' });
+    await serveFakeSheet(paper);
+    await paper.goto(ctx.base + '#season');
+    await paper.waitForTimeout(5000);
+    await paper.emulateMedia({ media: 'print' });
+    await paper.waitForTimeout(400);
+    const ink = await paper.evaluate(() => {
+      const lum = c => { const [r, g, b] = (c.match(/\d+/g) || [0, 0, 0]).map(Number);
+        const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      return [...document.querySelectorAll('.page:not([hidden]) thead th')].slice(0, 6)
+        .map(e => { const cs = getComputedStyle(e);
+          return { bg: +lum(cs.backgroundColor).toFixed(2), ink: +lum(cs.color).toFixed(2),
+                   pos: cs.position }; });
+    });
+    await paper.emulateMedia({ media: 'screen' });
+    await paper.close();
+    ok('and a table prints its column names on white, not on a block of ink',
+       ink.length > 0 && ink.every(c => c.bg > 0.7 && c.ink < 0.2 && c.pos === 'static'),
+       JSON.stringify(ink.slice(0, 2)));
+  }
+
 }
 
 /* ---- code: what only a parser can see ---- */
