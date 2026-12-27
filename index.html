@@ -370,7 +370,12 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 .ss-l{font-family:'Nunito',sans-serif;font-size:9.5px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-top:5px}
 .card.pots .ss-n{color:var(--cyan-2)}
 .season-hero{padding:60px 0 34px}
-.back-link{display:inline-block;font-family:'Nunito',sans-serif;font-size:13px;color:var(--muted);margin-bottom:18px;text-decoration:none;text-shadow:0 2px 12px rgba(6,4,20,.7)}
+/* A thumb wants twenty-four pixels and these were twenty. Padding out
+   the back link costs nothing, it already stands on a line of its own.
+   The names in tables and sentences are padded without moving: vertical
+   padding on an inline element grows what you can hit and leaves the
+   line it sits in exactly where it was. */
+.back-link{display:inline-block;font-family:'Nunito',sans-serif;font-size:13px;color:var(--muted);margin-bottom:14px;padding:4px 2px;text-decoration:none;text-shadow:0 2px 12px rgba(6,4,20,.7)}
 .back-link:hover{color:var(--cyan-2)}
 .sp-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(44px,9vw,80px);line-height:.95;text-transform:uppercase;margin-top:6px;text-shadow:0 3px 18px rgba(6,4,20,.75)}
 .sp-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
@@ -525,7 +530,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .loading-cell .retry-live{margin-left:0}
 .lc-cell{padding:0}
 a.card{text-decoration:none;color:inherit;display:block;cursor:pointer}
-.nm-link{color:inherit;text-decoration:none}
+.nm-link{color:inherit;text-decoration:none;padding:6px 5px;margin:-6px -5px}
 .inline-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(170,160,220,.35)}
 .yr-link{color:inherit;text-decoration:none}
 .year.clickable:hover .yr-link{color:var(--cyan-2)}
@@ -956,7 +961,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
  border-bottom:1px solid var(--line);font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;
  color:var(--white);letter-spacing:.01em}
 .ov-b-head span{font-family:'Inter',sans-serif;font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:0}
-.ov-more-link{margin-top:auto;padding-top:4px;font-family:'Nunito',sans-serif;font-weight:800;
+.ov-more-link{margin-top:auto;padding-top:7px;padding-bottom:2px;font-family:'Nunito',sans-serif;font-weight:800;
  font-size:12.5px;color:var(--cyan-2);transition:color .18s ease}
 .ov-more-link:hover{color:var(--white)}
 
@@ -2868,14 +2873,38 @@ function renderRace(){
     xlab+=`<line x1="${xx.toFixed(1)}" y1="${T}" x2="${xx.toFixed(1)}" y2="${H-Bt}" stroke="var(--line)" stroke-width="1" opacity=".3"/><text x="${xx.toFixed(1)}" y="${H-16}" text-anchor="middle" class="race-ax">${MON[m]||""}</text>`; });
   // rank end labels to reduce overlap
   const ends=players.map(p=>({p, v:series[p][series[p].length-1]})).sort((a,b)=>b.v-a.v);
-  let lastY=-99; const endLbl=ends.map(e=>{ let yy=Y(e.v); if(yy-lastY<14) yy=lastY+14; lastY=yy;
-    return `<a href="#player-${encodeURIComponent(e.p)}"><text x="${X(N)+9}" y="${yy+4}" class="race-lbl" fill="${kitColor(e.p)}">${e.p}</text></a>`; }).join("");
+  /* Work out where every label goes first, pushing apart any that would
+     land on top of each other, and only then draw them. Knowing all the
+     positions is what lets each one have a target that reaches halfway to
+     its neighbours without ever overlapping them. */
+  let lastY=-99;
+  const place=ends.map(e=>{ let yy=Y(e.v); if(yy-lastY<14) yy=lastY+14; lastY=yy; return {e, yy}; });
+  const endLbl=place.map((cur,i)=>{
+    const e=cur.e, yy=cur.yy;
+    const up = i>0 ? (yy-place[i-1].yy)/2 : 14;
+    const dn = i<place.length-1 ? (place[i+1].yy-yy)/2 : 14;
+    /* The name at the end of each line was a ten pixel tall target, which
+       is nothing to aim a thumb at. A clear rectangle behind it gives the
+       same link something to hit, as tall as the room between the names
+       allows and never a pixel into the one above or below. */
+    const w = Math.max(42, e.p.length*10 + 18);
+    /* The chart is a picture of the table above it and is hidden from a
+       screen reader whole, so a link inside it must not take keyboard
+       focus: that would stop on something nothing is said about. The same
+       player is one tab away in the ranking. */
+    return `<a href="#player-${encodeURIComponent(e.p)}" tabindex="-1">`+
+      `<rect x="${X(N)+5}" y="${yy-up}" width="${w}" height="${up+dn}" fill="transparent"></rect>`+
+      `<text x="${X(N)+9}" y="${yy+4}" class="race-lbl" fill="${kitColor(e.p)}">${e.p}</text></a>`; }).join("");
   const lines=players.map(p=>`<polyline points="${series[p].map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${kitColor(p)}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
   const dots=players.map(p=> series[p].map((v,i)=> (i===0||!part[p][i])?"":`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.7" fill="${kitColor(p)}"/>`).join("")).join("");
   const sp=(W-L-R)/Math.max(1,N);
   let zones=""; for(let i=1;i<=N;i++){ const xx=X(i); zones+=`<rect class="race-zone" x="${(xx-sp/2).toFixed(1)}" y="${T}" width="${sp.toFixed(1)}" height="${(H-Bt-T).toFixed(1)}" fill="transparent" onmouseover="raceTip(${i})" onmouseout="raceTipOut()"/>`; }
   RACE={X,Y,tourns,players,series,delta,part,W,H,T,Bt};
-  el.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${W} ${H}" class="race-svg" preserveAspectRatio="xMidYMid meet" ontouchstart="raceTouch(event)" ontouchmove="raceTouch(event)">${grid}${xlab}${lines}${dots}${endLbl}<g id="race-tip"></g>${zones}</svg>`;
+  /* The hover zones were drawn last and so sat on top of everything,
+     including the names at the end of each line: the last column's zone
+     covers the strip those names live in, so tapping a name has never
+     once opened that player. The names go on top of the zones. */
+  el.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${W} ${H}" class="race-svg" preserveAspectRatio="xMidYMid meet" ontouchstart="raceTouch(event)" ontouchmove="raceTouch(event)">${grid}${xlab}${lines}${dots}<g id="race-tip"></g>${zones}${endLbl}</svg>`;
 }
 function raceTip(i){
   if(!RACE) return; const {X,Y,tourns,players,series,delta,part,W,H,T,Bt}=RACE;

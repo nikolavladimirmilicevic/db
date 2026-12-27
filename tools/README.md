@@ -3238,3 +3238,46 @@ graphic rule.
 
 The suite walks the pages once and asks both questions at each stop.
 Putting the muted grey back fails it.
+
+## The names on the race chart were never links at all
+
+A third sweep, `tools/tapping.mjs`, asks three things on a phone: is every
+target twenty-four pixels across, does every link go somewhere, and is
+anything you can tab to sitting inside a part of the page a screen reader
+has been told to ignore.
+
+The second question came back clean, which is worth knowing. The first
+found the back link at twenty by seventy on every page, the overview's
+"the whole table" a pixel short, and every name in every table and
+sentence between ten and eighteen pixels tall. The back link was padded
+out. The names were padded too, but vertically and with the margin taken
+back off, which grows what you can hit and leaves the line it sits in
+exactly where it was.
+
+Then the chart. The names at the end of the lines were ten pixels tall,
+and a clear rectangle behind each one gives the link something to hit.
+Sizing it was its own lesson: the chart is drawn to a viewBox and scaled
+to fit, so a rectangle twenty-four units tall comes out at sixteen on a
+phone. Then a rectangle big enough overlapped its neighbours, because
+three of the four men finish within twenty pixels of each other. So the
+positions are all worked out first and each rectangle reaches halfway to
+the name above and halfway to the one below: they tile, and nothing is
+covered by anything.
+
+Which is when the real bug turned up. Tapping those names did nothing, and
+never had. The chart draws its hover zones last, so they lie on top of
+everything, and the last column's zone covers the strip the names sit in.
+Every tap on a name went to the zone. The names are drawn after the zones
+now, the tooltip still works, and all four open the right man. Putting the
+zones back on top fails the check.
+
+The third question found the same anchors were reachable by keyboard
+inside an SVG marked aria-hidden, which is focus landing on something
+nothing is said about. The chart is a picture of the table above it, the
+same player is a tab away in that table, so the chart's links are out of
+the tab order.
+
+That "same thing, elsewhere, big enough" is the standard's own let-off for
+a small target, and the sweep now applies it: a link too small to hit is
+forgiven when another link to the same place on the same page is big
+enough. Without it, a chart scaled down to a phone could never pass.

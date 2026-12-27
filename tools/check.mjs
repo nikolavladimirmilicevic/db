@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { SWEEP } from './clipping.mjs';
 import { READ_COLOURS } from './contrast.mjs';
+import { REACH } from './tapping.mjs';
 import { serveFakeSheet } from './fake-sheet.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -2328,8 +2329,8 @@ async function checkLive(ctx) {
      purpose says so, by a screen-reader class or an inline width. */
   const sweepPg = await ctx.newPage({ serviceWorkers: 'block' });
   await serveFakeSheet(sweepPg);
-  const found = [], faint = [];
-  let seenText = 0;
+  const found = [], faint = [], tap = [];
+  let seenText = 0, seenTap = 0;
   /* Three widths, not two. The Best XI placings were whole on a phone,
      where that column is not shown at all, and whole on a wide screen,
      where it has the room; they were cut in between. The middle is where
@@ -2359,6 +2360,20 @@ async function checkLive(ctx) {
         faint.push(w + 'px ' + (h || '#home') + ' ' + b.at + ' "' + b.t +
                    '" ' + b.got + ':1 wants ' + b.want));
       seenText += col.seen;
+      /* And a third, on a phone only, where a thumb is what you have: is
+         every target twenty-four pixels, does every link go somewhere, and
+         is anything focusable sitting inside a part of the page a screen
+         reader has been told to ignore. */
+      if (w === 390) {
+        const t3 = await sweepPg.evaluate(REACH);
+        t3.small.slice(0, 2).forEach(s =>
+          tap.push((h || '#home') + ' small ' + s.at + ' "' + s.t + '" ' + s.w + 'x' + s.h));
+        t3.nowhere.slice(0, 2).forEach(s =>
+          tap.push((h || '#home') + ' nowhere ' + s.at + ' ' + s.href));
+        t3.lost.slice(0, 2).forEach(s =>
+          tap.push((h || '#home') + ' focusable but unspoken ' + s.at + ' "' + s.t + '"'));
+        seenTap += t3.seen;
+      }
     }
   }
   await sweepPg.close();
@@ -2366,6 +2381,8 @@ async function checkLive(ctx) {
      found.length === 0, found.slice(0, 5).join(' | ') || 'thirteen pages, three widths');
   ok('and every word on them has the contrast to be read',
      faint.length === 0, faint.slice(0, 4).join(' | ') || seenText + ' pieces of text');
+  ok('and everything you tap is big enough, goes somewhere and can be spoken',
+     tap.length === 0, tap.slice(0, 4).join(' | ') || seenTap + ' things to tap');
 
   /* The button offering to share the draw as a picture sat under the empty
      state, where there is no draw to share. */
@@ -2865,6 +2882,38 @@ async function checkLive(ctx) {
   });
   const byChart = matched.filter(m => m.y != null).sort((a, b) => a.y - b.y).map(m => m.name);
   const byTable = chart.order.map(o => o.name);
+  /* And the name opens him. It never had: the hover zones were drawn after
+     the names, so the last column's zone lay over the strip the names sit
+     in and swallowed every tap on one. */
+  const opens = [];
+  for (const who of ['Mili', 'Golran', 'Nino', 'Pe\u0111']) {
+    await pg.evaluate(() => { location.hash = '#season'; });
+    await pg.waitForTimeout(1300);
+    const box = await pg.evaluate(w => {
+      const a = [...document.querySelectorAll('#race-chart a')]
+        .find(x => x.textContent.startsWith(w));
+      if (!a) return null;
+      a.scrollIntoView({ block: 'center' });
+      return true;
+    }, who);
+    if (!box) { opens.push(who + ': no label'); continue; }
+    await pg.waitForTimeout(400);
+    const at = await pg.evaluate(w => {
+      const a = [...document.querySelectorAll('#race-chart a')]
+        .find(x => x.textContent.startsWith(w));
+      const r = a.getBoundingClientRect();
+      return { x: Math.round(r.left + 6), y: Math.round(r.top + r.height / 2) };
+    }, who);
+    await pg.mouse.click(at.x, at.y);
+    await pg.waitForTimeout(1400);
+    const got = decodeURIComponent(await pg.evaluate(() => location.hash));
+    if (!got.startsWith('#player-' + who)) opens.push(who + ' \u2192 ' + got);
+  }
+  await pg.evaluate(() => { location.hash = '#season'; });
+  await pg.waitForTimeout(1300);
+  ok('and tapping one of those names opens that man',
+     opens.length === 0, opens.join(', ') || 'all four');
+
   ok('every man on the race chart has his name at the end of his own line',
      matched.length === byTable.length && matched.every(m => m.near) &&
      chart.lines.every(l => l.n > 3),
