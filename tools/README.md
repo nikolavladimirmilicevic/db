@@ -3073,3 +3073,18 @@ They say "not recorded" now, in quiet italic, which is both true and the
 right shape for the card. Two checks hold it: every season names a champion
 and a performer, and all eleven cards still measure the same height.
 Dropping the line again fails the first.
+
+## Two game plans that looked half built, and a name spelt two ways
+
+Five of the seven game plans rest on ten logged matches and say so on their
+card. The other two rest on nothing logged, and their card left that line
+empty: a shape, a name, a gap, an author. They say "no matches logged" now,
+and all seven cards measure the same.
+
+The second thing on those cards was worse, because it was wrong rather than
+missing: one author was typed "Golrance" while the sheet spells the same man
+Golranče, and he appears correctly spelt on every other page. A crew name
+belongs to the sheet; one typed into the page by hand drifts away from it
+and nothing notices. There is now a check that every name printed on a game
+plan card is one the sheet knows, letter for letter. Typing the plain form
+back in fails it.

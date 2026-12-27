@@ -2314,6 +2314,34 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* Two game plans rest on no logged matches and their card left that line
+     blank, and one author's name was typed without its diacritic, so the
+     same man was Golranče everywhere else and Golrance here. Names that
+     belong to the crew come from the sheet; a hand-typed one drifts. */
+  await pg.evaluate(() => { location.hash = '#tactics'; });
+  await pg.waitForTimeout(2200);
+  const plans = await pg.evaluate(() => {
+    const cards = [...document.querySelectorAll('.tc-card')];
+    return {
+      cards: cards.map(c => ({
+        stat: ((c.querySelector('.tcc-stat') || {}).textContent || '').trim(),
+        by: ((c.querySelector('.tcc-by') || {}).textContent || '').replace(/^by\s+/, '').trim(),
+        h: Math.round(c.getBoundingClientRect().height),
+      })),
+      known: (typeof KNOWN_NICKS !== 'undefined') ? [...KNOWN_NICKS] : [],
+    };
+  });
+  ok('every game plan card says what it rests on, and they are one height',
+     plans.cards.length > 4 && plans.cards.every(c => c.stat) &&
+     new Set(plans.cards.map(c => c.h)).size === 1,
+     plans.cards.filter(c => !c.stat).length + ' blank, heights ' +
+     [...new Set(plans.cards.map(c => c.h))].join(', '));
+  const strangers = [...new Set(plans.cards.map(c => c.by))]
+    .filter(a => a && plans.known.length && !plans.known.includes(a));
+  ok('and every name on one is spelt the way the sheet spells it',
+     strangers.length === 0,
+     strangers.join(', ') || plans.known.length + ' names from the sheet');
+
   /* The hall of fame cards are all one height, so the early seasons, which
      have nobody down as player of the season, showed a champion and then a
      visible hole. Every card names both, and says when one is missing. */
