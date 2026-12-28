@@ -1006,11 +1006,19 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-year.flat{cursor:default}
 .ov-year.flat:hover{border-color:var(--line);background:var(--surface);transform:none}
 .ov-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
-.ov-year{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;
+/* Ten pixels, not twelve: at twelve the longest nickname was losing its
+   last letter to the ellipsis in the narrowest tiles. */
+.ov-year{display:flex;flex-direction:column;gap:4px;padding:12px 10px;border:1px solid var(--line);border-radius:12px;
  background:rgba(255,255,255,.015);transition:border-color .18s ease,background .18s ease}
 .ov-year:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
 .ov-year .yv{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white);line-height:1.2}
-.ov-year .yc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);line-height:1.2}
+/* The tiles are as narrow as eighty pixels when the board packs them in,
+   and the dot, the name and the word leading do not fit on one line in
+   that: the word was painting outside the tile's own border. The name
+   keeps its dot beside it and leading drops under them when it has to. */
+.ov-year .yc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12px;color:var(--muted);line-height:1.2}
+.ov-year .yn{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ov-year .yc i{width:7px;height:7px;border-radius:50%;flex:none}
 .ov-year .yc em{font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.04em}
 .ov-year.live{border-color:var(--gold);background:rgba(224,178,74,.07)}
@@ -3188,6 +3196,24 @@ function renderBreakdown(csvText, targetId, ctx={}){
   el.innerHTML=`<table class="raw breakdown"><thead><tr>${trMonth}</tr><tr>${trSub}</tr></thead><tbody>${body}</tbody></table>`;
 }
 /* generic renderer: shows an entire tab (used for the scoring / bodovanje tab) */
+/* The tiles are as narrow as eighty-eight pixels when the board packs them
+   in, and the longest nickname does not fit one at twelve point with a dot
+   beside it: it was losing its last letter to the ellipsis. The few that do
+   not fit are set a step smaller until they do, measured by a range over
+   the text because scrollWidth rounds to a whole pixel. */
+function fitYears(){
+  document.querySelectorAll(".ov-year .yn").forEach(el=>{
+    el.style.fontSize="";
+    const wide = () => { const r=document.createRange(); r.selectNodeContents(el);
+      return r.getBoundingClientRect().width; };
+    const room = () => el.getBoundingClientRect().width - 0.5;
+    for(let px=12; px>=9.5 && wide() > room(); px-=0.5){
+      el.style.fontSize=(px-0.5)+"px";
+    }
+  });
+}
+window.addEventListener("resize", fitYears);
+
 /* Put a sleeve round anything that scrolls sideways and shade the edge that
    still has table behind it. Called again after every render, because the
    sheet tables are rebuilt from scratch each time. */
@@ -4308,9 +4334,11 @@ function fillOverview(){
     const tag = hasSheet(y) ? "a" : "span";
     const href = hasSheet(y) ? ` href="#season-${y}"` : "";
     return `<${tag} class="ov-year${live?" live":""}${hasSheet(y)?"":" flat"}"${href}${pod?` title="${pod}"`:""}>`+
-           `<span class="yv">${y}</span><span class="yc">${dot}${who}`+
+           `<span class="yv">${y}</span><span class="yc">`+
+           `<span class="yn">${dot}${who}</span>`+
            `${live && named ? '<em>leading</em>' : ''}</span></${tag}>`;
   }).join(""));
+  fitYears();
 
   /* the crew, in the order the all-time table has them */
   /* The chips said a man's place in the all-time order and nothing else,

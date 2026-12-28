@@ -40,7 +40,7 @@ const server = createServer((rq, rs) => {
 export const SWEEP = () => {
   const shown = [...document.querySelectorAll('.page')]
     .find(p => p.style.display !== 'none' && !p.hidden);
-  if (!shown) return { cut: [], wide: [], void: [], seen: 0 };
+  if (!shown) return { cut: [], wide: [], spill: [], void: [], seen: 0 };
   const where = el => {
     const bits = [];
     for (let n = el; n && n !== document.body; n = n.parentElement) {
@@ -53,7 +53,7 @@ export const SWEEP = () => {
   };
   const say = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 34);
 
-  const cut = [], wide = [], holes = [];
+  const cut = [], wide = [], holes = [], spill = [];
   const all = shown.querySelectorAll('*');
   const docW = document.documentElement.clientWidth;
 
@@ -83,6 +83,25 @@ export const SWEEP = () => {
         - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
       if (tw > room + 0.6) {
         cut.push({ at: where(el), t: say(el), by: Math.round((tw - room) * 10) / 10 });
+      }
+    }
+
+    /* Content painting outside its own box. This is the other half of the
+       cut-text question and the half that was missing: there the box hides
+       what will not fit, here it does not, and the words simply appear
+       over the border and past it. The word "leading" was doing that on
+       the current season's tile at nearly every width. */
+    if (!onPurpose && cs.overflowX === 'visible' && el.children.length <= 3
+        && el.scrollWidth > el.clientWidth + 1 && r.height < 120) {
+      const kids = [...el.children];
+      const loose = kids.some(k => {
+        const kc = getComputedStyle(k);
+        return kc.position === 'absolute' || kc.position === 'fixed'
+          || parseFloat(kc.marginLeft) < 0 || parseFloat(kc.marginRight) < 0;
+      });
+      if (!loose) {
+        spill.push({ at: where(el), t: say(el),
+                     by: el.scrollWidth - el.clientWidth });
       }
     }
 
@@ -116,7 +135,7 @@ export const SWEEP = () => {
       }
     }
   });
-  return { cut, wide, void: holes, seen: all.length };
+  return { cut, wide, spill, void: holes, seen: all.length };
 };
 
 const run = async () => {
@@ -134,14 +153,17 @@ const run = async () => {
       await pg.evaluate(x => { location.hash = x; window.scrollTo(0, 0); }, h);
       await pg.waitForTimeout(1500);
       const r = await pg.evaluate(SWEEP);
-      const n = r.cut.length + r.wide.length + r.void.length;
+      const n = r.cut.length + r.wide.length + r.spill.length + r.void.length;
       bad += n;
       const name = (h || '#home').padEnd(14);
       if (!n) { console.log('  ok   ' + w + 'px ' + name + r.seen + ' things, all whole'); continue; }
       console.log('  LOOK ' + w + 'px ' + name + r.cut.length + ' cut, ' +
-        r.wide.length + ' over the edge, ' + r.void.length + ' with a hole');
+        r.spill.length + ' spilling out, ' + r.wide.length + ' over the edge, ' +
+        r.void.length + ' with a hole');
       r.cut.slice(0, 4).forEach(c =>
         console.log('         cut  ' + c.at + '  "' + c.t + '"  by ' + c.by + 'px'));
+      r.spill.slice(0, 4).forEach(c =>
+        console.log('         out  ' + c.at + '  "' + c.t + '"  by ' + c.by + 'px'));
       r.wide.slice(0, 4).forEach(c =>
         console.log('         over ' + c.at + '  "' + c.t + '"  by ' + c.by + 'px'));
       r.void.slice(0, 4).forEach(c =>

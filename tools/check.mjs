@@ -2322,6 +2322,39 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* The word "leading" on the current season's tile was painting outside
+     the tile's own border, at nearly every width, because the dot, the
+     name and that word do not fit on one line in a tile eighty-eight
+     pixels wide. Both halves are checked here, every ten pixels across
+     the whole range: nothing out of the box, and no name cut short. */
+  const tiles = await ctx.newPage({ serviceWorkers: 'block' });
+  await serveFakeSheet(tiles);
+  await tiles.goto(ctx.base + '/index.html');
+  await tiles.waitForTimeout(6500);
+  const badAt = [];
+  for (let w = 320; w <= 1700; w += 10) {
+    await tiles.setViewportSize({ width: w, height: 900 });
+    await tiles.waitForTimeout(60);
+    const r = await tiles.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('.ov-year').forEach(y => {
+        const yc = y.querySelector('.yc'), yn = y.querySelector('.yn');
+        if (!yc || !yn) return;
+        if (yc.scrollWidth > yc.clientWidth + 0.5) out.push('out of the box');
+        const rg = document.createRange(); rg.selectNodeContents(yn);
+        if (rg.getBoundingClientRect().width > yn.getBoundingClientRect().width + 0.4) {
+          out.push('cut: ' + yn.textContent.trim());
+        }
+      });
+      return [...new Set(out)];
+    });
+    if (r.length) badAt.push(w + 'px ' + r.join(', '));
+  }
+  await tiles.close();
+  ok('every season tile holds its own words, at every width there is',
+     badAt.length === 0,
+     badAt.slice(0, 3).join(' | ') || '139 widths from 320 to 1700');
+
   /* The all-time table and the list of champions come off one tab the fake
      sheet never served, so the page fell back on the copy baked into it
      and the live path had never run. It runs now, and what it draws has to
@@ -2389,7 +2422,8 @@ async function checkLive(ctx) {
       await sweepPg.evaluate(x => { location.hash = x; window.scrollTo(0, 0); }, h);
       await sweepPg.waitForTimeout(1400);
       const r = await sweepPg.evaluate(SWEEP);
-      [['cut', r.cut], ['over the edge', r.wide], ['a hole in it', r.void]]
+      [['cut', r.cut], ['spilling out of its box', r.spill],
+       ['over the edge', r.wide], ['a hole in it', r.void]]
         .forEach(([what, list]) => list.slice(0, 2).forEach(c =>
           found.push(w + 'px ' + (h || '#home') + ' ' + what + ': ' + c.at +
                      ' "' + c.t + '"')));
@@ -2421,7 +2455,7 @@ async function checkLive(ctx) {
     }
   }
   await sweepPg.close();
-  ok('nothing on any page is cut, over the edge, or holed',
+  ok('nothing on any page is cut, spilling out, over the edge, or holed',
      found.length === 0, found.slice(0, 5).join(' | ') || 'thirteen pages, three widths');
   ok('and every word on them has the contrast to be read',
      faint.length === 0, faint.slice(0, 4).join(' | ') || seenText + ' pieces of text');

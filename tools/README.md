@@ -3359,3 +3359,29 @@ a card three men played end where its results ended, which solved the
 empty strip at the bottom by making the grid uneven. What he wants is the
 even grid, so the card keeps its height and the results share the room
 between them: same size, nothing unfinished in it.
+
+## The word that painted outside its tile
+
+Nikola photographed his screen: on the board of every season, the current
+one says who is leading, and the word "leading" was sitting outside the
+tile's own border. The tiles are as narrow as eighty-eight pixels when the
+board packs them in, and a dot, a nickname and that word do not fit on one
+line in that. It happened at most widths, not a few.
+
+The sweep had walked that page three times a run and never said a word
+about it, and the reason is worth writing down. It asked whether text was
+cut off, which is what happens when a box hides what will not fit. This is
+the other half of the same question: the box does not hide it, so the
+words simply paint over the border and past it, and nothing is cut at all.
+One question, two outcomes, and only one of them was being asked. The
+sweep asks both now.
+
+The fix is that the name keeps its dot beside it and "leading" drops under
+them when it has to. Which then cut the longest nickname by a pixel and a
+half in the tightest tiles, so the tiles lost two pixels of side padding
+and the names are measured and set a step smaller when they still do not
+fit, the same way the club names in the draw are.
+
+Checked every ten pixels from 320 to 1700, both halves at once: nothing
+out of its box and no name cut short, at any of the hundred and thirty-nine
+widths. Putting the row back on one line fails it at thirteen of them.
