@@ -3385,3 +3385,19 @@ fit, the same way the club names in the draw are.
 Checked every ten pixels from 320 to 1700, both halves at once: nothing
 out of its box and no name cut short, at any of the hundred and thirty-nine
 widths. Putting the row back on one line fails it at thirteen of them.
+
+## A row is a row wherever you look at it
+
+The cards are all one size, and this morning that was done by letting the
+results share the height between them, so a card three men played had its
+three rows spread a little further apart than the four rows beside it.
+Nikola wants the other thing: the rows the same everywhere, and whatever
+room is left over sitting at the bottom. So the results stack from the top
+and the card simply runs out early.
+
+The check for it needed a second look. Measuring the rows proved nothing,
+because spreading them does not make a row taller: it puts the difference
+in the space between them, and the rows themselves measure the same either
+way. So the gaps are measured as well, and with the rows spread they come
+out at nought and twenty against nought everywhere, which is the fault
+showing.

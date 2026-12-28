@@ -2517,10 +2517,10 @@ async function checkLive(ctx) {
      beforeDraw === false && afterDraw === true && drawn === 8,
      'before ' + beforeDraw + ', after ' + afterDraw + ', ' + drawn + ' groups');
 
-  /* Every card the same size, which is how Nikola wants them. A tournament
-     three men played has a row fewer, so the results share the room between
-     them rather than leaving a strip of nothing at the bottom: the card
-     measures the same and nothing in it looks unfinished. */
+  /* Every card the same size and every row in them the same height, which
+     is how Nikola wants them. A tournament three men played has a row
+     fewer, so its card runs out of results early and the room left over
+     stays at the bottom rather than being shared between the rows. */
   const wide = await ctx.newPage({ viewport: { width: 1440, height: 900 },
                                    serviceWorkers: 'block' });
   await serveFakeSheet(wide);
@@ -2531,6 +2531,16 @@ async function checkLive(ctx) {
       n: ((c.querySelector('.tourn-name') || {}).textContent || '').trim(),
       rows: c.querySelectorAll('.tr').length,
       h: Math.round(c.getBoundingClientRect().height),
+      rowH: [...c.querySelectorAll('.tr')]
+        .map(r => Math.round(r.getBoundingClientRect().height)),
+      /* The gap between one result and the next, which is where a card
+         that spreads its rows to fill the height puts the difference. */
+      gaps: (() => {
+        const rs = [...c.querySelectorAll('.tr')].map(r => r.getBoundingClientRect());
+        const g = [];
+        for (let i = 1; i < rs.length; i++) g.push(Math.round(rs[i].top - rs[i - 1].bottom));
+        return g;
+      })(),
     })));
   await wide.close();
   const byRows = {};
@@ -2540,6 +2550,17 @@ async function checkLive(ctx) {
      cards.length > 6 && sizes.length > 1 &&
      new Set(cards.map(c => c.h)).size === 1,
      sizes.map(k => k + ' played \u2192 ' + [...new Set(byRows[k])].join('/') + 'px').join(', '));
+  /* And a row is a row wherever you look at it: a card short of a man does
+     not spread its results to fill the height, it runs out early and the
+     room left over stays at the bottom. */
+  const everyRow = cards.flatMap(c => c.rowH);
+  const everyGap = cards.flatMap(c => c.gaps);
+  ok('and every row in them stands the same height, the space between them too',
+     everyRow.length > 20 && everyGap.length > 14 &&
+     Math.max(...everyRow) - Math.min(...everyRow) <= 1 &&
+     Math.max(...everyGap) - Math.min(...everyGap) <= 1,
+     'rows ' + [...new Set(everyRow)].sort((a, b) => a - b).join('/') +
+     'px, gaps ' + [...new Set(everyGap)].sort((a, b) => a - b).join('/') + 'px');
 
   /* Two game plans rest on no logged matches and their card left that line
      blank, and one author's name was typed without its diacritic, so the
