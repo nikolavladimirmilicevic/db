@@ -3329,3 +3329,33 @@ the early seasons only, which is how the real sheet has them, and then wire
 the tab in. The groundwork is in `fake-sheet.mjs` with a note on it, and
 the check that proved the live path works is worth writing again when it
 goes in. Everything is green with it held back.
+
+## The all-time tab, finished
+
+The retired men are in it now, so it is wired in. `vecnaCsv` holds ten
+names like the real sheet: the four who play and six who used to, each
+over the years he was actually around for. Places are worked out a season
+at a time from whoever was there, so no two men share a place in a season
+and there is one champion in each. That the league keeps its retired men
+on this list and nowhere else is the point of the whole thing, and there
+is a check that they are still on it.
+
+Two checks had to be rewritten rather than repaired, both for the same
+reason: they had a number from the old data written into them. One wanted
+Nino to have exactly one title. It now reads the count off Mili's and
+Nino's own pages and asks whether the head to head agrees with them, which
+is what the check was ever about. The other compared the all-time rows in
+order; the page sorts them and the sheet does not, so it compares by name.
+
+## Two things Nikola asked for at one in the morning
+
+The ratings in the ideal teams are whole numbers. Earlier today I had made
+every rating carry a decimal, so eight was printed "8.0", which is wrong
+for a number that is always whole. A rating that does carry a decimal
+keeps it; one that does not is written plain.
+
+And the tournament cards are all one size again. The fix this morning let
+a card three men played end where its results ended, which solved the
+empty strip at the bottom by making the grid uneven. What he wants is the
+even grid, so the card keeps its height and the results share the room
+between them: same size, nothing unfinished in it.

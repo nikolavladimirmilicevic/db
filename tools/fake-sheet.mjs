@@ -245,25 +245,51 @@ function seasonGids() {
 /* The all-time table and the list of champions both come off one tab that
    nothing here served, so the page fell back on the copy baked into it and
    the live path was never run once. The shape is a header row with a year
-   per column and a row per competitor holding where he finished.
+   per column, newest first, and a row per competitor holding where he
+   finished, blank for a season he was not in.
 
-   Places rotate so every man has won something and the order changes from
-   year to year, and one of them has blanks before he joined, because the
-   real sheet has those and the page has to cope with them. */
-export const VECNA_YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+   The league keeps its retired men on this list and nowhere else, which is
+   how you can still look up a head to head against one. So the fake list
+   holds ten names like the real one: the four who play now and six who
+   used to, each over the years he was actually around for. */
+export const VECNA_YEARS =
+  [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017];
+export const VECNA_WHO = [
+  { name: 'Mili',     from: 2017, to: 2026 },
+  { name: 'Nino',     from: 2018, to: 2026 },
+  { name: 'Golranče', from: 2018, to: 2026 },
+  { name: 'Peđa',     from: 2023, to: 2026 },
+  { name: 'Srki',     from: 2017, to: 2025 },
+  { name: 'Bogi',     from: 2018, to: 2024 },
+  { name: 'Rajče',    from: 2017, to: 2020 },
+  { name: 'Paša',     from: 2017, to: 2020 },
+  { name: 'Laki',     from: 2017, to: 2019 },
+  { name: 'Duca',     from: 2018, to: 2019 },
+];
+/* One place per man per season and no two the same, which is what a table
+   of final standings is. Who was there decides the length of the column and
+   the year decides the order, so the winner changes and everybody on the
+   list has finished first at least once across ten seasons. */
+export const vecnaYear = year => {
+  const there = VECNA_WHO.filter(w => year >= w.from && year <= w.to).map(w => w.name);
+  const turn = ((year % there.length) + there.length) % there.length;
+  const order = there.slice(turn).concat(there.slice(0, turn));
+  const out = {};
+  order.forEach((n, k) => { out[n] = k + 1; });
+  return out;
+};
 export const vecnaPlace = (who, year) => {
-  const i = CREW.indexOf(who);
-  if (who === 'Peđa' && year < 2021) return null;   /* joined late */
-  return ((i + year) % CREW.length) + 1;
+  const y = vecnaYear(year);
+  return y[who] == null ? null : y[who];
 };
 function vecnaCsv() {
   const rows = [];
   rows.push(['Večna lista']);
   rows.push([]);
   rows.push(['Takmičar', ...VECNA_YEARS.map(String)]);
-  CREW.forEach(n => {
-    rows.push([n, ...VECNA_YEARS.map(y => {
-      const p = vecnaPlace(n, y);
+  VECNA_WHO.forEach(w => {
+    rows.push([w.name, ...VECNA_YEARS.map(y => {
+      const p = vecnaPlace(w.name, y);
       return p == null ? '' : String(p);
     })]);
   });
@@ -276,11 +302,7 @@ const TABS = {
   '1812145198': scorersCsv,   // the performances
   '493895695': scoringCsv,    // how points are awarded
   '279143934': adhocCsv,      // this month's mini tournaments
-  /* vecnaCsv is written and works, and is deliberately not wired in yet:
-     see the notes. It holds the four men who play now, and the all-time
-     list is also where the retired ones live, so adopting it empties the
-     league of Laki, Srki and the rest and three head-to-head checks go
-     red. The retired men have to go in it first. */
+  '644950156': vecnaCsv,      // the all-time list, and who won each season
   ...seasonGids(),            // every completed season's four tabs
 };
 

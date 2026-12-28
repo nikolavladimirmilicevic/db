@@ -23,7 +23,7 @@ import { dirname, join } from 'path';
 import { SWEEP } from './clipping.mjs';
 import { READ_COLOURS } from './contrast.mjs';
 import { REACH } from './tapping.mjs';
-import { serveFakeSheet } from './fake-sheet.mjs';
+import { serveFakeSheet, VECNA_YEARS, VECNA_WHO, vecnaPlace } from './fake-sheet.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -2322,6 +2322,50 @@ async function checkLive(ctx) {
   ok('every heading that came out of the sheet is in English',
      leaked.length === 0, leaked.slice(0, 4).join(', ') || sheetHeads.length + ' headings');
 
+  /* The all-time table and the list of champions come off one tab the fake
+     sheet never served, so the page fell back on the copy baked into it
+     and the live path had never run. It runs now, and what it draws has to
+     be what the sheet said: a column per season newest first, a row per
+     man including the six who have stopped playing, his place in each, and
+     blanks for the seasons he was not in. */
+  const vp = await ctx.newPage({ serviceWorkers: 'block' });
+  await serveFakeSheet(vp);
+  await vp.goto(ctx.base + '#alltime');
+  await vp.waitForTimeout(6500);
+  const live = await vp.evaluate(() => ({
+    head: [...document.querySelectorAll('#alltime-table thead th')]
+      .map(t => t.textContent.trim()),
+    rows: [...document.querySelectorAll('#alltime-table tbody tr')]
+      .map(r => [...r.children].map(c => c.textContent.trim())),
+    seasons: (typeof VECNA !== 'undefined') ? VECNA.seasons : null,
+  }));
+  await vp.close();
+  /* A man with no titles gets an empty cell rather than a nought, which is
+     how the rest of the site writes nothing. */
+  const wantRows = VECNA_WHO.map(w =>
+    [w.name, (n => n ? String(n) : '')(VECNA_YEARS.filter(y => vecnaPlace(w.name, y) === 1).length)]
+      .concat(VECNA_YEARS.map(y => {
+        const p = vecnaPlace(w.name, y);
+        return p == null ? '' : String(p);
+      })));
+  /* By name, not by position: the page puts the table in all-time order
+     and the sheet is in whatever order it was typed. */
+  const byName = {};
+  live.rows.forEach(r => { byName[r[0]] = r; });
+  const wrong = wantRows.filter(w =>
+    JSON.stringify(byName[w[0]]) !== JSON.stringify(w));
+  ok('the all-time table is the one the sheet sent, not the one built in',
+     JSON.stringify(live.seasons) === JSON.stringify(VECNA_YEARS) &&
+     live.rows.length === wantRows.length && wrong.length === 0,
+     wrong.length
+       ? wrong.slice(0, 2).map(w => w[0] + ' wanted ' + w.join('|') +
+           ' got ' + (byName[w[0]] || []).join('|')).join(' ; ')
+       : live.rows.length + ' rows, ' + (live.seasons || []).length + ' seasons');
+  ok('and the men who have stopped playing are still on it',
+     ['Srki', 'Laki', 'Rajče', 'Paša', 'Duca', 'Bogi']
+       .every(n => live.rows.some(r => r[0] === n)),
+     live.rows.map(r => r[0]).join(' '));
+
   /* The sweep that found the last few of these by itself: every page at a
      phone width and a desktop one, asking three questions of everything on
      it. Is its text cut off. Does it stick out past the page. Is it a
@@ -2439,9 +2483,10 @@ async function checkLive(ctx) {
      beforeDraw === false && afterDraw === true && drawn === 8,
      'before ' + beforeDraw + ', after ' + afterDraw + ', ' + drawn + ' groups');
 
-  /* A tournament three men played was being stretched to the height of the
-     four beside it, and the empty strip at the bottom of the card read as
-     something that had failed to load. A card ends where its results end. */
+  /* Every card the same size, which is how Nikola wants them. A tournament
+     three men played has a row fewer, so the results share the room between
+     them rather than leaving a strip of nothing at the bottom: the card
+     measures the same and nothing in it looks unfinished. */
   const wide = await ctx.newPage({ viewport: { width: 1440, height: 900 },
                                    serviceWorkers: 'block' });
   await serveFakeSheet(wide);
@@ -2457,10 +2502,9 @@ async function checkLive(ctx) {
   const byRows = {};
   cards.forEach(c => { (byRows[c.rows] = byRows[c.rows] || []).push(c.h); });
   const sizes = Object.keys(byRows).map(Number).sort((a, b) => a - b);
-  ok('a tournament fewer played ends where its results end',
+  ok('every tournament card is the same size, however many played',
      cards.length > 6 && sizes.length > 1 &&
-     sizes.every(k => new Set(byRows[k]).size === 1) &&
-     Math.max(...byRows[sizes[0]]) < Math.min(...byRows[sizes[sizes.length - 1]]),
+     new Set(cards.map(c => c.h)).size === 1,
      sizes.map(k => k + ' played \u2192 ' + [...new Set(byRows[k])].join('/') + 'px').join(', '));
 
   /* Two game plans rest on no logged matches and their card left that line
@@ -2514,8 +2558,9 @@ async function checkLive(ctx) {
      new Set(hof.map(c => c.h)).size === 1,
      [...new Set(hof.map(c => c.h))].join(', '));
 
-  /* A rating of exactly 8 came out "8" in a column of 8.6 and 8.1, on the
-     pitch and in the list beside it. Match ratings carry one decimal. */
+  /* The ratings in the ideal teams are whole numbers, so they are written
+     as whole numbers: a rating of eight is "8" and never "8.0". One that
+     does carry a decimal keeps it. */
   await pg.evaluate(() => { location.hash = '#bestxi'; });
   await pg.waitForTimeout(2200);
   const rats = await pg.evaluate(() => {
@@ -2529,9 +2574,9 @@ async function checkLive(ctx) {
     });
     return out.filter(s => s && s !== '\u2014');
   });
-  ok('every rating on the page carries one decimal',
-     rats.length >= 11 && rats.every(s => /^\d{1,2}\.\d$/.test(s)),
-     rats.filter(s => !/^\d{1,2}\.\d$/.test(s)).join(', ') || rats.length + ' ratings');
+  ok('a whole rating is written whole, with nothing after the point',
+     rats.length >= 11 && rats.every(s => /^\d{1,2}(\.[1-9])?$/.test(s)),
+     rats.filter(s => !/^\d{1,2}(\.[1-9])?$/.test(s)).join(', ') || rats.join(' '));
 
   /* A table wider than the phone gave no sign there was more of it to the
      right, and a shadow painted on the scroller itself hid behind the rows,
@@ -3143,8 +3188,29 @@ async function checkLive(ctx) {
       .map(e => e.textContent.replace(/\s+/g, ' ').trim());
     return { subs, titles: rows.filter(r => /title/i.test(r)) };
   });
+  /* Read off the same two men's own pages rather than written down here,
+     so the check is about the two counts agreeing and not about what the
+     sheet happens to say this week. */
+  const cabinet = {};
+  for (const who of ['Mili', 'Nino']) {
+    await pg.goto(ctx.base + '#player-' + encodeURIComponent(who));
+    await pg.waitForTimeout(2500);
+    cabinet[who] = await pg.evaluate(() => {
+      const s = (document.getElementById('pp-trophy-sub') || {}).textContent || '';
+      if (/^No league titles/i.test(s)) return 0;
+      if (/^One league title/i.test(s)) return 1;
+      const m = s.match(/(\d+)/);
+      return m ? Number(m[1]) : null;
+    });
+  }
+  const saidIn = s => {
+    const m = (s || '').match(/(\d+)\s+titles?/);
+    return m ? Number(m[1]) : null;
+  };
   ok('the head to head counts titles the same way the rest of the site does',
-     h2h.subs.length === 2 && /1 title\b/.test(h2h.subs[1]), JSON.stringify(h2h.subs));
+     h2h.subs.length === 2 && cabinet.Mili != null &&
+     saidIn(h2h.subs[0]) === cabinet.Mili && saidIn(h2h.subs[1]) === cabinet.Nino,
+     JSON.stringify(h2h.subs) + ' against cabinets ' + JSON.stringify(cabinet));
 
   /* The eleven was a pitch and nothing else: the only way to learn why a
      man was on it was to hover his badge, which a phone cannot do. */
