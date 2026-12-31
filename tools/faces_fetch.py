@@ -74,7 +74,23 @@ def ask(path, params, key):
     return body, left
 
 
-def best(name, found):
+def nations_named():
+    """Every country the sheet names, by the name the API uses for it.
+
+    A row whose club column holds a country is a row about an international,
+    and then the man's nationality is a fact the search can be held to. The
+    search found an Argentine Alexis Sánchez for a row that said Chile.
+    """
+    out = set()
+    path = os.path.join(ROOT, "crests", "nations.txt")
+    if os.path.exists(path):
+        for row in io.open(path, encoding="utf-8").read().strip().split(";"):
+            if "|" in row:
+                out.add(row.split("|", 1)[0])
+    return out
+
+
+def best(name, found, nation=""):
     """The man the name most likely means.
 
     The API answers a search with everybody whose name contains it, so
@@ -88,6 +104,12 @@ def best(name, found):
     if not want:
         return None
     first, last = want[0], want[-1]
+    # Where the sheet says which country he played for, anybody of another
+    # nationality is the wrong man however well his name fits.
+    if nation:
+        same = [p for p in found if fold(p.get("nationality")) == nation]
+        if same:
+            found = same
 
     def score(p):
         nm = fold(p.get("name"))
@@ -332,14 +354,19 @@ def main():
         if line and not line.startswith("#"):
             # tools/unplaced.mjs writes "name|club"; the club is there to
             # read, not to search on, since a profile search takes a name.
-            names.append(line.split("|")[0].strip())
+            bits = [b.strip() for b in line.split("|")]
+            names.append((bits[0], bits[1] if len(bits) > 1 else ""))
 
     known = {}
     if os.path.exists(OUT):
         known = json.load(io.open(OUT, encoding="utf-8"))
 
     asked = 0
-    for name in names:
+    nations = nations_named()
+    for name, club in names:
+        # "Chile" in the club column is a country, and the API spells its
+        # nationality the same way it spells the country.
+        nation = fold(club) if fold(club) in nations else ""
         k = fold(name)
         if not k or k in known:
             continue
@@ -367,7 +394,7 @@ def main():
                 time.sleep(0.4)
         if stop:
             break
-        pick = best(name, found)
+        pick = best(name, found, nation)
         if pick and pick.get("id"):
             known[k] = {"id": str(pick["id"]), "name": pick.get("name"),
                         "asked": time.strftime("%Y-%m-%d")}

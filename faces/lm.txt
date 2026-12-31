@@ -1,1 +1,1 @@
-lmagallan|534;lmancuso|31503;lmartinez|6000:435,217:505,2467:33,18833:,461502:540;lmaximiano|1470;lmejia|2967;lmessi|154;lmilivojevic|18852;lmiranda|5948;lmodric|754;lmontipo|30611;lmoron|1584;lmoura|178;lmuriel|2493
+lmagallan|534;lmancuso|31503;lmartinez|2467:33,6000:435,217:505,18833:,461502:540;lmaximiano|1470;lmejia|2967;lmessi|154;lmilivojevic|18852;lmiranda|5948;lmodric|754;lmontipo|30611;lmoron|1584;lmoura|178;lmuriel|2493

@@ -1,1 +1,1 @@
-jgaya|918;jgimenez|31:544,2461:2292;jgouweleeuw|25290;jgraterol|53093;jgrealish|19187;jgriffiths|231073;jguilavogui|25410;jgutierrez|183582:713,182833:698;jgvardiol|129033
+jgaya|918;jgimenez|2461:2292,31:544;jgouweleeuw|25290;jgraterol|53093;jgrealish|19187;jgriffiths|231073;jguilavogui|25410;jgutierrez|183582:713,182833:698,57803:;jgvardiol|129033

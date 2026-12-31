@@ -97,7 +97,12 @@ def keys_for(name):
         if len(w) < 3:
             continue
         out.append(parts[0][0] + w)   # l messi, k mbappe, d solanke
-        out.append(parts[0] + w)      # sergioramos, out of Sergio Ramos García
+        # sergioramos, out of Sergio Ramos García: the first name joined to
+        # the FIRST of the surnames and no further. Joined to every later
+        # word it reads a second surname as a surname of its own, and Luis
+        # Alberto Suárez Díaz answered to "luisdiaz".
+        if w == parts[1]:
+            out.append(parts[0] + w)
         out.append(w)                 # messi, mbappe, solanke
     # The first word as well. Brazilians play under theirs: the sheet says
     # ALISSON and the API says Alisson Becker. It collides often, with

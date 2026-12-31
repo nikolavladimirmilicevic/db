@@ -3933,6 +3933,36 @@ async function checkPics(ctx) {
           }
         });
 
+      /* The space between a picture and the words beside it is a third of
+         the picture, give or take. It had been set a place at a time:
+         twelve pixels beside a 44px photograph, ten beside a 26px one, so
+         the small ones looked loose and the big ones tight. */
+      const gaps = [];
+      document.querySelectorAll('.face.on, .crest-slot, .crew-pic, .sb-pic.on')
+        .forEach(pic => {
+          if (!seen(pic)) return;
+          const row = pic.parentElement;
+          if (!row || getComputedStyle(row).display.indexOf('flex') < 0) return;
+          const pb = pic.getBoundingClientRect();
+          /* The next thing along the row, so long as it really is next:
+             where bare words sit between the picture and the next element
+             the gap measured would be the words, which is not a gap. */
+          let n = pic.nextSibling;
+          while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
+          if (!n || n.nodeType !== 1) return;
+          let sib = n;
+          while (sib && !seen(sib)) sib = sib.nextElementSibling;
+          if (!sib) return;
+          const sb = sib.getBoundingClientRect();
+          const gap = Math.round((sb.left - pb.right) * 10) / 10;
+          if (gap < 0 || gap > 40) return;          /* wrapped, or not a row */
+          const share = gap / pb.width;
+          if (share < 0.22 || share > 0.42)
+            gaps.push((pic.className || '').split(' ')[0] + ' in ' +
+              (row.className || row.tagName) + ': ' + gap + ' beside ' +
+              Math.round(pb.width));
+        });
+
       /* a column of names reads down one edge, whatever is in the cells */
       const ragged = [];
       document.querySelectorAll('table').forEach(tb => {
@@ -3950,7 +3980,8 @@ async function checkPics(ctx) {
         if (hi - lo > 1.5) ragged.push((tb.className || tb.id ||
           (tb.closest('[id]') || {}).id || 'table') + ' spread ' + (hi - lo) + 'px');
       });
-      return { off: [...new Set(off)], ragged: [...new Set(ragged)] };
+      return { off: [...new Set(off)], ragged: [...new Set(ragged)],
+               gaps: [...new Set(gaps)] };
     });
 
     if (name === 'home') {
@@ -3968,6 +3999,8 @@ async function checkPics(ctx) {
 
     ok(`${name}: every picture sits on the middle of its words`,
        r.off.length === 0, r.off.slice(0, 4).join('; '));
+    ok(`${name}: the space beside a picture is a third of it`,
+       r.gaps.length === 0, r.gaps.slice(0, 4).join('; '));
     ok(`${name}: a column of names reads down one edge`,
        r.ragged.length === 0, r.ragged.slice(0, 3).join('; '));
   }

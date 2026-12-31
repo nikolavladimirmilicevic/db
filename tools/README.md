@@ -3897,3 +3897,43 @@ Ramos García" while the sheet writes "Sergio Ramos", and the key forms went
 from the whole name to an initial and a surname with nothing in between.
 First name plus each later word is a key now, which is how a sheet writes a
 man whose legal name carries a second surname.
+
+## A face that is the wrong man (January 1)
+
+Nikola found Alexis Sánchez without a photograph. He had one: an Argentine
+of the same name, whose picture is a grey placeholder. That is the one fault
+nothing on this site could catch. A missing face is visible; a wrong face
+looks exactly like a right one, and only somebody who knows the player can
+tell.
+
+Where the sheet names a country rather than a club, though, the man's
+nationality is a fact, and the API knows it. So:
+
+- `tools/faces_fetch.py` now reads the club column and, when it holds a
+  country, prefers candidates of that nationality. It had no way to choose
+  between two men called Alexis Sánchez.
+- `node tools/nationality.mjs && python3 -I tools/nationality.py` checks
+  what is already there: 232 of the 1,889 men are named for a country, and
+  it asks the API what passport each one's id carries. 35 disagreed. Eleven
+  were the API spelling a country its own way (Korea Republic, Côte
+  d'Ivoire). Of the rest, sixteen were plainly the wrong man: Arturo Vidal
+  as a Spaniard, Paolo Guerrero as a Spaniard, Jorginho as a Portuguese,
+  Joel Campbell as a Scot. `--fix` forgets them and the fetch, which checks
+  nationality now, finds them again properly.
+- Eight are dual nationals, born in one country and playing for another:
+  Luca Zidane, Tahith Chong, Riechedly Bazoer, Niko Sigur and the rest. Each
+  was checked by hand and is listed in DUAL, so the question is not asked
+  about them again.
+
+One of my own fixes caused a fault of exactly this kind on the way. Sergio
+Ramos was missing because the API files him as "Sergio Ramos García" and
+there was no key between the whole name and an initial, so I added first
+name plus each later word. That made "Luis Alberto Suárez Díaz" answer to
+"luisdiaz", and Luis Díaz wore Luis Suárez's face. The key is first name
+plus the FIRST surname only now. A second surname is not a surname of its
+own.
+
+Also: the live strip is one cell to a row below 430px, which is what lets
+all three keep both a face and a full name; and the space between a picture
+and the words beside it is a third of the picture everywhere, which
+`check.mjs pics` now measures along with the centring and the column edges.

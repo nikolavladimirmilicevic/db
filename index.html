@@ -275,15 +275,12 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 /* 320 is the narrowest screen this site is checked at, and there the live
    strip has two cells to a row with a name and a number in each. The
    photograph gives way first, since the name is the thing being said. */
-/* Two cells to a row, each holding a label, a name and a number: below
-   430 a photograph can only be fitted by cutting the name down to
-   "Haal...", and a face is not worth a name. They are back at 430.
-   .sb-pic.on is what the page sets when a photograph arrives, so the rule
-   that takes it away has to be at least as particular. */
-@media(max-width:430px){
-  .sb-pic.on,.sb-cell .face{display:none}
-  .sb-cell{gap:0;padding:14px 12px}
-}
+/* Two cells to a row here, each holding a label, a name and a number
+   beside a face. Everything gives a little rather than the face going: the
+   photograph comes down to 26, the label loses a point of size and most of
+   its letter-spacing, and the name is sized against the viewport. At 320
+   that leaves about ninety pixels for "Haaland 4", which is what it
+   takes. */
 .kit{width:4px;height:26px;border-radius:2px;flex:none}
 .nm{font-family:'Nunito',sans-serif;font-weight:700;font-size:15px}
 .ttl-n{font-family:'Nunito',sans-serif;font-weight:900;color:#f5c518}
@@ -349,7 +346,7 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
    a spacer in the cell: the words sit in a block of their own, so an
    inline spacer before it simply took a line to itself and moved nothing.
    22 of padding, 44 of photograph and the 12 between them. */
-.perf tbody tr:not(.perf-podium) td.perf-name{padding-left:78px}
+.perf tbody tr:not(.perf-podium) td.perf-name{padding-left:79px}
 /* On a phone the cell is most of the screen, so the photograph comes down
    to 34 and the indent with it: 14 of padding, 34 of photograph, 9 between.
    The three at the top still carry one, which is the point of them. */
@@ -357,10 +354,10 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
   .perf td.perf-name{padding-left:14px}
   .perf thead th.name{padding-left:14px}
   .perf-name .face{width:34px!important;height:34px!important}
-  .perf-name:has(.face){gap:9px}
-  .perf tbody tr:not(.perf-podium) td.perf-name{padding-left:57px}
+  .perf-name:has(.face){gap:10px}
+  .perf tbody tr:not(.perf-podium) td.perf-name{padding-left:58px}
 }
-.perf-name:has(.face){display:flex;align-items:center;gap:12px}
+.perf-name:has(.face){display:flex;align-items:center;gap:13px}
 .perf-name:has(.face) .pn{display:block}
 .perf-name .pn{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;display:block}
 .perf-name .pc{font-size:11px;color:var(--muted)}
@@ -691,7 +688,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .rec-card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);text-decoration:none;color:inherit;display:block;transition:transform .2s,border-color .2s}
 .rec-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
 .rec-lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.rec-who{display:flex;align-items:center;gap:12px;margin-top:10px;min-width:0}
+.rec-who{display:flex;align-items:center;gap:11px;margin-top:10px;min-width:0}
 .rec-txt{min-width:0}
 .rec-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:22px}
 .rec-val{font-family:'Nunito',sans-serif;font-weight:800;color:var(--cyan-2);font-size:13px;margin-top:3px}
@@ -1167,7 +1164,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .face:not(.on) img{display:none}
 /* A club with no badge still starts its name where the others do, so a
    list of results reads down a straight edge. */
-.tr-club{display:inline-flex;align-items:center;gap:7px}
+.tr-club{display:inline-flex;align-items:center;gap:8px}
 .tr-club .crest-slot{margin-right:0}
 /* The spacer that keeps a badgeless club's name in line with the rest.
    It was present in every row, and the row's gap counted it, so a club
@@ -1184,7 +1181,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    were asked to be one size with their rows even, and a taller row for a
    medal breaks both. */
 .tr{padding:10px 0}
-.name-cell .nm{display:inline-flex;align-items:center;gap:8px}
+.name-cell .nm{display:inline-flex;align-items:center;gap:9px}
 .name-cell .nm .crest-slot{margin-right:0}
 /* The three with a badge get the room to show it, and the rows below them
    start where their names start rather than where their badges would. */
@@ -1224,7 +1221,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 
 /* the crew in their colours, each with what he has won */
 .ov-crew{display:grid;gap:8px;align-content:start}
-.ov-mate{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;
+.ov-mate{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;
  padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);
  transition:border-color .18s ease,background .18s ease}
 .ov-mate:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
@@ -1452,6 +1449,20 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   #draw-page .nat{font-size:0;gap:0}
 }
 @media (prefers-reduced-motion: reduce){#draw-page .group{animation:none;opacity:1;transform:none}}
+
+/* Below 430 the strip is one cell to a row. Two across leaves about a
+   hundred and twenty pixels for a face, a label, a name and a number, and
+   something always gave: first the number, then the name down to
+   "Haal...". Down the page each cell has the full width, the face is
+   bigger than it was at any phone size before, and nothing is cut. */
+@media(max-width:430px){
+  .scoreboard{grid-template-columns:1fr}
+  .sb-cell{gap:11px;padding:13px 16px;border-right:none;
+   border-bottom:1px solid var(--line)}
+  .sb-cell:last-child{border-bottom:none}
+  .sb-pic,.sb-cell .face{width:36px!important;height:36px!important}
+  .sb-cell .val{font-size:19px}
+}
 
 /* ---------- the narrowest phone still in use, 320 across ----------
    These sit at the end on purpose: they are the same specificity as the
