@@ -20,7 +20,15 @@ repository. Put it in the environment:
     python3 -I tools/faces.py --write
 
 missing.txt is one name per line, as the sheet writes them. Lines starting
-with # are ignored. Nothing is asked twice: a name already in extra.json,
+with # are ignored.
+
+For clubs rather than men, which is what a new team in the sheet needs:
+
+    python3 -I tools/faces_fetch.py newclubs.txt --clubs
+
+That one fetches the badge as well as the id, saves it as WebP beside the
+others and adds the name to crests/index.txt, so nothing else has to run
+afterwards. Nothing is asked twice: a name already in extra.json,
 or already known to have no answer, is skipped, so you can run it again
 with a longer list and it only asks about what is new.
 
@@ -87,15 +95,79 @@ def best(name, found):
     return None
 
 
+def clubs(path, key):
+    """The same errand for clubs. A new team in the sheet needs its badge,
+    and the badge is a file named by the team's id, so the id is again the
+    whole problem."""
+    import shutil
+    out = os.path.join(ROOT, "crests")
+    os.makedirs(out, exist_ok=True)
+    added, missed = 0, []
+    for line in io.open(path, encoding="utf-8"):
+        name = line.strip()
+        if not name or name.startswith("#"):
+            continue
+        try:
+            body, _ = ask("/teams", {"search": fold(name)}, key)
+        except Exception as e:
+            print("could not reach the API (%s); stopping" % e)
+            break
+        found = [(r.get("team") or {}) for r in (body.get("response") or [])]
+        exact = [c for c in found if fold(c.get("name")) == fold(name)]
+        pick = exact[0] if len(exact) == 1 else (found[0] if len(found) == 1 else None)
+        if not pick or not pick.get("id"):
+            missed.append(name)
+            print("  %-26s nobody certain among %d answers" % (name, len(found)))
+            continue
+        tid, logo = pick["id"], pick.get("logo")
+        dst = os.path.join(out, "%d.webp" % tid)
+        if not os.path.exists(dst) and logo:
+            try:
+                with urllib.request.urlopen(logo, timeout=30) as r:
+                    raw = r.read()
+                from PIL import Image
+                import io as _io
+                Image.open(_io.BytesIO(raw)).convert("RGBA").save(
+                    dst, "WEBP", quality=90, method=6)
+            except Exception as e:
+                print("  %-26s found %s but could not fetch the badge (%s)"
+                      % (name, tid, e))
+                continue
+        # The page finds a club by name, so the name goes in the list beside
+        # the id, the same shape tools/crests.py writes.
+        idx = os.path.join(out, "index.txt")
+        have = io.open(idx, encoding="utf-8").read().strip() if os.path.exists(idx) else ""
+        k = re.sub(r"\s+", " ", fold(name))
+        if k and ("%s|%d" % (k, tid)) not in have:
+            have = (have + ";" if have else "") + "%s|%d" % (k, tid)
+            io.open(idx, "w", encoding="utf-8").write(have)
+        added += 1
+        print("  %-26s %s" % (name, tid))
+        time.sleep(0.4)
+    print("\n%d clubs placed, %d not" % (added, len(missed)))
+    return 0
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
     key = os.environ.get("APIFOOTBALL_KEY", "").strip()
     if not key:
-        print("set APIFOOTBALL_KEY in the environment first; it is yours and")
-        print("it does not go in a file in the repository")
+        # A file outside the repository is the other place it may live, so
+        # it is not typed into every command. Never inside: a key in a
+        # repository is a key published.
+        stash = os.path.expanduser("~/.apifootball_key")
+        if os.path.exists(stash):
+            key = io.open(stash, encoding="utf-8").read().strip()
+    if not key:
+        print("the key is yours and does not go in a file in the repository.")
+        print("either  export APIFOOTBALL_KEY=...")
+        print("or put it in ~/.apifootball_key with chmod 600")
         return 1
+
+    if "--clubs" in sys.argv:
+        return clubs(sys.argv[1], key)
 
     names = []
     for line in io.open(sys.argv[1], encoding="utf-8"):
