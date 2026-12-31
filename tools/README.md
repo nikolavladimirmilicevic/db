@@ -3490,3 +3490,15 @@ pixels and a gap out of the column the name is in was enough to cut
 "Erling Haaland" at three hundred and ninety across, where it had always
 fitted. The face is smaller on a narrow screen and the name takes two
 lines from a good deal wider than it used to.
+
+## The last two places
+
+A badge or a face goes wherever a club or a footballer is named, so two
+more: the teams on offer in a tournament nobody has played yet, which is
+the one page you look at to choose, and the player of the season in the
+hall of fame, which is the one line on that page that names a footballer
+rather than one of the four.
+
+What stays as it was: the eleven on the pitch, where the circle carries
+the man's rating and a face would bury it, and the crew themselves, who
+have had their own photographs since the site was built.

@@ -396,6 +396,7 @@ a.year{text-decoration:none;color:inherit;display:block}
 .tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
 .year .row.none .v{color:var(--muted);font-weight:400;font-style:italic}
+.year .row .v:has(.face.on){display:flex;align-items:center;gap:7px}
 .raw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table.raw{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 table.raw.slim{min-width:0}
@@ -758,7 +759,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 @media(max-width:760px){.up-grid{grid-template-columns:1fr}}
 .up-team{border:1px solid var(--line);border-radius:12px;background:var(--ink-2);padding:12px 14px}
 .up-team-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.up-club{font-family:'Nunito',sans-serif;font-weight:800;font-size:14.5px;color:var(--white)}
+.up-club{display:inline-flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14.5px;color:var(--white)}
 .up-stars{display:inline-flex;gap:1px;flex:0 0 auto;white-space:nowrap;line-height:1}
 .st{position:relative;display:inline-block;width:14px;height:14px;font-size:14px;line-height:14px}
 /* The unfilled half of a star rating was 1.6 to 1 against the card, which
@@ -3007,12 +3008,13 @@ function renderUpcoming(){
         const duo=cols.length>1;
         const tint = cols.length===1 ? ` style="border-color:${cols[0]}"`
           : (duo ? ` style="border-color:transparent;background-image:linear-gradient(var(--ink-2),var(--ink-2)),linear-gradient(120deg,${cols.join(",")})"` : "");
-        return `<div class="up-team${takers.length?" is-taken":""}${duo?" is-duo":""}"${tint}><div class="up-team-top"><span class="up-club">${tm.club}</span>${starRow(tm.stars)}</div>`
+        return `<div class="up-team${takers.length?" is-taken":""}${duo?" is-duo":""}"${tint}><div class="up-team-top"><span class="up-club">${crestImg(tm.club,18)}${tm.club}</span>${starRow(tm.stars)}</div>`
           + `<div class="up-lines">${lines}${tm.avg?`<span class="up-avg"><i>AVG</i> ${rate(tm.avg)}</span>`:""}</div>`
           + (best?`<div class="up-best">${best}</div>`:"") + taken + `</div>`;
       }).join("");
       return `<div class="up-tourn"><div class="up-head"><span class="tourn-cat cat-${t.catCode}">${catName(t.catCode)}</span><span class="up-name">${tr(t.name)}</span><span class="up-date">${t.date||"Date TBD"}</span></div><div class="up-grid">${cards}</div></div>`;
     }).join("");
+  paintFaces(el);
 }
 function renderLatest(){
   const el=document.getElementById("latest"); if(!el) return;
@@ -3259,8 +3261,11 @@ function renderRecords(){
     card("Current Leader", leader, v=>(v!=null?nf(v):"-")+" pts", IC.leader)
   ].join("");
 }
+/* "Erling Haaland (Mili)": the footballer, then whoever played him. The
+   footballer gets his face the same as everywhere else. */
 function potsHtml(txt){ const m=String(txt||"").match(/^(.*)\s\((.+)\)$/);
-  return m ? `${m[1]} (${plinkList(m[2])})` : txt; }
+  if(!m) return txt;
+  return `${faceSlot(m[1],22)}<span>${m[1]} (${plinkList(m[2])})</span>`; }
 function renderHonours(){
   const lastCompleted = Math.max(...HONOURS.filter(x=>!x.current).map(x=>x.yr));
   const TROPHY = '<svg aria-hidden="true" class="trophy" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12v3a5 5 0 0 1-4 4.9V15h2v2h-8v-2h2v-3.1A5 5 0 0 1 6 7V4Z"/></svg>';
@@ -3284,6 +3289,7 @@ function renderHonours(){
         : `<div class="row none"><div class="k">${potsLabel}</div><div class="v">not recorded</div></div>`}
     </div>`;
   }).join("");
+  paintFaces(document.getElementById("honours"));
 }
 function renderAllTime(data){
   learnNicks((data.rows||[]).map(r=>r.name));
