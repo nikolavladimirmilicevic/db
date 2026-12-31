@@ -149,20 +149,32 @@ def main():
                 lines.append("%s|%d" % (form, tid))
     pool = len(clubs) - len(missing)
 
-    # Then every other European club the other project has an id for. The
-    # draw pool is thirty-two clubs; the tournaments are played with
-    # whatever the sheet names, which is a far wider field, and a badge
-    # that only turns up for the clubs in the draw would look broken.
+    # Then every other club the other project has an id for. The draw pool
+    # is thirty-two clubs; the tournaments are played with whatever the
+    # sheet names, which is a far wider field. Nikola found Brentford,
+    # Everton, Coventry and Ipswich with no badge: the UEFA list this was
+    # first built from holds the clubs that play in Europe and no others,
+    # so half of England was missing. The other list, the one the game
+    # keeps for everybody who turns up anywhere, has nineteen hundred.
+    wide = []
     raw = json.load(io.open(os.path.join(TTNY, "data", "cache", "teams.json"),
                             encoding="utf-8"))
-    taken = {ln.split("|")[0] for ln in lines}
     for k, v in raw.items():
-        tid = v.get("id")
+        if v.get("id"):
+            wide.append((v["id"], [v.get("name"), v.get("uefa"), k.split("|")[0]]))
+    extra = json.load(io.open(os.path.join(TTNY, "data", "cache",
+                                           "extra_teams.json"), encoding="utf-8"))
+    for k, v in extra.items():
+        if v.get("kind") == "club" and v.get("name") and str(k).isdigit():
+            wide.append((int(k), [v["name"]]))
+
+    taken = {ln.split("|")[0] for ln in lines}
+    for tid, names in wide:
         src = os.path.join(TTNY, "crests", "%d.png" % tid)
-        if not tid or not os.path.exists(src):
+        if not os.path.exists(src):
             continue
         forms = set()
-        for n in (v.get("name"), v.get("uefa"), k.split("|")[0]):
+        for n in names:
             if n:
                 forms.add(key(n))
                 forms.add(short(n))

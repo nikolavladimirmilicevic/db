@@ -2481,7 +2481,43 @@ async function checkLive(ctx) {
         .map(r => Math.round(r.getBoundingClientRect().height)))],
     };
   });
+  /* The men and the clubs Nikola found with nothing beside them. Each
+     broke for its own reason: the badge list held only the clubs that
+     play in Europe, so half of England was missing; and the face list
+     took the last word of a name as the surname, which makes Mbappé
+     Lottin, Solanke Mitchell and Richarlison Andrade. */
+  const reported = await fc.evaluate(async () => {
+    const men = {
+      'Richarlison': '', 'Raphinha': '', 'Rodri': 'Manchester City',
+      'Andrew Robertson': 'Liverpool', 'Alisson': 'Liverpool',
+      'Borja Iglesias': 'Celta de Vigo', 'Kylian Mbapp\u00e9': 'Real Madrid',
+      'Dominic Solanke': 'Tottenham', 'Mohamed Salah': 'Liverpool',
+    };
+    const lost = [];
+    for (const n of Object.keys(men)) {
+      if (!(await faceId(n, men[n]))) lost.push(n);
+    }
+    /* And the right man, not merely a man: these three are shared names
+       and the wrong one would be worse than none. */
+    const wrong = [];
+    const sure = { 'Alisson|Liverpool': '280', 'Rodri|Manchester City': '44',
+                   'Andrew Robertson|Liverpool': '289' };
+    for (const k of Object.keys(sure)) {
+      const [n, c] = k.split('|');
+      if (await faceId(n, c) !== sure[k]) wrong.push(n);
+    }
+    await clubCrestLoad();
+    const clubs = ['Brentford', 'Newcastle', 'Newcastle United', 'Coventry',
+      'Southampton', 'Everton', 'Ipswich', 'Everton FC', 'Nottingham Forest'];
+    return { lost, wrong, bare: clubs.filter(c => !crestSrc(c)) };
+  });
   await fc.close();
+  ok('the men and the clubs that had nothing beside them have it now',
+     reported.lost.length === 0 && reported.bare.length === 0,
+     [...reported.lost, ...reported.bare].join(', ') || 'all nine and all nine');
+  ok('and a name two men answer to finds the right one',
+     reported.wrong.length === 0, reported.wrong.join(', ') || 'three of three');
+
   const wrongName = Object.keys(faces.want)
     .filter(n => faces.got[n] !== faces.want[n]);
   ok('a man is found by the name PES gives him, in one small file',

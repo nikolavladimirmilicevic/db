@@ -3522,3 +3522,55 @@ the middle of it. The name below gets the few pixels the tab hangs into.
 
 One check had to follow the change rather than be repaired. It read the
 rating off the circle's first child, which the rating no longer is.
+
+## The ones with nothing beside them
+
+Nikola read the live page and listed what was still bare: Richarlison,
+Raphinha, Rodri, Robertson, Alisson, Borja Iglesias, Mbappé, Solanke, João
+Pedro with no face; Brentford, Newcastle, Coventry, Southampton, Everton
+and Ipswich with no badge. Two different mistakes, one in each list.
+
+The badges came from the UEFA club ranking, which is a list of the clubs
+that play in Europe and nobody else, so most of England was never in it.
+The game keeps a second list of everybody who turns up anywhere: nineteen
+hundred clubs, and the badges for all of them were already on disk. There
+are seventeen hundred and eighty-six badges now rather than four hundred.
+
+Newcastle was in the first list all along and still had no badge, which is
+the other half of that fix. The sheet writes "Newcastle Utd", and "utd" is
+not a word the filler list knows to drop, so the whole name missed and the
+one-word fallback did not run because the name has two words. Every word
+is tried now, and a word that is a club's whole name owns it outright:
+"newcastle" beats being a word inside "newcastle jets" half a world away.
+
+The faces were worse, because the rule was wrong rather than narrow. A
+name's last word was taken as the surname, and the API files men by their
+full legal names: Kylian Mbappé Lottin, Dominic Solanke-Mitchell,
+Richarlison de Andrade. So the surnames it had were Lottin, Mitchell and
+Andrade. Every word after the first is a possible surname now, the bare
+surname goes in too, and the first word as well, because Brazilians play
+under theirs.
+
+The cache also carries each man's playing name beside his legal one, which
+nothing had been reading. That is the name PES uses and the name Nikola's
+sheet uses: Raphael Dias Belloli is Raphinha there, and that one field
+found half the missing men on its own.
+
+Then the shared names, which are the dangerous ones. "Alisson" belongs to
+one man in the list outright and Liverpool's is filed under Alisson
+Becker, so the obvious lookup showed the wrong goalkeeper. A name a few
+men answer to now carries their clubs, and the page knows which club it is
+asking about. Where the clubs disagree, and they do, this cache has Salah
+at Trabzonspor and Robertson at Tottenham, the men are ordered by how much
+football the cache has on them and the first is taken. And the whole name
+run together is tried before anything else, because that is the only form
+that tells Andrew Robertson from Alexander Robertson.
+
+Thirty-six kilobytes of club list in the page put it over the size it is
+allowed, which the data check said at once. The list is fetched once now
+and the badges are painted in when it arrives, the same as the faces, so a
+row is the same shape before the badge comes, after it comes, and if it
+never does.
+
+Every name and every club he listed has a check of its own, and three of
+them check that the right man is found rather than merely a man.

@@ -46,19 +46,36 @@ def fold(s):
 
 
 def keys_for(name):
-    """The ways the sheet might write a man, given the API's name for him.
+    """The ways the sheet might write a man, given one of the API's names.
 
-    PES writes an initial and a surname, "L MESSI", and writes the short
-    ones whole, "PEDRINHO", "VINICIUS JUNIOR". Those are the forms worth
-    keeping; a bare surname is not, because surnames collide and the wrong
-    man's face is worse than no face."""
+    Taking the last word as the surname is wrong often enough to matter:
+    the API files Mbappé as "Kylian Mbappé Lottin", Solanke as "Dominic
+    Solanke-Mitchell" and Richarlison as "Richarlison de Andrade", so the
+    last word is Lottin, Mitchell and Andrade. Every word after the first
+    is treated as a possible surname instead, and the bare surname goes in
+    too. A key two men answer to is thrown away later, so a wide net costs
+    nothing but the ones it catches."""
     n = fold(name)
-    parts = n.split()
+    parts = [p for p in n.split() if p]
     if not parts:
         return []
     if len(parts) == 1:
         return [parts[0]]
-    out = [parts[0][0] + parts[-1]]
+    # The whole name run together first, which is the one form that tells
+    # Andrew Robertson from Alexander Robertson: both are "a robertson"
+    # and only one is "andrewrobertson".
+    out = ["".join(parts)]
+    for w in parts[1:]:
+        if len(w) < 3:
+            continue
+        out.append(parts[0][0] + w)   # l messi, k mbappe, d solanke
+        out.append(w)                 # messi, mbappe, solanke
+    # The first word as well. Brazilians play under theirs: the sheet says
+    # ALISSON and the API says Alisson Becker. It collides often, with
+    # every other Kylian and Dominic, and a collision is thrown away, which
+    # is the point: better nobody than the wrong Alisson.
+    if len(parts[0]) >= 4:
+        out.append(parts[0])
     if len(parts) == 2 and len(parts[0]) <= 6:
         out.append(parts[0] + parts[1])
     return out
@@ -74,36 +91,79 @@ def main():
     people = json.load(io.open(pp, encoding="utf-8"))
     squads = json.load(io.open(sp, encoding="utf-8"))
 
-    ids = set()
+    # Everybody the cache holds, not only the men in a current squad. A
+    # tournament is played with whoever is in the game, and a squad list
+    # goes out of date the moment somebody moves.
+    ids = set(people)
+    inSquad = set()
     for v in squads.values():
         for p in v.get("p", []):
-            ids.add(str(p))
+            inSquad.add(str(p))
+
+    # Which club each man is in, so a name two men answer to can still be
+    # settled: the sheet says who was playing as well as who played.
+    club = {}
+    for cid, v in squads.items():
+        if not str(cid).isdigit():
+            continue
+        for p in v.get("p", []):
+            club.setdefault(str(p), str(cid))
 
     keys = {}
     def put(k, pid):
         if not k or len(k) < 3:
             return
         if k not in keys:
-            keys[k] = pid
-        elif keys[k] != pid:
-            # Two men answer to it, so nobody does: a face that might be
-            # the wrong man is worse than the initials that were there.
-            keys[k] = ""
+            keys[k] = [pid]
+        elif pid not in keys[k]:
+            # Two men answer to it. Keep them both with their clubs beside
+            # them: the page knows which club it is asking about, and if
+            # that does not settle it either then nobody gets the face,
+            # because the wrong man's face is worse than none.
+            keys[k].append(pid)
 
+    # Two names each: the full legal one the API files him under, and the
+    # short one it puts on a team sheet. The second is the one that
+    # matters, because it is the name he plays under and the name PES and
+    # Nikola's sheet use: Raphael Dias Belloli is Raphinha there, and
+    # Richarlison de Andrade is Richarlison.
     for pid in ids:
         v = people.get(pid)
         if not v:
             continue
-        for k in keys_for(v.get("n", "")):
-            put(k, pid)
-    keys = {k: v for k, v in keys.items() if v}
+        for field in ("sq", "n"):
+            for k in keys_for(v.get(field, "")):
+                put(k, pid)
+    # A name nobody shares is written plainly. A name a few men share
+    # carries their clubs, so the page can settle it by who was playing;
+    # and they are written in order of how much football the cache has
+    # on them, because when the clubs do not agree the man with eight
+    # seasons behind him is the one the sheet means and the man with none
+    # is somebody's reserve keeper.
+    #
+    # The clubs disagree more often than you would think. This cache has
+    # Salah at Trabzonspor and Robertson at Tottenham, and the sheet has
+    # them where PES does, so insisting on the club would lose both faces.
+    def weight(pid):
+        v = people.get(pid) or {}
+        return (len(v.get("ss") or {}), 1 if v.get("no") else 0)
+
+    out = {}
+    for k, ids in keys.items():
+        if len(ids) == 1:
+            out[k] = ids[0]
+        elif len(ids) <= 8:
+            ids = sorted(ids, key=weight, reverse=True)
+            out[k] = ",".join("%s:%s" % (i, club.get(i, "")) for i in ids)
+    keys = out
 
     shards = {}
     for k, v in keys.items():
         shards.setdefault(k[:2], []).append("%s|%s" % (k, v))
     sizes = sorted((len(";".join(v)) for v in shards.values()))
-    print("%d names, %d of the squads' %d men, in %d shards"
-          % (len(keys), len({v for v in keys.values()}), len(ids), len(shards)))
+    shared = sum(1 for v in keys.values() if "," in v)
+    print("%d names, %d of them shared and settled by club, in %d shards"
+          % (len(keys), shared, len(shards)))
     print("shard bytes: smallest %d, middle %d, largest %d"
           % (sizes[0], sizes[len(sizes) // 2], sizes[-1]))
     if not write:
