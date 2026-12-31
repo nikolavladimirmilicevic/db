@@ -2355,6 +2355,84 @@ async function checkLive(ctx) {
      badAt.length === 0,
      badAt.slice(0, 3).join(' | ') || '139 widths from 320 to 1700');
 
+  /* Every club wears its own badge now rather than two colours and a three
+     letter code. The badges sit in crests/ named by API-Football's team id
+     and were taken from the cache Nikola's other project already keeps, so
+     nothing is fetched at run time. Three things to hold: a club the sheet
+     names in its own short way still finds one, nothing asks for a badge
+     that is not there, and the picture people pass around carries them. */
+  const cr = await ctx.newPage({ viewport: { width: 1440, height: 1100 },
+                                 serviceWorkers: 'block' });
+  const noCrest = [];
+  cr.on('response', r => {
+    if (r.status() >= 400 && /\/crests\//.test(r.url())) {
+      noCrest.push(decodeURIComponent(r.url().split('/').pop()));
+    }
+  });
+  await serveFakeSheet(cr);
+  await cr.goto(ctx.base + '#tournaments');
+  await cr.waitForTimeout(6500);
+  const worn = await cr.evaluate(() => {
+    const rows = [...document.querySelectorAll('#p-tournaments .tr-club')];
+    const bare = rows.filter(r => !r.querySelector('.crest'))
+      .map(r => r.textContent.replace(/[\u2605\u2606].*/, '').trim());
+    return { rows: rows.length, bare: [...new Set(bare)] };
+  });
+  const shortNames = await cr.evaluate(() =>
+    ['Bayern', 'PSG', 'Inter', 'Real Madrid', 'Napoli', 'Ajax']
+      .map(n => n + '=' + (crestSrc(n) ? 'yes' : 'no')));
+  ok('a club wears its own badge, however briefly the sheet names it',
+     worn.rows > 20 && worn.bare.length === 0 &&
+     shortNames.every(s => s.endsWith('=yes')),
+     worn.bare.length ? 'bare: ' + worn.bare.join(', ') : shortNames.join(' '));
+  ok('and nothing asks for a badge that is not there',
+     noCrest.length === 0, noCrest.slice(0, 4).join(', ') || 'none missing');
+
+  await cr.goto(ctx.base + '#draw');
+  await cr.waitForTimeout(5500);
+  await cr.evaluate(() => {
+    const b = [...document.querySelectorAll('#draw-page .chip,#draw-page button')]
+      .find(x => /group draw/i.test(x.textContent));
+    if (b) b.click();
+  });
+  await cr.waitForTimeout(900);
+  await cr.evaluate(() => {
+    const b = [...document.querySelectorAll('#draw-page button')]
+      .find(x => /draw groups/i.test(x.textContent));
+    if (b) b.click();
+  });
+  await cr.waitForTimeout(4000);
+  const inGroups = await cr.evaluate(() =>
+    document.querySelectorAll('#grid .row .crest').length);
+  /* The picture is painted on a canvas, so the badges have to be loaded
+     before it is drawn or they are silently left out. Counting the ink
+     in the strip the badge is drawn into is the only way to see it. */
+  const painted = await cr.evaluate(async () => {
+    const url = await window.buildShareImage();
+    if (!url) return 'no picture';
+    const im = new Image();
+    await new Promise(r => { im.onload = im.onerror = r; im.src = url; });
+    const cv = document.createElement('canvas');
+    cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const g = cv.getContext('2d');
+    g.drawImage(im, 0, 0);
+    /* The badge of the first club in the first group, in the picture's own
+       pixels. Counting ink proves nothing, because the coloured chip it
+       replaced inks the same strip: what tells them apart is that a badge
+       is many colours and a chip is two. */
+    const d = g.getImageData(155, 340, 90, 80).data;
+    const seen = new Set();
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 40) continue;
+      seen.add((d[i] >> 3) + ',' + (d[i + 1] >> 3) + ',' + (d[i + 2] >> 3));
+    }
+    return seen.size;
+  });
+  await cr.close();
+  ok('the groups and the picture people pass around carry them too',
+     inGroups === 32 && typeof painted === 'number' && painted >= 25,
+     inGroups + ' in the groups, ' + painted + ' colours where the badge goes');
+
   /* The all-time table and the list of champions come off one tab the fake
      sheet never served, so the page fell back on the copy baked into it
      and the live path had never run. It runs now, and what it draws has to

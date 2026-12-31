@@ -3401,3 +3401,42 @@ in the space between them, and the rows themselves measure the same either
 way. So the gaps are measured as well, and with the rows spread they come
 out at nought and twenty against nought everywhere, which is the fault
 showing.
+
+## Every club wears its own badge
+
+The site drew a club as two colours and a three letter code. That is
+readable, and it is not the badge anybody knows the club by.
+
+The badges are API-Football's, and nothing is fetched to get them. Nikola's
+other project keeps a cache of three and a half thousand of them, named by
+the API's team id, beside a list of four hundred European clubs with those
+ids. So `tools/crests.py` matches the clubs to that list and copies the
+files in: four hundred and nine badges, saved as WebP rather than the PNGs
+they arrive as, which is a megabyte instead of two and a half and looks no
+different at the size they are shown. The page carries a ten kilobyte list
+of every spelling pointing at an id; only the badges actually shown are
+ever downloaded.
+
+Matching names is the whole job. Three hundred of those spellings come from
+the API and the UEFA list, and the sheet uses none of them: it says Bayern
+where the list says Bayern Munchen, and PSG where it says Paris Saint
+Germain. So beside the exact spellings there is an index of single words,
+and a word counts only when it belongs to one club and no other. "bayern"
+does, so Bayern finds its badge. "real" does not, because three clubs have
+it, and neither does "madrid": those match nothing by themselves, which is
+the right answer rather than the wrong club's badge.
+
+They appear in the tournament results, in the draw's groups and in the
+picture people pass around. A club the list does not hold keeps the
+coloured code it always had, and a badge that will not load takes itself
+off the page rather than leaving a broken picture. A club with no badge
+still starts its name where the others do, so a list of results reads down
+a straight edge.
+
+The picture was the fiddly one: it is painted on a canvas, so the badges
+have to be loaded before it is drawn or they are silently left out, the
+same as the flags already were. Checking it needed a second look too.
+Counting ink in the strip where the badge goes proves nothing, because the
+coloured chip it replaced inks the same strip. What tells them apart is
+that a badge is many colours and a chip is two: six hundred and fifty-two
+against twenty-four.
