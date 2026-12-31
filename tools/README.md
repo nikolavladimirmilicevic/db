@@ -3645,3 +3645,40 @@ starts where FW, MF, DF and GK start.
 The best men on a tournament card have their faces too. The card was
 drawing them and nothing was painting them in, because that one call site
 asked for badges and forgot the faces.
+
+## The API, at last
+
+The hosts are allowed and the key is in ~/.apifootball_key, outside the
+repository with nothing but the owner able to read it. The account is on
+the Pro plan: seven and a half thousand calls a day.
+
+The first thing that got checked was the one thing never checked before:
+the photographs themselves. They come from media.api-sports.io when the
+site is live and nothing here could reach that server, so everything
+around them had been proved and they had not. They arrive, twenty of
+twenty, and the page puts them where it should.
+
+Then the seven men who were missing. All seven found, and finding them
+taught the matcher three things.
+
+A search returns everybody whose name contains the word, so each answer
+is scored on how well it fits and one is taken only if it fits better
+than the rest. Nobody is taken on a tie, because a wrong face is worse
+than none.
+
+The right man is rarely written the way the sheet writes him. Alireza
+Jahanbakhsh is filed as "A. Jahanbakhsh" with the surname "Jahanbakhsh
+Jirandeh", so matching has to allow an initial for a first name and a
+surname that is the first of several words.
+
+And a common surname comes back over several pages. Julien Lopez was on
+the second page of a thousand Lopezes, a hundred and eighty of whom tie
+with him on every rule. What settles it is that his first name is spelt
+exactly as asked and no other man's is: Julián is one letter away and is
+not the same name. Where nobody is spelt exactly, the nearest spelling
+wins only if it is clearly nearer than the next.
+
+`tools/faces_fetch.py` does clubs as well, with --clubs: it finds the id,
+fetches the badge, saves it as WebP beside the others and adds the name
+to crests/index.txt, so a new team in the sheet needs nothing else run
+afterwards.

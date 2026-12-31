@@ -76,76 +76,80 @@ def best(name, found):
     """The man the name most likely means.
 
     The API answers a search with everybody whose name contains it, so
-    "Lopez" comes back forty strong. Prefer an exact match on the name as
-    written, then on the surname, and give up rather than guess: a wrong
-    face is worse than none, which is the rule the whole lookup is built
-    on."""
-    want = fold(name)
-    wantLast = want.split()[-1] if want.split() else ""
-    exact = [p for p in found if fold(p.get("name")) == want]
-    if len(exact) == 1:
-        return exact[0]
-    full = [p for p in found
-            if fold("%s %s" % (p.get("firstname") or "", p.get("lastname") or "")) == want]
-    if len(full) == 1:
-        return full[0]
-    bySur = [p for p in found if fold(p.get("lastname")) == wantLast]
-    if len(bySur) == 1:
-        return bySur[0]
-    return None
+    "Lopez" comes back two hundred and fifty strong, and the right man is
+    rarely written the way the sheet writes him: Alireza Jahanbakhsh is
+    filed as "A. Jahanbakhsh" with the surname "Jahanbakhsh Jirandeh". So
+    each answer is scored on how well it fits, and one is taken only if it
+    fits better than every other. A wrong face is worse than none, which
+    is the rule the whole lookup is built on."""
+    want = fold(name).split()
+    if not want:
+        return None
+    first, last = want[0], want[-1]
+
+    def score(p):
+        nm = fold(p.get("name"))
+        fn = fold(p.get("firstname"))
+        ln = fold(p.get("lastname"))
+        lnFirst = ln.split()[0] if ln else ""
+        lnWords = ln.split()
+        s = 0
+        if nm == " ".join(want):
+            s = max(s, 5)
+        if fn and ln and (fn + " " + ln) == " ".join(want):
+            s = max(s, 5)
+        if fn == first and (lnFirst == last or last in lnWords):
+            s = max(s, 4)
+        if fn and fn[0] == first[0] and (lnFirst == last or last in lnWords):
+            s = max(s, 3)
+        # "A. Jahanbakhsh" against "Alireza Jahanbakhsh"
+        nmW = nm.split()
+        if len(nmW) == 2 and len(nmW[0]) == 1 and nmW[0] == first[0] and nmW[1] == last:
+            s = max(s, 3)
+        if lnFirst == last or last in lnWords:
+            s = max(s, 1)
+        return s
+
+    ranked = sorted(((score(p), p) for p in found), key=lambda x: -x[0])
+    if not ranked or ranked[0][0] < 3:
+        return None
+    if len(ranked) > 1 and ranked[1][0] == ranked[0][0]:
+        # Equal on the rules, so the spelling decides. The API writes
+        # Arya Yousefi as Aria, one letter out, and the man he ties with
+        # is Amir Mohammad, which is not close to Arya at all. The nearer
+        # spelling wins, and only if it is clearly nearer.
+        tied = [p for s, p in ranked if s == ranked[0][0]]
+        gaps = [(apart(first, fold(p.get("firstname")).split()[0]
+                       if fold(p.get("firstname")) else ""), i)
+                for i, p in enumerate(tied)]
+        # One whose first name is spelt exactly as asked, and no other, is
+        # the man: a hundred and eighty Lopezes tie on the rules and only
+        # one of them is a Julien. Julián is a letter away and does not
+        # count as the same name.
+        spot = [i for gap, i in gaps if gap == 0]
+        if len(spot) == 1:
+            return tied[spot[0]]
+        gaps.sort()
+        if len(gaps) > 1 and gaps[0][0] <= 2 and gaps[1][0] > gaps[0][0] + 1:
+            return tied[gaps[0][1]]
+        return None          # two fit equally well, so neither is taken
+    return ranked[0][1]
 
 
-def clubs(path, key):
-    """The same errand for clubs. A new team in the sheet needs its badge,
-    and the badge is a file named by the team's id, so the id is again the
-    whole problem."""
-    import shutil
-    out = os.path.join(ROOT, "crests")
-    os.makedirs(out, exist_ok=True)
-    added, missed = 0, []
-    for line in io.open(path, encoding="utf-8"):
-        name = line.strip()
-        if not name or name.startswith("#"):
-            continue
-        try:
-            body, _ = ask("/teams", {"search": fold(name)}, key)
-        except Exception as e:
-            print("could not reach the API (%s); stopping" % e)
-            break
-        found = [(r.get("team") or {}) for r in (body.get("response") or [])]
-        exact = [c for c in found if fold(c.get("name")) == fold(name)]
-        pick = exact[0] if len(exact) == 1 else (found[0] if len(found) == 1 else None)
-        if not pick or not pick.get("id"):
-            missed.append(name)
-            print("  %-26s nobody certain among %d answers" % (name, len(found)))
-            continue
-        tid, logo = pick["id"], pick.get("logo")
-        dst = os.path.join(out, "%d.webp" % tid)
-        if not os.path.exists(dst) and logo:
-            try:
-                with urllib.request.urlopen(logo, timeout=30) as r:
-                    raw = r.read()
-                from PIL import Image
-                import io as _io
-                Image.open(_io.BytesIO(raw)).convert("RGBA").save(
-                    dst, "WEBP", quality=90, method=6)
-            except Exception as e:
-                print("  %-26s found %s but could not fetch the badge (%s)"
-                      % (name, tid, e))
-                continue
-        # The page finds a club by name, so the name goes in the list beside
-        # the id, the same shape tools/crests.py writes.
-        idx = os.path.join(out, "index.txt")
-        have = io.open(idx, encoding="utf-8").read().strip() if os.path.exists(idx) else ""
-        k = re.sub(r"\s+", " ", fold(name))
-        if k and ("%s|%d" % (k, tid)) not in have:
-            have = (have + ";" if have else "") + "%s|%d" % (k, tid)
-            io.open(idx, "w", encoding="utf-8").write(have)
-        added += 1
-        print("  %-26s %s" % (name, tid))
-        time.sleep(0.4)
-    print("\n%d clubs placed, %d not" % (added, len(missed)))
-    return 0
+def apart(a, b):
+    """How many letters apart two spellings are."""
+    if a == b:
+        return 0
+    if not a or not b:
+        return 99
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1,
+                           prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
 
 
 def main():
@@ -184,16 +188,30 @@ def main():
         k = fold(name)
         if not k or k in known:
             continue
-        try:
-            body, left = ask("/players/profiles", {"search": k.split()[-1]}, key)
-        except urllib.error.HTTPError as e:
-            print("the API answered %s; stopping" % e.code)
+        # A common surname comes back over several pages, and the man
+        # asked about is not always on the first: Julien Lopez was on the
+        # second of two hundred and fifty Lopezes.
+        found, page, pages, stop = [], 1, 1, False
+        while page <= min(pages, 4):
+            try:
+                body, left = ask("/players/profiles",
+                                 {"search": k.split()[-1], "page": page}, key)
+            except urllib.error.HTTPError as e:
+                print("the API answered %s; stopping" % e.code)
+                stop = True
+                break
+            except Exception as e:
+                print("could not reach the API (%s); stopping" % e)
+                stop = True
+                break
+            asked += 1
+            pages = ((body.get("paging") or {}).get("total")) or 1
+            found += [r.get("player") or {} for r in (body.get("response") or [])]
+            page += 1
+            if page <= min(pages, 4):
+                time.sleep(0.4)
+        if stop:
             break
-        except Exception as e:
-            print("could not reach the API (%s); stopping" % e)
-            break
-        asked += 1
-        found = [r.get("player") or {} for r in (body.get("response") or [])]
         pick = best(name, found)
         if pick and pick.get("id"):
             known[k] = {"id": str(pick["id"]), "name": pick.get("name"),
