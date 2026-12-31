@@ -3953,6 +3953,19 @@ async function checkPics(ctx) {
       return { off: [...new Set(off)], ragged: [...new Set(ragged)] };
     });
 
+    if (name === 'home') {
+      /* The board copies the eleven's pitch rather than drawing its own,
+         and a copy taken a moment too early holds eleven empty circles.
+         It did, for as long as it took Nikola to notice. */
+      const xi = await pg.evaluate(() => ({
+        slots: document.querySelectorAll('#ov-pitch .face').length,
+        shown: document.querySelectorAll('#ov-pitch .face.on').length,
+      }));
+      ok('the eleven on the board carries the same faces as its own page',
+         xi.slots > 8 && xi.shown === xi.slots,
+         xi.shown + ' of ' + xi.slots + ' circles have their man in them');
+    }
+
     ok(`${name}: every picture sits on the middle of its words`,
        r.off.length === 0, r.off.slice(0, 4).join('; '));
     ok(`${name}: a column of names reads down one edge`,

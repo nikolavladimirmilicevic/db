@@ -17,6 +17,10 @@ import settings as S
 import styles as STY
 
 PAGE = os.path.join(os.path.dirname(D), 'index.html')
+# The seven game plans moved out of the page and into tactics.js beside
+# it: 53KB that only the tactics page reads. Anything here that reads a
+# plan reads that file now.
+PLANS_FILE = os.path.join(os.path.dirname(D), 'tactics.js')
 DERIVED = ('riera-a', 'ferguson-2008', 'flick-433', 'enrique-433', 'paunovic-srb')
 WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five',
         6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
@@ -183,7 +187,7 @@ def check_years(ok):
 
 
 def main():
-    t = io.open(PAGE, encoding='utf-8').read()
+    t = io.open(PLANS_FILE, encoding='utf-8').read()
     logs = json.load(open(os.path.join(D, 'match_logs.json')))
     raws = json.load(open(os.path.join(D, 'plan_raw.json')))
     blk = blocks(t)

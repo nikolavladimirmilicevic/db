@@ -3854,3 +3854,46 @@ plainly had him: the service worker served the name shards from its cupboard
 first. They are a hundred bytes each and they change whenever a new man
 turns up, so a man added in the morning had no photograph until the second
 visit after it. They are asked for first now, cupboard second.
+
+## The player of a season, and 53KB out of the page (December 31, night)
+
+Nikola: the player of the season should be the captain of that season's
+eleven, the man at the top of it by the same reading that picks the eleven.
+It used to be whoever had the most goals and assists, which is a different
+question and usually a different man. Over the real sheet the two answers
+agree in none of the eight seasons.
+
+The eleven was only ever worked out on the way to drawing a pitch, so there
+was no way to ask who was top of it without one. `elevenOf(TOURS, SCORERS)`
+is that computation on its own; `buildTOTS` draws what it returns. It also
+remembers who played each man, so the card still reads "Alisson (Peđa)".
+
+A past season has to be worked out rather than read off a tab, so
+`tryLivePOTS` loads each season's tournaments and performances and runs
+them through the same machine. That is what `seasonData(year, quiet)` is
+for: the season pages already fetched and cached exactly this.
+
+`node tools/pots.mjs` prints both answers for every season off the real
+sheet, which is the only way to tell them apart: the stand-in sheet serves
+one season's data for every year, so the checks cannot.
+
+Two other things came out of this.
+
+A page-weight check failed at 443KB against a 440KB limit, and the honest
+fix was not to shave comments. The seven game plans were 53KB of
+index.html, an eighth of it, and only the Tactics page reads them: every
+visitor was paying for them on every visit. They are in `tactics.js` beside
+the page now, deferred, and cached with the shell. The page is 390KB.
+
+They are written with a helper, `P()`, that belongs to the tactics module
+and is private to it, so the file hands back a function that takes the
+helper rather than a bare array: `window.TACTICS_PLANS(P)`. The module asks
+for them when the page is first opened, and says so plainly if the file
+never arrived. `tools/check_data.py` and `tools/verify_plan.py` read the
+plans from there now.
+
+And Sergio Ramos had no photograph because the API files him as "Sergio
+Ramos García" while the sheet writes "Sergio Ramos", and the key forms went
+from the whole name to an initial and a surname with nothing in between.
+First name plus each later word is a key now, which is how a sheet writes a
+man whose legal name carries a second surname.

@@ -25,7 +25,7 @@ const CACHE = 'db-shell-v8';
    once to open it and once for each of these. The fetch handler already
    answers a navigation with the cached index.html, so one name is enough. */
 const SHELL = [
-  'index.html', 'manifest.webmanifest',
+  'index.html', 'tactics.js', 'manifest.webmanifest',
   /* The masthead and the mark used to be inside the page, which cost their
      bytes on every visit; out here they cost them once. The photo behind
      the hero is out here too and deliberately not in this list: it is

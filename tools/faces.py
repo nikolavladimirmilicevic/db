@@ -97,6 +97,7 @@ def keys_for(name):
         if len(w) < 3:
             continue
         out.append(parts[0][0] + w)   # l messi, k mbappe, d solanke
+        out.append(parts[0] + w)      # sergioramos, out of Sergio Ramos García
         out.append(w)                 # messi, mbappe, solanke
     # The first word as well. Brazilians play under theirs: the sheet says
     # ALISSON and the API says Alisson Becker. It collides often, with

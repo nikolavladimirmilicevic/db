@@ -310,7 +310,10 @@ for n,l,p,m in mine:
       m[0],m[1],m[2],'' if m[3] else ' (slot average)'))
 
 # 9 compare with what is published
-t=io.open('/home/claude/db/index.html',encoding='utf-8').read()
+# The plans live in tactics.js beside the page now, not in it.
+import os.path as _op
+_root=_op.dirname(_op.dirname(_op.abspath(__file__)))
+t=io.open(_op.join(_root,'tactics.js'),encoding='utf-8').read()
 blk=re.search(r"\{id:'"+PID+r"'.*?\]\},\n", t, re.S).group(0)
 pub=re.findall(r"P\('([^']+)','[^']*',\[(.*?)\]\s*,\s*\[(.*?)\],\s*\[(.*?)\]\)", blk)
 pub=[(n,)+tuple(tuple(x.strip().strip("'") for x in g.split(',')) for g in (b,a,d)) for n,b,a,d in pub]

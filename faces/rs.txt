@@ -1,1 +1,1 @@
-rsallai|26252;rsanches|513;rsanchez|18959:895,104963:5254,199824:797,7592:185,580784:;rskov|1298;rsnodgrass|18828;rsoldado|1375;rsoriano|30483;rsterling|645
+rsallai|26252;rsanches|513;rsanchez|18959:895,104963:5254,7592:185,199824:797,580784:;rskov|1298;rsnodgrass|18828;rsoldado|1375;rsoriano|30483;rsterling|645
