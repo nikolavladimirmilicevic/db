@@ -1071,7 +1071,18 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .tr-club .crest-slot{margin-right:0}
 .tr-club::before{content:"";display:inline-block;width:0;flex:none}
 .tr-club:not(:has(.crest-slot))::before{width:20px}
-.crest-slot.inline{margin:0 4px -3px 0}
+/* Sitting on the middle of the line rather than on its baseline. The
+   negative margin this used to carry was tuned for a bare image and
+   pushed the badge two and a half pixels below the words it stands in. */
+.crest-slot.inline{margin:0 4px 0 0;vertical-align:middle}
+.tr-bp .face,.up-bp .face{margin:0 4px 0 0;vertical-align:middle}
+.name-cell .nm{display:inline-flex;align-items:center}
+/* The badge costs the club column twenty-two pixels, which the narrowest
+   phone does not have to spare in a table of four columns. */
+@media(max-width:430px){.name-cell .crest-slot{width:14px!important;height:14px!important;margin-right:3px}}
+/* On the narrowest phone there is no room for it at all: four columns and
+   a club name already fill the line, so the badge stands down there. */
+@media(max-width:360px){#pp-season .name-cell .crest-slot{display:none}}
 #draw-page .row .badge.has-crest{background:transparent!important;padding:0;
  display:inline-flex;align-items:center;justify-content:center}
 #draw-page .row .badge.has-crest .crest-slot{width:24px;height:24px}
@@ -3136,7 +3147,7 @@ function renderUpcoming(){
       const teams=(t.allTeams||[]).slice().sort((a,b)=>(num(b.avg)||0)-(num(a.avg)||0));
       const cards=teams.map(tm=>{
         const lines=[["ATT",tm.lfw],["MID",tm.lmf],["DEF",tm.ldf]].filter(x=>x[1]).map(x=>`<span><i>${x[0]}</i> ${rate(x[1])}</span>`).join("");
-        const best=(tm.best||[]).map(b=>`<span class="up-bp"><em>${b.pos}</em> ${b.name}${b.rating?` ${rate(b.rating)}`:""}</span>`).join("");
+        const best=(tm.best||[]).map(b=>`<span class="up-bp"><em>${b.pos}</em> ${faceSlot(b.name,18,tm.club)}${b.name}${b.rating?` ${rate(b.rating)}`:""}</span>`).join("");
         const takers=(tm.by||"").split(" + ").map(x=>x.trim()).filter(Boolean);
         const taken=takers.length?`<div class="up-taken">${takers.map(n=>`<a class="up-taker nm-link" href="#player-${encodeURIComponent(n)}"><span class="up-kit" style="background:${kitColor(n)}"></span>${n}</a>`).join("")}</div>`:"";
         const cols=takers.map(n=>kitColor(n));
@@ -3158,7 +3169,7 @@ function renderLatest(){
   const catName={M:"Monthly",Q:"Quarterly",D:"Ad hoc",Y:"Annual"}[t.catCode]||t.cat||""; const catCls="cat-"+(t.catCode||"x");
   const podium=[...t.teams].filter(x=>x.place!=null).sort((a,b)=>a.place-b.place).slice(0,3);
   const medal=p=>p===1?"lp-1":p===2?"lp-2":p===3?"lp-3":"lp-x";
-  const rows=podium.map(x=>`<div class="lp ${medal(x.place)}"><span class="lp-pos">${x.place}</span><span class="lp-club">${x.club||""}</span><span class="lp-by">${plinkList(x.by)}</span></div>`).join("");
+  const rows=podium.map(x=>`<div class="lp ${medal(x.place)}"><span class="lp-pos">${x.place}</span><span class="lp-club">${x.club?crestImg(x.club,18,"inline"):""}${x.club||""}</span><span class="lp-by">${plinkList(x.by)}</span></div>`).join("");
   el.innerHTML=`<div class="latest-card">
     <div class="latest-head">
       <span class="latest-lab">Latest result</span>
@@ -3168,6 +3179,7 @@ function renderLatest(){
     </div>
     <div class="latest-podium">${rows}</div>
   </div>`;
+  paintCrests(el); paintFaces(el);
 }
 function renderTournsView(){
   const el=document.getElementById("tourns"); if(!el) return;
@@ -3455,7 +3467,7 @@ function renderTournaments(list, target="tourns", opts={}){
       ${t.teams.map(tm=>{
         const stars = tm.stars ? ` ${starRow(tm.stars)}` : "";
         const best = (opts.detailed && tm.best && tm.best.length)
-          ? `<span class="tr-best">${tm.best.map(b=>`<span class="tr-bp"><em>${b.pos}</em> ${b.name}${b.rating?` ${rate(b.rating)}`:""}</span>`).join("")}</span>` : "";
+          ? `<span class="tr-best">${tm.best.map(b=>`<span class="tr-bp"><em>${b.pos}</em> ${faceSlot(b.name,18,tm.club)}${b.name}${b.rating?` ${rate(b.rating)}`:""}</span>`).join("")}</span>` : "";
         return `<div class="tr">
           <span class="tr-place ${(tm.place>=1&&tm.place<=3)?'p'+tm.place:''}">${tm.place==null?'-':rankMark(tm.place)}</span>
           <span class="tr-main"><span class="tr-club">${crestImg(tm.club,20)}${tm.club}${stars}</span><span class="tr-by">${plinkList(tm.by)}</span>${best}</span>
@@ -4326,7 +4338,7 @@ function renderPlayer(nick){
   if(clubArr.length) seasonHtml += `<div class="sec-head"><div class="idx">CLUBS</div><div class="sec-title"><h2>Clubs This Season</h2><p>Points won, finishes and appearances.</p></div></div>`
     + `<div class="table-card"><table><thead><tr><th class="name">Club</th><th>Pts</th><th>Used</th><th class="club-fins-h">Finishes</th></tr></thead><tbody>`
     + clubArr.map(c=>{ const fins=c.g.map((n,i)=> n?(i<3?`${n}\u00d7<span class="rk rk-${i+1}">${i+1}</span>`:`${n}\u00d7${clubOrd[i]}`):"").filter(Boolean).join(" \u00b7 ")||"\u2014";
-        return `<tr><td class="name-cell"><span class="nm">${c.c}</span></td><td class="pts">${nf(c.pts)}</td><td>${c.n}</td><td class="club-fins">${fins}</td></tr>`; }).join("")
+        return `<tr><td class="name-cell"><span class="nm">${crestImg(c.c,18,"inline")}${c.c}</span></td><td class="pts">${nf(c.pts)}</td><td>${c.n}</td><td class="club-fins">${fins}</td></tr>`; }).join("")
     + `</tbody></table></div>`;
   /* Empty here had two causes and one silence: a player who has not turned
      out this season, and a sheet that never answered. The block simply
@@ -4634,9 +4646,10 @@ function fillOverview(){
   put("ov-last", last ? `<span class="ol-lab">Last out</span>`+
       `<b>${tr(last.name)}</b>`+
       (won ? `<span class="ol-won"><i style="background:${kitColor(first(won.by))}"></i>`+
-             `${won.by||""}${won.club?` <em>${won.club}</em>`:""}</span>` : "")+
+             `${won.by||""}${won.club?` <em>${crestImg(won.club,16,"inline")}${won.club}</em>`:""}</span>` : "")+
       (last.date ? `<span class="ol-date">${last.date}</span>` : "") : "");
 
+  paintCrests(document.getElementById("ov-last"));
   /* the eleven, as it already stands on its own page */
   const src = document.getElementById("tots-pitch");
   const pitch = src && src.querySelector(".xi-pitch");

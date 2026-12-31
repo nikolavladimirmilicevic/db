@@ -3574,3 +3574,41 @@ never does.
 
 Every name and every club he listed has a check of its own, and three of
 them check that the right man is found rather than merely a man.
+
+## Badges and faces in the rest of the places
+
+Clubs This Season on a player's page, the podium of the last tournament
+played, the club on the overview's last-out line, and the best men named
+on a tournament card and on a team on offer. A sweep looked for the rest:
+walk every page, take each element's own text, and ask the badge list
+whether it names a club. Nothing is bare now.
+
+The badges also sit on the middle of the line rather than below it. The
+negative margin they carried was tuned for a bare image and pushed them
+two and a half pixels under the words they stand in.
+
+Clubs This Season went five pixels over the box at three hundred and
+twenty across, because the badge costs that column twenty-two pixels. It
+is smaller under four hundred and thirty and stands down altogether under
+three hundred and sixty, where four columns and a club name already fill
+the line.
+
+## Igor Thiago, and the limit of what is here
+
+The cache files Brentford's striker as "Igor Nascimento Rodrigues" by his
+full name and "Thiago" by his playing one, and the sheet calls him Igor
+Thiago, which is neither: it is the first name of one and the whole of the
+other. The two names crossed are keys now, which is a pattern worth having
+because Brazilians are written that way often.
+
+The rest of what Nikola listed is a different matter, and no rule will fix
+it. Michele Marconi, Memphis Depay, Cristiano Ronaldo, Arya Yousefi,
+Julien Lopez, Bart Ramselaar, Alireza Jahanbakhsh: none of them is in the
+cache at all. It holds twenty-five thousand men from the leagues the other
+project follows, which are Europe's, and PES holds the world. Iran, Japan,
+Australia, Saudi Arabia, Brazil and the lower divisions of everywhere are
+simply not in it.
+
+Nothing here can reach API-Football to ask, so that gap stays until
+somebody does ask it. The tool to do it should take the names the site
+could not place, look up each one, and add what comes back to the shards.

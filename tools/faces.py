@@ -134,6 +134,16 @@ def main():
         for field in ("sq", "n"):
             for k in keys_for(v.get(field, "")):
                 put(k, pid)
+        # The two names crossed. Brentford's striker is "Igor Nascimento
+        # Rodrigues" by his full name and "Thiago" by his playing one, and
+        # the sheet calls him Igor Thiago, which is in neither: it is the
+        # first name of one and the whole of the other. Brazilians are
+        # written that way often enough to be worth the two extra keys.
+        short_name = fold(v.get("sq", ""))
+        full = fold(v.get("n", "")).split()
+        if short_name and " " not in short_name and full and full[0] != short_name:
+            put(full[0] + short_name, pid)
+            put(full[0][0] + short_name, pid)
     # A name nobody shares is written plainly. A name a few men share
     # carries their clubs, so the page can settle it by who was playing;
     # and they are written in order of how much football the cache has
