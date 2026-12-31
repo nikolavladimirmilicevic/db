@@ -56,6 +56,23 @@ def fold(s):
     return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
 
 
+def page_keys(name):
+    """The forms the page itself asks for, and only those.
+
+    faceKeys() in the page tries the whole name run together and then the
+    first initial with the last word, or the single word if that is all
+    there is. A shard holding every other way a name could be written is
+    75,000 lines for a sheet that names 1,889 men, so with --only the
+    shards are cut to what can actually be asked for.
+    """
+    parts = [p for p in fold(name).split() if p]
+    if not parts:
+        return []
+    if len(parts) == 1:
+        return [parts[0]]
+    return ["".join(parts), parts[0][0] + parts[-1]]
+
+
 def keys_for(name):
     """The ways the sheet might write a man, given one of the API's names.
 
@@ -203,6 +220,25 @@ def main():
     for k, pid in pinned.items():
         out.setdefault(k, pid)
     keys = out
+
+    # --only <sheet_names.json>: keep the keys the sheet can ask for. A
+    # name that turns up later is fetched by the job that watches the
+    # sheet, which is what makes this safe.
+    only = None
+    if "--only" in sys.argv:
+        at = sys.argv.index("--only") + 1
+        if at < len(sys.argv) and os.path.exists(sys.argv[at]):
+            names = json.load(io.open(sys.argv[at], encoding="utf-8"))
+            only = set()
+            for row in names.get("men", []):
+                for k in page_keys(row[0] if isinstance(row, list) else row):
+                    if k:
+                        only.add(k)
+            keys = {k: v for k, v in keys.items() if k in only}
+            print("kept %d keys of the %d the sheet can ask for" %
+                  (len(keys), len(only)))
+        else:
+            print("--only needs a sheet_names.json; keeping every key")
 
     shards = {}
     for k, v in keys.items():

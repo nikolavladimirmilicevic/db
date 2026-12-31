@@ -3820,3 +3820,37 @@ the stand-in sheet behind it and writes a full-height picture of a page to
 /tmp. Chromium will not go through this workspace's proxy, so the real
 sheet cannot be reached from a browser here; the stand-in fills the page
 instead, which is what makes a picture worth looking at.
+
+## The pictures keep themselves now (December 31, late)
+
+Two things were still true at this point: the repository carried 1,886
+badges for a sheet that names 377 clubs, and every new footballer still had
+to be noticed by eye and reported. Both are fixed by the same pair of
+changes, and neither would be safe without the other.
+
+`.github/workflows/pictures.yml` runs daily. It reads the sheet, opens the
+real page and asks its own lookups which of the names it cannot show, asks
+API-Football for those, rebuilds the shards, prunes, runs the checks and
+commits only if something changed. It needs one secret, API_FOOTBALL_KEY,
+under Settings > Secrets and variables > Actions; without it the job stops
+at the first fetch and says so, having changed nothing.
+
+`tools/prune.py` keeps what the site actually resolves to and removes the
+rest: 1,528 badges went, 3.8MB of them, and `tools/faces.py --write --only
+tools/sheet_names.json` cut the name shards from 75,000 keys to 3,172, which
+is 1.4MB down to 56KB. The git history still holds all of it; nothing here
+rewrites history.
+
+Pruning taught one thing worth writing down. The page finds a badge by the
+club's name, and failing that by any word no other club uses. Thin the index
+and that second rule changes under you: "Real Sociedad B" had been finding
+its badge through the word "sociedad", and lost it the moment "real" stopped
+being ambiguous enough to be ignored. So every club the sheet names now has
+an entry of its own, written from what it resolved to before anything was
+removed. The fallback is left for names the sheet has not seen yet.
+
+One more fix, from Nikola noticing Pascal Groß had no face when the file
+plainly had him: the service worker served the name shards from its cupboard
+first. They are a hundred bytes each and they change whenever a new man
+turns up, so a man added in the morning had no photograph until the second
+visit after it. They are asked for first now, cupboard second.

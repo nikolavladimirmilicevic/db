@@ -19,7 +19,7 @@
    without being told is worse off than one reading no table at all; a
    visitor reading last week's table and told so is better off than both. */
 
-const CACHE = 'db-shell-v7';
+const CACHE = 'db-shell-v8';
 /* './' used to be in here next to 'index.html'. They are the same half
    megabyte under two names, so a first visit fetched the page three times:
    once to open it and once for each of these. The fetch handler already
@@ -89,6 +89,28 @@ self.addEventListener('fetch', e => {
             hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined)
           )
         )
+    );
+    return;
+  }
+
+  /* The lists that say which picture belongs to whom are a different kind
+     of file from the rest. They are tiny, a hundred bytes or so each, and
+     they change whenever a new footballer or club turns up in the sheet.
+     Served from the cupboard first, a man whose photograph was added this
+     morning has none until the second visit after it, which is exactly how
+     Pascal Groß came to be missing a face that was sitting right there in
+     the file. Asked for first, found second. */
+  if (/^\/?(.*\/)?(faces\/|crests\/index\.txt|crests\/nations\.txt)/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

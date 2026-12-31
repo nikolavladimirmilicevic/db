@@ -1,0 +1,114 @@
+name: Pictures
+
+# New footballers and new clubs turn up in the sheet every time a tournament
+# is played, and until now each missing face was noticed by eye and reported
+# one at a time. This reads the sheet, asks the site itself which names it
+# cannot show, fetches those from API-Football and commits the result.
+#
+# It needs one secret: API_FOOTBALL_KEY, under Settings > Secrets and
+# variables > Actions. Without it the job stops at the first fetch and says
+# so, having changed nothing.
+
+on:
+  schedule:
+    - cron: '41 4 * * *'      # daily, 05:41 CET, well after any evening tournament
+    - cron: '23 19 * * 1'     # and a Monday evening backup, in case the daily was skipped
+  workflow_dispatch:          # the "Run workflow" button, for right now
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pictures
+  cancel-in-progress: false
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: What the tools need
+        run: |
+          pip install --quiet pillow
+          npm install --prefix /tmp/pw --no-save --no-package-lock playwright@1.64.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Read the sheet
+        run: python3 -I tools/unplaced.py
+
+      - name: Ask the site what it cannot show
+        env:
+          PLAYWRIGHT_PATH: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          node tools/unplaced.mjs | tail -20
+          echo "men still without a photograph: $(wc -l < tools/unplaced_men.txt)"
+          echo "clubs still without a badge:    $(wc -l < tools/unplaced_clubs.txt)"
+
+      - name: Find them
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          if [ -z "$APIFOOTBALL_KEY" ]; then
+            echo "No API_FOOTBALL_KEY secret is set, so nothing can be fetched."
+            echo "Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          # Clubs first: a man is often found through his club's squad, and
+          # that needs the club's id.
+          if [ -s tools/unplaced_clubs.txt ]; then
+            python3 -I tools/faces_fetch.py tools/unplaced_clubs.txt --clubs
+          fi
+          if [ -s tools/unplaced_men.txt ]; then
+            python3 -I tools/faces_fetch.py tools/unplaced_men.txt
+            python3 -I tools/faces_squads.py --write
+          fi
+          # Any country new to the sheet wears its flag like the rest.
+          python3 -I tools/flags.py --write
+
+      - name: Rebuild the lookups and keep only what is used
+        env:
+          PLAYWRIGHT_PATH: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          python3 -I tools/faces.py --write --only tools/sheet_names.json
+          node tools/unplaced.mjs | tail -4
+          python3 -I tools/prune.py --write
+
+      - name: Check the site still holds together
+        env:
+          PLAYWRIGHT_PATH: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          node tools/check.mjs live pics
+          python3 -I tools/check_data.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name  "Deaf Boys pictures"
+          git config user.email "noreply@github.com"
+          # The lists in tools/ are working notes, and committing them every
+          # day would be a commit a day saying nothing.
+          git add crests faces
+          if git diff --cached --quiet; then
+            echo "nothing new: every name in the sheet already has its picture"
+            exit 0
+          fi
+          men=$(wc -l < tools/unplaced_men.txt)
+          files=$(git diff --cached --name-only | wc -l)
+          {
+            echo "Pictures for the names the sheet gained"
+            echo
+            echo "$files files changed. $men men still have no photograph;"
+            echo "they are listed in tools/unplaced_men.txt with the club"
+            echo "and the season each was named in."
+          } > /tmp/msg
+          git commit -F /tmp/msg
+          git pull --rebase
+          git push

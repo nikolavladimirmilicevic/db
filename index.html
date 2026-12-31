@@ -459,10 +459,9 @@ a.year{text-decoration:none;color:inherit;display:block}
 .tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
 .year .row.none .v{color:var(--muted);font-weight:400;font-style:italic}
-/* The champion's photograph sits on the middle of his name, and the name
-   takes the rest of the line. */
-.year .row .v:has(.crew-pic){display:flex;align-items:center;gap:9px}
-.year .row .v .crew-pic{flex:none}
+/* The cards on the history page carry no photographs: a card is a year,
+   a champion and a player of the season, and a face in each of eleven of
+   them read as a row of buttons rather than as eleven seasons. */
 .raw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table.raw{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 table.raw.slim{min-width:0}
@@ -3613,7 +3612,7 @@ function renderHonours(){
     <div class="year ${h.current?'live':''} ${on?'clickable':''}">
       ${icon}
       <div class="yr">${yr}</div>
-      <div class="row"><div class="k">${champLabel}</div><div class="v">${(h.champ&&h.champ!=="?")?crewDot(h.champ,30):""}${plink(h.champ)}</div></div>
+      <div class="row"><div class="k">${champLabel}</div><div class="v">${plink(h.champ)}</div></div>
       ${(pots && pots!=="?")
         ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${potsHtml(pots)}</div></div>`
         /* The cards are all one height, so a season with nobody recorded
