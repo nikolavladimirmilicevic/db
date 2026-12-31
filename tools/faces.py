@@ -131,11 +131,21 @@ def main():
     # never heard of: see tools/faces_fetch.py. Their names go in as they
     # were asked for, which is how the sheet writes them.
     extra_path = os.path.join(ROOT, "faces", "extra.json")
+    # A man looked up by hand was looked up because the sheet names him,
+    # and under the spelling the sheet uses. That spelling is pinned: the
+    # cache holds eleven other Adriáns and a name eleven men share is
+    # thrown away below, which would lose the one man actually asked for.
+    # Only the exact spelling is pinned, never a bare surname from it, so
+    # pinning Claudio Bravo cannot take the face of another Bravo.
+    pinned = {}
     if os.path.exists(extra_path):
         for asked, got in json.load(io.open(extra_path, encoding="utf-8")).items():
             if got.get("id"):
                 for k in keys_for(asked):
                     put(k, got["id"])
+                exact = "".join(fold(asked).split())
+                if exact:
+                    pinned[exact] = got["id"]
                 people.setdefault(got["id"], {"n": got.get("name") or asked})
                 ids.add(got["id"])
 
@@ -172,11 +182,15 @@ def main():
 
     out = {}
     for k, ids in keys.items():
-        if len(ids) == 1:
+        if k in pinned:
+            out[k] = pinned[k]
+        elif len(ids) == 1:
             out[k] = ids[0]
         elif len(ids) <= 8:
             ids = sorted(ids, key=weight, reverse=True)
             out[k] = ",".join("%s:%s" % (i, club.get(i, "")) for i in ids)
+    for k, pid in pinned.items():
+        out.setdefault(k, pid)
     keys = out
 
     shards = {}

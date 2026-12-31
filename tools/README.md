@@ -3682,3 +3682,76 @@ wins only if it is clearly nearer than the next.
 fetches the badge, saves it as WebP beside the others and adds the name
 to crests/index.txt, so a new team in the sheet needs nothing else run
 afterwards.
+
+## Reading the sheet itself (December 31)
+
+The published sheet became readable from here once `docs.google.com` and
+`googleusercontent.com` were allowed, and that changes how the holes in the
+pictures get found. Until now Nikola reported them one at a time, from a row
+on the site with a blank where a face or a badge should be. Now the whole
+sheet is read at once:
+
+    python3 -I tools/unplaced.py      # every name in all 35 tabs
+    node tools/unplaced.mjs           # which of them the site cannot show
+
+`unplaced.py` walks every tab of every season, the legacy tabs and the ad hoc
+one, and writes `tools/sheet_names.json`: every footballer named, with the
+club he is named beside and the season he was named in. Reading the tabs by
+column name is the only safe way, because a tournaments tab repeats its
+header for every tournament in it, and a date row read with the previous
+block's columns turns into a club called "14.10.2025."
+
+`unplaced.mjs` then opens the real page with the real badge index and the
+real face shards and asks the page's own `crestSrc()` and `faceId()` about
+all of them. Nothing is reimplemented: an earlier Python copy of the lookup
+reported Atlético de Madrid as missing a badge it has had all along, because
+the copy did not drop the words the page drops.
+
+What that found, and what was done with it:
+
+- 1,889 men and 377 clubs are named in the sheet.
+- 612 men had no photograph and 102 clubs no badge.
+- `tools/faces_fetch.py` placed 504 of the men in 783 calls.
+- The same tool's `--clubs` mode, written for this, placed 86 of the clubs.
+  It needed two corrections. It was taking a club's women's team or its
+  under-19s when the men's side was not in the answers, so West Bromwich
+  Albion wore the badge of West Bromwich Albion W; `wrong_side()` now
+  refuses any answer marked W, II, B, U-something, Res. or Women unless
+  that is what was asked for. And a long name found nothing at all,
+  because the API holds "Rennes" where the sheet says "Stade Rennais FC",
+  so `club_terms()` tries the name, then its first two words, then its
+  longest word.
+- Seventeen clubs still would not come out of a search, and the loose
+  "nearest spelling" rule turned them into nonsense: Inter Milan matched
+  Inter de Minas and Grêmio matched a Portuguese side called
+  Portalegrense. Those were deleted, badge files and all. Each of the
+  seventeen was then looked up on its own, the candidates printed, and the
+  right one chosen by eye from the API's own answer: Wolverhampton
+  Wanderers is "Wolves" (39), West Bromwich Albion is "West Brom" (60),
+  Kasımpaşa is 1004 and answers only to a search for "pasa", the United
+  States are 2384 and answer to no search at all.
+- `tools/faces_squads.py` is new, and it is the one that does the work a
+  name search cannot. A search for "Adrián" or "Arthur" or "Claudio Bravo"
+  comes back with hundreds of answers and no way to choose, so the fetch
+  tool rightly refuses. But the sheet says the club and the season, and a
+  club's squad in a season is thirty men: inside it the name is usually
+  unique. That found 57 more, Claudio Bravo at Betis among them. It asks
+  for the squad of the season the row is from, because the current squad
+  only found ten of them: the rest had moved on years ago. The league year
+  is a year ahead of the API's season, since the league runs September to
+  August.
+- One more thing was quietly losing faces. A key that more than eight men
+  share is thrown away, which is right for a crowd and wrong for a man
+  looked up by hand: the cache holds eleven Adriáns, so the Adrián fetched
+  on purpose went in the bin with them. The exact spelling the sheet uses
+  is now pinned and survives the cull. Only that spelling, never a bare
+  surname taken from it, so pinning Claudio Bravo cannot take another
+  Bravo's face.
+
+Where it now stands: every one of the 377 clubs has its badge, and 1,834 of
+the 1,889 men have their photograph. The 55 left are names no evidence
+settles, mostly one-word Brazilian and Spanish names at clubs whose squad
+for that season the API does not hold. They are listed in
+`tools/unplaced_men.txt`, name, club and season, for whenever there is
+something better to go on. Nobody is guessed at: a wrong face is worse than
+none, which is what the first Alisson taught.

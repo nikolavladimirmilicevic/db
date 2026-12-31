@@ -47,6 +47,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "faces", "extra.json")
@@ -152,6 +154,157 @@ def apart(a, b):
     return prev[-1]
 
 
+# ---- clubs: a badge for a club or a country the cache never held ----
+
+CLUB_DROP = set("""fc afc ac acf as sc ssc cf cfc cd rcd ud sd rc us ss sv vfb
+vfl tsg fsv bsc sk nk hnk fk bk if cp bc ca ad ogc osc losc calcio club de the
+olympique stade balompie amsterdam rotterdam enschede alsace almelo""".split())
+
+
+def club_key(s):
+    """The key the page looks a badge up by, spelt the page's way."""
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = s.replace("&", " and ")
+    s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def club_key_short(s):
+    return " ".join(w for w in club_key(s).split()
+                    if w and w not in CLUB_DROP and not w.isdigit())
+
+
+OTHER_SIDE = re.compile(r"(^|\s)(w|w2|ii|b|u\d{2}|women|youth|reserves?)$",
+                        re.I)
+
+
+def wrong_side(found, asked):
+    """A club's women's team, youth team or reserves is not the club.
+
+    API-Football answers "West Bromwich Albion W" to a search for West
+    Bromwich Albion, and a badge for the women's side under the men's name
+    is simply a wrong badge.
+    """
+    if OTHER_SIDE.search(club_key(asked)):
+        return False            # if that is what was asked for, fine
+    return bool(OTHER_SIDE.search(club_key(found)))
+
+
+def club_terms(ks):
+    """What to search for, longest first.
+
+    The API matches a search against the name it holds, and the name it
+    holds is often shorter than the sheet's: "Stade Rennais FC" is "Rennes"
+    there. So a full name that finds nothing is tried again by its parts.
+    """
+    words = ks.split()
+    out = [ks]
+    if len(words) > 2:
+        out.append(" ".join(words[:2]))
+    if len(words) > 1:
+        out.append(max(words, key=len))
+        out.append(words[0])
+        out.append(words[-1])
+    seen, terms = set(), []
+    for w in out:
+        if len(w) >= 3 and w not in seen:
+            seen.add(w)
+            terms.append(w)
+    return terms
+
+
+def clubs(path, key):
+    """Ask the API for each club or country, and keep its badge.
+
+    A country is a team to API-Football as much as a club is, which is why
+    Iran and Japan can be looked up the same way as Brentford. The badge is
+    saved under the API's team id, and every spelling the sheet uses is
+    pointed at it, because the sheet writes "Turkiye" where the API writes
+    "Turkey".
+    """
+    want = [l.strip() for l in io.open(path, encoding="utf-8")
+            if l.strip() and not l.startswith("#")]
+    crests = os.path.join(ROOT, "crests")
+    os.makedirs(crests, exist_ok=True)
+    index = os.path.join(crests, "index.txt")
+    have = io.open(index, encoding="utf-8").read().strip() if os.path.exists(index) else ""
+    rows = dict(r.split("|", 1) for r in have.split(";") if "|" in r)
+
+    found = 0
+    for name in want:
+        k, ks = club_key(name), club_key_short(name)
+        if k in rows:
+            continue
+        pick, answers, stop = None, [], False
+        for term in club_terms(ks or k):
+            try:
+                body, _ = ask("/teams", {"search": term}, key)
+            except Exception as e:
+                print("could not reach the API (%s); stopping" % e)
+                stop = True
+                break
+            answers = [((a.get("team") or {})) for a in (body.get("response") or [])]
+            answers = [tm for tm in answers
+                       if tm.get("id") and not wrong_side(tm.get("name") or "", name)]
+            for tm in answers:
+                if club_key_short(tm.get("name") or "") == ks:
+                    pick = tm
+                    break
+            if not pick:
+                # A country's own name beats a club that merely contains it,
+                # and otherwise the nearest spelling of the lot.
+                best_d = 99
+                for tm in answers:
+                    d = apart(club_key_short(tm.get("name") or ""), ks)
+                    if tm.get("national") and d <= 3:
+                        best_d, pick = d, tm
+                        break
+                    if d < best_d:
+                        best_d, pick = d, tm
+                if pick and best_d > 4:
+                    pick = None
+            if not pick and len(answers) == 1:
+                # One answer to a distinctive word is an answer.
+                pick = answers[0]
+            if pick:
+                break
+            time.sleep(0.4)
+        if stop:
+            break
+        if not pick or not pick.get("id"):
+            print("  %-34s nothing certain among %d" % (name, len(answers)))
+            time.sleep(0.4)
+            continue
+        tid = str(pick["id"])
+        dest = os.path.join(crests, tid + ".webp")
+        if not os.path.exists(dest):
+            try:
+                logo = pick.get("logo") or ""
+                raw = urllib.request.urlopen(logo, timeout=40).read()
+                im = Image.open(io.BytesIO(raw)).convert("RGBA")
+                im.thumbnail((128, 128), Image.LANCZOS)
+                im.save(dest, "WEBP", quality=90, method=6)
+            except Exception as e:
+                print("  %-34s found %s but no badge (%s)" % (name, tid, e))
+                time.sleep(0.4)
+                continue
+        rows[k] = tid
+        if ks:
+            rows.setdefault(ks, tid)
+        found += 1
+        print("  %-34s %s (%s)" % (name, tid, pick.get("name")))
+        time.sleep(0.4)
+
+    io.open(index, "w", encoding="utf-8").write(
+        ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
+    io.open(os.path.join(HERE, "crest_map.txt"), "w", encoding="utf-8").write(
+        ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
+    print("\n%d new badges, %d names pointing at a badge in all"
+          % (found, len(rows)))
+    return 0
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -177,7 +330,9 @@ def main():
     for line in io.open(sys.argv[1], encoding="utf-8"):
         line = line.strip()
         if line and not line.startswith("#"):
-            names.append(line)
+            # tools/unplaced.mjs writes "name|club"; the club is there to
+            # read, not to search on, since a profile search takes a name.
+            names.append(line.split("|")[0].strip())
 
     known = {}
     if os.path.exists(OUT):
@@ -226,6 +381,10 @@ def main():
         if left is not None:
             sys.stdout.flush()
         time.sleep(0.4)      # the API asks for a gap between calls
+        if len(known) % 25 == 0:
+            os.makedirs(os.path.dirname(OUT), exist_ok=True)
+            io.open(OUT, "w", encoding="utf-8").write(
+                json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, "w", encoding="utf-8").write(

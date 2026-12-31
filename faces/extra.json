@@ -1,37 +1,3195 @@
 {
+ "abdumavlon abdujalilov": {
+  "asked": "2026-12-31",
+  "id": "73407",
+  "name": "A. Abdujalilov"
+ },
+ "adam lallana": {
+  "asked": "2026-12-31",
+  "id": "295",
+  "name": "A. Lallana"
+ },
+ "adam ounas": {
+  "asked": "2026-12-31",
+  "id": "327",
+  "name": "A. Ounas"
+ },
+ "adama soumaoro": {
+  "asked": "2026-12-31",
+  "id": "22227",
+  "name": "A. Soumaoro",
+  "via": "squad of Bologna FC 1909"
+ },
+ "aden flint": {
+  "asked": "2026-12-31",
+  "id": "19230",
+  "name": "A. Flint"
+ },
+ "aderllan santos": {
+  "asked": "2026-12-31",
+  "id": "44419",
+  "name": "Aderllan Santos"
+ },
+ "adil rami": {
+  "asked": "2026-12-31",
+  "id": "1906",
+  "name": "A. Rami"
+ },
+ "adis jahovic": {
+  "asked": "2026-12-31",
+  "id": "50017",
+  "name": "A. Jahović"
+ },
+ "adrian": {
+  "asked": "2026-12-31",
+  "id": "18812",
+  "name": "Adrián",
+  "via": "squad of Real Betis Balompié"
+ },
+ "adrian dalmau": {
+  "asked": "2026-12-31",
+  "id": "37268",
+  "name": "Adrián Dalmau"
+ },
+ "agustin bouzat": {
+  "asked": "2026-12-31",
+  "id": "6053",
+  "name": "A. Bouzat"
+ },
+ "ahmed basil fadhil": {
+  "asked": "2026-12-31",
+  "id": "104198",
+  "name": "Ali Bahjat Fadhil"
+ },
+ "ahmed hegazi": {
+  "asked": "2026-12-31",
+  "found": 1,
+  "id": "",
+  "name": ""
+ },
+ "ahmed hegazy": {
+  "asked": "2026-12-31",
+  "id": "19149",
+  "name": "Ahmed Hegazy",
+  "via": "squad of Egypt"
+ },
+ "aiden mcgeady": {
+  "asked": "2026-12-31",
+  "id": "19907",
+  "name": "A. McGeady"
+ },
+ "akram afif": {
+  "asked": "2026-12-31",
+  "id": "2544",
+  "name": "Akram Afif"
+ },
+ "alan dzagoev": {
+  "asked": "2026-12-31",
+  "id": "835",
+  "name": "A. Dzagoev"
+ },
+ "aleandro rosi": {
+  "asked": "2026-12-31",
+  "id": "31392",
+  "name": "A. Rosi"
+ },
+ "alejandro pozuelo": {
+  "asked": "2026-12-31",
+  "id": "50818",
+  "name": "Pozuelo"
+ },
+ "aleksandar kolarov": {
+  "asked": "2026-12-31",
+  "id": "771",
+  "name": "A. Kolarov"
+ },
+ "aleksandr maksimenko": {
+  "asked": "2026-12-31",
+  "id": "1764",
+  "name": "A. Maksimenko",
+  "via": "squad of Spartak Moscow"
+ },
+ "aleksandr selikhov": {
+  "asked": "2026-12-31",
+  "id": "1767",
+  "name": "A. Selikhov"
+ },
+ "alessandro matri": {
+  "asked": "2026-12-31",
+  "id": "30541",
+  "name": "A. Matri"
+ },
+ "alex cordaz": {
+  "asked": "2026-12-31",
+  "id": "30974",
+  "name": "A. Cordaz"
+ },
+ "alexander sorloth": {
+  "asked": "2026-12-31",
+  "found": 1,
+  "id": "",
+  "name": ""
+ },
+ "alexandre lacazette": {
+  "asked": "2026-12-31",
+  "id": "1467",
+  "name": "A. Lacazette"
+ },
+ "alexandre pato": {
+  "asked": "2026-12-31",
+  "id": "9972",
+  "name": "Alexandre Pato"
+ },
+ "alexandru epureanu": {
+  "asked": "2026-12-31",
+  "id": "49842",
+  "name": "A. Epureanu"
+ },
+ "alexis sanchez": {
+  "asked": "2026-12-31",
+  "id": "337944",
+  "name": "A. Sánchez"
+ },
+ "alfredo morelos": {
+  "asked": "2026-12-31",
+  "id": "1761",
+  "name": "A. Morelos"
+ },
+ "ali al habsi": {
+  "asked": "2026-12-31",
+  "id": "44326",
+  "name": "Ali Al Habsi"
+ },
+ "ali jasim": {
+  "asked": "2026-12-31",
+  "found": 34,
+  "id": "",
+  "name": ""
+ },
+ "alireza beiranvand": {
+  "asked": "2026-12-31",
+  "id": "2682",
+  "name": "A. Beiranvand"
+ },
  "alireza jahanbakhsh": {
   "asked": "2026-12-31",
   "id": "2700",
   "name": "A. Jahanbakhsh"
+ },
+ "allan": {
+  "asked": "2026-12-31",
+  "found": 226,
+  "id": "",
+  "name": ""
+ },
+ "allan mcgregor": {
+  "asked": "2026-12-31",
+  "id": "1737",
+  "name": "A. McGregor"
+ },
+ "altay bayindir": {
+  "asked": "2026-12-31",
+  "id": "380507",
+  "name": "A. Bayindir"
+ },
+ "anderson santamaria": {
+  "asked": "2026-12-31",
+  "id": "2423",
+  "name": "A. Santamaría"
+ },
+ "andre andre": {
+  "asked": "2026-12-31",
+  "id": "41153",
+  "name": "André André"
+ },
+ "andre ayew": {
+  "asked": "2026-12-31",
+  "id": "1370",
+  "name": "A. Ayew"
+ },
+ "andre pierre gignac": {
+  "asked": "2026-12-31",
+  "id": "35530",
+  "name": "A. Gignac"
+ },
+ "andre schurrle": {
+  "asked": "2026-12-31",
+  "id": "19031",
+  "name": "A. Schürrle"
+ },
+ "andrea consigli": {
+  "asked": "2026-12-31",
+  "id": "30516",
+  "name": "A. Consigli"
+ },
+ "andreas samaris": {
+  "asked": "2026-12-31",
+  "id": "577",
+  "name": "A. Samaris"
+ },
+ "andres guardado": {
+  "asked": "2026-12-31",
+  "id": "1573",
+  "name": "A. Guardado",
+  "via": "squad of Mexico"
+ },
+ "andres iniesta": {
+  "asked": "2026-12-31",
+  "id": "33243",
+  "name": "Andrés Iniesta"
+ },
+ "andres ricaurte": {
+  "asked": "2026-12-31",
+  "id": "13520",
+  "name": "A. Ricaurte"
+ },
+ "andres roa": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "andrey": {
+  "asked": "2026-12-31",
+  "found": 248,
+  "id": "",
+  "name": ""
+ },
+ "andrey lunev": {
+  "asked": "2026-12-31",
+  "id": "1197",
+  "name": "A. Lunev"
+ },
+ "andrii piatov": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "andrija balic": {
+  "asked": "2026-12-31",
+  "id": "37009",
+  "name": "A. Balić"
+ },
+ "andrija novakovich": {
+  "asked": "2026-12-31",
+  "found": 1,
+  "id": "",
+  "name": ""
+ },
+ "angel gonzalez": {
+  "asked": "2026-12-31",
+  "id": "172161",
+  "name": "Angel González"
+ },
+ "angel rodriguez": {
+  "asked": "2026-12-31",
+  "id": "47266",
+  "name": "Ángel Rodríguez",
+  "via": "squad of RCD Mallorca"
+ },
+ "angelo": {
+  "asked": "2026-12-31",
+  "id": "288055",
+  "name": "Ângelo",
+  "via": "squad of Al-Nassr FC"
+ },
+ "angelo ogbonna": {
+  "asked": "2026-12-31",
+  "id": "18817",
+  "name": "A. Ogbonna"
+ },
+ "anthony modeste": {
+  "asked": "2026-12-31",
+  "id": "24811",
+  "name": "A. Modeste",
+  "via": "squad of 1. FC Köln"
+ },
+ "anthony stewart": {
+  "asked": "2026-12-31",
+  "id": "20269",
+  "name": "A. Stewart",
+  "via": "squad of Aberdeen FC"
+ },
+ "anton shunin": {
+  "asked": "2026-12-31",
+  "id": "2618",
+  "name": "A. Shunin"
+ },
+ "antonio adan": {
+  "asked": "2026-12-31",
+  "id": "27",
+  "name": "Adán"
+ },
+ "antonio candreva": {
+  "asked": "2026-12-31",
+  "id": "202",
+  "name": "A. Candreva"
+ },
+ "antony silva": {
+  "asked": "2026-12-31",
+  "id": "64128",
+  "name": "Antony Silva de Aguiar"
+ },
+ "ari": {
+  "asked": "2026-12-31",
+  "id": "2091",
+  "name": "Ari",
+  "via": "squad of FK Krasnodar"
+ },
+ "artem dzyuba": {
+  "asked": "2026-12-31",
+  "id": "1223",
+  "name": "A. Dzyuba"
+ },
+ "arthur": {
+  "asked": "2026-12-31",
+  "id": "150",
+  "name": "Arthur",
+  "via": "squad of Juventus FC"
+ },
+ "arthur melo": {
+  "asked": "2026-12-31",
+  "id": "150",
+  "name": "Arthur",
+  "via": "squad of ACF Fiorentina"
  },
  "arya yousefi": {
   "asked": "2026-12-31",
   "id": "343405",
   "name": "A. Yousefi"
  },
+ "asier illarramendi": {
+  "asked": "2026-12-31",
+  "id": "47310",
+  "name": "Illarramendi"
+ },
+ "asmir begovic": {
+  "asked": "2026-12-31",
+  "id": "18858",
+  "name": "A. Begović"
+ },
+ "aytac kara": {
+  "asked": "2026-12-31",
+  "id": "50235",
+  "name": "A. Kara"
+ },
+ "baghdad bounedjah": {
+  "asked": "2026-12-31",
+  "id": "3176",
+  "name": "B. Bounedjah"
+ },
+ "barrie mckay": {
+  "asked": "2026-12-31",
+  "id": "19338",
+  "name": "B. McKay"
+ },
  "bart ramselaar": {
   "asked": "2026-12-31",
   "id": "238",
   "name": "B. Ramselaar"
+ },
+ "bas dost": {
+  "asked": "2026-12-31",
+  "id": "1497",
+  "name": "B. Dost"
+ },
+ "benedikt howedes": {
+  "asked": "2026-12-31",
+  "id": "469",
+  "name": "Benedikt Höwedes"
+ },
+ "benito raman": {
+  "asked": "2026-12-31",
+  "id": "25467",
+  "name": "B. Raman"
+ },
+ "benjamin corgnet": {
+  "asked": "2026-12-31",
+  "id": "22253",
+  "name": "Benjamin Corgnet"
+ },
+ "benoit costil": {
+  "asked": "2026-12-31",
+  "id": "1253",
+  "name": "B. Costil"
+ },
+ "bernabe barragan": {
+  "asked": "2026-12-31",
+  "id": "47211",
+  "name": "Bernabé Barragán"
+ },
+ "billy sharp": {
+  "asked": "2026-12-31",
+  "id": "19109",
+  "name": "B. Sharp"
+ },
+ "blaise matuidi": {
+  "asked": "2026-12-31",
+  "id": "869",
+  "name": "B. Matuidi"
+ },
+ "bono": {
+  "asked": "2026-12-31",
+  "found": 39,
+  "id": "",
+  "name": ""
+ },
+ "bostjan cesar": {
+  "asked": "2026-12-31",
+  "id": "30738",
+  "name": "B. Cesar"
+ },
+ "boualem khoukhi": {
+  "asked": "2026-12-31",
+  "id": "2532",
+  "name": "Boualem Khoukhi"
+ },
+ "brad guzan": {
+  "asked": "2026-12-31",
+  "id": "50869",
+  "name": "B. Guzan"
+ },
+ "braian cufre": {
+  "asked": "2026-12-31",
+  "id": "6048",
+  "name": "B. Cufré"
+ },
+ "branislav ivanovic": {
+  "asked": "2026-12-31",
+  "id": "1200",
+  "name": "B. Ivanović"
+ },
+ "bruno petkovic": {
+  "asked": "2026-12-31",
+  "id": "1331",
+  "name": "B. Petković"
+ },
+ "bubacarr sanneh": {
+  "asked": "2026-12-31",
+  "id": "1418",
+  "name": "Bubacarr Sanneh"
+ },
+ "camilo sanvezzo": {
+  "asked": "2026-12-31",
+  "id": "35985",
+  "name": "Camilo Sanvezzo"
+ },
+ "carlos mane": {
+  "asked": "2026-12-31",
+  "id": "24860",
+  "name": "Carlos Mané"
+ },
+ "carlos villanueva": {
+  "asked": "2026-12-31",
+  "found": 93,
+  "id": "",
+  "name": ""
+ },
+ "carlos vinicius": {
+  "asked": "2026-12-31",
+  "found": 612,
+  "id": "",
+  "name": ""
+ },
+ "carlos zambrano": {
+  "asked": "2026-12-31",
+  "id": "328828",
+  "name": "Carlos Zambrano"
+ },
+ "cecilio waterman": {
+  "asked": "2026-12-31",
+  "id": "51648",
+  "name": "C. Waterman"
+ },
+ "charles aranguiz": {
+  "asked": "2026-12-31",
+  "id": "974",
+  "name": "C. Aránguiz"
+ },
+ "charles kabore": {
+  "asked": "2026-12-31",
+  "id": "2082",
+  "name": "C. Kaboré"
+ },
+ "charlison benschop": {
+  "asked": "2026-12-31",
+  "id": "37241",
+  "name": "C. Benschop"
+ },
+ "chris brady": {
+  "asked": "2026-12-31",
+  "found": 40,
+  "id": "",
+  "name": ""
+ },
+ "christian bravo": {
+  "asked": "2026-12-31",
+  "found": 189,
+  "id": "",
+  "name": ""
+ },
+ "christian cueva": {
+  "asked": "2026-12-31",
+  "id": "2428",
+  "name": "C. Cueva"
+ },
+ "christian gentner": {
+  "asked": "2026-12-31",
+  "id": "26309",
+  "name": "C. Gentner"
+ },
+ "christian norgaard": {
+  "asked": "2026-12-31",
+  "found": 4,
+  "id": "",
+  "name": ""
+ },
+ "christoph kramer": {
+  "asked": "2026-12-31",
+  "id": "25637",
+  "name": "C. Kramer"
+ },
+ "christophe herelle": {
+  "asked": "2026-12-31",
+  "id": "22164",
+  "name": "C. Hérelle"
+ },
+ "claudio bravo": {
+  "asked": "2026-12-31",
+  "id": "614",
+  "name": "C. Bravo",
+  "via": "squad of Real Betis Balompié"
+ },
+ "claudio spinelli": {
+  "asked": "2026-12-31",
+  "id": "6735",
+  "name": "C. Spinelli"
+ },
+ "clement grenier": {
+  "asked": "2026-12-31",
+  "id": "2208",
+  "name": "C. Grenier"
+ },
+ "clinton n jie": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "conan ledesma": {
+  "asked": "2026-12-31",
+  "found": 73,
+  "id": "",
+  "name": ""
+ },
+ "cristian lucchetti": {
+  "asked": "2026-12-31",
+  "id": "6016",
+  "name": "C. Lucchetti"
  },
  "cristiano ronaldo": {
   "asked": "2026-12-31",
   "id": "874",
   "name": "Cristiano Ronaldo"
  },
+ "dakonam djene": {
+  "asked": "2026-12-31",
+  "id": "47250",
+  "name": "D. Dakonam",
+  "via": "squad of Getafe CF"
+ },
+ "daley sinkgraven": {
+  "asked": "2026-12-31",
+  "id": "536",
+  "name": "D. Sinkgraven"
+ },
+ "daniel bocanegra": {
+  "asked": "2026-12-31",
+  "id": "13280",
+  "name": "D. Bocanegra"
+ },
+ "daniel caligiuri": {
+  "asked": "2026-12-31",
+  "id": "410",
+  "name": "D. Caligiuri"
+ },
+ "daniel ciofani": {
+  "asked": "2026-12-31",
+  "id": "31092",
+  "name": "D. Ciofani"
+ },
+ "daniel sturridge": {
+  "asked": "2026-12-31",
+  "id": "308",
+  "name": "Daniel Andre Sturridge"
+ },
+ "danilo": {
+  "asked": "2026-12-31",
+  "id": "618",
+  "name": "Danilo",
+  "via": "squad of Juventus FC"
+ },
+ "danilo barcelos": {
+  "asked": "2026-12-31",
+  "id": "10552",
+  "name": "Danilo Barcelos"
+ },
+ "dante": {
+  "asked": "2026-12-31",
+  "id": "22163",
+  "name": "Dante",
+  "via": "squad of OGC Nice"
+ },
+ "dario benedetto": {
+  "asked": "2026-12-31",
+  "id": "2478",
+  "name": "D. Benedetto"
+ },
+ "david bingham": {
+  "asked": "2026-12-31",
+  "id": "51048",
+  "name": "D. Bingham"
+ },
+ "david jensen": {
+  "asked": "2026-12-31",
+  "id": "37164",
+  "name": "D. Jensen"
+ },
+ "david ospina": {
+  "asked": "2026-12-31",
+  "id": "313",
+  "name": "D. Ospina"
+ },
+ "david silva": {
+  "asked": "2026-12-31",
+  "id": "634",
+  "name": "David Silva",
+  "via": "squad of Real Sociedad"
+ },
+ "david villa": {
+  "asked": "2026-12-31",
+  "id": "33257",
+  "name": "David Villa"
+ },
+ "davide faraoni": {
+  "asked": "2026-12-31",
+  "id": "30922",
+  "name": "M. Faraoni",
+  "via": "squad of Hellas Verona"
+ },
+ "deandre yedlin": {
+  "asked": "2026-12-31",
+  "id": "18897",
+  "name": "D. Yedlin"
+ },
+ "dele alli": {
+  "asked": "2026-12-31",
+  "id": "172",
+  "name": "D. Alli"
+ },
+ "deyverson": {
+  "asked": "2026-12-31",
+  "id": "9934",
+  "name": "Deyverson"
+ },
+ "diadie samassekou": {
+  "asked": "2026-12-31",
+  "id": "1094",
+  "name": "D. Samassékou"
+ },
+ "diego falcinelli": {
+  "asked": "2026-12-31",
+  "id": "30487",
+  "name": "D. Falcinelli"
+ },
+ "diego godin": {
+  "asked": "2026-12-31",
+  "id": "32",
+  "name": "D. Godín"
+ },
+ "diego novaretti": {
+  "asked": "2026-12-31",
+  "id": "35967",
+  "name": "D. Novaretti"
+ },
+ "dimitri payet": {
+  "asked": "2026-12-31",
+  "id": "1912",
+  "name": "D. Payet"
+ },
+ "dimitrios siovas": {
+  "asked": "2026-12-31",
+  "id": "47409",
+  "name": "D. Siovas"
+ },
+ "diogo jota": {
+  "asked": "2026-12-31",
+  "id": "2678",
+  "name": "Diogo Jota"
+ },
+ "dion malone": {
+  "asked": "2026-12-31",
+  "id": "37935",
+  "name": "D. Malone"
+ },
+ "django warmerdam": {
+  "asked": "2026-12-31",
+  "id": "38119",
+  "name": "D. Warmerdam"
+ },
+ "domenico criscito": {
+  "asked": "2026-12-31",
+  "id": "30771",
+  "name": "D. Criscito"
+ },
+ "douglas friedrich": {
+  "asked": "2026-12-31",
+  "id": "10012",
+  "name": "Douglas Friedrich"
+ },
+ "dries mertens": {
+  "asked": "2026-12-31",
+  "id": "332",
+  "name": "D. Mertens"
+ },
+ "dwight gayle": {
+  "asked": "2026-12-31",
+  "id": "19166",
+  "name": "D. Gayle"
+ },
+ "eden hazard": {
+  "asked": "2026-12-31",
+  "id": "2296",
+  "name": "E. Hazard"
+ },
+ "eder balanta": {
+  "asked": "2026-12-31",
+  "id": "48371",
+  "name": "É. Balanta",
+  "via": "squad of FC Schalke 04"
+ },
+ "edgar badia": {
+  "asked": "2026-12-31",
+  "id": "46961",
+  "name": "Edgar Badia"
+ },
+ "eduardo salvio": {
+  "asked": "2026-12-31",
+  "id": "576",
+  "name": "E. Salvio"
+ },
+ "eduardo vargas": {
+  "asked": "2026-12-31",
+  "id": "479350",
+  "name": "E. Vargas"
+ },
+ "emanuele giaccherini": {
+  "asked": "2026-12-31",
+  "id": "30749",
+  "name": "Emanuele Giaccherini"
+ },
+ "emil forsberg": {
+  "asked": "2026-12-31",
+  "id": "1152",
+  "name": "E. Forsberg"
+ },
+ "emiliano rigoni": {
+  "asked": "2026-12-31",
+  "id": "1218",
+  "name": "E. Rigoni"
+ },
+ "emmanuel riviere": {
+  "asked": "2026-12-31",
+  "id": "20539",
+  "name": "E. Rivière"
+ },
+ "enzo kalinski": {
+  "asked": "2026-12-31",
+  "id": "6410",
+  "name": "E. Kalinski"
+ },
+ "eran zahavi": {
+  "asked": "2026-12-31",
+  "id": "12943",
+  "name": "E. Zahavi"
+ },
+ "erik pieters": {
+  "asked": "2026-12-31",
+  "id": "21383",
+  "name": "E. Pieters"
+ },
+ "ever banega": {
+  "asked": "2026-12-31",
+  "id": "2050",
+  "name": "É. Banega"
+ },
+ "evgeniy markov": {
+  "asked": "2026-12-31",
+  "id": "53668",
+  "name": "E. Markov"
+ },
+ "ezequiel cerutti": {
+  "asked": "2026-12-31",
+  "id": "6095",
+  "name": "E. Cerutti"
+ },
+ "ezequiel unsain": {
+  "asked": "2026-12-31",
+  "id": "5932",
+  "name": "E. Unsain"
+ },
+ "fabian frei": {
+  "asked": "2026-12-31",
+  "id": "48382",
+  "name": "F. Frei"
+ },
+ "fabian lustenberger": {
+  "asked": "2026-12-31",
+  "id": "25354",
+  "name": "F. Lustenberger"
+ },
+ "fabien farnolle": {
+  "asked": "2026-12-31",
+  "id": "3376",
+  "name": "F. Farnolle"
+ },
+ "fabio": {
+  "asked": "2026-12-31",
+  "id": "10080",
+  "name": "Fábio",
+  "via": "squad of Cruzeiro Esporte Clube"
+ },
+ "fabio borini": {
+  "asked": "2026-12-31",
+  "id": "1648",
+  "name": "F. Borini"
+ },
+ "fabio pisacane": {
+  "asked": "2026-12-31",
+  "id": "30555",
+  "name": "F. Pisacane"
+ },
+ "fabio quagliarella": {
+  "asked": "2026-12-31",
+  "id": "30463",
+  "name": "F. Quagliarella"
+ },
+ "facundo quignon": {
+  "asked": "2026-12-31",
+  "id": "6214",
+  "name": "F. Quignon"
+ },
+ "faitout maouassa": {
+  "asked": "2026-12-31",
+  "id": "21441",
+  "name": "F. Maouassa"
+ },
+ "federico fazio": {
+  "asked": "2026-12-31",
+  "id": "768",
+  "name": "F. Fazio"
+ },
+ "felipe": {
+  "asked": "2026-12-31",
+  "id": "371",
+  "name": "Felipe",
+  "via": "squad of Nottingham Forest"
+ },
+ "felipe jonatan": {
+  "asked": "2026-12-31",
+  "id": "9989",
+  "name": "Felipe Jonatan"
+ },
+ "fernando belluschi": {
+  "asked": "2026-12-31",
+  "id": "6614",
+  "name": "F. Belluschi"
+ },
+ "fernando gago": {
+  "asked": "2026-12-31",
+  "id": "74837",
+  "name": "F. Gago"
+ },
+ "fernando marquez": {
+  "asked": "2026-12-31",
+  "id": "5954",
+  "name": "F. Márquez",
+  "via": "squad of Defensa y Justicia"
+ },
+ "fernando muslera": {
+  "asked": "2026-12-31",
+  "id": "429",
+  "name": "F. Muslera"
+ },
+ "filippo falco": {
+  "asked": "2026-12-31",
+  "id": "31733",
+  "name": "F. Falco"
+ },
+ "finn surman": {
+  "asked": "2026-12-31",
+  "id": "210165",
+  "name": "F. Surman"
+ },
+ "florian niederlechner": {
+  "asked": "2026-12-31",
+  "id": "26257",
+  "name": "F. Niederlechner"
+ },
+ "fouad chafik": {
+  "asked": "2026-12-31",
+  "id": "21698",
+  "name": "Fouad Chafik"
+ },
+ "fousseni diabate": {
+  "asked": "2026-12-31",
+  "id": "50101",
+  "name": "F. Diabaté"
+ },
+ "fran sol": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "francesco caputo": {
+  "asked": "2026-12-31",
+  "id": "31060",
+  "name": "F. Caputo"
+ },
+ "francis amuzu": {
+  "asked": "2026-12-31",
+  "id": "1431",
+  "name": "F. Amuzu"
+ },
+ "francisco portillo": {
+  "asked": "2026-12-31",
+  "id": "47262",
+  "name": "Portillo"
+ },
+ "franck ribery": {
+  "asked": "2026-12-31",
+  "id": "515",
+  "name": "F. Ribéry"
+ },
+ "franco fragapane": {
+  "asked": "2026-12-31",
+  "id": "6128",
+  "name": "F. Fragapane"
+ },
+ "frank anguissa": {
+  "asked": "2026-12-31",
+  "id": "3406",
+  "name": "A. Zambo Anguissa",
+  "via": "squad of Cameroon"
+ },
+ "frederik ronnow": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "gabi": {
+  "asked": "2026-12-31",
+  "found": 84,
+  "id": "",
+  "name": ""
+ },
+ "gabriel": {
+  "asked": "2026-12-31",
+  "id": "22224",
+  "name": "Gabriel Magalhães",
+  "via": "squad of Arsenal FC"
+ },
+ "gabriel arias": {
+  "asked": "2026-12-31",
+  "id": "412430",
+  "name": "G. Arias"
+ },
+ "gabriel carabajal": {
+  "asked": "2026-12-31",
+  "id": "6471",
+  "name": "G. Carabajal"
+ },
+ "gaetano letizia": {
+  "asked": "2026-12-31",
+  "id": "30620",
+  "name": "G. Letizia"
+ },
+ "gareth bale": {
+  "asked": "2026-12-31",
+  "id": "758",
+  "name": "G. Bale"
+ },
+ "gaston pereiro": {
+  "asked": "2026-12-31",
+  "id": "237",
+  "name": "G. Pereiro"
+ },
+ "gaston ramirez": {
+  "asked": "2026-12-31",
+  "found": 779,
+  "id": "",
+  "name": ""
+ },
+ "gen shoji": {
+  "asked": "2026-12-31",
+  "id": "2596",
+  "name": "G. Shōji"
+ },
+ "george friend": {
+  "asked": "2026-12-31",
+  "id": "19231",
+  "name": "G. Friend"
+ },
+ "georginio wijnaldum": {
+  "asked": "2026-12-31",
+  "id": "300",
+  "name": "G. Wijnaldum"
+ },
+ "georgiy dzhikiya": {
+  "asked": "2026-12-31",
+  "id": "1772",
+  "name": "G. Dzhikiya"
+ },
+ "gerard deulofeu": {
+  "asked": "2026-12-31",
+  "id": "18809",
+  "name": "Deulofeu"
+ },
+ "gerard pique": {
+  "asked": "2026-12-31",
+  "id": "136",
+  "name": "Piqué"
+ },
+ "gervinho": {
+  "asked": "2026-12-31",
+  "id": "31032",
+  "name": "Y. Gervinho",
+  "via": "squad of Parma Calcio 1913"
+ },
+ "giacomo bonaventura": {
+  "asked": "2026-12-31",
+  "id": "1638",
+  "name": "G. Bonaventura"
+ },
+ "gianluca pegolo": {
+  "asked": "2026-12-31",
+  "id": "30517",
+  "name": "G. Pegolo"
+ },
+ "gibran lajud": {
+  "asked": "2026-12-31",
+  "id": "35674",
+  "name": "G. Lajud"
+ },
+ "giorgio chiellini": {
+  "asked": "2026-12-31",
+  "id": "856",
+  "name": "G. Chiellini"
+ },
+ "gonzalo escalante": {
+  "asked": "2026-12-31",
+  "id": "47388",
+  "name": "G. Escalante"
+ },
+ "gonzalo higuain": {
+  "asked": "2026-12-31",
+  "id": "2297",
+  "name": "G. Higuaín"
+ },
+ "greg stewart": {
+  "asked": "2026-12-31",
+  "id": "156651",
+  "name": "Greg Stewart"
+ },
+ "grzegorz krychowiak": {
+  "asked": "2026-12-31",
+  "id": "481",
+  "name": "G. Krychowiak"
+ },
+ "guido burgstaller": {
+  "asked": "2026-12-31",
+  "id": "420",
+  "name": "G. Burgstaller"
+ },
+ "guido herrera": {
+  "asked": "2026-12-31",
+  "id": "6225",
+  "name": "G. Herrera"
+ },
+ "guido pizarro": {
+  "asked": "2026-12-31",
+  "id": "35525",
+  "name": "G. Pizarro"
+ },
+ "guilherme": {
+  "asked": "2026-12-31",
+  "found": 642,
+  "id": "",
+  "name": ""
+ },
+ "guillaume hoarau": {
+  "asked": "2026-12-31",
+  "id": "960",
+  "name": "G. Hoarau"
+ },
+ "guillermo acosta": {
+  "asked": "2026-12-31",
+  "id": "6208",
+  "name": "G. Acosta"
+ },
+ "guillermo ochoa": {
+  "asked": "2026-12-31",
+  "id": "510644",
+  "name": "Guillermo Ochoa"
+ },
+ "gylfi sigurdsson": {
+  "asked": "2026-12-31",
+  "found": 37,
+  "id": "",
+  "name": ""
+ },
+ "hai yu": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "haris seferovic": {
+  "asked": "2026-12-31",
+  "id": "582",
+  "name": "H. Seferović",
+  "via": "squad of Switzerland"
+ },
+ "harun tekin": {
+  "asked": "2026-12-31",
+  "id": "1338",
+  "name": "H. Tekin"
+ },
+ "harvey cartwright": {
+  "asked": "2026-12-31",
+  "id": "275573",
+  "name": "H. Cartwright"
+ },
+ "hernan barcos": {
+  "asked": "2026-12-31",
+  "id": "13308",
+  "name": "H. Barcos"
+ },
+ "hernan galindez": {
+  "asked": "2026-12-31",
+  "id": "16380",
+  "name": "H. Galíndez"
+ },
+ "hernanes": {
+  "asked": "2026-12-31",
+  "id": "9959",
+  "name": "Hernanes"
+ },
+ "hiroki iikura": {
+  "asked": "2026-12-31",
+  "id": "33003",
+  "name": "H. Iikura"
+ },
+ "hirving lozano": {
+  "asked": "2026-12-31",
+  "id": "248",
+  "name": "H. Lozano"
+ },
+ "houssem aouar": {
+  "asked": "2026-12-31",
+  "id": "658",
+  "name": "H. Aouar"
+ },
+ "hugo mallo": {
+  "asked": "2026-12-31",
+  "id": "47432",
+  "name": "Hugo Mallo"
+ },
+ "iago falque": {
+  "asked": "2026-12-31",
+  "id": "30512",
+  "name": "Iago Falqué"
+ },
+ "ianis hagi": {
+  "asked": "2026-12-31",
+  "id": "43084",
+  "name": "I. Hagi"
+ },
+ "ibrahim amadou": {
+  "asked": "2026-12-31",
+  "id": "2049",
+  "name": "I. Amadou"
+ },
+ "ibrahim sabra": {
+  "asked": "2026-12-31",
+  "id": "432841",
+  "name": "Ibrahim Sabra"
+ },
+ "igor akinfeev": {
+  "asked": "2026-12-31",
+  "id": "821",
+  "name": "I. Akinfeev"
+ },
+ "iker muniain": {
+  "asked": "2026-12-31",
+  "id": "2672",
+  "name": "Muniain"
+ },
+ "ilija nestorovski": {
+  "asked": "2026-12-31",
+  "id": "31561",
+  "name": "I. Nestorovski"
+ },
+ "ismail koybasi": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "ismaily": {
+  "asked": "2026-12-31",
+  "id": "679",
+  "name": "Ismaily"
+ },
+ "iuri medeiros": {
+  "asked": "2026-12-31",
+  "id": "40409",
+  "name": "Iuri Medeiros"
+ },
+ "ivan marcano": {
+  "asked": "2026-12-31",
+  "id": "773",
+  "name": "Iván Marcano"
+ },
+ "ivan marcone": {
+  "asked": "2026-12-31",
+  "id": "2474",
+  "name": "I. Marcone"
+ },
+ "ivan rakitic": {
+  "asked": "2026-12-31",
+  "id": "149",
+  "name": "I. Rakitić"
+ },
+ "ivan zlobin": {
+  "asked": "2026-12-31",
+  "id": "558",
+  "name": "I. Zlobin"
+ },
+ "jack cork": {
+  "asked": "2026-12-31",
+  "id": "18922",
+  "name": "J. Cork"
+ },
+ "james rodriguez": {
+  "asked": "2026-12-31",
+  "id": "517",
+  "name": "J. Rodríguez"
+ },
+ "jan vertonghen": {
+  "asked": "2026-12-31",
+  "id": "170",
+  "name": "J. Vertonghen"
+ },
+ "jason": {
+  "asked": "2026-12-31",
+  "id": "47473",
+  "name": "Jason",
+  "via": "squad of Getafe CF"
+ },
+ "jason denayer": {
+  "asked": "2026-12-31",
+  "id": "649",
+  "name": "J. Denayer"
+ },
+ "jaume domenech": {
+  "asked": "2026-12-31",
+  "id": "911",
+  "name": "Jaume Doménech"
+ },
+ "javier mascherano": {
+  "asked": "2026-12-31",
+  "id": "13073",
+  "name": "J. Mascherano"
+ },
+ "javier pinola": {
+  "asked": "2026-12-31",
+  "id": "5992",
+  "name": "J. Pinola"
+ },
+ "jean": {
+  "asked": "2026-12-31",
+  "id": "9942",
+  "name": "Jean",
+  "via": "squad of São Paulo Futebol Clube"
+ },
+ "jean charles castelletto": {
+  "asked": "2026-12-31",
+  "id": "20545",
+  "name": "J. Castelletto"
+ },
+ "jean mota": {
+  "asked": "2026-12-31",
+  "id": "9997",
+  "name": "Jean Mota"
+ },
+ "jefferson farfan": {
+  "asked": "2026-12-31",
+  "id": "478",
+  "name": "Jefferson Agustín Farfán Guadalupe"
+ },
+ "jemerson": {
+  "asked": "2026-12-31",
+  "id": "96",
+  "name": "Jemerson"
+ },
+ "jens toornstra": {
+  "asked": "2026-12-31",
+  "id": "37156",
+  "name": "J. Toornstra"
+ },
+ "jeremy mathieu": {
+  "asked": "2026-12-31",
+  "id": "1480",
+  "name": "J. Mathieu"
+ },
+ "jesse lingard": {
+  "asked": "2026-12-31",
+  "id": "900",
+  "name": "J. Lingard"
+ },
+ "jesus navas": {
+  "asked": "2026-12-31",
+  "id": "2054",
+  "name": "Jesús Navas"
+ },
+ "jhonatan": {
+  "asked": "2026-12-31",
+  "id": "41115",
+  "name": "Jhonatan",
+  "via": "squad of Rio Ave FC"
+ },
+ "jimmy briand": {
+  "asked": "2026-12-31",
+  "id": "1273",
+  "name": "Jimmy Briand"
+ },
+ "joakim maehle": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "joaquin": {
+  "asked": "2026-12-31",
+  "id": "1579",
+  "name": "Joaquín",
+  "via": "squad of Real Betis Balompié"
+ },
+ "joe hart": {
+  "asked": "2026-12-31",
+  "id": "18908",
+  "name": "J. Hart",
+  "via": "squad of Celtic FC"
+ },
+ "joel graterol": {
+  "asked": "2026-12-31",
+  "id": "53093",
+  "name": "J. Graterol"
+ },
+ "joel robles": {
+  "asked": "2026-12-31",
+  "id": "1558",
+  "name": "Joel Robles"
+ },
+ "johny placide": {
+  "asked": "2026-12-31",
+  "id": "87789",
+  "name": "J. Placide"
+ },
+ "jonas hector": {
+  "asked": "2026-12-31",
+  "id": "24801",
+  "name": "J. Hector"
+ },
+ "jonathan bamba": {
+  "asked": "2026-12-31",
+  "id": "22235",
+  "name": "J. Bamba"
+ },
+ "jonathan dos santos": {
+  "asked": "2026-12-31",
+  "id": "2880",
+  "name": "J. dos Santos"
+ },
+ "jonathan howson": {
+  "asked": "2026-12-31",
+  "id": "19240",
+  "name": "J. Howson"
+ },
+ "jonjo shelvey": {
+  "asked": "2026-12-31",
+  "id": "18904",
+  "name": "J. Shelvey"
+ },
+ "jordan veretout": {
+  "asked": "2026-12-31",
+  "id": "30409",
+  "name": "J. Veretout"
+ },
+ "jorge": {
+  "asked": "2026-12-31",
+  "id": "9985",
+  "name": "Jorge",
+  "via": "squad of FC Basel 1893"
+ },
+ "jorman campuzano": {
+  "asked": "2026-12-31",
+  "id": "5972",
+  "name": "J. Campuzano"
+ },
+ "jorrit hendrix": {
+  "asked": "2026-12-31",
+  "id": "235",
+  "name": "J. Hendrix"
+ },
+ "jose callejon": {
+  "asked": "2026-12-31",
+  "id": "330",
+  "name": "José Callejón"
+ },
+ "jose fonte": {
+  "asked": "2026-12-31",
+  "id": "2675",
+  "name": "José Fonte"
+ },
+ "jose holebas": {
+  "asked": "2026-12-31",
+  "id": "18795",
+  "name": "José Holebas"
+ },
+ "jose sand": {
+  "asked": "2026-12-31",
+  "id": "6219",
+  "name": "J. Sand"
+ },
+ "jose sosa": {
+  "asked": "2026-12-31",
+  "id": "49887",
+  "name": "J. Sosa",
+  "via": "squad of Fenerbahce SK"
+ },
+ "joseba zaldua": {
+  "asked": "2026-12-31",
+  "id": "47307",
+  "name": "Joseba Zaldúa"
+ },
+ "josef martinez": {
+  "asked": "2026-12-31",
+  "id": "2460",
+  "name": "Josef Martínez"
+ },
+ "josuha guilavogui": {
+  "asked": "2026-12-31",
+  "id": "25410",
+  "name": "J. Guilavogui"
+ },
+ "jozabed sanchez": {
+  "asked": "2026-12-31",
+  "found": 1000,
+  "id": "",
+  "name": ""
+ },
+ "juan cazares": {
+  "asked": "2026-12-31",
+  "id": "9880",
+  "name": "J. Cazares"
+ },
+ "juan komar": {
+  "asked": "2026-12-31",
+  "id": "6229",
+  "name": "J. Komar"
+ },
+ "julian draxler": {
+  "asked": "2026-12-31",
+  "id": "267",
+  "name": "J. Draxler"
+ },
+ "julian velazquez": {
+  "asked": "2026-12-31",
+  "id": "35686",
+  "name": "J. Velázquez"
+ },
  "julien lopez": {
   "asked": "2026-12-31",
   "id": "20599",
   "name": "J. López"
+ },
+ "jun ho son": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "junior moraes": {
+  "asked": "2026-12-31",
+  "id": "701",
+  "name": "Júnior Moraes"
+ },
+ "junling yan": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "juraj kucka": {
+  "asked": "2026-12-31",
+  "id": "31023",
+  "name": "J. Kucka"
+ },
+ "kalifa coulibaly": {
+  "asked": "2026-12-31",
+  "id": "3344",
+  "name": "Kalifa Coulibaly"
+ },
+ "kamal sowah": {
+  "asked": "2026-12-31",
+  "id": "8789",
+  "name": "K. Sowah"
+ },
+ "kamil glik": {
+  "asked": "2026-12-31",
+  "id": "97",
+  "name": "K. Glik"
+ },
+ "karim bellarabi": {
+  "asked": "2026-12-31",
+  "id": "976",
+  "name": "K. Bellarabi"
+ },
+ "karim boudiaf": {
+  "asked": "2026-12-31",
+  "id": "2537",
+  "name": "Karim Boudiaf"
+ },
+ "karl toko ekambi": {
+  "asked": "2026-12-31",
+  "id": "1709",
+  "name": "K. Toko Ekambi"
+ },
+ "kerem demirbay": {
+  "asked": "2026-12-31",
+  "id": "717",
+  "name": "K. Demirbay"
+ },
+ "kevin gameiro": {
+  "asked": "2026-12-31",
+  "id": "933",
+  "name": "K. Gameiro"
+ },
+ "kevin strootman": {
+  "asked": "2026-12-31",
+  "id": "1916",
+  "name": "K. Strootman"
+ },
+ "kevin volland": {
+  "asked": "2026-12-31",
+  "id": "989",
+  "name": "K. Volland"
+ },
+ "keylor navas": {
+  "asked": "2026-12-31",
+  "id": "731",
+  "name": "K. Navas"
+ },
+ "kiko casilla": {
+  "asked": "2026-12-31",
+  "id": "19112",
+  "name": "Kiko Casilla"
+ },
+ "kingsley schindler": {
+  "asked": "2026-12-31",
+  "id": "24970",
+  "name": "K. Schindler"
+ },
+ "koen casteels": {
+  "asked": "2026-12-31",
+  "id": "2918",
+  "name": "K. Casteels"
+ },
+ "koffi djidji": {
+  "asked": "2026-12-31",
+  "id": "30499",
+  "name": "K. Djidji"
+ },
+ "konstantinos lamprou": {
+  "asked": "2026-12-31",
+  "id": "525",
+  "name": "K. Lamprou"
+ },
+ "krzysztof piatek": {
+  "asked": "2026-12-31",
+  "id": "1651",
+  "name": "K. Piątek"
+ },
+ "kyle bartley": {
+  "asked": "2026-12-31",
+  "id": "19146",
+  "name": "K. Bartley"
+ },
+ "lamine fanne": {
+  "asked": "2026-12-31",
+  "found": 4,
+  "id": "",
+  "name": ""
+ },
+ "lars stindl": {
+  "asked": "2026-12-31",
+  "id": "25639",
+  "name": "L. Stindl"
+ },
+ "lasse schone": {
+  "asked": "2026-12-31",
+  "id": "546",
+  "name": "L. Schöne"
+ },
+ "laurent koscielny": {
+  "asked": "2026-12-31",
+  "id": "1443",
+  "name": "Laurent Koscielny"
+ },
+ "lautaro giannetti": {
+  "asked": "2026-12-31",
+  "id": "6050",
+  "name": "L. Gianetti",
+  "via": "squad of Udinese Calcio"
+ },
+ "leo jardim": {
+  "asked": "2026-12-31",
+  "id": "41169",
+  "name": "Léo Jardim"
+ },
+ "leo matos": {
+  "asked": "2026-12-31",
+  "found": 209,
+  "id": "",
+  "name": ""
+ },
+ "leonardo bonucci": {
+  "asked": "2026-12-31",
+  "id": "853",
+  "name": "L. Bonucci"
+ },
+ "leonardo burian": {
+  "asked": "2026-12-31",
+  "id": "6633",
+  "name": "L. Burián"
+ },
+ "leonardo sigali": {
+  "asked": "2026-12-31",
+  "id": "5910",
+  "name": "L. Sigali"
+ },
+ "leonel di placido": {
+  "asked": "2026-12-31",
+  "id": "6201",
+  "name": "L. Di Plácido"
+ },
+ "leonel miranda": {
+  "asked": "2026-12-31",
+  "id": "5948",
+  "name": "L. Miranda"
+ },
+ "lex immers": {
+  "asked": "2026-12-31",
+  "id": "37934",
+  "name": "L. Immers"
+ },
+ "lior refaelov": {
+  "asked": "2026-12-31",
+  "id": "8461",
+  "name": "L. Refaelov"
+ },
+ "lisandro magallan": {
+  "asked": "2026-12-31",
+  "id": "534",
+  "name": "L. Magallán"
+ },
+ "ljubomir fejsa": {
+  "asked": "2026-12-31",
+  "id": "571",
+  "name": "L. Fejsa"
+ },
+ "lorenzo ariaudo": {
+  "asked": "2026-12-31",
+  "id": "31070",
+  "name": "L. Ariaudo"
+ },
+ "lorenzo tonelli": {
+  "asked": "2026-12-31",
+  "found": 6,
+  "id": "",
+  "name": ""
+ },
+ "luca antonelli": {
+  "asked": "2026-12-31",
+  "id": "31039",
+  "name": "Luca Antonelli"
+ },
+ "luca ceppitelli": {
+  "asked": "2026-12-31",
+  "id": "30549",
+  "name": "L. Ceppitelli"
+ },
+ "luca cigarini": {
+  "asked": "2026-12-31",
+  "id": "30560",
+  "name": "L. Cigarini"
+ },
+ "luca garritano": {
+  "asked": "2026-12-31",
+  "id": "31334",
+  "name": "L. Garritano"
+ },
+ "luca siligardi": {
+  "asked": "2026-12-31",
+  "id": "31034",
+  "name": "L. Siligardi"
+ },
+ "luca valzania": {
+  "asked": "2026-12-31",
+  "id": "31089",
+  "name": "L. Valzania"
+ },
+ "luca zuffi": {
+  "asked": "2026-12-31",
+  "id": "48388",
+  "name": "L. Zuffi"
+ },
+ "lucas alario": {
+  "asked": "2026-12-31",
+  "id": "982",
+  "name": "L. Alario"
+ },
+ "lucas barrios": {
+  "asked": "2026-12-31",
+  "id": "6188",
+  "name": "L. Barrios"
+ },
+ "lucas gamba": {
+  "asked": "2026-12-31",
+  "id": "6192",
+  "name": "L. Gamba"
+ },
+ "lucas moura": {
+  "asked": "2026-12-31",
+  "id": "178",
+  "name": "Lucas Moura",
+  "via": "squad of Tottenham Hotspur"
+ },
+ "lucas piazon": {
+  "asked": "2026-12-31",
+  "id": "30756",
+  "name": "Lucas Piazón"
+ },
+ "lucas pratto": {
+  "asked": "2026-12-31",
+  "id": "6014",
+  "name": "L. Pratto"
+ },
+ "ludovic butelle": {
+  "asked": "2026-12-31",
+  "id": "21136",
+  "name": "L. Butelle"
+ },
+ "luigi sepe": {
+  "asked": "2026-12-31",
+  "id": "31008",
+  "name": "L. Sepe"
+ },
+ "luis alberto": {
+  "asked": "2026-12-31",
+  "id": "1859",
+  "name": "Luis Alberto",
+  "via": "squad of SS Lazio"
+ },
+ "luis chavez": {
+  "asked": "2026-12-31",
+  "found": 245,
+  "id": "",
+  "name": ""
+ },
+ "luis maximiano": {
+  "asked": "2026-12-31",
+  "id": "1470",
+  "name": "Luís Maximiano"
+ },
+ "luis mejia": {
+  "asked": "2026-12-31",
+  "id": "2967",
+  "name": "L. Mejía",
+  "via": "squad of Panama"
+ },
+ "luis muriel": {
+  "asked": "2026-12-31",
+  "id": "2493",
+  "name": "L. Muriel"
+ },
+ "luiz gustavo": {
+  "asked": "2026-12-31",
+  "id": "1909",
+  "name": "Luiz Gustavo",
+  "via": "squad of Fenerbahce SK"
+ },
+ "luiz phellype": {
+  "asked": "2026-12-31",
+  "id": "1498",
+  "name": "Luiz Phellype"
+ },
+ "luka milivojevic": {
+  "asked": "2026-12-31",
+  "id": "18852",
+  "name": "L. Milivojević"
+ },
+ "lukasz fabianski": {
+  "asked": "2026-12-31",
+  "id": "2997",
+  "name": "Ł. Fabiański",
+  "via": "squad of West Ham United"
+ },
+ "lukasz skorupski": {
+  "asked": "2026-12-31",
+  "id": "2998",
+  "name": "Ł. Skorupski",
+  "via": "squad of Bologna FC 1909"
+ },
+ "mahmoud genesh": {
+  "asked": "2026-12-31",
+  "id": "550449",
+  "name": "M. Genesh"
+ },
+ "manera": {
+  "asked": "2026-12-31",
+  "found": 3,
+  "id": "",
+  "name": ""
+ },
+ "manolo reina": {
+  "asked": "2026-12-31",
+  "id": "46729",
+  "name": "Manolo Reina"
+ },
+ "manu kone": {
+  "asked": "2026-12-31",
+  "id": "22147",
+  "name": "M. Koné",
+  "via": "squad of AS Roma"
+ },
+ "marcelo barovero": {
+  "asked": "2026-12-31",
+  "id": "35535",
+  "name": "M. Barovero"
+ },
+ "marcelo brozovic": {
+  "asked": "2026-12-31",
+  "id": "201",
+  "name": "M. Brozović"
+ },
+ "marcelo grohe": {
+  "asked": "2026-12-31",
+  "id": "44592",
+  "name": "Marcelo Grohe"
+ },
+ "marco reus": {
+  "asked": "2026-12-31",
+  "id": "25",
+  "name": "M. Reus"
+ },
+ "marco verratti": {
+  "asked": "2026-12-31",
+  "id": "273",
+  "name": "M. Verratti"
+ },
+ "marcos peano": {
+  "asked": "2026-12-31",
+  "id": "6102",
+  "name": "M. Peano"
+ },
+ "mariano andujar": {
+  "asked": "2026-12-31",
+  "id": "6393",
+  "name": "M. Andújar"
+ },
+ "marijan cabraja": {
+  "asked": "2026-12-31",
+  "id": "14358",
+  "name": "M. Čabraja"
+ },
+ "mario balotelli": {
+  "asked": "2026-12-31",
+  "id": "1917",
+  "name": "M. Balotelli"
+ },
+ "mario gaspar": {
+  "asked": "2026-12-31",
+  "id": "1691",
+  "name": "Mario Gaspar"
+ },
+ "marlos": {
+  "asked": "2026-12-31",
+  "id": "694",
+  "name": "Marlos"
+ },
+ "marrony": {
+  "asked": "2026-12-31",
+  "id": "10574",
+  "name": "Marrony"
+ },
+ "martin aguirregabiria": {
+  "asked": "2026-12-31",
+  "id": "47354",
+  "name": "Martín Aguirregabiria"
+ },
+ "martin braithwaite": {
+  "asked": "2026-12-31",
+  "id": "2737",
+  "name": "M. Braithwaite"
+ },
+ "martin caceres": {
+  "asked": "2026-12-31",
+  "id": "854",
+  "name": "M. Cáceres",
+  "via": "squad of Los Angeles Galaxy"
+ },
+ "martin kelly": {
+  "asked": "2026-12-31",
+  "id": "18840",
+  "name": "M. Kelly"
+ },
+ "martin odegaard": {
+  "asked": "2026-12-31",
+  "found": 1,
+  "id": "",
+  "name": ""
+ },
+ "marvelous nakamba": {
+  "asked": "2026-12-31",
+  "id": "76",
+  "name": "M. Nakamba"
+ },
+ "mason holgate": {
+  "asked": "2026-12-31",
+  "id": "19150",
+  "name": "M. Holgate"
+ },
+ "mateo retegui": {
+  "asked": "2026-12-31",
+  "id": "6420",
+  "name": "M. Retegui"
+ },
+ "matheus": {
+  "asked": "2026-12-31",
+  "id": "41089",
+  "name": "Matheus",
+  "via": "squad of SC Braga"
+ },
+ "mathew leckie": {
+  "asked": "2026-12-31",
+  "id": "2751",
+  "name": "M. Leckie"
+ },
+ "matias caruzzo": {
+  "asked": "2026-12-31",
+  "id": "6500",
+  "name": "M. Caruzzo"
+ },
+ "matias de los santos": {
+  "asked": "2026-12-31",
+  "id": "13635",
+  "name": "M. de los Santos"
+ },
+ "matias melluso": {
+  "asked": "2026-12-31",
+  "id": "6431",
+  "name": "M. Melluso"
+ },
+ "matija nastasic": {
+  "asked": "2026-12-31",
+  "id": "403",
+  "name": "M. Nastasić"
+ },
+ "mats hummels": {
+  "asked": "2026-12-31",
+  "id": "501",
+  "name": "M. Hummels"
+ },
+ "mattijs branderhorst": {
+  "asked": "2026-12-31",
+  "id": "37359",
+  "name": "M. Branderhorst"
+ },
+ "mauro zarate": {
+  "asked": "2026-12-31",
+  "id": "5983",
+  "name": "M. Zárate"
+ },
+ "max clark": {
+  "asked": "2026-12-31",
+  "id": "37115",
+  "name": "M. Clark"
+ },
+ "max kruse": {
+  "asked": "2026-12-31",
+  "id": "25329",
+  "name": "M. Kruse",
+  "via": "squad of Fenerbahce SK"
+ },
+ "maxime crepeau": {
+  "asked": "2026-12-31",
+  "id": "51274",
+  "name": "M. Crépeau"
+ },
+ "maxime gonalons": {
+  "asked": "2026-12-31",
+  "id": "2051",
+  "name": "M. Gonalons"
+ },
+ "maya yoshida": {
+  "asked": "2026-12-31",
+  "id": "18944",
+  "name": "M. Yoshida"
+ },
+ "medhi benatia": {
+  "asked": "2026-12-31",
+  "id": "2708",
+  "name": "M. Benatia"
+ },
+ "mehdi carcela gonzalez": {
+  "asked": "2026-12-31",
+  "id": "2112",
+  "name": "M. Carcela-González"
  },
  "memphis depay": {
   "asked": "2026-12-31",
   "id": "667",
   "name": "M. Depay"
  },
+ "mesut ozil": {
+  "asked": "2026-12-31",
+  "id": "1458",
+  "name": "M. Özil"
+ },
+ "mevlut erdinc": {
+  "asked": "2026-12-31",
+  "id": "49985",
+  "name": "M. Erdinç"
+ },
+ "michael agazzi": {
+  "asked": "2026-12-31",
+  "id": "31598",
+  "name": "M. Agazzi"
+ },
+ "michael bradley": {
+  "asked": "2026-12-31",
+  "id": "50810",
+  "name": "M. Bradley"
+ },
+ "michael lang": {
+  "asked": "2026-12-31",
+  "id": "7235",
+  "name": "M. Lang"
+ },
+ "michael ngadeu": {
+  "asked": "2026-12-31",
+  "id": "1241",
+  "name": "M. Ngadeu"
+ },
+ "michel vlap": {
+  "asked": "2026-12-31",
+  "id": "36982",
+  "name": "M. Vlap"
+ },
  "michele marconi": {
   "asked": "2026-12-31",
   "id": "30727",
   "name": "M. Marconi"
+ },
+ "miguel almiron": {
+  "asked": "2026-12-31",
+  "id": "2507",
+  "name": "M. Almirón",
+  "via": "squad of Paraguay"
+ },
+ "miguel angel moya": {
+  "asked": "2026-12-31",
+  "id": "47295",
+  "name": "Moyà"
+ },
+ "miguel veloso": {
+  "asked": "2026-12-31",
+  "id": "30781",
+  "name": "Miguel Veloso"
+ },
+ "milan badelj": {
+  "asked": "2026-12-31",
+  "id": "1850",
+  "name": "M. Badelj"
+ },
+ "milan borjan": {
+  "asked": "2026-12-31",
+  "id": "336",
+  "name": "M. Borjan"
+ },
+ "miralem pjanic": {
+  "asked": "2026-12-31",
+  "id": "872",
+  "name": "M. Pjanić"
+ },
+ "miralem sulejmani": {
+  "asked": "2026-12-31",
+  "id": "958",
+  "name": "M. Sulejmani"
+ },
+ "miroslav stoch": {
+  "asked": "2026-12-31",
+  "id": "1244",
+  "name": "Miroslav Stoch"
+ },
+ "mohamed elneny": {
+  "asked": "2026-12-31",
+  "id": "1452",
+  "name": "Mohamed Elneny"
+ },
+ "mohamed ihattaren": {
+  "asked": "2026-12-31",
+  "id": "236",
+  "name": "M. Ihattaren"
+ },
+ "moussa marega": {
+  "asked": "2026-12-31",
+  "id": "393",
+  "name": "M. Marega"
+ },
+ "nabil fekir": {
+  "asked": "2026-12-31",
+  "id": "668",
+  "name": "N. Fekir"
+ },
+ "nacho monreal": {
+  "asked": "2026-12-31",
+  "id": "1447",
+  "name": "Nacho Monreal"
+ },
+ "nahuel guzman": {
+  "asked": "2026-12-31",
+  "id": "35507",
+  "name": "N. Guzmán"
+ },
+ "nestor araujo": {
+  "asked": "2026-12-31",
+  "id": "2870",
+  "name": "N. Araújo"
+ },
+ "neto": {
+  "asked": "2026-12-31",
+  "id": "912",
+  "name": "Neto",
+  "via": "squad of AFC Bournemouth"
+ },
+ "neven subotic": {
+  "asked": "2026-12-31",
+  "id": "22091",
+  "name": "N. Subotić"
+ },
+ "neymar": {
+  "asked": "2026-12-31",
+  "id": "276",
+  "name": "Neymar"
+ },
+ "nick powell": {
+  "asked": "2026-12-31",
+  "id": "19562",
+  "name": "N. Powell"
+ },
+ "nico gaitan": {
+  "asked": "2026-12-31",
+  "id": "50907",
+  "name": "N. Gaitán",
+  "via": "squad of SC Braga"
+ },
+ "nicola sansone": {
+  "asked": "2026-12-31",
+  "id": "30490",
+  "name": "N. Sansone"
+ },
+ "nicolas de preville": {
+  "asked": "2026-12-31",
+  "id": "1275",
+  "name": "N. de Préville"
+ },
+ "nicolas lodeiro": {
+  "asked": "2026-12-31",
+  "id": "2613",
+  "name": "N. Lodeiro"
+ },
+ "nicolas n koulou": {
+  "asked": "2026-12-31",
+  "found": 10,
+  "id": "",
+  "name": ""
+ },
+ "nicolas navarro": {
+  "asked": "2026-12-31",
+  "id": "69121",
+  "name": "Nicolás Navarro"
+ },
+ "nicolas pasquini": {
+  "asked": "2026-12-31",
+  "id": "6213",
+  "name": "N. Pasquini"
+ },
+ "nicolas sanchez": {
+  "asked": "2026-12-31",
+  "id": "35541",
+  "name": "N. Sánchez",
+  "via": "squad of CF Monterrey"
+ },
+ "nicolas spolli": {
+  "asked": "2026-12-31",
+  "id": "30985",
+  "name": "N. Spolli"
+ },
+ "nikola kalinic": {
+  "asked": "2026-12-31",
+  "id": "57",
+  "name": "N. Kalinić"
+ },
+ "nikolay komlichenko": {
+  "asked": "2026-12-31",
+  "id": "66261",
+  "name": "N. Komlichenko"
+ },
+ "nino paraiba": {
+  "asked": "2026-12-31",
+  "found": 30,
+  "id": "",
+  "name": ""
+ },
+ "nuno moreira": {
+  "asked": "2026-12-31",
+  "id": "163260",
+  "name": "Nuno Moreira",
+  "via": "squad of FC Vizela"
+ },
+ "nuno sequeira": {
+  "asked": "2026-12-31",
+  "id": "41097",
+  "name": "Nuno Sequeira"
+ },
+ "odise roshi": {
+  "asked": "2026-12-31",
+  "id": "53551",
+  "name": "O. Roshi"
+ },
+ "oguzhan ozyakup": {
+  "asked": "2026-12-31",
+  "id": "1993",
+  "name": "O. Özyakup"
+ },
+ "oier olazabal": {
+  "asked": "2026-12-31",
+  "id": "47449",
+  "name": "Oier",
+  "via": "squad of Levante UD"
+ },
+ "omar abdulrahman": {
+  "asked": "2026-12-31",
+  "found": 216,
+  "id": "",
+  "name": ""
+ },
+ "omar al soma": {
+  "asked": "2026-12-31",
+  "found": 49,
+  "id": "",
+  "name": ""
+ },
+ "orestis karnezis": {
+  "asked": "2026-12-31",
+  "id": "311",
+  "name": "O. Karnezis"
+ },
+ "orjan nyland": {
+  "asked": "2026-12-31",
+  "id": "19172",
+  "name": "Ø. Nyland",
+  "via": "squad of AFC Bournemouth"
+ },
+ "oscar": {
+  "asked": "2026-12-31",
+  "found": 572,
+  "id": "",
+  "name": ""
+ },
+ "oscar rodriguez": {
+  "asked": "2026-12-31",
+  "id": "47416",
+  "name": "Óscar Rodríguez"
+ },
+ "oussama haddadi": {
+  "asked": "2026-12-31",
+  "id": "2946",
+  "name": "O. Haddadi"
+ },
+ "oussama tannane": {
+  "asked": "2026-12-31",
+  "id": "37191",
+  "name": "O. Tannane"
+ },
+ "pablo": {
+  "asked": "2026-12-31",
+  "id": "9976",
+  "name": "Pablo",
+  "via": "squad of São Paulo Futebol Clube"
+ },
+ "pablo ceppelini": {
+  "asked": "2026-12-31",
+  "id": "13293",
+  "name": "P. Ceppelini"
+ },
+ "paolo guerrero": {
+  "asked": "2026-12-31",
+  "id": "186264",
+  "name": "Pablo Guerrero"
+ },
+ "pasquale schiattarella": {
+  "asked": "2026-12-31",
+  "id": "30871",
+  "name": "P. Schiattarella"
+ },
+ "paul bernardoni": {
+  "asked": "2026-12-31",
+  "id": "21425",
+  "name": "P. Bernardoni"
+ },
+ "pedro": {
+  "asked": "2026-12-31",
+  "id": "2299",
+  "name": "Pedro",
+  "via": "squad of SS Lazio"
+ },
+ "pedro gallese": {
+  "asked": "2026-12-31",
+  "id": "2417",
+  "name": "P. Gallese"
+ },
+ "pepe reina": {
+  "asked": "2026-12-31",
+  "id": "1624",
+  "name": "Pepe Reina"
+ },
+ "philippe coutinho": {
+  "asked": "2026-12-31",
+  "id": "147",
+  "name": "Philippe Coutinho"
+ },
+ "pierre bengtsson": {
+  "asked": "2026-12-31",
+  "id": "1284",
+  "name": "P. Bengtsson"
+ },
+ "pizzi": {
+  "asked": "2026-12-31",
+  "id": "572",
+  "name": "Pizzi"
+ },
+ "predrag rajkovic": {
+  "asked": "2026-12-31",
+  "id": "2814",
+  "name": "P. Rajković"
+ },
+ "przemyslaw placheta": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "quentin westberg": {
+  "asked": "2026-12-31",
+  "id": "50802",
+  "name": "Q. Westberg"
+ },
+ "quincy promes": {
+  "asked": "2026-12-31",
+  "id": "2062",
+  "name": "Q. Promes"
+ },
+ "rachid alioui": {
+  "asked": "2026-12-31",
+  "id": "2718",
+  "name": "R. Alioui"
+ },
+ "radja nainggolan": {
+  "asked": "2026-12-31",
+  "id": "205",
+  "name": "R. Nainggolan"
+ },
+ "rafa silva": {
+  "asked": "2026-12-31",
+  "id": "13063",
+  "name": "Rafa Silva"
+ },
+ "rafael toloi": {
+  "asked": "2026-12-31",
+  "id": "30429",
+  "name": "R. Tolói"
+ },
+ "rafal gikiewicz": {
+  "asked": "2026-12-31",
+  "id": "24837",
+  "name": "R. Gikiewicz"
+ },
+ "raffaele maiello": {
+  "asked": "2026-12-31",
+  "id": "31086",
+  "name": "R. Maiello"
+ },
+ "rajaei ayed": {
+  "asked": "2026-12-31",
+  "id": "104242",
+  "name": "Rajaei Ayed"
+ },
+ "ralf fahrmann": {
+  "asked": "2026-12-31",
+  "id": "396",
+  "name": "R. Fährmann"
+ },
+ "ramazan kose": {
+  "asked": "2026-12-31",
+  "id": "50052",
+  "name": "R. Köse"
+ },
+ "raphael varane": {
+  "asked": "2026-12-31",
+  "id": "742",
+  "name": "R. Varane"
+ },
+ "raul": {
+  "asked": "2026-12-31",
+  "found": 616,
+  "id": "",
+  "name": ""
+ },
+ "raul de tomas": {
+  "asked": "2026-12-31",
+  "id": "47551",
+  "name": "Raúl de Tomás"
+ },
+ "raul silva": {
+  "asked": "2026-12-31",
+  "id": "41096",
+  "name": "Raúl Silva"
+ },
+ "renato tapia": {
+  "asked": "2026-12-31",
+  "id": "2433",
+  "name": "R. Tapia"
+ },
+ "rever": {
+  "asked": "2026-12-31",
+  "id": "9863",
+  "name": "Réver"
+ },
+ "ricardo alvarez": {
+  "asked": "2026-12-31",
+  "found": 702,
+  "id": "",
+  "name": ""
+ },
+ "ricardo pereira": {
+  "asked": "2026-12-31",
+  "id": "18771",
+  "name": "Ricardo Pereira"
+ },
+ "ricardo quaresma": {
+  "asked": "2026-12-31",
+  "id": "1989",
+  "name": "Ricardo Andrade Quaresma Bernardo"
+ },
+ "richard ofori": {
+  "asked": "2026-12-31",
+  "id": "96651",
+  "name": "R. Ofori"
+ },
+ "richmond boakye": {
+  "asked": "2026-12-31",
+  "id": "363",
+  "name": "R. Boakye"
+ },
+ "rick karsdorp": {
+  "asked": "2026-12-31",
+  "id": "770",
+  "name": "R. Karsdorp"
+ },
+ "riqui puig": {
+  "asked": "2026-12-31",
+  "id": "148",
+  "name": "Riqui Puig"
+ },
+ "rober pier": {
+  "asked": "2026-12-31",
+  "id": "47460",
+  "name": "Róber Pier"
+ },
+ "robert arboleda": {
+  "asked": "2026-12-31",
+  "id": "2571",
+  "name": "R. Arboleda"
+ },
+ "robert snodgrass": {
+  "asked": "2026-12-31",
+  "id": "18828",
+  "name": "R. Snodgrass"
+ },
+ "robert zwinkels": {
+  "asked": "2026-12-31",
+  "id": "37920",
+  "name": "Robert Zwinkels"
+ },
+ "roberto": {
+  "asked": "2026-12-31",
+  "found": 580,
+  "id": "",
+  "name": ""
+ },
+ "roberto firmino": {
+  "asked": "2026-12-31",
+  "id": "302",
+  "name": "Roberto Firmino"
+ },
+ "roberto rosales": {
+  "asked": "2026-12-31",
+  "id": "2444",
+  "name": "R. Rosales"
+ },
+ "roberto soldado": {
+  "asked": "2026-12-31",
+  "id": "1375",
+  "name": "Soldado"
+ },
+ "roberto soriano": {
+  "asked": "2026-12-31",
+  "id": "30483",
+  "name": "R. Soriano"
+ },
+ "robinho": {
+  "asked": "2026-12-31",
+  "found": 43,
+  "id": "",
+  "name": ""
+ },
+ "rodrigo": {
+  "asked": "2026-12-31",
+  "found": 915,
+  "id": "",
+  "name": ""
+ },
+ "rodrigo becao": {
+  "asked": "2026-12-31",
+  "id": "829",
+  "name": "Rodrigo Becão"
+ },
+ "rogelio funes mori": {
+  "asked": "2026-12-31",
+  "id": "35552",
+  "name": "R. Funes Mori"
+ },
+ "roger assale": {
+  "asked": "2026-12-31",
+  "id": "959",
+  "name": "R. Assalé"
+ },
+ "romain hamouma": {
+  "asked": "2026-12-31",
+  "id": "22095",
+  "name": "R. Hamouma"
+ },
+ "roman burki": {
+  "asked": "2026-12-31",
+  "id": "1",
+  "name": "R. Bürki"
+ },
+ "roman zobnin": {
+  "asked": "2026-12-31",
+  "id": "1792",
+  "name": "R. Zobnin"
+ },
+ "ronald matarrita": {
+  "asked": "2026-12-31",
+  "id": "2834",
+  "name": "R. Matarrita"
+ },
+ "roque mesa": {
+  "asked": "2026-12-31",
+  "id": "2053",
+  "name": "Roque Mesa"
+ },
+ "ruben botta": {
+  "asked": "2026-12-31",
+  "id": "6615",
+  "name": "R. Botta"
+ },
+ "ruben lameiras": {
+  "asked": "2026-12-31",
+  "id": "20405",
+  "name": "Rúben Lameiras"
+ },
+ "rui fonte": {
+  "asked": "2026-12-31",
+  "id": "22237",
+  "name": "Rui Fonte"
+ },
+ "rui patricio": {
+  "asked": "2026-12-31",
+  "id": "2674",
+  "name": "Rui Patrício"
+ },
+ "rune jarstein": {
+  "asked": "2026-12-31",
+  "id": "25333",
+  "name": "R. Jarstein"
+ },
+ "saad al sheeb": {
+  "asked": "2026-12-31",
+  "id": "2525",
+  "name": "Saad Al Sheeb"
+ },
+ "sadio mane": {
+  "asked": "2026-12-31",
+  "id": "304",
+  "name": "S. Mané"
+ },
+ "said benrahma": {
+  "asked": "2026-12-31",
+  "id": "19361",
+  "name": "S. Benrahma"
+ },
+ "salah zakaria": {
+  "asked": "2026-12-31",
+  "id": "136503",
+  "name": "Salah Zakaria"
+ },
+ "salvatore bocchetti": {
+  "asked": "2026-12-31",
+  "id": "1770",
+  "name": "S. Bocchetti"
+ },
+ "salvatore sirigu": {
+  "asked": "2026-12-31",
+  "id": "30495",
+  "name": "S. Sirigu"
+ },
+ "samir handanovic": {
+  "asked": "2026-12-31",
+  "id": "188",
+  "name": "S. Handanovič"
+ },
+ "samuel umtiti": {
+  "asked": "2026-12-31",
+  "id": "139",
+  "name": "S. Umtiti"
+ },
+ "santos": {
+  "asked": "2026-12-31",
+  "found": 1000,
+  "id": "",
+  "name": ""
+ },
+ "sardar azmoun": {
+  "asked": "2026-12-31",
+  "id": "1221",
+  "name": "S. Azmoun"
+ },
+ "saturnin allagbe": {
+  "asked": "2026-12-31",
+  "id": "3375",
+  "name": "S. Allagbé"
+ },
+ "scott arfield": {
+  "asked": "2026-12-31",
+  "id": "1747",
+  "name": "S. Arfield"
+ },
+ "sebastian coates": {
+  "asked": "2026-12-31",
+  "id": "1477",
+  "name": "S. Coates"
+ },
+ "sebastian giovinco": {
+  "asked": "2026-12-31",
+  "id": "44354",
+  "name": "S. Giovinco"
+ },
+ "sekou sanogo": {
+  "asked": "2026-12-31",
+  "id": "411239",
+  "name": "S. Sanogo"
+ },
+ "serdar gurler": {
+  "asked": "2026-12-31",
+  "id": "50180",
+  "name": "S. Gürler"
+ },
+ "sergio aguero": {
+  "asked": "2026-12-31",
+  "id": "642",
+  "name": "S. Agüero",
+  "via": "squad of Manchester City"
+ },
+ "sergio asenjo": {
+  "asked": "2026-12-31",
+  "id": "1682",
+  "name": "Sergio Asenjo"
+ },
+ "sergio rochet": {
+  "asked": "2026-12-31",
+  "id": "50077",
+  "name": "S. Rochet"
+ },
+ "shinji kagawa": {
+  "asked": "2026-12-31",
+  "id": "1991",
+  "name": "S. Kagawa"
+ },
+ "simon kjaer": {
+  "asked": "2026-12-31",
+  "id": "191792",
+  "name": "S. Kjaer"
+ },
+ "simone padoin": {
+  "asked": "2026-12-31",
+  "id": "30569",
+  "name": "S. Padoin"
+ },
+ "simy": {
+  "asked": "2026-12-31",
+  "found": 1,
+  "id": "",
+  "name": ""
+ },
+ "sly": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "stanislav kritsyuk": {
+  "asked": "2026-12-31",
+  "id": "2066",
+  "name": "S. Kritsyuk"
+ },
+ "stefano denswil": {
+  "asked": "2026-12-31",
+  "id": "67",
+  "name": "S. Denswil"
+ },
+ "sten grytebust": {
+  "asked": "2026-12-31",
+  "id": "15844",
+  "name": "S. Grytebust"
+ },
+ "stephane ruffier": {
+  "asked": "2026-12-31",
+  "id": "22083",
+  "name": "S. Ruffier"
+ },
+ "steve mandanda": {
+  "asked": "2026-12-31",
+  "id": "1897",
+  "name": "S. Mandanda"
+ },
+ "steven alzate": {
+  "asked": "2026-12-31",
+  "id": "17715",
+  "name": "S. Alzate"
+ },
+ "steven bergwijn": {
+  "asked": "2026-12-31",
+  "id": "244",
+  "name": "S. Bergwijn"
+ },
+ "sylvain gbohouo": {
+  "asked": "2026-12-31",
+  "id": "3231",
+  "name": "Sylvain Gbohouo"
+ },
+ "takashi inui": {
+  "asked": "2026-12-31",
+  "id": "2600",
+  "name": "T. Inui"
+ },
+ "talisca": {
+  "asked": "2026-12-31",
+  "id": "12724",
+  "name": "Talisca"
+ },
+ "tamas kadar": {
+  "asked": "2026-12-31",
+  "id": "2163",
+  "name": "T. Kádár"
+ },
+ "taras stepanenko": {
+  "asked": "2026-12-31",
+  "id": "698",
+  "name": "T. Stepanenko"
+ },
+ "taulant xhaka": {
+  "asked": "2026-12-31",
+  "id": "48387",
+  "name": "T. Xhaka"
+ },
+ "thiago": {
+  "asked": "2026-12-31",
+  "id": "507",
+  "name": "Thiago Alcântara",
+  "via": "squad of Liverpool FC"
+ },
+ "thiago mendes": {
+  "asked": "2026-12-31",
+  "id": "22232",
+  "name": "Thiago Mendes"
+ },
+ "thievy bifouma": {
+  "asked": "2026-12-31",
+  "id": "49905",
+  "name": "T. Bifouma"
+ },
+ "thomas": {
+  "asked": "2026-12-31",
+  "id": "49",
+  "name": "T. Partey",
+  "via": "squad of Ghana"
+ },
+ "thomas didillon": {
+  "asked": "2026-12-31",
+  "id": "1405",
+  "name": "T. Didillon"
+ },
+ "thomas mangani": {
+  "asked": "2026-12-31",
+  "id": "21148",
+  "name": "T. Mangani"
+ },
+ "thomas vermaelen": {
+  "asked": "2026-12-31",
+  "id": "140",
+  "name": "Thomas Vermaelen"
+ },
+ "tiemoue bakayoko": {
+  "asked": "2026-12-31",
+  "id": "1635",
+  "name": "T. Bakayoko"
+ },
+ "tim krul": {
+  "asked": "2026-12-31",
+  "id": "19061",
+  "name": "T. Krul"
+ },
+ "tim matavz": {
+  "asked": "2026-12-31",
+  "id": "37135",
+  "name": "T. Matavž"
+ },
+ "timm klose": {
+  "asked": "2026-12-31",
+  "id": "2804",
+  "name": "T. Klose"
+ },
+ "toby alderweireld": {
+  "asked": "2026-12-31",
+  "id": "162",
+  "name": "T. Alderweireld"
+ },
+ "tom rogic": {
+  "asked": "2026-12-31",
+  "id": "1132",
+  "name": "T. Rogić"
+ },
+ "tomas koubek": {
+  "asked": "2026-12-31",
+  "id": "2192",
+  "name": "T. Koubek"
+ },
+ "tomas necid": {
+  "asked": "2026-12-31",
+  "id": "37944",
+  "name": "T. Necid"
+ },
+ "tomas rincon": {
+  "asked": "2026-12-31",
+  "id": "2452",
+  "name": "T. Rincón"
+ },
+ "tomas vaclik": {
+  "asked": "2026-12-31",
+  "id": "2037",
+  "name": "T. Vaclík"
+ },
+ "toni kroos": {
+  "asked": "2026-12-31",
+  "id": "752",
+  "name": "T. Kroos"
+ },
+ "toni villa": {
+  "asked": "2026-12-31",
+  "id": "47492",
+  "name": "Toni Villa"
+ },
+ "trent sainsbury": {
+  "asked": "2026-12-31",
+  "id": "229",
+  "name": "T. Sainsbury"
+ },
+ "troy deeney": {
+  "asked": "2026-12-31",
+  "id": "18808",
+  "name": "T. Deeney"
+ },
+ "ugurcan cakir": {
+  "asked": "2026-12-31",
+  "id": "247069",
+  "name": "Umut Çakir"
+ },
+ "ui jo hwang": {
+  "asked": "2026-12-31",
+  "id": "2910",
+  "name": "Hwang Ui-Jo"
+ },
+ "unai bustinza": {
+  "asked": "2026-12-31",
+  "id": "47403",
+  "name": "Unai Bustinza"
+ },
+ "valter birsa": {
+  "asked": "2026-12-31",
+  "id": "30559",
+  "name": "V. Birsa"
+ },
+ "vedran corluka": {
+  "asked": "2026-12-31",
+  "id": "468",
+  "name": "V. Ćorluka"
+ },
+ "victor": {
+  "asked": "2026-12-31",
+  "found": 1000,
+  "id": "",
+  "name": ""
+ },
+ "victor cuesta": {
+  "asked": "2026-12-31",
+  "found": 77,
+  "id": "",
+  "name": ""
+ },
+ "victor moses": {
+  "asked": "2026-12-31",
+  "found": 102,
+  "id": "",
+  "name": ""
+ },
+ "viktor fischer": {
+  "asked": "2026-12-31",
+  "id": "1294",
+  "name": "V. Fischer"
+ },
+ "vincent kompany": {
+  "asked": "2026-12-31",
+  "id": "621",
+  "name": "V. Kompany"
+ },
+ "vito mannone": {
+  "asked": "2026-12-31",
+  "id": "51146",
+  "name": "V. Mannone"
+ },
+ "vladimir granat": {
+  "asked": "2026-12-31",
+  "id": "53593",
+  "name": "Vladimir Granat"
+ },
+ "wahbi khazri": {
+  "asked": "2026-12-31",
+  "id": "22102",
+  "name": "W. Khazri"
+ },
+ "waleed abdullah": {
+  "asked": "2026-12-31",
+  "id": "44296",
+  "name": "Waleed Abdullah"
+ },
+ "walter bou": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "walter kannemann": {
+  "asked": "2026-12-31",
+  "id": "2466",
+  "name": "W. Kannemann"
+ },
+ "wayne hennessey": {
+  "asked": "2026-12-31",
+  "id": "18836",
+  "name": "W. Hennessey"
+ },
+ "wesley": {
+  "asked": "2026-12-31",
+  "id": "84",
+  "name": "Wesley Moraes",
+  "via": "squad of Aston Villa"
+ },
+ "wilfried zaha": {
+  "asked": "2026-12-31",
+  "id": "3247",
+  "name": "W. Zaha"
+ },
+ "william troost ekong": {
+  "asked": "2026-12-31",
+  "id": "2773",
+  "name": "W. Troost-Ekong"
+ },
+ "willian jose": {
+  "asked": "2026-12-31",
+  "id": "47319",
+  "name": "Willian José"
+ },
+ "wilmar barrios": {
+  "asked": "2026-12-31",
+  "id": "1209",
+  "name": "W. Barrios"
+ },
+ "wilson eduardo": {
+  "asked": "2026-12-31",
+  "id": "3327",
+  "name": "Wilson Eduardo"
+ },
+ "wuilker farinez": {
+  "asked": "2026-12-31",
+  "id": "2437",
+  "name": "W. Fariñez"
+ },
+ "yago pikachu": {
+  "asked": "2026-12-31",
+  "id": "10581",
+  "name": "Yago Pikachu"
+ },
+ "yanick van osch": {
+  "asked": "2026-12-31",
+  "id": "223",
+  "name": "Y. van Osch"
+ },
+ "yaroslav rakitskiy": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "yassine benzia": {
+  "asked": "2026-12-31",
+  "id": "1371",
+  "name": "Y. Benzia"
+ },
+ "yazan al arab": {
+  "asked": "2026-12-31",
+  "id": "53900",
+  "name": "Yazan Al Arab"
+ },
+ "yazeed abulaila": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "yoel rodriguez": {
+  "asked": "2026-12-31",
+  "id": "47476",
+  "name": "Yoel Rodríguez"
+ },
+ "yonathan cabral": {
+  "asked": "2026-12-31",
+  "id": "6022",
+  "name": "Y. Cabral"
+ },
+ "yordan osorio": {
+  "asked": "2026-12-31",
+  "id": "2443",
+  "name": "Y. Osorio"
+ },
+ "youcef atal": {
+  "asked": "2026-12-31",
+  "id": "3165",
+  "name": "Y. Atal"
+ },
+ "younes belhanda": {
+  "asked": "2026-12-31",
+  "id": "445",
+  "name": "Y. Belhanda"
+ },
+ "youssef ait bennasser": {
+  "asked": "2026-12-31",
+  "id": "2709",
+  "name": "Y. Aït Bennasser"
+ },
+ "yunis abdelhamid": {
+  "asked": "2026-12-31",
+  "id": "2704",
+  "name": "Y. Abdelhamid"
+ },
+ "zack steffen": {
+  "asked": "2026-12-31",
+  "id": "50828",
+  "name": "Z. Steffen"
+ },
+ "zaid tahseen": {
+  "asked": "2026-12-31",
+  "id": "296373",
+  "name": "Zayed Tahseen"
+ },
+ "zanka": {
+  "asked": "2026-12-31",
+  "found": 0,
+  "id": "",
+  "name": ""
+ },
+ "ze luis": {
+  "asked": "2026-12-31",
+  "id": "1795",
+  "name": "Zé Luís"
+ },
+ "zeca": {
+  "asked": "2026-12-31",
+  "found": 7,
+  "id": "",
+  "name": ""
+ },
+ "zinedine ferhat": {
+  "asked": "2026-12-31",
+  "id": "3175",
+  "name": "Z. Ferhat"
+ },
+ "ziyad al sahafi": {
+  "asked": "2026-12-31",
+  "id": "2630",
+  "name": "Ziyad Al Sahafi"
+ },
+ "zlatan ibrahimovic": {
+  "asked": "2026-12-31",
+  "id": "51070",
+  "name": "Z. Ibrahimović"
  }
 }

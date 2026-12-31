@@ -673,9 +673,17 @@ async function checkA11y(ctx) {
 /* ---- states: nothing claims the league is empty when the sheet is down ---- */
 async function checkStates(ctx) {
   group('empty states');
-  const pg = await ctx.newPage();
-  /* the sheet is unreachable here anyway, but say so out loud */
+  /* No service worker here. This group's whole subject is what the site
+     does when the sheet will not answer, and another group's worker,
+     registered in this same browser earlier in the run, will happily
+     answer out of its cache instead: the checks then watch a page full of
+     real data and report the failure handling as broken. It only started
+     mattering once this workspace could reach the real sheet at all. */
+  const pg = await ctx.newPage({ serviceWorkers: 'block' });
+  /* and the sheet is refused outright, by both the name it is asked for
+     and the one it redirects to */
   await pg.route('**docs.google.com**', r => r.abort());
+  await pg.route('**googleusercontent.com**', r => r.abort());
   await pg.goto(ctx.base);
   await pg.waitForTimeout(4600);
   const home = await pg.evaluate(() => {
@@ -757,7 +765,14 @@ async function checkStates(ctx) {
      live.before + '  ->  ' + live.after);
 
   await pg.evaluate(() => showSeason(2026));
-  await pg.waitForTimeout(4600);
+  /* Wait for the page to give up on the sheet, not for a number of
+     seconds. A fixed wait passed on a quiet machine and failed when four
+     other groups had run first, which is a flaky check reporting a bug
+     that is not there. */
+  await pg.waitForFunction(() => {
+    const b = document.getElementById('sp-fail');
+    return b && !b.hidden && /try again/i.test(b.innerText);
+  }, null, { timeout: 30000 }).catch(() => {});
   /* A season comes off one sheet, so one outage is one failure: the page
      says it once at the top with one Try again, and puts the sections it
      cannot fill away rather than repeating the same message in each. */
