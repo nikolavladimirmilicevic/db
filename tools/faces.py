@@ -127,6 +127,18 @@ def main():
     # matters, because it is the name he plays under and the name PES and
     # Nikola's sheet use: Raphael Dias Belloli is Raphinha there, and
     # Richarlison de Andrade is Richarlison.
+    # Anybody fetched from the API by hand, for the men the cache has
+    # never heard of: see tools/faces_fetch.py. Their names go in as they
+    # were asked for, which is how the sheet writes them.
+    extra_path = os.path.join(ROOT, "faces", "extra.json")
+    if os.path.exists(extra_path):
+        for asked, got in json.load(io.open(extra_path, encoding="utf-8")).items():
+            if got.get("id"):
+                for k in keys_for(asked):
+                    put(k, got["id"])
+                people.setdefault(got["id"], {"n": got.get("name") or asked})
+                ids.add(got["id"])
+
     for pid in ids:
         v = people.get(pid)
         if not v:

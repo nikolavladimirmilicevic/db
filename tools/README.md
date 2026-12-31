@@ -3612,3 +3612,18 @@ simply not in it.
 Nothing here can reach API-Football to ask, so that gap stays until
 somebody does ask it. The tool to do it should take the names the site
 could not place, look up each one, and add what comes back to the shards.
+
+## Asking the API for the rest
+
+`tools/faces_fetch.py` takes a list of the names the site could not place,
+one per line as the sheet writes them, asks API-Football about each, and
+writes what comes back into faces/extra.json, which `tools/faces.py` folds
+in on its next run.
+
+It needs the key, which is Nikola's and does not belong in a file in the
+repository, so it reads it from the environment. It remembers its misses
+as well as its hits, so running it again with a longer list only spends a
+call on what is new. And it gives up rather than guess: a search for Lopez
+comes back forty strong, and unless one of them matches the name as
+written, or the surname alone and only one of them does, nobody is
+written down. The rule is the same one the whole lookup is built on.
