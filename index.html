@@ -296,8 +296,8 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .perf td.perf-name{padding-left:22px;text-align:left}
 /* The same shape as the eleven: the face sits beside the words rather
    than above them, and a man with no photo leaves the cell alone. */
-.perf-name:has(.face.on){display:flex;align-items:center;gap:9px}
-.perf-name:has(.face.on) .pn{display:block}
+.perf-name:has(.face){display:flex;align-items:center;gap:9px}
+.perf-name:has(.face) .pn{display:block}
 .perf-name .pn{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;display:block}
 .perf-name .pc{font-size:11px;color:var(--muted)}
 .perf-who{display:block;min-width:0}
@@ -396,7 +396,7 @@ a.year{text-decoration:none;color:inherit;display:block}
 .tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
 .year .row.none .v{color:var(--muted);font-weight:400;font-style:italic}
-.year .row .v:has(.face.on){display:flex;align-items:center;gap:7px}
+.year .row .v:has(.face){display:flex;align-items:center;gap:7px}
 .raw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table.raw{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 table.raw.slim{min-width:0}
@@ -746,6 +746,20 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .xi-cap{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#f5c518;color:#1a1533;font-family:'Fredoka',sans-serif;font-weight:600;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .xi-nm{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-align:center;width:100%;white-space:normal;line-height:1.2;color:var(--white);text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .xi-dot.has-rt{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;letter-spacing:.2px}
+/* The face fills the circle; the kit colours stay as the ring the circle
+   already drew, so you can still tell at a glance who played him. */
+.xi-dot .face{position:absolute;inset:2px;width:auto!important;height:auto!important;
+ border:0;background:transparent}
+.xi-dot .face.on{background:rgba(6,4,20,.35)}
+/* With a face in the circle the number sits under it, on a tab of its
+   own; with no face it stays where it always was, in the middle. */
+.xi-dot .xi-val{position:relative;z-index:1}
+.xi-dot:has(.face.on) .xi-val{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
+ padding:1px 6px;border-radius:9px;background:var(--ink);color:var(--white);
+ font-family:'Nunito',sans-serif;font-weight:800;font-size:10.5px;line-height:1.5;
+ box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}
+/* The tab hangs below the circle, so the name under it needs the room. */
+.xi-player:has(.face.on) .xi-nm{margin-top:7px}
 .xi-GK .xi-dot{background:var(--silver);color:var(--ink)}
 .xi-DF .xi-dot{background:#2f66d6;color:#fff}
 .xi-MF .xi-dot{background:var(--cyan);color:var(--ink)}
@@ -1034,11 +1048,18 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .crest{display:inline-block;vertical-align:middle;object-fit:contain;flex:none}
 /* The slot takes no room until a photo arrives in it, so a man with no
    photo leaves the row exactly as it was. */
-.face{display:none}
-.face.on{display:inline-flex;align-items:center;justify-content:center;flex:none;
- border-radius:50%;overflow:hidden;background:rgba(255,255,255,.06);
- border:1px solid var(--line);vertical-align:middle;margin-right:8px}
-.face.on img{width:100%;height:100%;object-fit:cover;display:block}
+/* The slot keeps its room whether a photo turns up in it or not. It used
+   to take itself out of the page when there was none, which read fine on
+   its own row and badly down a list: the men with a photo stood indented
+   and the men without started hard against the number, so no two rows
+   began in the same place. An empty circle of the right size is the
+   quieter of the two. */
+.face{display:inline-flex;align-items:center;justify-content:center;flex:none;
+ border-radius:50%;overflow:hidden;vertical-align:middle;
+ background:transparent;border:1px solid transparent}
+.face.on{background:rgba(255,255,255,.06);border-color:var(--line)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face:not(.on) img{display:none}
 /* A club with no badge still starts its name where the others do, so a
    list of results reads down a straight edge. */
 .tr-club{display:inline-flex;align-items:center;gap:7px}
@@ -1298,7 +1319,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    across, where it used to fit. It is smaller on a narrow screen, and the
    name takes two lines from a good deal wider than it used to. */
 @media(max-width:520px){
-  .xl-who .face.on{width:24px!important;height:24px!important}
+  .xl-who .face{width:24px!important;height:24px!important}
   .xl-who{gap:7px}
 }
 @media(max-width:430px){
@@ -2867,11 +2888,13 @@ function paintFaces(root){
     const who = el.getAttribute("data-who");
     el.removeAttribute("data-who");
     const id = await faceId(who);
-    if(!id){ el.remove(); return; }
+    if(!id) return;
     const im = new Image();
     im.alt = ""; im.decoding = "async";
     let done = false;
-    const give = () => { if(!done){ done = true; el.remove(); } };
+    /* Giving up leaves the empty slot where it was, so the row keeps the
+       shape every other row has. */
+    const give = () => { if(!done){ done = true; im.remove(); } };
     im.onerror = give;
     im.onload = () => { if(!done){ done = true; el.classList.add("on"); } };
     /* The picture goes into the slot before it is asked for, not after it
@@ -2889,7 +2912,16 @@ function xiDotHtml(p, isCap, tip){
   const kit=clubKit(p.club||"");
   const rt = ratOne(p.rating);
   const style=`background:${kit.bg};color:${kit.fg};box-shadow:0 3px 12px rgba(6,4,20,.45),inset 0 0 0 2px ${kit.ring}`;
-  return `<div class="xi-player xi-${p.slot}" title="${tip}"><div class="xi-dot${rt?" has-rt":""}" style="${style}">${rt||p.pes||PES_PLAIN[p.slot]||p.slot}${isCap?'<span class="xi-cap">C</span>':''}</div><div class="xi-nm">${p.name}</div></div>`;
+  /* The man's face fills the circle and his kit colours stay as the ring
+     around it. The number the circle used to show moves to a tab under
+     him, so nothing is lost to the photograph; with no photograph the
+     circle is exactly what it was. */
+  return `<div class="xi-player xi-${p.slot}" title="${tip}">`+
+    `<div class="xi-dot${rt?" has-rt":""}" style="${style}">`+
+    faceSlot(p.name, 40)+
+    `<span class="xi-val">${rt||p.pes||PES_PLAIN[p.slot]||p.slot}</span>`+
+    `${isCap?'<span class="xi-cap">C</span>':''}</div>`+
+    `<div class="xi-nm">${p.name}</div></div>`;
 }
 let TOURN_FILTER = {cat:"all", player:"all"};
 function buildTOTS(TOURS, SCORERS, elId){
@@ -2941,6 +2973,7 @@ function buildTOTS(TOURS, SCORERS, elId){
     const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+ratOne(p.rating):""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
     return xiDotHtml(p, isCap, tip); };
   el.innerHTML = xi.length ? (`<div class="tots-form">Formation ${formation}</div>` + xiPitchHtml(XR, dot)) : "";
+  paintFaces(el);
 
   /* The page was a heading and a pitch, and the only way to learn why a man
      was on it was to hover his badge, which a phone cannot do at all. The
@@ -4202,6 +4235,7 @@ function renderPlayer(nick){
                 : `Could not load this season. ${RETRY}`) + `</div>`;
   }
   document.getElementById("pp-season").innerHTML = seasonHtml;
+  paintFaces(document.getElementById("pp-season"));
 }
 function esc0(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 /* Share whatever page is open, by its own address: the phone's own sheet

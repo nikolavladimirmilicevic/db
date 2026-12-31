@@ -2470,7 +2470,13 @@ async function checkLive(ctx) {
     return {
       got, want,
       shown: document.querySelectorAll('.face.on').length,
-      empty: document.querySelectorAll('.face:not(.on)').length,
+      /* Every row of the eleven holds a slot whether a photo turned up in
+         it or not, because that is what keeps the names down a straight
+         edge: the left edge of every name has to be the same. */
+      slots: [...document.querySelectorAll('.xl-row')]
+        .map(r => r.querySelectorAll('.face').length),
+      edges: [...new Set([...document.querySelectorAll('.xl-txt b')]
+        .map(b => Math.round(b.getBoundingClientRect().left)))],
       heights: [...new Set([...document.querySelectorAll('.xl-row')]
         .map(r => Math.round(r.getBoundingClientRect().height)))],
     };
@@ -2484,8 +2490,12 @@ async function checkLive(ctx) {
      wrongName.join(', ') || Object.keys(faces.want).length +
      ' asked after, ' + shardsAsked.length + ' files fetched');
   ok('and his face goes in the row without changing its shape',
-     faces.shown > 8 && faces.empty === 0 && faces.heights.length === 1,
-     faces.shown + ' shown, ' + faces.empty + ' left empty, heights ' +
+     faces.shown > 8 && faces.heights.length === 1 &&
+     faces.slots.length > 8 && faces.slots.every(n => n === 1) &&
+     faces.edges.length === 1,
+     faces.shown + ' shown, rows with a slot ' +
+     faces.slots.filter(n => n === 1).length + ' of ' + faces.slots.length +
+     ', name edges ' + faces.edges.join('/') + ', heights ' +
      faces.heights.join('/'));
 
   /* The all-time table and the list of champions come off one tab the fake
@@ -2753,8 +2763,11 @@ async function checkLive(ctx) {
   await pg.waitForTimeout(2200);
   const rats = await pg.evaluate(() => {
     const out = [];
+    /* The number used to be the circle's only child; it is in a tab of
+       its own now, because the man's face fills the circle. */
     document.querySelectorAll('#p-bestxi .xi-dot.has-rt').forEach(d => {
-      out.push((d.firstChild && d.firstChild.textContent || '').trim());
+      const v = d.querySelector('.xi-val');
+      out.push((v ? v.textContent : '').trim());
     });
     document.querySelectorAll('#p-bestxi .xl-num').forEach(x => {
       const s = (x.textContent || '').trim();

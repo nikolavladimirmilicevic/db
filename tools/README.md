@@ -3502,3 +3502,23 @@ rather than one of the four.
 What stays as it was: the eleven on the pitch, where the circle carries
 the man's rating and a face would bury it, and the crew themselves, who
 have had their own photographs since the site was built.
+
+## The slot keeps its room, and the faces reach the pitch
+
+Nikola photographed the top performances: some rows had a face and some
+did not, and the two kinds began in different places, so nothing read down
+a straight edge. The slot used to take itself out of the page when no
+photo turned up, which is tidy on a row of its own and wrong in a list.
+It keeps its room now, as an empty circle of the right size, and the check
+measures the one thing that matters: the left edge of every name is the
+same number.
+
+Then the pitch. The circles there carry a man's rating, which is why they
+had been left alone, and they can hold both: the face fills the circle,
+the kit colours stay as the ring around it so you can still see at a
+glance who played him, and the number moves to a small tab under his chin.
+With no photo the circle is exactly what it always was, the number back in
+the middle of it. The name below gets the few pixels the tab hangs into.
+
+One check had to follow the change rather than be repaired. It read the
+rating off the circle's first child, which the rating no longer is.
