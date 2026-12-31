@@ -88,6 +88,16 @@ function serve(port) {
        server that does not decode it answers 404 to a file that is there */
     let p = rq.url.split('?')[0];
     try { p = decodeURIComponent(p); } catch (e) { /* leave it as it came */ }
+    /* A stand-in for API-Football's photo server, which nothing in this
+       workspace can reach. The page takes that host from a global, so a
+       check can point it here and watch what the page does with a photo
+       that arrives. */
+    if (/^\/face\//.test(p)) {
+      rs.writeHead(200, { 'content-type': 'image/png' });
+      return rs.end(Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8' +
+        'BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+    }
     if (p === '/') p = '/index.html';
     const f = join(ROOT, p);
     if (!existsSync(f) || !f.startsWith(ROOT)) { rs.writeHead(404); return rs.end(); }
@@ -2433,6 +2443,51 @@ async function checkLive(ctx) {
      inGroups === 32 && typeof painted === 'number' && painted >= 25,
      inGroups + ' in the groups, ' + painted + ' colours where the badge goes');
 
+  /* The men's faces. The photo itself comes from API-Football's own server
+     at the time it is shown, and nothing here can reach that server, so
+     the page takes its host from a global and the harness points it at a
+     stand-in. What is checked is everything around the photo: that the
+     right id is found for the name PES gives a man, that the row keeps
+     its shape when a face goes into it, and that a man with no photo
+     leaves no hole behind. */
+  const fc = await ctx.newPage({ viewport: { width: 1440, height: 1100 },
+                                 serviceWorkers: 'block' });
+  await serveFakeSheet(fc);
+  const shardsAsked = [];
+  fc.on('request', r => {
+    const u = r.url();
+    if (/\/faces\//.test(u)) shardsAsked.push(u.split('/').pop());
+  });
+  await fc.goto(ctx.base + '#bestxi');
+  await fc.waitForTimeout(8000);
+  const faces = await fc.evaluate(async () => {
+    const want = {
+      'Erling Haaland': true, 'Kevin De Bruyne': true, 'Vinicius Junior': true,
+      'Nobody Atallfake': false,
+    };
+    const got = {};
+    for (const n of Object.keys(want)) got[n] = !!(await faceId(n));
+    return {
+      got, want,
+      shown: document.querySelectorAll('.face.on').length,
+      empty: document.querySelectorAll('.face:not(.on)').length,
+      heights: [...new Set([...document.querySelectorAll('.xl-row')]
+        .map(r => Math.round(r.getBoundingClientRect().height)))],
+    };
+  });
+  await fc.close();
+  const wrongName = Object.keys(faces.want)
+    .filter(n => faces.got[n] !== faces.want[n]);
+  ok('a man is found by the name PES gives him, in one small file',
+     wrongName.length === 0 && shardsAsked.includes('index.txt') &&
+     shardsAsked.length < 40,
+     wrongName.join(', ') || Object.keys(faces.want).length +
+     ' asked after, ' + shardsAsked.length + ' files fetched');
+  ok('and his face goes in the row without changing its shape',
+     faces.shown > 8 && faces.empty === 0 && faces.heights.length === 1,
+     faces.shown + ' shown, ' + faces.empty + ' left empty, heights ' +
+     faces.heights.join('/'));
+
   /* The all-time table and the list of champions come off one tab the fake
      sheet never served, so the page fell back on the copy baked into it
      and the live path had never run. It runs now, and what it draws has to
@@ -3705,6 +3760,16 @@ const srv = await (async () => {
        decodes; this one did not, so every live check has been running
        against a page with three broken tiles in its gallery. */
     try { p = decodeURIComponent(p); } catch (e) { /* leave it as it came */ }
+    /* A stand-in for API-Football's photo server, which nothing in this
+       workspace can reach. The page takes that host from a global, so a
+       check can point it here and watch what the page does with a photo
+       that arrives. */
+    if (/^\/face\//.test(p)) {
+      rs.writeHead(200, { 'content-type': 'image/png' });
+      return rs.end(Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8' +
+        'BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+    }
     if (p === '/') p = '/index.html';
     const f = join(ROOT, p);
     if (!existsSync(f) || !f.startsWith(ROOT)) { rs.writeHead(404); return rs.end(); }
@@ -3743,6 +3808,12 @@ const ctx = {
   newPage: async opts => {
     const c = opts ? await browser.newContext(opts) : context;
     const p = await c.newPage();
+    /* Every page gets the stand-in photo server. The faces come from
+       API-Football's own server when the site is live, and nothing in
+       this workspace can reach it: left alone, every check that opens a
+       page with footballers on it would sit waiting on twenty refused
+       connections. */
+    await p.addInitScript(() => { window.FACE_HOST_OVERRIDE = '/face/'; });
     p.on('close', () => { if (opts) c.close().catch(() => {}); });
     return p;
   },

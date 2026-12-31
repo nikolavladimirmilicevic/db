@@ -294,8 +294,13 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .perf tbody tr{transition:background .18s}
 .perf tbody tr:hover{background:rgba(0,184,232,.05)}
 .perf td.perf-name{padding-left:22px;text-align:left}
+/* The same shape as the eleven: the face sits beside the words rather
+   than above them, and a man with no photo leaves the cell alone. */
+.perf-name:has(.face.on){display:flex;align-items:center;gap:9px}
+.perf-name:has(.face.on) .pn{display:block}
 .perf-name .pn{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;display:block}
 .perf-name .pc{font-size:11px;color:var(--muted)}
+.perf-who{display:block;min-width:0}
 .perf-by{font-family:'Nunito',sans-serif;font-size:12px;color:var(--cyan-2)}
 /* Every card the same size, and every row in them the same height. A
    tournament three played has a row fewer, so its card runs out of
@@ -458,11 +463,16 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .xl-row{display:grid;grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 58px 72px 64px;align-items:center;gap:12px;
  padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
 .xl-n{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
-.xl-who{display:flex;flex-direction:column;gap:2px;min-width:0}
-.xl-who b{font-weight:600;font-size:14px;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xl-who b em{display:inline-block;margin-left:6px;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink);
+/* The row is a grid of six columns, so a face cannot be a seventh: it
+   goes inside the cell the man is named in, beside his name rather
+   than in a column of its own, and a man with no photo leaves the row
+   exactly as it was. */
+.xl-who{display:flex;flex-direction:row;align-items:center;gap:9px;min-width:0}
+.xl-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xl-txt b{font-weight:600;font-size:14px;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl-txt b em{display:inline-block;margin-left:6px;font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink);
  background:var(--gold);border-radius:4px;padding:1px 4px;vertical-align:middle}
-.xl-who small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl-txt small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Eight of the eleven had their placings cut, and it was always the end
    of the line that went, so the fourth places were never shown. The row
    has the height for a second line; the column did not have the width. */
@@ -1021,6 +1031,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 /* A badge sits on the line it is in rather than on top of it, and keeps
    its shape whatever the picture behind it is. */
 .crest{display:inline-block;vertical-align:middle;object-fit:contain;flex:none}
+/* The slot takes no room until a photo arrives in it, so a man with no
+   photo leaves the row exactly as it was. */
+.face{display:none}
+.face.on{display:inline-flex;align-items:center;justify-content:center;flex:none;
+ border-radius:50%;overflow:hidden;background:rgba(255,255,255,.06);
+ border:1px solid var(--line);vertical-align:middle;margin-right:8px}
+.face.on img{width:100%;height:100%;object-fit:cover;display:block}
 /* A club with no badge still starts its name where the others do, so a
    list of results reads down a straight edge. */
 .tr-club{display:inline-flex;align-items:center;gap:7px}
@@ -1275,9 +1292,20 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 /* Two fixed columns of numbers and the gaps between them leave sixty pixels
    for a name on the narrowest phone, and every name in the eleven came out
    as "Vinciu...". A footballer's name takes two lines rather than none. */
+/* The face takes thirty pixels and a gap out of the column the name is in,
+   which was enough to cut "Erling Haaland" at three hundred and ninety
+   across, where it used to fit. It is smaller on a narrow screen, and the
+   name takes two lines from a good deal wider than it used to. */
+@media(max-width:520px){
+  .xl-who .face.on{width:24px!important;height:24px!important}
+  .xl-who{gap:7px}
+}
+@media(max-width:430px){
+  .xl-txt b,.xl-txt small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+}
 @media(max-width:370px){
   .xl-row{grid-template-columns:18px minmax(0,1fr) 46px 54px;gap:6px;padding:8px}
-  .xl-who b,.xl-who small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+  .xl-txt b,.xl-txt small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
   /* Three pixels short of a name on the crew row, which is enough to turn
      Golranče into Golran... The gaps and the seasons column give them up. */
   .ov-mate{gap:7px;padding:9px 10px}
@@ -2117,7 +2145,7 @@ function renderScorers(list, target="scorers", opts={}){
     <tr>
       <td class="pos ${i<3?'p'+(i+1):''}">${rankMark(i+1)}</td>
       ${d?`<td class="perf-date-c hide">${s.date||""}</td>`:""}
-      <td class="perf-name"><span class="pn">${s.player}</span><span class="pc">${s.club}</span></td>
+      <td class="perf-name">${faceSlot(s.player,26)}<span class="perf-who"><span class="pn">${s.player}</span><span class="pc">${crestImg(s.club,14,"inline")}${s.club}</span></span></td>
       <td class="perf-by hide">${plinkList(s.by)}</td>
       <td class="hide">${s.g}</td>
       <td class="hide">${s.a}</td>
@@ -2128,6 +2156,7 @@ function renderScorers(list, target="scorers", opts={}){
       <thead><tr><th>#</th>${d?th("date","Date","hide"):""}${th("player","Player","name")}${th("by","By","hide")}${th("g","G","hide")}${th("a","A","hide")}${th("tot","&Sigma;")}</tr></thead>
       <tbody>${body}</tbody>
     </table>`;
+  paintFaces(document.getElementById(target));
 }
 function ordinal(n){
   if(n==null) return "-";
@@ -2758,6 +2787,103 @@ function xiClubStat(a, club, pts, place){
    rating of eight is "8" and not "8.0". */
 function ratOne(v){ const n=parseFloat(v); if(isNaN(n)||n<=0) return "";
   return String(Math.round(n*10)/10); }
+/* The men's faces. API-Football serves a photo at a plain URL once you
+   know the id, and the id is the whole problem, because the sheet calls a
+   man what PES calls him, "L MESSI", and the API calls him Lionel Messi.
+   The lookup is built by tools/faces.py out of the same cache the badges
+   came from, and split by the first two letters of the key, because three
+   hundred and eighty kilobytes is no weight to put on a page that settles
+   at four hundred and a page only ever asks after the eleven it shows.
+   Fetching a handful of half-kilobyte files costs nothing.
+
+   Unlike the badges, the photo itself comes from the API's own server at
+   the time it is shown. Nothing here can reach that server, so this is the
+   one piece that could not be tried before it went up. It is written so
+   that a photo which does not arrive leaves the page exactly as it was. */
+/* Where the photos come from. A test can point this somewhere it can
+   actually reach, because nothing in the workspace this was built in
+   can reach the API's server. */
+const FACE_HOST = window.FACE_HOST_OVERRIDE ||
+  "https://media.api-sports.io/football/players/";
+let FACE_INDEX = null;
+const FACE_SHARD = {};
+const FACE_ID = {};
+function faceKey(name){
+  const n = String(name||"").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ").trim();
+  const parts = n.split(/\s+/).filter(Boolean);
+  if(!parts.length) return "";
+  if(parts.length === 1) return parts[0];
+  return parts[0][0] + parts[parts.length-1];
+}
+async function faceShard(sh){
+  if(sh in FACE_SHARD) return FACE_SHARD[sh];
+  const p = (async()=>{
+    try{
+      const r = await fetch("faces/" + sh + ".txt");
+      if(!r.ok) return {};
+      const out = {};
+      (await r.text()).split(";").forEach(row=>{
+        const bits = row.split("|");
+        if(bits.length === 2) out[bits[0]] = bits[1];
+      });
+      return out;
+    }catch(e){ return {}; }
+  })();
+  FACE_SHARD[sh] = p; return p;
+}
+async function faceId(name){
+  const k = faceKey(name);
+  if(!k || k.length < 3) return "";
+  if(k in FACE_ID) return FACE_ID[k];
+  if(FACE_INDEX === null){
+    FACE_INDEX = (async()=>{
+      try{
+        const r = await fetch("faces/index.txt");
+        return r.ok ? new Set((await r.text()).split(",")) : new Set();
+      }catch(e){ return new Set(); }
+    })();
+  }
+  const have = await FACE_INDEX;
+  const sh = k.slice(0,2);
+  /* The index says which shards exist, so a name nobody has costs no
+     request at all. */
+  if(!have.has(sh)){ FACE_ID[k] = ""; return ""; }
+  const id = (await faceShard(sh))[k] || "";
+  FACE_ID[k] = id; return id;
+}
+/* Rendering stays as it was: a slot goes in with the man's name on it, and
+   the faces are filled in afterwards, so nothing waits on the network to
+   draw. A slot that finds no photo takes itself out of the page. */
+function faceSlot(name, px){
+  if(!name) return "";
+  return `<span class="face" data-who="${String(name).replace(/"/g,"&quot;")}" `+
+    `style="width:${px}px;height:${px}px"></span>`;
+}
+function paintFaces(root){
+  const slots = (root||document).querySelectorAll(".face[data-who]");
+  slots.forEach(async el=>{
+    const who = el.getAttribute("data-who");
+    el.removeAttribute("data-who");
+    const id = await faceId(who);
+    if(!id){ el.remove(); return; }
+    const im = new Image();
+    im.alt = ""; im.decoding = "async";
+    let done = false;
+    const give = () => { if(!done){ done = true; el.remove(); } };
+    im.onerror = give;
+    im.onload = () => { if(!done){ done = true; el.classList.add("on"); } };
+    /* The picture goes into the slot before it is asked for, not after it
+       arrives. An image that is held outside the page is never fetched at
+       all when it is marked lazy, so building it in the air and appending
+       it on load waits for a load that is waiting for the append. */
+    el.appendChild(im);
+    /* And one that neither arrives nor fails would leave an empty hole in
+       the row for ever, which is worse than no photo. */
+    setTimeout(give, 6000);
+    im.src = FACE_HOST + id + ".png";
+  });
+}
 function xiDotHtml(p, isCap, tip){
   const kit=clubKit(p.club||"");
   const rt = ratOne(p.rating);
@@ -2830,14 +2956,16 @@ function buildTOTS(TOURS, SCORERS, elId){
           const fins = p.g.map((n,k)=> n?`${n}\u00d7${ordArr[k]}`:"").filter(Boolean).join(", ");
           return `<div class="xl-row">`+
             `<span class="xl-n">${i+1}</span>`+
-            `<span class="xl-who"><b>${p.name}${nn(p.name)===capKey?'<em>C</em>':''}</b>`+
-              `<small>${p.prim||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+crestImg(p.club,14,"inline")+p.club:""}</small></span>`+
+            `<span class="xl-who">`+ faceSlot(p.name, 30) +
+            `<span class="xl-txt"><b>${p.name}${nn(p.name)===capKey?'<em>C</em>':''}</b>`+
+              `<small>${p.prim||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+crestImg(p.club,14,"inline")+p.club:""}</small></span></span>`+
             `<span class="xl-fin">${fins||"\u2014"}</span>`+
             `<span class="xl-num">${p.apps}<small>apps</small></span>`+
             `<span class="xl-num">${nf(p.points)}<small>pts</small></span>`+
             `<span class="xl-num">${ratOne(p.rating)||"\u2014"}<small>rating</small></span>`+
           `</div>`;
         }).join("") + `</div>`;
+      paintFaces(list);
     }
   }
 }

@@ -3440,3 +3440,53 @@ Counting ink in the strip where the badge goes proves nothing, because the
 coloured chip it replaced inks the same strip. What tells them apart is
 that a badge is many colours and a chip is two: six hundred and fifty-two
 against twenty-four.
+
+## And the men get their faces
+
+API-Football serves a player's photo at a plain URL once you know his id,
+and the id is the whole problem: the sheet calls a man what PES calls him,
+"L MESSI", and the API calls him Lionel Messi.
+
+`tools/faces.py` builds the lookup out of the same cache the badges came
+from: the API's people and the current squads of six hundred clubs,
+sixteen thousand men. The keys are the forms PES writes, an initial and a
+surname, and the short names written whole. A bare surname is not a key,
+because surnames collide and the wrong man's face is worse than no face;
+for the same reason, a key two men answer to belongs to neither.
+
+It is not one file. Twenty-three thousand names are a hundred and sixty
+kilobytes compressed, which is no weight to put on a page that settles at
+four hundred, and a page only ever asks after the eleven it shows. So the
+lookup is split by the first two letters of the key, six hundred and
+twenty files with a middle size of four hundred bytes, and an index of
+which ones exist, so a name nobody has costs no request at all.
+
+Two things went wrong on the way, one of them badly.
+
+The bad one: the shards were first written into players/, which is where
+the crew's own photographs live and have lived since the site was built.
+The tool emptied the folder before writing, and all four went. Git had
+them. The tool writes to faces/ now and removes only the files it wrote.
+
+The subtle one: nothing loaded. A photo was built with `new Image()`,
+marked lazy, and appended to the page when it loaded, which is the obvious
+order and is a deadlock. An image held outside the document is never
+fetched while it is lazy, so the load waits for the append and the append
+waits for the load. The picture goes into the slot before it is asked for.
+Putting that order back fails the check.
+
+The photo itself comes from API-Football's own server at the time it is
+shown, and nothing in this workspace can reach that server. So the page
+takes the host from a global, the harness points it at a stand-in of its
+own, and every check runs against that. It means the one thing not proved
+here is whether the real server answers. Everything around it is: that the
+right id is found for the name the sheet uses, that the face goes into the
+row without changing its shape, and that a man with no photo leaves no
+hole behind. A slot that gets neither a picture nor an error within six
+seconds takes itself out, so a row can never sit with a gap in it.
+
+The faces cost room on a phone, which the sweep caught at once: thirty
+pixels and a gap out of the column the name is in was enough to cut
+"Erling Haaland" at three hundred and ninety across, where it had always
+fitted. The face is smaller on a narrow screen and the name takes two
+lines from a good deal wider than it used to.
