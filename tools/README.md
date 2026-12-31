@@ -3627,3 +3627,21 @@ call on what is new. And it gives up rather than guess: a search for Lopez
 comes back forty strong, and unless one of them matches the name as
 written, or the surname alone and only one of them does, nobody is
 written down. The rule is the same one the whole lookup is built on.
+
+## Air, and a line to stand on
+
+Two things Nikola saw in Clubs This Season. The badge was printed hard
+against the club's name, and the count was printed hard against the medal
+it belongs to, so "2x" and the circle read as one word. Both have a little
+air now.
+
+And in the tournaments the badge sat seven pixels to the right of the
+player positions printed under it. The cause was the spacer that keeps a
+badgeless club's name in line with the rest: it was in every row, and the
+row's gap counted it, so the rows that did have a badge were pushed along
+by exactly that gap. It exists only where it is needed now, and the badge
+starts where FW, MF, DF and GK start.
+
+The best men on a tournament card have their faces too. The card was
+drawing them and nothing was painting them in, because that one call site
+asked for badges and forgot the faces.

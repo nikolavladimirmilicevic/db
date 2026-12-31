@@ -228,7 +228,9 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 .rk-2{background:#dfe3ef;color:#2b2f3d}
 .rk-3{background:#d8a26a;color:#33210f}
 .dr .rk{width:21px;height:21px;font-size:11.5px;vertical-align:middle}
-.club-fins .rk{width:20px;height:20px;font-size:11px;vertical-align:middle}
+/* A little air between the count and the medal it belongs to, which were
+   printed hard against each other: "2x" and the circle read as one word. */
+.club-fins .rk{width:20px;height:20px;font-size:11px;vertical-align:middle;margin-left:3px}
 .tr-place .rk{width:22px;height:22px;font-size:11.5px;vertical-align:middle}
 .perf .rk,.table-card .rk{vertical-align:middle}
 .sp-card .val .rk{width:30px;height:30px;font-size:15px}
@@ -1069,14 +1071,19 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    list of results reads down a straight edge. */
 .tr-club{display:inline-flex;align-items:center;gap:7px}
 .tr-club .crest-slot{margin-right:0}
-.tr-club::before{content:"";display:inline-block;width:0;flex:none}
-.tr-club:not(:has(.crest-slot))::before{width:20px}
+/* The spacer that keeps a badgeless club's name in line with the rest.
+   It was present in every row, and the row's gap counted it, so a club
+   that does have a badge was pushed seven pixels right of the player
+   positions printed under it. It exists only where it is needed. */
+.tr-club::before{content:none}
+.tr-club:not(:has(.crest-slot))::before{content:"";display:inline-block;width:20px;flex:none}
 /* Sitting on the middle of the line rather than on its baseline. The
    negative margin this used to carry was tuned for a bare image and
    pushed the badge two and a half pixels below the words it stands in. */
 .crest-slot.inline{margin:0 4px 0 0;vertical-align:middle}
 .tr-bp .face,.up-bp .face{margin:0 4px 0 0;vertical-align:middle}
-.name-cell .nm{display:inline-flex;align-items:center}
+.name-cell .nm{display:inline-flex;align-items:center;gap:8px}
+.name-cell .nm .crest-slot{margin-right:0}
 /* The badge costs the club column twenty-two pixels, which the narrowest
    phone does not have to spare in a table of four columns. */
 @media(max-width:430px){.name-cell .crest-slot{width:14px!important;height:14px!important;margin-right:3px}}
@@ -3476,7 +3483,7 @@ function renderTournaments(list, target="tourns", opts={}){
       }).join("")}
       </div>
     </div>`).join("");
-  paintCrests(document.getElementById(target));
+  paintCrests(document.getElementById(target)); paintFaces(document.getElementById(target));
 }
 /* points breakdown: two-row header (months spanning + sub-codes), like the sheet */
 /* is a breakdown column still italic (defended from last season, not yet resolved)? */
