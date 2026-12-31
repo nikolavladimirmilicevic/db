@@ -2485,11 +2485,13 @@ async function checkLive(ctx) {
     return {
       got, want,
       shown: document.querySelectorAll('.face.on').length,
-      /* Every row of the eleven holds a slot whether a photo turned up in
-         it or not, because that is what keeps the names down a straight
-         edge: the left edge of every name has to be the same. */
+      /* The list under the pitch carries no pictures at all now. The
+         pitch above it is the picture of the eleven; the list is the
+         reading of it, and the faces repeated beside the numbers made it
+         a second graphic. So: no slot in any row, and the names still
+         down one edge, which is what the rest of this measures. */
       slots: [...document.querySelectorAll('.xl-row')]
-        .map(r => r.querySelectorAll('.face').length),
+        .map(r => r.querySelectorAll('.face, .crest-slot').length),
       edges: [...new Set([...document.querySelectorAll('.xl-txt b')]
         .map(b => Math.round(b.getBoundingClientRect().left)))],
       heights: [...new Set([...document.querySelectorAll('.xl-row')]
@@ -2540,12 +2542,12 @@ async function checkLive(ctx) {
      shardsAsked.length < 40,
      wrongName.join(', ') || Object.keys(faces.want).length +
      ' asked after, ' + shardsAsked.length + ' files fetched');
-  ok('and his face goes in the row without changing its shape',
+  ok('his face is on the pitch, and the list under it carries none',
      faces.shown > 8 && faces.heights.length === 1 &&
-     faces.slots.length > 8 && faces.slots.every(n => n === 1) &&
+     faces.slots.length > 8 && faces.slots.every(n => n === 0) &&
      faces.edges.length === 1,
-     faces.shown + ' shown, rows with a slot ' +
-     faces.slots.filter(n => n === 1).length + ' of ' + faces.slots.length +
+     faces.shown + ' shown on the pitch, rows carrying a picture ' +
+     faces.slots.filter(n => n > 0).length + ' of ' + faces.slots.length +
      ', name edges ' + faces.edges.join('/') + ', heights ' +
      faces.heights.join('/'));
 
@@ -3779,6 +3781,44 @@ async function checkLive(ctx) {
   ok('and a club badge is written in the better of ink and white',
      kits.n > 0 && kits.worse.length === 0, kits.n + ' clubs: ' + kits.worse.join('; '));
 
+  /* A country must wear its own flag. The lookup has a last resort where a
+     club owns any word no other club uses, and Chile fell into it and wore
+     the crest of Universidad de Chile: a badge was shown, so nothing
+     complained, and only a person looking at the page could tell it was the
+     wrong one. tools/flags.py writes down which id belongs to which
+     country, and this holds the page to it. */
+  const nationsTxt = existsSync(join(ROOT, 'crests', 'nations.txt'))
+    ? readFileSync(join(ROOT, 'crests', 'nations.txt'), 'utf8').trim() : '';
+  const nations = nationsTxt.split(';').filter(r => r.includes('|'))
+    .map(r => r.split('|'));
+  const strayFlag = await pg.evaluate(async (list) => {
+    await clubCrestLoad();
+    const bad = [];
+    for (const [name, id] of list) {
+      const got = crestSrc(name);
+      if (got !== 'crests/' + id + '.webp') bad.push(name + ' -> ' + (got || 'nothing'));
+    }
+    return bad;
+  }, nations);
+  ok('every country wears its own flag and not some club crest',
+     nations.length > 50 && strayFlag.length === 0,
+     nations.length + ' countries: ' + strayFlag.slice(0, 4).join('; '));
+
+  /* and they are all the same shape, so twenty of them in a column do not
+     look like twenty different kinds of thing */
+  const flagShape = await pg.evaluate(async (list) => {
+    const sizes = {};
+    await Promise.all(list.slice(0, 24).map(([, id]) => new Promise(done => {
+      const im = new Image();
+      im.onload = () => { sizes[im.naturalWidth + 'x' + im.naturalHeight] = 1; done(); };
+      im.onerror = () => { sizes.missing = 1; done(); };
+      im.src = 'crests/' + id + '.webp';
+    })));
+    return Object.keys(sizes);
+  }, nations);
+  ok('and every flag is cut to the same shape', flagShape.length === 1,
+     flagShape.join(', '));
+
   /* A page shown on its own used to start at h2, so somebody moving by
      heading found no top level at all: twelve of the thirteen pages had
      no h1 between them, because the only one was the logo on the first. */
@@ -3808,10 +3848,123 @@ async function checkLive(ctx) {
   await pg.close();
 }
 
+
+/* ---- pics: where the photographs and badges actually sit ----
+
+   Every picture on this site stands beside words, and the eye notices a
+   picture half a line out long before anybody can say why the page looks
+   wrong. Nikola had to point out several of these one at a time, so they
+   are measured now: a picture's middle against the middle of the words it
+   stands with, and the left edge of a column of names against itself.    */
+async function checkPics(ctx) {
+  group('pictures');
+  const pg = await ctx.newPage({ viewport: { width: 1180, height: 1200 } });
+  await serveFakeSheet(pg);
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(4200);
+
+  for (const entry of PAGES) {
+    const [name] = entry;
+    await open(pg, entry);
+    await pg.waitForTimeout(600);
+
+    const r = await pg.evaluate(() => {
+      const seen = (el) => {
+        const c = getComputedStyle(el);
+        if (c.display === 'none' || c.visibility === 'hidden') return false;
+        const b = el.getBoundingClientRect();
+        return b.width > 0 && b.height > 0;
+      };
+      /* the words beside a picture, as the browser lays them out */
+      const textBox = (el) => {
+        const rg = document.createRange();
+        for (const n of el.childNodes) {
+          if (n.nodeType === 3 && n.textContent.trim()) {
+            rg.selectNodeContents(n);
+            const b = rg.getBoundingClientRect();
+            if (b.height > 0) return b;
+          } else if (n.nodeType === 1 && seen(n)) {
+            /* Words only. A picture at the head of the cell is not where
+               the name starts, and measuring to it reported every column
+               with a photograph in its first rows as ragged when it was
+               not. */
+            const b = textBox(n);
+            if (b) return b;
+          }
+        }
+        return null;
+      };
+
+      const off = [];
+      document.querySelectorAll('.face.on, .crest-slot, .crew-pic, .sb-pic.on')
+        .forEach(pic => {
+          if (!seen(pic)) return;
+          const row = pic.parentElement;
+          if (!row) return;
+          const pb = pic.getBoundingClientRect();
+          /* the words that share the line with it */
+          let words = null;
+          for (const sib of row.childNodes) {
+            if (sib === pic) continue;
+            if (sib.nodeType === 3 && sib.textContent.trim()) {
+              const rg = document.createRange();
+              rg.selectNodeContents(row);
+              words = null;    // bare text in a row: measured below instead
+            } else if (sib.nodeType === 1 && seen(sib)) {
+              /* A badge pinned to the edge of its parent is not standing
+                 beside the picture: the rating tab under a man's face on
+                 the pitch is drawn below it on purpose. */
+              if (getComputedStyle(sib).position === 'absolute') continue;
+              /* The whole block, not its first line. A picture beside a
+                 name and a club below it belongs on the middle of the
+                 pair, which is what a row that centres its items does. */
+              words = sib.getBoundingClientRect();
+              if (words && words.height > 0) break;
+            }
+          }
+          if (!words || !words.height) return;
+          /* only things actually on one line together */
+          if (words.height > pb.height * 2.4) return;
+          const d = Math.abs((pb.top + pb.height / 2) - (words.top + words.height / 2));
+          if (d > 2.5) {
+            const what = (pic.className || '').split(' ')[0] + ' in ' +
+              (row.className || row.tagName);
+            off.push(what + ' out by ' + Math.round(d * 10) / 10);
+          }
+        });
+
+      /* a column of names reads down one edge, whatever is in the cells */
+      const ragged = [];
+      document.querySelectorAll('table').forEach(tb => {
+        const rows = [...tb.querySelectorAll('tbody tr')].filter(seen);
+        if (rows.length < 3) return;
+        const lefts = [];
+        rows.forEach(tr => {
+          const cell = tr.querySelector('td.perf-name, td.pl, td.name-cell');
+          if (!cell || !seen(cell)) return;
+          const b = textBox(cell);
+          if (b && b.width > 0) lefts.push(Math.round(b.left));
+        });
+        if (lefts.length < 3) return;
+        const lo = Math.min(...lefts), hi = Math.max(...lefts);
+        if (hi - lo > 1.5) ragged.push((tb.className || tb.id ||
+          (tb.closest('[id]') || {}).id || 'table') + ' spread ' + (hi - lo) + 'px');
+      });
+      return { off: [...new Set(off)], ragged: [...new Set(ragged)] };
+    });
+
+    ok(`${name}: every picture sits on the middle of its words`,
+       r.off.length === 0, r.off.slice(0, 4).join('; '));
+    ok(`${name}: a column of names reads down one edge`,
+       r.ragged.length === 0, r.ragged.slice(0, 3).join('; '));
+  }
+  await pg.close();
+}
+
 const run = {
   page: checkPage, code: checkCode, layout: checkLayout, a11y: checkA11y,
   states: checkStates, offline: checkOffline, tactics: checkTactics,
-  eleven: checkEleven, draw: checkDraw, live: checkLive,
+  eleven: checkEleven, draw: checkDraw, live: checkLive, pics: checkPics,
 };
 const chosen = want.length ? want : Object.keys(run);
 

@@ -3755,3 +3755,68 @@ for that season the API does not hold. They are listed in
 `tools/unplaced_men.txt`, name, club and season, for whenever there is
 something better to go on. Nobody is guessed at: a wrong face is worse than
 none, which is what the first Alisson taught.
+
+## Where the pictures go (December 31, evening)
+
+Nikola went through the site and said, place by place, where a photograph
+or a badge helps and where it is noise. The rule that came out of it: a
+picture earns its place by saying something the words do not, and it has to
+be big enough to be seen.
+
+- The reigning champion sits midway between the fading line above him and
+  the live strip below: 26 above and 52 below read as belonging to the line.
+- The live strip names three men and now shows them: the leader with the
+  gold ring the champion wears, the two footballers with the plain one.
+- A competitor shown small is a circle with his own photograph in it, with
+  his kit colour as the ring, and the colour alone where there is no
+  photograph. That is `crewDot()`, and it is used in the ladder, the squad
+  box, the season table, the history cards, the all-time table and the four
+  record cards. The colour alone told you who was who only if you had
+  learnt the colours.
+- The season's player on the history card used to be whoever had the most
+  goals and assists, called "top performer". It is the man at the top of
+  that season's eleven now, which is already worked out and is the better
+  answer.
+- The scorers table carries a photograph for the top three only, at 44px,
+  and no club badges at all. Every row carrying a face had turned the table
+  into a column of thumbnails in which the top of it did not stand out.
+- The list under the Best XI pitch carries no pictures: the pitch above it
+  is the picture, and repeating the faces beside the numbers made the list
+  a second graphic rather than the reading of it.
+- Tournament cards show every club's badge, bigger, and no footballers'
+  faces: four to a line at eighteen pixels they were decoration. (Badges
+  were briefly shown for the podium only; Nikola asked for all of them
+  back, which is right, since a badge is how a club is recognised.)
+- A player's own page shows a badge for the three clubs he won most with.
+
+### Alignment, measured rather than looked at
+
+Several of these were reported one at a time as "the badge is a bit low" or
+"the rows do not line up", so there is a check group for it now:
+`node tools/check.mjs pics`. On every page it asks two questions of every
+picture on the site:
+
+- does it sit on the middle of the words it stands with (within 2.5px)?
+- does a column of names read down one edge, whatever is in the cells?
+
+Writing it turned up three real faults and taught two things about
+measuring. A picture beside a name with a club under it belongs on the
+middle of the pair, not of the first line, so the comparison is against the
+whole block. And a picture at the head of a cell is not where the name
+starts: measuring to it reported every column with photographs in its first
+rows as ragged when it was not. The real faults: the scorers' names were
+indented by the photograph on three rows and not on the rest, the spacer
+meant to fix that was an inline box in front of a block and so took a line
+to itself and moved nothing (padding does the job), and the Team of the
+Season block was left with 76px of nothing under the pitch once the table
+beside it grew.
+
+At 360px and under the strip and the clubs table give up their pictures
+rather than their words. `.sb-pic.on` is what the page sets when a
+photograph arrives, so the rule that takes it away has to be as particular.
+
+`node tools/shot.mjs <page> [width]` is new: it serves the repository, puts
+the stand-in sheet behind it and writes a full-height picture of a page to
+/tmp. Chromium will not go through this workspace's proxy, so the real
+sheet cannot be reached from a browser here; the stand-in fills the page
+instead, which is what makes a picture worth looking at.

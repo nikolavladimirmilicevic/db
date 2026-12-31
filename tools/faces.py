@@ -39,8 +39,19 @@ TTNY = "/home/claude/ttny"
 OUT = os.path.join(ROOT, "faces")
 
 
+# A letter that is not a letter with an accent on it survives NFKD intact
+# and is then thrown away with the punctuation: Sørloth, Ødegaard, Mæhle,
+# Płacheta and Sigurðsson all lost their photographs that way. The page
+# folds names with the same table, in faceKeys, and the two must agree
+# letter for letter or nothing it asks for is ever found here.
+LETTER_FOR = {"ø": "o", "æ": "ae", "å": "a", "ł": "l", "ð": "d",
+              "þ": "th", "ß": "ss", "đ": "d", "ı": "i", "œ": "oe", "ç": "c"}
+
+
 def fold(s):
-    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = str(s or "").lower()
+    s = "".join(LETTER_FOR.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
 

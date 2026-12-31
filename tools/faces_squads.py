@@ -53,6 +53,38 @@ def club_key_short(s):
                     if w not in CLUB_DROP and not w.isdigit())
 
 
+def crest_words(m):
+    """The page's last resort, spelt the same way here.
+
+    The index names Flamengo but not "CR Flamengo", and the page still finds
+    the badge because one key and only one has the word "flamengo" in it.
+    This tool asked for an exact key and so could not reach a quarter of the
+    men it was looking for.
+    """
+    seen, own = {}, {}
+    for k, v in m.items():
+        if " " not in k:
+            own[k] = v
+        for w in k.split():
+            if len(w) < 3:
+                continue
+            if w not in seen:
+                seen[w] = v
+            elif seen[w] != v:
+                seen[w] = ""
+    seen.update(own)
+    return {w: v for w, v in seen.items() if v}
+
+
+def club_id(club, m, words):
+    k, ks = club_key(club), club_key_short(club)
+    tid = m.get(k) or m.get(ks)
+    if tid:
+        return tid
+    hits = {words[w] for w in ks.split() if w in words}
+    return list(hits)[0] if len(hits) == 1 else None
+
+
 def crest_ids():
     path = os.path.join(ROOT, "crests", "index.txt")
     m = {}
@@ -125,16 +157,33 @@ def main():
         known = json.load(io.open(OUT, encoding="utf-8"))
 
     # One call a club, however many of its men are missing.
+    # A row from the 2021 season can name a man who joined in January or
+    # left in the summer, and the API files him under the season he played
+    # the league in. So the season either side is tried too, newest first,
+    # and a man found in one is not looked for in the next.
+    spread = [0, -1, 1]
+    if "--here" in sys.argv:
+        spread = [0]
     byClub = {}
+    words = crest_words(ids)
     for name, club, year in want:
-        tid = ids.get(club_key(club)) or ids.get(club_key_short(club))
-        if tid:
-            byClub.setdefault((tid, year), []).append((name, club))
+        tid = club_id(club, ids, words)
+        if not tid:
+            continue
+        for d in spread:
+            byClub.setdefault((tid, year + d if year else 0), []).append((name, club))
     print("%d men at %d clubs the API knows" %
           (sum(len(v) for v in byClub.values()), len(byClub)))
 
     found = unsure = 0
-    for (tid, year), men in sorted(byClub.items()):
+    found_names = set()
+    # Newest season first, so a man who appears in two is taken from the
+    # one the sheet actually named.
+    def order(item):
+        (tid, year), _ = item
+        return (tid, -year)
+
+    for (tid, year), men in sorted(byClub.items(), key=order):
         squad, stop = [], False
         if year:
             # The men in that club in that season, which is the only list
@@ -164,6 +213,8 @@ def main():
             for r in (body.get("response") or []):
                 squad += (r.get("players") or [])
         for name, club in men:
+            if fold(name) in found_names:
+                continue
             hits, seen = [], set()
             for p in squad:
                 full = " ".join(x for x in [p.get("firstname"), p.get("lastname")] if x)
@@ -177,6 +228,7 @@ def main():
                                      "asked": time.strftime("%Y-%m-%d"),
                                      "via": "squad of " + club}
                 found += 1
+                found_names.add(fold(name))
                 print("  %-26s %-7s %s (%s)" % (name, hits[0]["id"],
                                                 hits[0].get("name"), club))
             elif len(hits) > 1:
@@ -184,8 +236,9 @@ def main():
                 print("  %-26s %d men in the squad answer to that" % (name, len(hits)))
         time.sleep(0.4)
 
-    print("\n%d found, %d too ambiguous to call, %d not in the squad at all"
-          % (found, unsure, sum(len(v) for v in byClub.values()) - found - unsure))
+    asked_for = len({n for v in byClub.values() for n, _ in v})
+    print("\n%d of %d found, %d too ambiguous to call"
+          % (found, asked_for, unsure))
     if write:
         io.open(OUT, "w", encoding="utf-8").write(
             json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True))
