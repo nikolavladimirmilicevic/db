@@ -849,12 +849,14 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 /* With a face in the circle the number sits under it, on a tab of its
    own; with no face it stays where it always was, in the middle. */
 .xi-dot .xi-val{position:relative;z-index:1}
-.xi-dot:has(.face.on) .xi-val{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
- padding:1px 6px;border-radius:9px;background:var(--ink);color:var(--white);
- font-family:'Nunito',sans-serif;font-weight:800;font-size:10.5px;line-height:1.5;
+.xi-dot:has(.face.on) .xi-val{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);
+ padding:0.5px 5px;border-radius:8px;background:var(--ink);color:var(--white);
+ font-family:'Nunito',sans-serif;font-weight:800;font-size:9.5px;line-height:1.5;
  box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}
-/* The tab hangs below the circle, so the name under it needs the room. */
-.xi-player:has(.face.on) .xi-nm{margin-top:7px}
+/* The tab hangs below the circle, so the name under it needs the room.
+   It hangs lower and is smaller than it was: at 10.5px and 7px up it took
+   a bite out of the chin of every man on the pitch. */
+.xi-player:has(.face.on) .xi-nm{margin-top:9px}
 .xi-GK .xi-dot{background:var(--silver);color:var(--ink)}
 .xi-DF .xi-dot{background:#2f66d6;color:#fff}
 .xi-MF .xi-dot{background:var(--cyan);color:var(--ink)}
