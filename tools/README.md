@@ -4010,3 +4010,34 @@ touchline on the board, because the rows are placed as a percentage of a
 pitch whose circles and names are a fixed size; and at 320 across the four
 men under a tournament could not fit "Gianluigi Donnarumma" on one line, so
 there the name wraps under its position.
+
+## What was lying around (January 1)
+
+A sweep of what is actually committed:
+
+- `tools/__pycache__`, ten compiled Python files. Gone, and ignored now.
+- `tools/crest_map.txt`, a second copy of `crests/index.txt` written by
+  four different tools and read by none. The page fetches the index; the
+  copy was left from when the map was pasted into the page by hand. The
+  four tools stopped writing it.
+- Three scripts that cannot run again: `rewid.py`, `run2.py` and
+  `runwin.py` read screenshots from an upload folder that no longer exists
+  and need OpenCV. `audit_window.py` and `build3.py` looked unused by the
+  same sweep but still run against the repository's own files, so they
+  stayed.
+- The working notes the picture tools write (`sheet_names.json`,
+  `used.json`, `nationality.json`) are out of the repository and ignored:
+  they are rebuilt on every run and a committed copy only goes stale.
+  `unplaced_men.txt` and `unplaced_clubs.txt` stay, because they are the
+  record of who still has no picture.
+
+One thing that looks like junk and is not: `pics/` is 77MB of photographs
+straight off people's phones, one of them 7MB. Nobody downloads them: the
+gallery serves `thumbs/`, 2.3MB of 600px WebP for the whole grid, and the
+original is only fetched when somebody taps a tile to see it full size.
+
+A caution for the next sweep: the check that found the unused files looks
+for each filename mentioned somewhere else, and `tools/flick-433_avg.json`
+is named nowhere because the name is built from a plan's id. It was deleted
+and `check_data.py` stopped on the spot, which is the check earning its
+keep. Nothing here is deleted without running the checks after.

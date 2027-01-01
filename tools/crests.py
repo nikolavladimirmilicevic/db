@@ -13,7 +13,7 @@ looks no different at the size they are shown.
 
 What this writes:
   crests/<id>.webp         the badge of every club the site can name
-  tools/crest_map.txt      club key|id, one per line, pasted into the page
+  crests/index.txt         club key|id, which the page fetches once
 
 Run: python3 -I tools/crests.py            (reports, writes nothing)
      python3 -I tools/crests.py --write    (copies the files and the map)
@@ -203,8 +203,6 @@ def main():
     for f in os.listdir(OUT):
         if f not in kept:
             os.remove(os.path.join(OUT, f))
-    io.open(os.path.join(HERE, "crest_map.txt"), "w", encoding="utf-8").write(
-        ";".join(lines) + "\n")
     size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print("wrote %d badges, %.0f KB in all" % (len(kept), size / 1024.0))
     return 0

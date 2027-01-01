@@ -193,8 +193,6 @@ def main():
             ";".join("%s|%s" % (k, v) for k, v in sorted(nations.items())))
         io.open(index, "w", encoding="utf-8").write(
             ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
-        io.open(os.path.join(HERE, "crest_map.txt"), "w", encoding="utf-8").write(
-            ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
         print("\n%d flags written, %d calls asked for, index holds %d names"
               % (done, asked, len(rows)))
     else:

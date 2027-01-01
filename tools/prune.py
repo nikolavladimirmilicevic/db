@@ -98,8 +98,6 @@ def main():
         os.remove(os.path.join(crests, f))
     io.open(index, "w", encoding="utf-8").write(
         ";".join("%s|%s" % (k, v) for k, v in sorted(kept_rows.items())))
-    io.open(os.path.join(HERE, "crest_map.txt"), "w", encoding="utf-8").write(
-        ";".join("%s|%s" % (k, v) for k, v in sorted(kept_rows.items())))
     left = sum(os.path.getsize(os.path.join(crests, f))
                for f in os.listdir(crests) if f.endswith(".webp"))
     print("\nremoved %d badges, %s freed, %s left in crests/"

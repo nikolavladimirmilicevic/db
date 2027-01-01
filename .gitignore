@@ -1,1 +1,9 @@
 tools/draw_core.mjs
+
+# Working notes, written by the tools and rebuilt whenever they run. What
+# the site serves is in crests/ and faces/; these are how the tools got
+# there, and a copy of them in the repository only goes stale.
+tools/__pycache__/
+tools/sheet_names.json
+tools/used.json
+tools/nationality.json

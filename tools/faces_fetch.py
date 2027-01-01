@@ -320,8 +320,6 @@ def clubs(path, key):
 
     io.open(index, "w", encoding="utf-8").write(
         ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
-    io.open(os.path.join(HERE, "crest_map.txt"), "w", encoding="utf-8").write(
-        ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
     print("\n%d new badges, %d names pointing at a badge in all"
           % (found, len(rows)))
     return 0
