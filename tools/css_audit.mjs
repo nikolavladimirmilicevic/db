@@ -5,7 +5,11 @@
    prints is a list to read and judge, not a list to delete: a selector
    can be there for a state this cannot reach (a printer, a phone held
    sideways, a browser that does not do something). */
-import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+/* Playwright lives in a different place on a GitHub runner, which is
+   what PLAYWRIGHT_PATH is for. The checks have always asked for it;
+   these did not, and the nightly job died on the first one of them. */
+const { chromium } = await import(process.env.PLAYWRIGHT_PATH ||
+  '/opt/npm-tools/node_modules/playwright/index.mjs');
 import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';

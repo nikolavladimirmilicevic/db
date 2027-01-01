@@ -4122,3 +4122,10 @@ differs in every process. Sorted ids, and the id as the tie-break, make the
 shards byte for byte reproducible: run `faces.py --write` twice and nothing
 changes the second time. That ordering matters, by the way, since the page
 takes the first man when no club matches.
+
+One more thing the runner found: six of the browser tools imported
+Playwright from `/opt/npm-tools`, the path it sits at on the machine this
+was written on, while the checks themselves read `PLAYWRIGHT_PATH`. The job
+installs Playwright somewhere else, so `check.mjs` got as far as loading
+`clipping.mjs` and stopped. All of them read the variable now and keep the
+old path as the fallback.

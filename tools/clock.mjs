@@ -6,7 +6,11 @@
    The site makes decisions from the clock: which tournaments are still to
    come, which months are yet to be played, what "this season" means. Run
    it at several dates and see what it says. */
-import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+/* Playwright lives in a different place on a GitHub runner, which is
+   what PLAYWRIGHT_PATH is for. The checks have always asked for it;
+   these did not, and the nightly job died on the first one of them. */
+const { chromium } = await import(process.env.PLAYWRIGHT_PATH ||
+  '/opt/npm-tools/node_modules/playwright/index.mjs');
 import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
