@@ -790,8 +790,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .tf-chip[data-cat="Q"].active{background:var(--purple-2);border-color:var(--purple-2);color:var(--ink)}
 .tf-chip[data-cat="D"].active{background:var(--steel);border-color:var(--steel);color:#fff}
 .tf-chip[data-cat="Y"].active{background:#f5c518;border-color:#f5c518;color:#1a1533}
-.tf-player{appearance:none;-webkit-appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--white);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;cursor:pointer}
-.tf-player:hover{border-color:var(--cyan)}
+/* Two of these now, side by side over the tournaments: the kind and the
+   man. Both are big enough to hit with a thumb. */
+.tourn-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.tf-player,.tf-cat{appearance:none;-webkit-appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--white);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;padding:10px 18px;min-height:40px;border-radius:999px;cursor:pointer}
+.tf-player:hover,.tf-cat:hover{border-color:var(--cyan)}
 .latest-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--surface),var(--ink-2));padding:18px 22px;margin-bottom:20px;box-shadow:var(--shadow)}
 .latest-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .latest-lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-2);font-weight:800}
@@ -896,6 +899,13 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
  align-items:center;gap:6px;white-space:nowrap}
 .tr-best .tr-bp em{text-align:center}
 .tr-best .bp-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* At 320 across a card is about 260 wide, and "Gianluigi Donnarumma" in a
+   single line of it is cut whatever is done to the type. The line wraps
+   there instead, under the position rather than beside it. */
+@media(max-width:430px){
+  .tr-best .tr-bp{grid-template-columns:22px minmax(0,1fr) auto;gap:5px}
+  .tr-best .bp-n{white-space:normal;overflow:visible;line-height:1.3}
+}
 .tr-best .tr-bp em{font-style:normal;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.05em}
 .up-team.is-taken{border-width:2px;border-color:rgba(0,184,232,.6)}
 .up-team.is-duo{background-origin:border-box;background-clip:padding-box,border-box}
@@ -1151,6 +1161,15 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-pitch:not(:has(.xi-pitch)){max-width:none}
 .ov-pitch .xi-pitch{max-width:none}
 .ov-pitch .xi-player{width:54px}
+/* The formation is in the line over the block, so the pitch does not
+   repeat it underneath: the board draws the eleven itself now, and what it
+   draws carries its own caption. */
+.ov-pitch .tots-form{display:none}
+/* The rows are placed as a percentage of the pitch while the circles and
+   the names are a fixed size, so the smaller the pitch the less room the
+   bottom row has: on the board the keeper's name hung five pixels past the
+   touchline and was cut. Every row lifts by that much. */
+.ov-pitch .xi-line{transform:translateY(-7px)}
 .ov-pitch .xi-nm{font-size:9px}
 .ov-pitch .xi-dot{width:28px;height:28px;font-size:10px}
 .ov-pitch .tots-form,.ov-pitch .xi-legend{display:none}
@@ -1533,9 +1552,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="wrap">
     <a class="brand" href="#top"><img class="brand-logo" src="logo.png" alt="Deaf Boys" fetchpriority="high"></a>
     <nav>
-      <a href="#season" data-page="p-season">Current Season</a>
-      <a href="#tournaments" data-page="p-tournaments">Tournaments</a>
-      <a href="#bestxi" data-page="p-bestxi">Best XI</a>
+      <a href="#season" data-page="season-page">Current Season</a>
       <span class="nav-item"><a href="#squad" data-page="p-squad">Squad</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the competitors" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-squad"></div></span>
       <a href="#h2h" data-page="p-h2h">H2H</a>
       <span class="nav-item"><a href="#history" data-page="p-history">History</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the seasons" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-history"></div></span>
@@ -1571,6 +1588,22 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
 </div>
 
+<section class="wrap reveal" id="home-latest-sec" hidden>
+  <div class="sec-head">
+    <div class="idx">JUST PLAYED</div>
+    <div class="sec-title"><h2>Latest result</h2><p>The last tournament out, and the three who finished on the podium.</p></div>
+  </div>
+  <div id="home-latest"></div>
+</section>
+
+<section class="wrap reveal" id="home-next-sec" hidden>
+  <div class="sec-head">
+    <div class="idx">NEXT UP</div>
+    <div class="sec-title"><h2>Still to play</h2><p>What is scheduled next, and every team on offer.</p></div>
+  </div>
+  <div id="home-next"></div>
+</section>
+
 <section class="wrap ov reveal">
   <div class="sec-head">
     <div class="idx">OVERVIEW</div>
@@ -1581,14 +1614,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <div class="ov-block b-now">
       <div class="ov-b-head">Current Season <span>the points race as it stands</span></div>
       <div class="ov-ladder" id="ov-ladder"></div>
-      <div class="ov-last" id="ov-last"></div>
       <a class="ov-more-link" href="#season">The whole table &rarr;</a>
     </div>
 
     <div class="ov-block b-xi">
       <div class="ov-b-head">Team of the Season <span id="ov-xi-form"></span></div>
       <div class="ov-pitch" id="ov-pitch"></div>
-      <a class="ov-more-link" href="#bestxi">How it was picked &rarr;</a>
+      <a class="ov-more-link" href="#season">How it was picked &rarr;</a>
     </div>
 
     <div class="ov-block b-years">
@@ -1605,7 +1637,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 
     <div class="ov-block b-more">
       <div class="ov-b-head">Everything else <span>the rest of the league</span></div>
-      <a class="ov-tile" href="#tournaments"><b>Tournaments</b><span id="ov-tournaments">every event this season</span></a>
       <a class="ov-tile" href="#h2h"><b>Head to Head</b><span>two of them, side by side</span></a>
       <a class="ov-tile" href="#alltime"><b>All-Time</b><span id="ov-alltime">final placings since 2017</span></a>
       <a class="ov-tile" href="#gallery"><b>Gallery</b><span id="ov-gallery">moments from the crew</span></a>
@@ -1614,72 +1645,21 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     </div>
   </div>
 </section>
-</div>
-<div id="p-season" class="page" hidden>
-  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
-<section id="season" class="wrap reveal">
+
+<section class="wrap reveal" id="home-race-sec" hidden>
   <div class="sec-head">
-    <div class="idx">RANKING</div>
-    <div class="sec-title"><h1>Current Season</h1><p>An ATP style points race. Finish high in each month's tournaments and the total climbs.</p></div>
+    <div class="idx">RACE</div>
+    <div class="sec-title"><h2>Season race</h2><p>Points as they were won, tournament by tournament.</p></div>
   </div>
-  <div id="latest"></div>
-  <div class="legend">
-    <span class="tier"><b>Monthly</b>&nbsp; 1000 / 600 / 360</span>
-    <span class="tier q"><b>Quarterly</b>&nbsp; 2000 / 1200 / 720</span>
-    <span>Title / Final / Semi &middot; top 4 qualify each round</span>
-  </div>
-  <div class="table-card">
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th class="name">Player</th>
-          <th class="hide">PLD</th>
-          <th class="hide">TTL</th>
-          <th class="hide">F</th>
-          <th class="hide">SF</th>
-          <th>PTS</th>
-          <th class="hide">Form</th>
-        </tr>
-      </thead>
-      <tbody id="standings"></tbody>
-    </table>
-  </div>
-  <p class="note">Points carry over from last season and are defended until each tournament is played again. TTL, F and SF count titles, finals and semi-finals.</p>
+  <div class="race-wrap" id="home-race"></div>
 </section>
-<!-- The race is a picture of the table above it and belongs beside it. The
-     performances are the whole season, every game of it, and ran to nearly
-     eight thousand pixels on a phone: the race was buried under them. -->
-<section class="wrap">
-  <div class="sec-head"><div class="idx">RACE</div><div class="sec-title"><h2>Season Race</h2><p>Cumulative points through the season’s tournaments.</p></div></div>
-  <div class="race-wrap" id="race-chart"></div>
-</section>
-<section class="wrap">
-  <div class="sec-head"><div class="idx">PERFORMANCES</div><div class="sec-title"><h2>Top Performances</h2><p>Best single games by goals and assists.</p></div></div>
-  <div class="table-card" id="scorers"></div>
-</section>
-</div>
-<div id="p-tournaments" class="page" hidden>
-  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
-<section id="tournaments" class="wrap reveal">
+
+<section class="wrap reveal" id="home-adhoc-sec" hidden>
   <div class="sec-head">
-    <div class="idx">RESULTS</div>
-    <div class="sec-title"><h1>Tournaments</h1><p>Every event this season, newest first. Who played, which club, where they finished and the points earned.</p></div>
+    <div class="idx">AD HOC</div>
+    <div class="sec-title"><h2>Ad hoc</h2><p id="home-adhoc-month">The mini tournaments played on the side.</p></div>
   </div>
-  <div id="upcoming"></div>
-  <div class="tourn-filter">
-    <div class="tf-chips">
-      <button class="tf-chip active" data-cat="all">All</button>
-      <button class="tf-chip" data-cat="M">Monthly</button>
-      <button class="tf-chip" data-cat="Q">Quarterly</button>
-      <button class="tf-chip" data-cat="D">Ad hoc</button>
-      <button class="tf-chip" data-cat="Y">Annual</button>
-    </div>
-    <select class="tf-player" id="tf-player" aria-label="Filter tournaments by player"><option value="all">All players</option></select>
-  </div>
-  <div class="tourns" id="tourns"></div>
-  <div class="perf-head">Ad Hoc <span id="adhoc-month">this month's mini tournaments</span></div>
-  <div class="raw-wrap" id="adhoc-table"></div>
+  <div class="raw-wrap" id="home-adhoc"></div>
 </section>
 </div>
 <div id="p-squad" class="page" hidden>
@@ -1690,17 +1670,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <div class="sec-title"><h1>The Squad</h1><p>The active crew, ranked by all-time standing. Tap anyone for their full profile.</p></div>
   </div>
   <div class="squad" id="squad-grid"></div>
-</section>
-</div>
-<div id="p-bestxi" class="page" hidden>
-  <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
-<section id="bestxi" class="wrap reveal">
-  <div class="sec-head">
-    <div class="idx">BEST XI</div>
-    <div class="sec-title"><h1>Team of the Season</h1><p>The league's strongest eleven this season, picked across every competitor.</p></div>
-  </div>
-  <div id="tots-pitch"></div>
-  <div class="xi-list" id="tots-list"></div>
 </section>
 </div>
 <div id="p-alltime" class="page" hidden>
@@ -1769,9 +1738,10 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
   <div class="wrap"><div class="sp-fail" id="sp-fail" hidden></div></div>
   <div class="wrap"><div class="sp-known" id="sp-known" hidden></div></div>
+  <section class="wrap" id="sec-latest" hidden><div id="sp-latest"></div></section>
   <section class="wrap" id="sec-standings">
     <div class="sec-head">
-    <div class="idx">FINAL TABLE</div>
+    <div class="idx">TABLE</div>
     <div class="sec-title"><h2>Standings</h2></div>
   </div>
     <div class="table-card">
@@ -1782,6 +1752,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     </div>
     <div class="perf-head">Full points breakdown <span>every tournament and month, straight from the table</span></div>
     <div class="raw-wrap" id="sp-breakdown"></div>
+  </section>
+  <section class="wrap" id="sec-race" hidden>
+    <div class="sec-head">
+    <div class="idx">RACE</div>
+    <div class="sec-title"><h2>Season Race</h2><p>Points as they were won, tournament by tournament.</p></div>
+  </div>
+    <div class="race-wrap" id="sp-race"></div>
   </section>
   <section class="wrap" id="sec-scorers">
     <div class="sec-head">
@@ -1796,13 +1773,40 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <div class="sec-title"><h2>Team of the Season</h2><p>The strongest eleven of the season, across every competitor.</p></div>
   </div>
     <div id="sp-tots"></div>
+    <div class="xi-list" id="sp-tots-list"></div>
+  </section>
+  <section class="wrap" id="sec-next" hidden>
+    <div class="sec-head">
+    <div class="idx">NEXT UP</div>
+    <div class="sec-title"><h2>Still to play</h2><p>What is scheduled, and every team on offer.</p></div>
+  </div>
+    <div id="sp-upcoming"></div>
   </section>
   <section class="wrap" id="sec-tourns">
     <div class="sec-head">
     <div class="idx">RESULTS</div>
-    <div class="sec-title"><h2>Tournaments</h2></div>
+    <div class="sec-title"><h2>Tournaments</h2><p>Every event of the season, newest first: who played, which club, where they finished and what it paid.</p></div>
   </div>
+    <div class="tourn-filters" id="sp-filters" hidden>
+      <select class="tf-cat" id="sp-tf-cat" aria-label="Filter tournaments by kind" onchange="spFilterChanged()">
+        <option value="all">All kinds</option>
+        <option value="Y">Annual</option>
+        <option value="Q">Quarterly</option>
+        <option value="M">Monthly</option>
+        <option value="D">Ad hoc</option>
+      </select>
+      <select class="tf-player" id="sp-tf-player" aria-label="Filter tournaments by player" onchange="spFilterChanged()">
+        <option value="all">All players</option>
+      </select>
+    </div>
     <div class="tourns" id="sp-tourns"></div>
+  </section>
+  <section class="wrap" id="sec-adhoc" hidden>
+    <div class="sec-head">
+    <div class="idx">AD HOC</div>
+    <div class="sec-title"><h2>Ad Hoc</h2><p id="sp-adhoc-month">The mini tournaments played on the side.</p></div>
+  </div>
+    <div class="raw-wrap" id="sp-adhoc"></div>
   </section>
   <section class="wrap" id="sec-scoring">
     <div class="sec-head">
@@ -2308,7 +2312,10 @@ function sbFace(id, name, club){
 }
 function setLeader(s){
   if(!s[0]) return;
-  document.getElementById("sb-leader").innerHTML = `<span class="v-n">${s[0].nick}</span> <small>${nf(s[0].pts)}</small>`;
+  /* Every other name on the site opens the man's page; this one, the most
+     prominent of them, did nothing when it was tapped. */
+  document.getElementById("sb-leader").innerHTML =
+    `<a class="v-n nm-link" href="#player-${encodeURIComponent(s[0].nick)}">${s[0].nick}</a> <small>${nf(s[0].pts)}</small>`;
   sbPic("sb-pic-leader", (typeof IMG !== "undefined" && IMG[s[0].nick]) || "");
   /* The card for the season being played carried a question mark against
      Leader, authored into the data because nobody knew the answer when it
@@ -2321,10 +2328,19 @@ function setLeader(s){
   }
 }
 const SB_STAR = '<svg aria-hidden="true" class="sb-star" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.95 6.36 6.99.72-5.2 4.71 1.43 6.86L12 17.98 5.83 21.6l1.43-6.86-5.2-4.71 6.99-.72L12 2z"/></svg>';
-function renderStandings(rows, target="standings"){
-  if(target==="standings"){ LAST_STANDINGS = rows; if(typeof fillOverview==="function") fillOverview(); }
+/* The season being played no longer has a table of its own on the front
+   page: it has a page, like every season before it. So the live load hands
+   the rows over rather than drawing them, and the drawing happens on
+   whichever season page asks for it. */
+function setCurrentStandings(rows){
+  LAST_STANDINGS = rows;
   learnNicks(rows.map(r=>r.nick));
-  document.getElementById(target).innerHTML = rows.map(r=>{
+  if(typeof fillOverview==="function") fillOverview();
+}
+function renderStandings(rows, target){
+  learnNicks(rows.map(r=>r.nick));
+  const el = document.getElementById(target); if(!el) return;
+  el.innerHTML = rows.map(r=>{
     const form = r.form.map(p=>{
       const cls = p===1?'f-1':p===2?'f-2':p===3?'f-3':'f-x';
       return `<span class="${cls}">${p}</span>`;
@@ -2344,16 +2360,35 @@ function renderStandings(rows, target="standings"){
 function scorerSort(key){
   if(SCORER_SORT.key===key) SCORER_SORT.dir*=-1;
   else SCORER_SORT={key, dir:(key==="player"||key==="by"||key==="date")?1:-1};
-  renderScorersView();
+  spDrawScorers();
 }
-function renderScorersView(){
+/* A fresh load of the live sheets belongs on the season page as well, but
+   only when the page on show is the season being played: a page of 2021
+   must not be repainted with this season's numbers. */
+function liveIntoSeasonPage(){
+  /* What the season page holds for this year is now out of date whether it
+     is on screen or not, so it is dropped either way; if somebody is
+     looking at it, it is filled again from the sheets that just answered. */
+  if(typeof _seasonCache === "object" && _seasonCache) delete _seasonCache[CURRENT_YEAR];
+  if(!SP_SEASON || SP_SEASON.year !== CURRENT_YEAR) return;
+  const sp = document.getElementById("season-page");
+  if(!sp || sp.hidden) return;
+  loadSeason(CURRENT_YEAR).catch(()=>{});
+}
+
+/* The performances of whichever season is on screen, sorted by whichever
+   column was last tapped. They were the current season's and nothing
+   else's, on a page of their own; every season has them now. */
+let SP_SCORERS = [];
+function spDrawScorers(){
+  if(!document.getElementById("sp-scorers")) return;
   const {key,dir}=SCORER_SORT, txt=(key==="player"||key==="by");
-  const sorted=[...SCORERS_LIST].sort((a,b)=>{
+  const sorted=[...SP_SCORERS].sort((a,b)=>{
     if(key==="date") return dir*(tournKey(a.date)-tournKey(b.date));
     if(txt){ const av=(a[key]||"").toLowerCase(), bv=(b[key]||"").toLowerCase(); return dir*(av<bv?-1:av>bv?1:0); }
     return dir*((a[key]||0)-(b[key]||0));
   });
-  renderScorers(sorted, "scorers", {date:true, sortable:true, sort:SCORER_SORT});
+  renderScorers(sorted, "sp-scorers", {date:true, sortable:true, sort:SCORER_SORT});
 }
 function renderScorers(list, target="scorers", opts={}){
   if(!list.length){
@@ -2503,7 +2538,7 @@ function shadeFromPhoto(src, cfg){
 function paintKits(){
   renderSquad();
   if(typeof renderUpcoming==="function") renderUpcoming();
-  if(LAST_STANDINGS) renderStandings(LAST_STANDINGS);
+  if(LAST_STANDINGS) setCurrentStandings(LAST_STANDINGS);
   renderRace();
 }
 let KIT_JOB = 0;
@@ -3256,7 +3291,6 @@ function xiDotHtml(p, isCap, tip){
     `${isCap?'<span class="xi-cap">C</span>':''}</div>`+
     `<div class="xi-nm">${p.name}</div></div>`;
 }
-let TOURN_FILTER = {cat:"all", player:"all"};
 /* The eleven, worked out and handed back rather than drawn.
 
    It was only ever computed on the way to drawing a pitch, which meant the
@@ -3336,20 +3370,11 @@ function buildTOTS(TOURS, SCORERS, elId){
      was on it was to hover his badge, which a phone cannot do at all. The
      same numbers the badge whispers are written out underneath, in the
      order they were picked in. */
-  const list = document.getElementById("tots-list");
+  const list = document.getElementById(elId + "-list");
   if(list){
     if(!xi.length){ list.innerHTML = ""; }
     else {
       const byRank = [...xi].sort(cmp);
-      /* The season being played has no Player of the Season written down
-         anywhere, so the card used to show whoever had the most goals and
-         assists and call him the top performer. The eleven above is the
-         better answer and it is already worked out: the man at the top of
-         it is the player of this season so far. */
-      if(elId === "tots-pitch" && byRank[0]){
-        TOTS_TOP = E.potsLine || byRank[0].name;
-        if(typeof renderHonours === "function" && (HONOURS||[]).some(h=>h.current)) renderHonours();
-      }
       list.innerHTML = `<div class="xl-head">${xi.length===11?"The eleven":"The "+xi.length+" picked"}`+
         ` <span>in the order they were picked</span></div>`+
         `<div class="xl-rows">` + byRank.map((p,i)=>{
@@ -3373,7 +3398,23 @@ function buildTOTS(TOURS, SCORERS, elId){
     }
   }
 }
-function computeTOTS(){ buildTOTS(typeof CUR_TOURNAMENTS!=="undefined"?CUR_TOURNAMENTS:[], typeof SCORERS_LIST!=="undefined"?SCORERS_LIST:[], "tots-pitch"); }
+/* The front page draws the eleven itself. It used to copy the pitch off
+   the Best XI page, which no longer exists: the season being played has
+   one page now, like every season before it, and that page is only filled
+   when somebody opens it.
+
+   This is also where the season's own player of the season is settled, for
+   the card on the history page: the captain of the eleven. */
+function computeTOTS(){
+  const tours = typeof CUR_TOURNAMENTS!=="undefined"?CUR_TOURNAMENTS:[];
+  const perf  = typeof SCORERS_LIST!=="undefined"?SCORERS_LIST:[];
+  buildTOTS(tours, perf, "ov-pitch");
+  const line = (tours && tours.length) ? elevenOf(tours, perf).potsLine : "";
+  if(line && line !== TOTS_TOP){
+    TOTS_TOP = line;
+    if(typeof renderHonours === "function" && (HONOURS||[]).some(h=>h.current)) renderHonours();
+  }
+}
 function ratNum(v){ const n=parseFloat(String(v||"").replace(",",".")); return isNaN(n)?null:n; }
 function rateCls(v){ const n=ratNum(v); if(n==null) return "";
   if(n>=90) return "r-90"; if(n>=80) return "r-80"; if(n>=70) return "r-70";
@@ -3387,9 +3428,9 @@ function starRow(v){ const n=ratNum(v); if(n==null) return "";
     h+=`<span class="st" aria-hidden="true"><span class="st-off">\u2605</span><span class="st-on" style="width:${f*100}%">\u2605</span></span>`; }
   const said=`${String(v)} stars out of 5`;
   return `<span class="up-stars" role="img" aria-label="${said}" title="${said}">${h}</span>`; }
-function renderUpcoming(){
-  const el=document.getElementById("upcoming"); if(!el) return;
-  const list=(UPCOMING_TOURNAMENTS||[]).filter(t=>t.date && String(t.date).trim()).sort((a,b)=> tournKey(a.date)-tournKey(b.date) || a.idx-b.idx);
+function renderUpcoming(from, target){
+  const el=document.getElementById(target||"upcoming"); if(!el) return;
+  const list=(from||UPCOMING_TOURNAMENTS||[]).filter(t=>t.date && String(t.date).trim()).sort((a,b)=> tournKey(a.date)-tournKey(b.date) || a.idx-b.idx);
   if(!list.length){
     const loaded = typeof LIVE_OK!=="undefined" ? !!LIVE_OK.tourns : false;
     el.innerHTML = `<div class="loading-cell">` + (loaded
@@ -3421,9 +3462,9 @@ function renderUpcoming(){
     }).join("");
   paintFaces(el); paintCrests(el);
 }
-function renderLatest(){
-  const el=document.getElementById("latest"); if(!el) return;
-  const list=[...(CUR_TOURNAMENTS||[])].sort((a,b)=> tournKey(b.date)-tournKey(a.date) || (b.idx||0)-(a.idx||0));
+function renderLatest(from, target){
+  const el=document.getElementById(target||"latest"); if(!el) return;
+  const list=[...(from||CUR_TOURNAMENTS||[])].sort((a,b)=> tournKey(b.date)-tournKey(a.date) || (b.idx||0)-(a.idx||0));
   const t=list[0]; if(!t){ el.innerHTML=`<div class="loading-cell">The first result of the season appears here.</div>`; return; }
   const catName={M:"Monthly",Q:"Quarterly",D:"Ad hoc",Y:"Annual"}[t.catCode]||t.cat||""; const catCls="cat-"+(t.catCode||"x");
   const podium=[...t.teams].filter(x=>x.place!=null).sort((a,b)=>a.place-b.place).slice(0,3);
@@ -3431,7 +3472,6 @@ function renderLatest(){
   const rows=podium.map(x=>`<div class="lp ${medal(x.place)}"><span class="lp-pos">${x.place}</span><span class="lp-club">${x.club?crestImg(x.club,18,"inline"):""}${x.club||""}</span><span class="lp-by">${plinkList(x.by)}</span></div>`).join("");
   el.innerHTML=`<div class="latest-card">
     <div class="latest-head">
-      <span class="latest-lab">Latest result</span>
       <span class="latest-cat ${catCls}">${catName}</span>
       <span class="latest-name">${tr(t.name)}</span>
       <span class="latest-date">${t.date}</span>
@@ -3440,37 +3480,19 @@ function renderLatest(){
   </div>`;
   paintCrests(el); paintFaces(el);
 }
-function renderTournsView(){
-  const el=document.getElementById("tourns"); if(!el) return;
-  let list=(CUR_TOURNAMENTS||[]).slice();
-  if(TOURN_FILTER.cat!=="all") list=list.filter(t=>t.catCode===TOURN_FILTER.cat);
-  if(TOURN_FILTER.player!=="all"){ const pl=TOURN_FILTER.player; list=list.filter(t=>t.teams.some(tm=>(tm.by||"").split(" + ").map(x=>x.trim()).includes(pl))); }
-  if(!list.length){ el.innerHTML=`<div class="loading-cell">${(CUR_TOURNAMENTS||[]).length?"No tournaments match this filter.":"No tournaments played yet this season."}</div>`; return; }
-  renderTournaments(list, "tourns");
-}
-function fillTournPlayers(){
-  const sel=document.getElementById("tf-player"); if(!sel) return;
-  const players=(typeof SQUAD!=="undefined"?SQUAD.map(p=>p.nick):[]);
-  const cur=sel.value;
-  sel.innerHTML=`<option value="all">All players</option>`+players.map(p=>`<option value="${p}">${p}</option>`).join("");
-  sel.value=(cur==="all"||players.includes(cur))?cur:"all";
-}
-function setupTournFilter(){
-  document.querySelectorAll(".tf-chip").forEach(ch=>ch.addEventListener("click",()=>{
-    document.querySelectorAll(".tf-chip").forEach(c=>c.classList.remove("active"));
-    ch.classList.add("active"); TOURN_FILTER.cat=ch.dataset.cat; renderTournsView();
-  }));
-  const sel=document.getElementById("tf-player");
-  if(sel) sel.addEventListener("change",()=>{ TOURN_FILTER.player=sel.value; renderTournsView(); });
-}
-function renderRace(){
-  const el=document.getElementById("race-chart"); if(!el) return;
-  const players=(typeof SQUAD!=="undefined"?SQUAD:[]).map(p=>p.nick);
-  const tourns=[...(CUR_TOURNAMENTS||[])].sort((a,b)=> tournKey(a.date)-tournKey(b.date) || (a.idx||0)-(b.idx||0));
+/* Every season gets the same page, so every renderer here takes the season
+   it is drawing rather than reaching for the one being played. Called with
+   nothing they still draw the current season, which is what the front page
+   asks for. */
+function renderRace(list, who, target, loaded){
+  const el=document.getElementById(target||"race-chart"); if(!el) return;
+  const players=who || (typeof SQUAD!=="undefined"?SQUAD:[]).map(p=>p.nick);
+  const tourns=[...(list||CUR_TOURNAMENTS||[])].sort((a,b)=> tournKey(a.date)-tournKey(b.date) || (a.idx||0)-(b.idx||0));
+  const came = (loaded===undefined) ? LIVE_OK.tourns : loaded;
   /* An empty chart has two very different causes and they were telling the
      visitor the same thing. If the sheet never answered, saying the season
      has not started yet is simply untrue. */
-  if(!tourns.length){ el.innerHTML=LIVE_OK.tourns
+  if(!tourns.length){ el.innerHTML=came
       ? `<div class="loading-cell">The race chart appears once tournaments are played.</div>`
       : `<div class="loading-cell">Could not load tournaments, so the race chart is empty. ${RETRY}</div>`;
     return; }
@@ -3682,7 +3704,9 @@ function renderHonours(){
   const lastCompleted = Math.max(...HONOURS.filter(x=>!x.current).map(x=>x.yr));
   const TROPHY = '<svg aria-hidden="true" class="trophy" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12v3a5 5 0 0 1-4 4.9V15h2v2h-8v-2h2v-3.1A5 5 0 0 1 6 7V4Z"/></svg>';
   const HOURGLASS = '<svg aria-hidden="true" class="trophy" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6z"/></svg>';
-  document.getElementById("honours").innerHTML = HONOURS.map(h=>{
+  /* The season being played has a page of its own and the front page is
+     about it from top to bottom. History is the seasons that are over. */
+  document.getElementById("honours").innerHTML = HONOURS.filter(h=>!h.current).map(h=>{
     const on = !!(SEASON_GIDS[h.yr] || LEGACY_GID[h.yr]);
     const champLabel = h.current ? "Leader" : "Champion";
     const potsLabel  = "Player of the Season";
@@ -3982,9 +4006,9 @@ async function tryLiveTable(){
   const base = parse26ta(await res.text());
   LIVE_OK.standings = true;
   if(!base.length){
-    renderStandings([]);
-    document.getElementById("standings").innerHTML =
-      `<tr><td colspan="8" class="lc-cell"><div class="loading-cell">The table fills up once the first tournament of the season is played.</div></td></tr>`;
+    /* The table lives on the season's own page now, which says this for
+       itself when it is opened with nothing in it. */
+    setCurrentStandings([]);
     CURRENT_PTS = {}; computeKitColors(); renderSquad(); renderRecords();
     if(window.drawsDataChanged) window.drawsDataChanged();
     return;
@@ -3992,7 +4016,7 @@ async function tryLiveTable(){
   let tournaments = [];
   try { tournaments = await loadTournaments(); } catch(e){}
   const rows = applyTournamentStats(base, tournaments);
-  renderStandings(rows); setLeader(rows);
+  setCurrentStandings(rows); setLeader(rows);
   CURRENT_PTS = {}; rows.forEach(r => CURRENT_PTS[r.nick] = r.pts); computeKitColors(); renderSquad();
   if(window.drawsDataChanged) window.drawsDataChanged();
   const hC = HONOURS.find(x=>x.yr===CURRENT_YEAR); if(hC && rows[0]){ hC.champ = rows[0].nick; renderHonours(); } renderRecords();
@@ -4041,13 +4065,13 @@ async function tryLiveScorers(){
   const list = parse26i(await res.text());
   LIVE_OK.scorers = true;
   if(!list.length){
-    SCORERS_LIST = []; renderScorersView(); computeTOTS(); redrawPlayer();
+    SCORERS_LIST = []; liveIntoSeasonPage(); computeTOTS(); redrawPlayer();
     const sb1=document.getElementById("sb-scorer"), sb2=document.getElementById("sb-assist");
     if(sb1) sb1.innerHTML = "\u2014"; if(sb2) sb2.innerHTML = "\u2014";
     sbPic("sb-pic-scorer", ""); sbPic("sb-pic-assist", "");
     return;
   }
-  SCORERS_LIST = list; renderScorersView(); computeTOTS(); redrawPlayer();
+  SCORERS_LIST = list; liveIntoSeasonPage(); computeTOTS(); redrawPlayer();
   const surname = p => p.player.split(" ").pop();
   const topTotal   = list[0];
   const topGoals   = [...list].sort((a,b)=>b.g-a.g)[0];
@@ -4120,7 +4144,10 @@ function parse26tu(csvText){
 async function tryLiveTournaments(){
   const list = await loadTournaments();
   LIVE_OK.tourns = true;
-  UPCOMING_TOURNAMENTS = list.filter(t=>t.upcoming); CUR_TOURNAMENTS = list.filter(t=>!t.upcoming); renderTournsView(); renderLatest(); computeTOTS(); renderUpcoming(); if(window.drawsDataChanged) window.drawsDataChanged(); if(typeof fillOverview==="function") fillOverview();
+  UPCOMING_TOURNAMENTS = list.filter(t=>t.upcoming); CUR_TOURNAMENTS = list.filter(t=>!t.upcoming);
+  liveIntoSeasonPage(); computeTOTS();
+  if(window.drawsDataChanged) window.drawsDataChanged();
+  if(typeof fillOverview==="function") fillOverview();
   if(document.getElementById("h2h-result")) renderH2H(); renderRace(); redrawPlayer();
 }
 
@@ -4207,23 +4234,21 @@ async function tryLivePOTS(){
 /* placeholders while the sheet loads; the sample only appears if live never answers */
 /* asked for at the start, so it is in flight while the sheets are */
 loadPesPositions();
-document.getElementById("standings").innerHTML     = `<tr><td colspan="8" class="lc-cell"><div class="loading-cell wait">Loading&hellip;</div></td></tr>`;
-document.getElementById("scorers").innerHTML       = `<div class="loading-cell wait">Loading&hellip;</div>`;
-document.getElementById("tourns").innerHTML        = `<div class="loading-cell wait">Loading&hellip;</div>`;
+/* The table, the performances and the tournaments are on the season's own
+   page now, which fills itself when it is opened. What waits on the sheet
+   here is the front page: the all-time table and the board's eleven. */
 document.getElementById("alltime-table").innerHTML = `<tbody><tr><td class="loading-cell wait">Loading&hellip;</td></tr></tbody>`;
 /* Team of the Season is worked out from the tournaments rather than fetched,
    so nothing wrote to it until they arrived: its heading stood over an empty
    space for as long as the fetch took, and over four seconds of it when the
    fetch failed, while every section around it said Loading. */
-{ const e=document.getElementById("tots-pitch"); if(e) e.innerHTML = `<div class="loading-cell wait">Loading&hellip;</div>`; }
+{ const e=document.getElementById("ov-pitch"); if(e) e.innerHTML = `<div class="loading-cell wait">Loading&hellip;</div>`; }
 renderSquad();
 learnNicks(HONOURS.map(h=>h.champ));
 learnNicks((typeof SQUAD!=="undefined" ? SQUAD.map(p=>p.nick) : []));
 renderHonours();
 renderRecords();
 fillH2H();
-fillTournPlayers();
-setupTournFilter();
 document.getElementById("h2h-a").addEventListener("change", ()=>{ renderH2H(); h2hToHash(); });
 document.getElementById("h2h-b").addEventListener("change", ()=>{ renderH2H(); h2hToHash(); });
 
@@ -4237,39 +4262,26 @@ setTimeout(()=>{ tryLivePOTS().catch(()=>console.info("Player of the Season not 
 /* if the sheet still hasn't answered, say so - never show made-up data */
 function reportLiveFailures(){
   const still = id => document.querySelector("#"+id+" .loading-cell");
-  const fail = (id,msg)=>{ const el=document.getElementById(id); if(el) el.innerHTML=`<div class="loading-cell">${msg}</div>`; };
-  if(still("standings") && !LIVE_OK.standings){
-    const el=document.getElementById("standings");
-    if(el) el.innerHTML=`<tr><td colspan="8" class="lc-cell"><div class="loading-cell">Could not load the table. ${RETRY}</div></td></tr>`;
-  }
   /* The three cells at the top of the page are the first thing anybody sees,
      and they sat at a dash beside a pulsing LIVE dot whatever happened: a
      dash reads as nobody has scored yet, not as the sheet never answered.
-     They say which it is now. */
+     They say which it is now. The sections they used to be checked against
+     are on the season's own page, so they are asked of the load itself. */
   const SB_OFF = '<span class="sb-off">not loaded</span>';
-  if(still("scorers") && !LIVE_OK.scorers){
-    fail("scorers",`Could not load performances. ${RETRY}`);
+  if(!LIVE_OK.scorers){
     const sb1=document.getElementById("sb-scorer"), sb2=document.getElementById("sb-assist");
     if(sb1) sb1.innerHTML=SB_OFF; if(sb2) sb2.innerHTML=SB_OFF;
     sbPic("sb-pic-scorer", ""); sbPic("sb-pic-assist", "");
   }
   if(!LIVE_OK.standings){ const sl=document.getElementById("sb-leader"); if(sl) sl.innerHTML=SB_OFF;
     sbPic("sb-pic-leader", ""); }
-  if(still("tourns") && !LIVE_OK.tourns) fail("tourns",`Could not load tournaments. ${RETRY}`);
-  renderRace();
   if(still("alltime-table")){ renderAllTime(VECNA); }
-  /* The latest-result block is only ever filled once tournaments arrive, so
-     when they do not it was left as an empty hole under the heading. */
-  /* These two are only ever drawn when the tournaments arrive, so when they
-     do not, nothing had ever written a word into either. */
+  /* The eleven and the blocks under it are only ever drawn once the
+     tournaments arrive, so when they do not, nothing had written a word
+     into any of them. fillOverview says which blocks to show and what the
+     empty ones should say. */
   if(typeof computeTOTS === "function") computeTOTS();
-  if(typeof renderUpcoming === "function") renderUpcoming();
-  const lat=document.getElementById("latest");
-  if(lat && !lat.innerHTML.trim()){
-    lat.innerHTML = LIVE_OK.tourns
-      ? `<div class="loading-cell">The first result of the season appears here.</div>`
-      : `<div class="loading-cell">Could not load the latest result. ${RETRY}</div>`;
-  }
+  if(typeof fillOverview === "function") fillOverview();
 }
 setTimeout(reportLiveFailures, 3500);
 
@@ -4303,9 +4315,13 @@ function softRetry(){
 }
 
 
-/* ---------- current-month Ad Hoc tab ---------- */
-async function loadAdHoc(){
-  const el=document.getElementById("adhoc-table"); if(!el) return;
+/* ---------- the month's ad hoc tab ----------
+   One tab, about the month being played, so it belongs to the season being
+   played and is asked for by whatever page wants to show it: the season
+   page and the front page both do. */
+async function loadAdHoc(into, monthId, sectionId){
+  const el=document.getElementById(into||"adhoc-table"); if(!el) return;
+  const show = ok => { if(sectionId){ const s=document.getElementById(sectionId); if(s) s.hidden = !ok; } };
   try{
     const res=await fetchCsv("279143934");
     /* a plain return here left the heading with a rule and nothing under
@@ -4313,18 +4329,23 @@ async function loadAdHoc(){
     if(!res.ok) throw new Error("ad hoc unavailable");
     const text=await res.text();
     const rows=Papa.parse(text,{skipEmptyLines:false}).data;
+    const body=rows.slice(1).filter(r=>(r||[]).some(c=>String(c||"").trim()));
+    if(!body.length){ show(false); return; }
     const title=(rows[0]||[]).map(c=>(c==null?"":String(c)).trim()).find(x=>x)||"";
     const after=(title.split("-")[1]||"").trim();
-    if(after){
+    if(after && monthId!==false){
       const parts=after.split(/\s+/);
       const label=[tr(parts[0]), parts.slice(1).join(" ")].filter(Boolean).join(" ");
-      document.getElementById("adhoc-month").textContent = label;
+      const m=document.getElementById(monthId||"adhoc-month");
+      if(m) m.textContent = label;
     }
-    renderSheetTable(text, "adhoc-table", {totalRow:true});
+    show(true);
+    renderSheetTable(text, into||"adhoc-table", {totalRow:true});
     return;
   }catch(e){}
   /* left as a heading with a rule and nothing under it when the tab did not
      answer, which looks like a section somebody forgot to finish */
+  show(true);
   el.innerHTML = `<div class="loading-cell">Could not load this month's mini tournaments. ${RETRY}</div>`;
 }
 
@@ -4404,7 +4425,7 @@ async function loadGallery(){
   });
 }
 loadGallery();
-loadAdHoc();
+loadAdHoc("home-adhoc", "home-adhoc-month", "home-adhoc-sec");
 computeKitColors();
 
 /* reveal on scroll */
@@ -4426,8 +4447,15 @@ const _seasonCache = {};
 /* The season page had no failure state at all: four of its five sections
    stayed blank under their headings for as long as the page was open, and
    the fifth said there had been no performances. */
-const SP_SECTIONS = ["sec-standings","sec-scorers","sec-tots","sec-tourns","sec-scoring"];
-const SP_BODIES = ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-scoring","sp-breakdown","sp-legacy"];
+/* Every section of a season page, so a season that will not load is an
+   honest banner rather than a row of empty headings. The four that belong
+   to a season being played are in here too: they are shown by loadSeason
+   when there is something to put in them. */
+const SP_SECTIONS = ["sec-latest","sec-standings","sec-race","sec-scorers","sec-tots",
+                     "sec-next","sec-tourns","sec-adhoc","sec-scoring"];
+const SP_BODIES = ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-tots-list",
+                   "sp-scoring","sp-breakdown","sp-legacy","sp-latest","sp-race",
+                   "sp-upcoming","sp-adhoc"];
 function seasonSections(show, year){
   const legacy = !!LEGACY_GID[year];
   SP_SECTIONS.forEach(id => { const e = document.getElementById(id); if(e) e.hidden = legacy || !show; });
@@ -4515,12 +4543,30 @@ async function loadSeason(year){
   const data = await seasonData(year);
   if(!data) return;
   const playedTourns = (data.tournaments||[]).filter(t=>!t.upcoming);
+  const toCome = (data.tournaments||[]).filter(t=>t.upcoming && t.date && String(t.date).trim());
   const rows = applyTournamentStats(data.standings, playedTourns);
+  const who = rows.map(r=>r.nick);
+  SP_SEASON = { year, played:playedTourns, rows };
   renderStandings(rows, "sp-standings");
   renderBreakdown(data.rawStandings, "sp-breakdown", {year, tournaments:playedTourns});
-  renderScorers(data.scorers||[], "sp-scorers", {date:true});
-  renderTournaments(playedTourns, "sp-tourns", {detailed:true});
+  SP_SCORERS = data.scorers||[];
+  spDrawScorers();
+  spFillFilters(who);
+  spDrawTourns();
   buildTOTS(playedTourns, data.scorers||[], "sp-tots");
+
+  /* The season being played and the seasons behind it are the same page,
+     so everything the season has is shown and everything it does not have
+     is left out: a finished season has nothing still to play, and the ad
+     hoc table is kept for the season it belongs to. */
+  const has = (id, yes) => { const e=document.getElementById(id); if(e) e.hidden = !yes; };
+  has("sec-latest", playedTourns.length > 0);
+  if(playedTourns.length) renderLatest(playedTourns, "sp-latest");
+  has("sec-race", playedTourns.length > 1);
+  if(playedTourns.length > 1) renderRace(playedTourns, who, "sp-race", true);
+  has("sec-next", toCome.length > 0);
+  if(toCome.length) renderUpcoming(toCome, "sp-upcoming");
+  if(year === CURRENT_YEAR) loadAdHoc("sp-adhoc", "sp-adhoc-month", "sec-adhoc");
   /* so the eleven can be drawn again if the position list lands after it */
   SEASON_REDRAW = () => { const e=document.getElementById("sp-tots");
     if(e && e.innerHTML) buildTOTS(playedTourns, data.scorers||[], "sp-tots"); };
@@ -4529,6 +4575,43 @@ async function loadSeason(year){
   /* the same man the history card names: the captain of this season's
      eleven, not whoever scored most */
   setSpPots(elevenOf(playedTourns, data.scorers||[]).potsLine || null);
+}
+/* The tournaments of the season on show, and the two filters over them.
+   They were a page of their own with their own globals; a season page can
+   be opened for any year, so what they filter is whatever that page last
+   loaded. */
+let SP_SEASON = null, SP_FILTER = { cat:"all", player:"all" };
+function spFillFilters(who){
+  const sel = document.getElementById("sp-tf-player"); if(!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = `<option value="all">All players</option>` +
+    (who||[]).map(p=>`<option value="${p}">${p}</option>`).join("");
+  sel.value = (cur==="all" || (who||[]).includes(cur)) ? cur : "all";
+  const cat = document.getElementById("sp-tf-cat");
+  if(cat) cat.value = SP_FILTER.cat;
+  const box = document.getElementById("sp-filters");
+  if(box) box.hidden = !(SP_SEASON && SP_SEASON.played.length > 3);
+}
+function spFilterChanged(){
+  const cat = document.getElementById("sp-tf-cat"), pl = document.getElementById("sp-tf-player");
+  SP_FILTER = { cat: cat?cat.value:"all", player: pl?pl.value:"all" };
+  spDrawTourns();
+}
+function spDrawTourns(){
+  const el = document.getElementById("sp-tourns"); if(!el || !SP_SEASON) return;
+  let list = SP_SEASON.played.slice();
+  if(SP_FILTER.cat !== "all") list = list.filter(t=>t.catCode===SP_FILTER.cat);
+  if(SP_FILTER.player !== "all"){
+    const pl = SP_FILTER.player;
+    list = list.filter(t=>t.teams.some(tm=>(tm.by||"").split(" + ").map(x=>x.trim()).includes(pl)));
+  }
+  if(!list.length){
+    el.innerHTML = `<div class="loading-cell">${SP_SEASON.played.length
+      ? "No tournaments match this filter."
+      : "No tournaments played yet this season."}</div>`;
+    return;
+  }
+  renderTournaments(list, "sp-tourns", {detailed:true});
 }
 function setSpPots(val){
   const ok = val && val!=="-" && val!=="?";
@@ -4762,9 +4845,9 @@ document.addEventListener("keydown", e=>{
    rather than a list name the thing, so a player's address shared in a chat
    arrives with his name on it. */
 const SITE_NAME = "Deaf Boys League";
-const PAGE_NAME = { home:"", "p-season":"Current Season", "p-tournaments":"Tournaments",
-  "p-bestxi":"Best XI", "p-squad":"Squad", "p-h2h":"Head to Head", "p-history":"History",
-  "p-alltime":"All-Time", "p-gallery":"Gallery", "draw-page":"Draw", "tactics-page":"Tactics" };
+const PAGE_NAME = { home:"", "p-squad":"Squad", "p-h2h":"Head to Head",
+  "p-history":"History", "p-alltime":"All-Time", "p-gallery":"Gallery",
+  "draw-page":"Draw", "tactics-page":"Tactics" };
 function setTitle(name){ document.title = name ? name + " \u00b7 " + SITE_NAME : SITE_NAME; }
 function showPage(id){
   const want = document.getElementById(id);
@@ -4805,14 +4888,29 @@ function showSeason(year){
   year = parseInt(year,10);
   if(!(SEASON_GIDS[year] || LEGACY_GID[year])) year = CURRENT_YEAR;
   const legacy = !!LEGACY_GID[year];
+  const now = year === CURRENT_YEAR;
   showPage("season-page");
-  setTitle("Season " + year);
+  setTitle(now ? "Current Season" : ("Season " + year));
   /* The kicker over the title is a category on every other page, and here
      it was the title again in longer words: "Season 2022" over "2022". */
-  document.getElementById("sp-year").textContent = "Season";
+  document.getElementById("sp-year").textContent = now ? "Being played" : "Season";
   document.getElementById("sp-title").textContent = year;
+  /* The season being played is reached from the menu, so the menu shows
+     where the reader is; a season out of the history is not. */
+  document.querySelectorAll(".top nav a[data-page]").forEach(a=>{
+    const on = now && a.dataset.page === "season-page";
+    a.classList.toggle("on", on);
+    if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  /* Champion while it is being played is a leader, and the table decides
+     him rather than the honours list. */
+  const champLab = document.querySelector("#season-page .sp-meta .sp-card .lab");
+  if(champLab) champLab.textContent = now ? "Leader" : "Champion";
   seasonOK(year);
-  ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring","sp-legacy"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
+  ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring",
+   "sp-legacy","sp-latest","sp-race","sp-upcoming","sp-adhoc"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
+  ["sec-latest","sec-race","sec-next","sec-adhoc"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=true; });
+  SP_FILTER = { cat:"all", player:"all" };
   const h = HONOURS.find(x=>x.yr == year);
   document.getElementById("sp-champ").textContent = (h && h.champ && h.champ!=="?") ? h.champ : "-";
   setSpPots((h && h.pots && h.pots!=="?") ? h.pots : null);
@@ -4822,8 +4920,8 @@ function showSeason(year){
    page while the last two were pages of their own, which is an odd thing to
    ask anybody to hold in his head. They are all pages now, and the first one
    is an overview of them. */
-const PAGE_OF = { season:"p-season", tournaments:"p-tournaments", squad:"p-squad",
-  bestxi:"p-bestxi", alltime:"p-alltime", h2h:"p-h2h", history:"p-history",
+const PAGE_OF = { squad:"p-squad",
+  alltime:"p-alltime", h2h:"p-h2h", history:"p-history",
   gallery:"p-gallery", draw:"draw-page", tactics:"tactics-page" };
 
 /* The overview shows what is already known and nothing it has to guess at.
@@ -4848,7 +4946,11 @@ function fillSubmenus(){
      with a champion and no sheet, as 2017 is, is on the board and in the
      hall of fame; there is simply nowhere for the menu to send anybody. */
   const years = Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
-    .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a);
+    .map(Number).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a)
+    /* The season being played is the first thing in the menu. Listing it
+       again under History, which is the seasons that are over, would be
+       the same page twice. */
+    .filter(y => y !== CURRENT_YEAR);
   const hs = document.getElementById("sub-history");
   if(hs) hs.innerHTML = years.map(y => {
     const h = (HONOURS||[]).find(x => x.yr === y);
@@ -4938,37 +5040,38 @@ function fillOverview(){
         `<span class="ov-form">${form}</span>`+
         `<span class="ov-pts">${nf(r.pts)}</span></a>`;
     }).join(""));
-  } else put("ov-ladder", wait("The table fills in once the season loads."));
+  } else put("ov-ladder", (typeof LIVE_OK!=="undefined" && !LIVE_OK.standings)
+      ? `<div class="loading-cell">Could not load the table. ${RETRY}</div>`
+      : wait("The table fills in once the season loads."));
 
-  /* A table says where the season stands but never what just happened, and
-     the last tournament out is the one thing anybody opens the site for.
-     Empty it collapses, so it is never a box waiting on nothing. */
-  const last = [...(CUR_TOURNAMENTS||[])]
-    .sort((a,b)=> tournKey(b.date)-tournKey(a.date) || (b.idx||0)-(a.idx||0))[0];
-  const won = last ? [...last.teams].find(x=>x.place===1) : null;
-  const first = s => String(s||"").split("+")[0].trim();
-  put("ov-last", last ? `<span class="ol-lab">Last out</span>`+
-      `<b>${tr(last.name)}</b>`+
-      (won ? `<span class="ol-won">${crewDot(first(won.by), 22)}`+
-             `${won.by||""}${won.club?` <em>${crestImg(won.club,16,"inline")}${won.club}</em>`:""}</span>` : "")+
-      (last.date ? `<span class="ol-date">${last.date}</span>` : "") : "");
-
-  paintCrests(document.getElementById("ov-last"));
-  /* the eleven, as it already stands on its own page */
-  const src = document.getElementById("tots-pitch");
-  const pitch = src && src.querySelector(".xi-pitch");
-  /* The board copies the eleven's pitch from its own page, and usually
-     copies it before the faces have been put in, so the copy is painted
-     too. Where the original was painted first this does nothing. */
-  put("ov-pitch", pitch ? pitch.outerHTML : wait("Picked once the first tournament is played."));
+  /* What just happened used to be a line at the foot of the table, where
+     it was the smallest thing on the page and the one most people come
+     for. It has a block of its own above the board now, the same one the
+     season page shows, and so do the race and the ad hoc table. */
+  const done = (CUR_TOURNAMENTS||[]).filter(t=>!t.upcoming);
+  const toCome = (UPCOMING_TOURNAMENTS||[]).filter(t=>t.date && String(t.date).trim());
+  const show = (id, yes) => { const e=document.getElementById(id); if(e) e.hidden = !yes; };
+  /* A block with nothing in it is left out, which is right for a season
+     that has not started. A sheet that never answered is a different
+     thing and has to say so, or the page quietly loses a third of itself
+     and looks like a league where nothing has happened. */
+  const gone = (typeof LIVE_OK!=="undefined") && !LIVE_OK.tourns;
+  show("home-latest-sec", done.length > 0 || gone);
+  if(done.length) renderLatest(done, "home-latest");
+  else if(gone) put("home-latest", `<div class="loading-cell">Could not load the latest result. ${RETRY}</div>`);
+  show("home-next-sec", toCome.length > 0);
+  if(toCome.length) renderUpcoming(toCome, "home-next");
+  show("home-race-sec", done.length > 1 || gone);
+  if(done.length > 1) renderRace(done, null, "home-race", true);
+  else if(gone) put("home-race", `<div class="loading-cell">Could not load the race. ${RETRY}</div>`);
+  /* The eleven is drawn straight into the board by computeTOTS, which runs
+     whenever the tournaments or the performances change. All that is left
+     here is the line over it, and a word for a season with nothing in it
+     yet. */
   const ovp = document.getElementById("ov-pitch");
-  if(ovp){
-    ovp.querySelectorAll(".face[data-busy]").forEach(s=>{
-      if(!s.querySelector("img")) s.removeAttribute("data-busy");
-    });
-    paintFaces(ovp); paintCrests(ovp);
-  }
-  const f = src && src.querySelector(".tots-form");
+  if(ovp && !ovp.querySelector(".xi-pitch"))
+    put("ov-pitch", wait("Picked once the first tournament is played."));
+  const f = ovp && ovp.querySelector(".tots-form");
   put("ov-xi-form", f ? f.textContent.replace(/^Formation\s*/i,"") : "the best of every tournament played");
 
   /* Every season on record, each with the man who won it. Taken from the
@@ -5031,8 +5134,14 @@ function fillOverview(){
   /* The unplayed ones are a pool the draw picks from, not a calendar, so
      the first of them is not the next one and nothing here knows which is.
      Count what has been played and leave the rest to the draw. */
+  /* The tournaments are part of the season page, so the line that counted
+     them belonged to a tile that is gone. The same count is worth having
+     under the table, which is the way into that page. */
   const played = (CUR_TOURNAMENTS||[]).length;
-  put("ov-tournaments", played ? `${played} played this season` : "every event this season");
+  const nowHead = document.querySelector(".b-now .ov-b-head span");
+  if(nowHead) nowHead.textContent = played
+    ? `the points race, ${played} tournament${played===1?"":"s"} in`
+    : "the points race as it stands";
   put("ov-alltime", (VECNA.seasons||[]).length ? `${VECNA.seasons.length} seasons of final placings` : "final placings since 2017");
   put("ov-tactics", window.PLAN_COUNT ? `${window.PLAN_COUNT} PES 21 game plans` : "PES 21 game plans");
   const gal = document.querySelectorAll("#gallery-grid a, #gallery-grid img").length;
@@ -5045,6 +5154,11 @@ function routeSeason(){
   const key = hash.replace(/^#/,"").split("/")[0];
   if(pm){ showPlayer(decodeURIComponent(pm[1])); }
   else if(sm && (SEASON_GIDS[sm[1]] || LEGACY_GID[sm[1]])){ showSeason(parseInt(sm[1],10)); }
+  /* The season being played is a season page like any other, and these
+     three addresses all led to parts of it when it had three pages of its
+     own. They are kept so that a bookmark or a link somebody sent still
+     arrives somewhere sensible. */
+  else if(key === "season" || key === "tournaments" || key === "bestxi"){ showSeason(CURRENT_YEAR); }
   else if(key === "draw" && typeof showDraws === "function"){ showDraws(); }
   else if(key === "tactics" && typeof showTactics === "function"){ showTactics(); }
   else if(PAGE_OF[key]){

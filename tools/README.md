@@ -3960,3 +3960,53 @@ type, quieter colour. Height alone had left the tail as loud as the top.
 And in Latest Result the badge stands on the middle of the club's name with
 room between them, rather than on its baseline 4px away, where an 18px
 badge and a 14px name read as one smudged word.
+
+## One page a season (January 1)
+
+The season being played had three pages: Current Season held the table, the
+race and the performances, Tournaments held the results and the ad hoc
+table, Best XI held the eleven. Every season before it had one page with
+most of the same things on it under different headings, and a visitor had
+to know which of the three held what.
+
+There is one season page now and every season uses it, the one being played
+included. `#season`, `#tournaments` and `#bestxi` all lead to it, so a
+bookmark or a link somebody sent still arrives somewhere sensible. The menu
+is eight items instead of ten.
+
+What that took:
+
+- The live renderers each take the season they are drawing rather than
+  reaching for the one being played: `renderRace(list, who, target,
+  loaded)`, `renderLatest(from, target)`, `renderUpcoming(from, target)`,
+  and `loadAdHoc(into, monthId, sectionId)`.
+- `buildTOTS` writes the list of the eleven beside whichever pitch it drew,
+  `<target>-list`, instead of into one fixed id. The season pages never had
+  that list; they do now.
+- `renderStandings` no longer doubles as the place where the live load puts
+  its rows: `setCurrentStandings` holds them for the front page and the
+  drawing happens on whichever season page asks.
+- The tournament filters belonged to a page with one season in it. They are
+  `SP_FILTER` over whatever season is open, and both are menus now, which
+  are big enough to hit with a thumb; the row of chips was 19px tall.
+- The front page draws the eleven itself. It used to copy the pitch off the
+  Best XI page, and that page is gone.
+- A season page shows what that season has: the latest result and the race
+  once there is something to draw, still to play when anything is
+  scheduled, the ad hoc table only for the season it belongs to.
+
+The front page gained what people actually open it for: the latest result,
+what is still to play, the season race and the ad hoc table, each a block
+of its own. Last out is gone from the board, where it was a line at the
+foot of the table and the smallest thing on the page. The leader in the
+live strip opens his page, like every other name on the site.
+
+History is the seasons that are over: the one being played is the first
+item in the menu and the whole of the front page, so it was in three places
+at once.
+
+Two faults found on the way: the keeper's name hung five pixels past the
+touchline on the board, because the rows are placed as a percentage of a
+pitch whose circles and names are a fixed size; and at 320 across the four
+men under a tournament could not fit "Gianluigi Donnarumma" on one line, so
+there the name wraps under its position.

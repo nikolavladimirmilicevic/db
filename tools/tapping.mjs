@@ -64,6 +64,9 @@ export const REACH = () => {
       || (typeof LEGACY_GID !== 'undefined' && LEGACY_GID[sm[1]]));
     const key = h.split('/')[0];
     if (key === 'draw' || key === 'tactics') return true;
+    /* The season being played is a season page, not a page of its own, and
+       the two addresses its old pages had still lead to it. */
+    if (key === 'season' || key === 'tournaments' || key === 'bestxi') return true;
     return !!(typeof PAGE_OF === 'object' && PAGE_OF && PAGE_OF[key]);
   };
 

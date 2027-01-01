@@ -41,14 +41,15 @@ const PAGES = [
      check on it quietly passes */
   ['home', () => { location.hash = ''; if (typeof routeSeason === 'function') routeSeason(); }, '#home'],
   ['season', () => showSeason(2026), '#season-page'],
+  /* The season being played is the same page as any other season now:
+     Current Season, Tournaments and Best XI were three pages about one
+     season, and a visitor had to know which of them held what. */
+  ['current season', () => showSeason(2027), '#season-page'],
   ['draws', () => showDraws(), '#draw-page'],
   ['tactics', () => showTactics(), '#tactics-page'],
   ['player', () => showPlayer('Mili'), '#player-page'],
-  /* the eight that used to be anchors down the home page and are pages now */
-  ['current season', () => showPage('p-season'), '#p-season'],
-  ['tournaments', () => showPage('p-tournaments'), '#p-tournaments'],
+  /* and the ones that used to be anchors down the home page */
   ['squad', () => showPage('p-squad'), '#p-squad'],
-  ['best xi', () => showPage('p-bestxi'), '#p-bestxi'],
   ['all-time', () => showPage('p-alltime'), '#p-alltime'],
   ['head to head', () => showPage('p-h2h'), '#p-h2h'],
   ['history', () => showPage('p-history'), '#p-history'],
@@ -134,15 +135,14 @@ async function checkPage(ctx) {
      page hides the rest. */
   const nav = await pg.evaluate(() => [...document.querySelectorAll('.top nav a[data-page]')]
     .map(a => ({ href: a.getAttribute('href'), page: a.dataset.page, text: a.textContent.trim() })));
-  ok('every item in the menu names a page', nav.length === 10 && nav.every(n => n.page), nav.length + ' items');
+  ok('every item in the menu names a page', nav.length === 8 && nav.every(n => n.page), nav.length + ' items');
   const ovLinks = await pg.evaluate(() =>
     [...document.querySelectorAll('#home .ov-board a[href]')].map(a => a.getAttribute('href')));
   /* The menu reads in four runs: this season, then the people in it, then
-     what is behind them, then the two tools. It had the eleven of the
-     season away from the season, the two men being compared away from the
-     squad they come from, and the champions of every year split from the
-     table of every year by both of those. */
-  const MENU = ['#season', '#tournaments', '#bestxi', '#squad', '#h2h',
+     what is behind them, then the two tools. Tournaments and Best XI were
+     two more ways into the season being played, which is one page now, so
+     the first run is one item. */
+  const MENU = ['#season', '#squad', '#h2h',
                 '#history', '#alltime', '#gallery', '#draw', '#tactics'];
   ok('the menu runs season, people, past, tools',
      nav.map(n => n.href).join() === MENU.join(), nav.map(n => n.href).join(' '));
@@ -160,13 +160,18 @@ async function checkPage(ctx) {
     years: Object.keys(SEASON_GIDS).concat(Object.keys(LEGACY_GID))
       .filter((v, i, a) => a.indexOf(v) === i).length,
     roll: (typeof HONOURS !== 'undefined') ? HONOURS.length : -1,
+    now: (typeof CURRENT_YEAR !== 'undefined') ? CURRENT_YEAR : -1,
   }));
   ok('the squad in the menu holds every competitor',
      subs.squad.length === subs.crew && subs.squad.every(h => h.startsWith('#player-')),
      subs.squad.length + ' of ' + subs.crew);
-  ok('and the history every season on record',
-     subs.hist.length === subs.years && subs.hist.every(h => /^#season-\d{4}$/.test(h)),
-     subs.hist.length + ' of ' + subs.years);
+  /* History is the seasons that are over. The one being played is the
+     first thing in the menu and the whole of the front page, so listing it
+     here as well would be the same page under two names. */
+  ok('and the history every season that is over',
+     subs.hist.length === subs.years - 1 && subs.hist.every(h => /^#season-\d{4}$/.test(h)) &&
+     !subs.hist.includes('#season-' + subs.now),
+     subs.hist.length + ' of ' + (subs.years - 1));
   const hidden = await pg.evaluate(() => getComputedStyle(document.getElementById('sub-squad')).visibility);
   ok('and neither of them hangs open in the bar', hidden === 'hidden', hidden);
   const walk = [];
@@ -208,24 +213,28 @@ async function checkPage(ctx) {
      first.years === subs.roll && first.champs === first.years,
      first.years + ' tiles of ' + subs.roll + ' seasons, ' + first.champs + ' named');
   ok('and the whole squad in their colours', first.chips === subs.crew, first.chips + ' chips');
-  ok('and says something under every tile', first.tiles === 6, first.tiles + ' tiles');
+  /* Five, since the tournaments stopped being a page: they are part of
+     the season page, which the table above links to. */
+  ok('and says something under every tile', first.tiles === 5, first.tiles + ' tiles');
   const tileOrder = await pg.evaluate(() =>
     [...document.querySelectorAll('.ov-tile')].map(a => a.getAttribute('href')));
   ok('and its tiles are in the menu\u2019s own order',
      tileOrder.join() === MENU.filter(h => tileOrder.includes(h)).join(), tileOrder.join(' '));
 
   /* The tournaments still to play are a pool the draw picks from, not a
-     calendar: the first of them is not the next one, and the site has no
-     way of knowing which will be. The tile must not name one. */
+     calendar: one with no date is not scheduled, and the site has no way
+     of knowing which will be next. Still to play must not name it. */
   const tourn = await pg.evaluate(() => {
     const was = UPCOMING_TOURNAMENTS;
     UPCOMING_TOURNAMENTS = [{ name: "KUP ZAMISLJENI", date: "", idx: 0, upcoming: true }];
     fillOverview();
-    const said = document.getElementById("ov-tournaments").textContent;
+    const sec = document.getElementById("home-next-sec");
+    const said = (sec && !sec.hidden)
+      ? (document.getElementById("home-next").textContent || "") : "(not shown)";
     UPCOMING_TOURNAMENTS = was; fillOverview();
     return said;
   });
-  ok('the tile never names a tournament nobody has drawn yet',
+  ok('nothing names a tournament nobody has drawn a date for',
      !/ZAMISLJENI/i.test(tourn), tourn);
 
   /* Everything above is the board with nothing in it, which is how it
@@ -247,7 +256,10 @@ async function checkPage(ctx) {
     const xi = men.map(([name,slot],i)=>({name, slot, points:200-i*7, apps:9-(i%3),
       rating:8.4-i*0.08, g:[3,2,1,0,0,0,0,0], tp:i+1, club:"", cl:{}}));
     const XR = xiRows(xi, (a,b)=>b.points-a.points);
-    document.getElementById("tots-pitch").innerHTML =
+    /* The board draws the eleven itself now: the Best XI page it used to
+       be copied from is gone, since the season being played has one page
+       like every season before it. */
+    document.getElementById("ov-pitch").innerHTML =
       `<div class="tots-form">Formation ${XR.formation}</div>` +
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.name));
     fillOverview();
@@ -259,9 +271,11 @@ async function checkPage(ctx) {
       const floor = link ? link.getBoundingClientRect().top : b.getBoundingClientRect().bottom - 20;
       voids.push({ b: b.className.replace("ov-block ",""), gap: Math.round(floor - low) });
     });
+    const sec = document.getElementById("home-latest-sec");
     return { voids, bars: document.querySelectorAll(".ov-bar i").length,
              pitch: !!document.querySelector("#ov-pitch .xi-pitch"),
-             last: (document.getElementById("ov-last").textContent || "").trim() };
+             last: (sec && !sec.hidden)
+               ? (document.getElementById("home-latest").textContent || "").trim() : "" };
   });
   ok('with a season in it the board draws the table and the eleven',
      full.bars === 4 && full.pitch, full.bars + ' bars, pitch ' + full.pitch);
@@ -283,8 +297,13 @@ async function checkPage(ctx) {
      pips.every(p => p.to === '#player-' + encodeURIComponent(p.who)),
      pips.map(p => p.to).join(' '));
 
-  ok('and says what was played last, who won it and when',
-     /Zimski kup/.test(full.last) && /Nino/.test(full.last) && /14\.12\.2026/.test(full.last),
+  /* What was played last was a line at the foot of the table, the
+     smallest thing on a page most people open for exactly that. It is a
+     block of its own above the board now, the same one the season page
+     shows: the tournament, its kind, the podium and the date. */
+  ok('and says what was played last, who was on the podium and when',
+     /Zimski kup/.test(full.last) && /Nino/.test(full.last) && /Real Madrid/.test(full.last) &&
+     /14\.12\.2026/.test(full.last),
      full.last || '(nothing)');
   ok('and no block is left with a hole under its contents',
      full.voids.every(v => v.gap <= 60),
@@ -362,7 +381,7 @@ async function checkPage(ctx) {
      where its back link says it goes and where it goes. */
   const backPairs = heads.backs.map((label, i) => label + ' ' + heads.backTargets[i]);
   ok('and every page goes back where it says it does',
-     heads.backs.length >= 10 &&
+     heads.backs.length >= 7 &&
      backPairs.every(s => s === '\u2190 Overview #top' || s === '\u2190 Squad #squad') &&
      backPairs.filter(s => /Squad/.test(s)).length === 1,
      [...new Set(backPairs)].join(' | '));
@@ -526,9 +545,9 @@ async function checkLayout(ctx) {
         n.classList.remove('open');
         return out;
       });
-      ok(`${label}: the menu opens on its ten pages and nothing else`,
-         shut.items === 10 && shut.subs === 0 && shut.toggles === 2, JSON.stringify(shut));
-      ok(`${label}: and all ten fit without scrolling it`, !shut.scrolls, 'scrolls');
+      ok(`${label}: the menu opens on its eight pages and nothing else`,
+         shut.items === 8 && shut.subs === 0 && shut.toggles === 2, JSON.stringify(shut));
+      ok(`${label}: and all eight fit without scrolling it`, !shut.scrolls, 'scrolls');
       ok(`${label}: a chevron brings out the pages under an item`,
          shut.after === 4 && shut.aria === 'true', shut.after + ' shown, aria ' + shut.aria);
 
@@ -687,7 +706,10 @@ async function checkStates(ctx) {
   await pg.goto(ctx.base);
   await pg.waitForTimeout(4600);
   const home = await pg.evaluate(() => {
-    const ids = ['latest', 'standings', 'scorers', 'tourns', 'race-chart', 'adhoc-table'];
+    /* The table, the performances and the tournaments moved to the
+       season's own page, which says so in its own banner. What is left on
+       the front page has to say it here. */
+    const ids = ['home-latest', 'home-race', 'home-adhoc', 'ov-ladder'];
     const o = {};
     ids.forEach(i => { const e = document.getElementById(i); o[i] = e ? e.innerText.trim() : ''; });
     return o;
@@ -718,7 +740,7 @@ async function checkStates(ctx) {
   }
   /* and one that is genuinely empty rather than broken */
   spin.push(...await pg.evaluate(() => {
-    const el = document.getElementById('upcoming');
+    const el = document.getElementById('home-next');
     el.innerHTML = '<div class="loading-cell">Nothing is scheduled yet.</div>';
     const b = getComputedStyle(el.querySelector('.loading-cell'), '::before');
     return [{ txt: 'Nothing is scheduled yet.', spins: b.content !== 'none' && b.animationName !== 'none' }];
@@ -751,18 +773,18 @@ async function checkStates(ctx) {
   ok('the top of the page admits the failure too',
      hero.every(v => /not loaded/i.test(v)), JSON.stringify(hero));
 
-  /* and the card for the season being played takes its leader from the
-     table rather than from a question mark written into the data */
-  const live = await pg.evaluate(() => {
-    const card = () => { const y = [...document.querySelectorAll('#honours .year')]
-      .find(e => e.classList.contains('live')); return y ? y.innerText.replace(/\n+/g, ' ') : ''; };
-    const before = card();
-    setLeader([{ nick: 'Nino', pts: 1234 }]);
-    return { before, after: card() };
-  });
-  ok('the card for this season takes its leader from the table',
-     /\?/.test(live.before) && /Nino/.test(live.after) && !/\?/.test(live.after),
-     live.before + '  ->  ' + live.after);
+  /* The season being played is not in the history any more: it has a page
+     of its own, reached from the first thing in the menu, and the whole
+     front page is about it. The history is the seasons that are over. */
+  const live = await pg.evaluate(() => ({
+    inHistory: [...document.querySelectorAll('#honours .year')]
+      .some(e => e.classList.contains('live')),
+    years: [...document.querySelectorAll('#honours .year')].length,
+    roll: (typeof HONOURS !== 'undefined') ? HONOURS.length : -1,
+  }));
+  ok('the history holds the seasons that are over and not the one being played',
+     !live.inHistory && live.years === live.roll - 1,
+     live.years + ' cards of ' + live.roll + ' seasons, live card ' + live.inHistory);
 
   await pg.evaluate(() => showSeason(2026));
   /* Wait for the page to give up on the sheet, not for a number of
@@ -1329,7 +1351,7 @@ async function checkEleven(ctx) {
                    RMF: 'MF', AMF: 'MF', LWF: 'FW', RWF: 'FW', SS: 'FW', CF: 'FW' };
     const NM = ['Kostić', 'Mitrović', 'Tadić', 'Gudelj', 'Lučić', 'Ilić',
                 'Terzić', 'Pavlović', 'Milenković', 'Živković', 'Vanja'];
-    const host = document.getElementById('tots-pitch');
+    const host = document.getElementById('sp-tots');
     const out = {};
     for (const [name, lines] of Object.entries(SH)) {
       let i = 0;
@@ -1470,7 +1492,7 @@ async function checkEleven(ctx) {
       const mk = slot => ({ name: NM[i++], slot, g: [0,0,0,0,0,0,0,0], apps: 1, points: 0, cl: {}, rating: 7.8 });
       const xi = ['GK'].concat(Array(4).fill('DF'), Array(4).fill('MF'), Array(2).fill('FW')).map(mk);
       const XR = xiRows(xi, () => 0);
-      document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false, ''));
+      document.getElementById('sp-tots').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false, ''));
       const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
       const men = [...document.querySelectorAll('.xi-player')].map(e => {
         const n = e.querySelector('.xi-nm').getBoundingClientRect();
@@ -1498,7 +1520,7 @@ async function checkEleven(ctx) {
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
       mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || '?'));
+    document.getElementById('sp-tots').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || '?'));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
     const him = [...document.querySelectorAll('.xi-player')]
       .find(e => e.querySelector('.xi-nm').textContent === 'Cucurella');
@@ -1574,7 +1596,7 @@ async function checkEleven(ctx) {
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
       mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML =
+    document.getElementById('sp-tots').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
     const of = n => { const e = [...document.querySelectorAll('.xi-player')]
@@ -1604,7 +1626,7 @@ async function checkEleven(ctx) {
       [mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
        mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')]);
     const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML =
+    document.getElementById('sp-tots').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
     const at = {};
@@ -1643,7 +1665,7 @@ async function checkEleven(ctx) {
       mk('M. SANGARE', 'MF'), mk('Gudelj', 'MF'), mk('Lučić', 'MF'),
       mk('H. EKITIKE', 'FW'), mk('IAGO ASPAS', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false,
+    document.getElementById('sp-tots').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false,
       (p.prim || PES_PLAIN[p.slot]) + ((p.pes && p.prim && p.pes !== p.prim) ? ' drawn at ' + p.pes : '')));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
     const of = n => { const e = [...document.querySelectorAll('.xi-player')]
@@ -1678,7 +1700,7 @@ async function checkEleven(ctx) {
       mk('AYMERIC LAPORTE', 'DF'), mk('D. ALABA', 'DF'),
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF')].concat(F.map(n => mk(n, 'FW')));
     const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML =
+    document.getElementById('sp-tots').innerHTML =
       xiPitchHtml(XR, p => xiDotHtml(p, false, p.pes || PES_PLAIN[p.slot]));
     const pit = document.querySelector('.xi-pitch').getBoundingClientRect();
     const at = {};
@@ -1710,7 +1732,7 @@ async function checkEleven(ctx) {
       mk('Gudelj', 'MF'), mk('Lučić', 'MF'), mk('Ilić', 'MF'),
       mk('Kostić', 'FW'), mk('Mitrović', 'FW'), mk('Tadić', 'FW')];
     const XR = xiRows(xi, () => 0);
-    document.getElementById('tots-pitch').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false,
+    document.getElementById('sp-tots').innerHTML = xiPitchHtml(XR, p => xiDotHtml(p, false,
       (p.prim || PES_PLAIN[p.slot]) + ((p.pes && p.prim && p.pes !== p.prim) ? ' \u00b7 drawn at ' + p.pes : '')));
     const of = n => { const e = [...document.querySelectorAll('.xi-player')]
       .find(x => x.querySelector('.xi-nm').textContent === n); return e.getAttribute('title'); };
@@ -1909,15 +1931,23 @@ async function checkLive(ctx) {
   await pg.goto(ctx.base);
   await pg.waitForTimeout(6500);
 
+  /* The front page is about the season being played: the board, what was
+     played last, what is coming and the race. The table itself is on the
+     season's own page, which this group opens further down. */
   const home = await pg.evaluate(() => ({
-    rows: document.querySelectorAll('#standings tr').length,
     bars: document.querySelectorAll('.ov-bar i').length,
     pips: document.querySelectorAll('.ov-form .fp').length,
-    last: (document.getElementById('ov-last').textContent || '').trim(),
+    last: (document.getElementById('home-latest').textContent || '').trim(),
     pitch: !!document.querySelector('#ov-pitch .xi-pitch'),
     leader: (document.getElementById('sb-leader') || {}).textContent || '',
+    race: !!document.querySelector('#home-race svg'),
+    leaderTo: (document.querySelector('#sb-leader a') || {}).getAttribute
+      ? document.querySelector('#sb-leader a').getAttribute('href') : '',
   }));
-  ok('with a season in the sheet the table fills', home.rows === 4, home.rows + ' rows');
+  ok('the leader in the strip opens the man it names',
+     home.leaderTo === '#player-' + encodeURIComponent(home.leader.trim().split(/\s+/)[0]),
+     home.leaderTo + ' for ' + home.leader.trim());
+  ok('and the race is drawn on the front page', home.race, 'no chart');
   ok('and the board draws it', home.bars === 4 && home.pitch && home.pips > 0,
      JSON.stringify({ bars: home.bars, pips: home.pips, pitch: home.pitch }));
   ok('and names the tournament last played',
@@ -1950,16 +1980,16 @@ async function checkLive(ctx) {
      an overflow of hidden makes a scrolling box of the card, and a head
      inside one sticks to the box instead of to the screen. */
   await pg.goto(ctx.base + '#season');
-  await pg.waitForTimeout(4500);
+  await pg.waitForTimeout(6500);   // the season page fetches its own tabs
   const head = await pg.evaluate(async () => {
-    const tb = document.querySelector('#scorers table');
+    const tb = document.querySelector('#sp-scorers table');
     scrollTo(0, tb.getBoundingClientRect().top + scrollY + 1200);
     await new Promise(r => setTimeout(r, 400));
-    const th = document.querySelector('#scorers thead th');
+    const th = document.querySelector('#sp-scorers thead th');
     const cs = getComputedStyle(th), r = th.getBoundingClientRect();
-    const rows = document.querySelectorAll('#scorers tbody tr').length;
+    const rows = document.querySelectorAll('#sp-scorers tbody tr').length;
     return { top: Math.round(r.top), bg: cs.backgroundColor, z: cs.zIndex, rows,
-             clipped: getComputedStyle(document.getElementById('scorers')).overflow };
+             clipped: getComputedStyle(document.getElementById('sp-scorers')).overflow };
   });
   ok('the head of a long table follows the bar down the page',
      head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
@@ -2026,10 +2056,12 @@ async function checkLive(ctx) {
      kept and told now. */
   const kept = await ctx.newPage();
   await serveFakeSheet(kept);
-  await kept.goto(ctx.base);
-  await kept.waitForTimeout(5000);
+  /* On the season's own page, which is where the table is: the front page
+     shows the board, the strip and what was played last. */
+  await kept.goto(ctx.base + '#season');
+  await kept.waitForTimeout(6000);
   const fresh = await kept.evaluate(() => ({
-    rows: document.querySelectorAll('#standings tr').length,
+    rows: document.querySelectorAll('#sp-standings tr').length,
     bar: document.getElementById('stale-bar').hidden,
     live: (document.getElementById('sb-tag-word') || {}).textContent,
     hero: (document.getElementById('hero-live') || {}).textContent,
@@ -2037,15 +2069,15 @@ async function checkLive(ctx) {
     put: Object.keys(localStorage).filter(k => k.indexOf('db-csv-') === 0).length }));
   await kept.route('**/docs.google.com/**', r => r.abort());
   await kept.reload();
-  await kept.waitForTimeout(5000);
+  await kept.waitForTimeout(6000);
   const cold = await kept.evaluate(() => ({
-    rows: document.querySelectorAll('#standings tr').length,
+    rows: document.querySelectorAll('#sp-standings tr').length,
     bar: document.getElementById('stale-bar').hidden,
     says: (document.getElementById('stale-bar').textContent || '').trim(),
     live: (document.getElementById('sb-tag-word') || {}).textContent,
     hero: (document.getElementById('hero-live') || {}).textContent,
     season: (document.getElementById('hero-season') || {}).textContent,
-    leader: (document.querySelector('#standings .nm') || {}).textContent }));
+    leader: (document.querySelector('#sp-standings .nm') || {}).textContent }));
   /* A two hundred is not an answer. When a published sheet is unpublished,
      renamed or throttled, Google serves its own sign-in page with a two
      hundred, and the site used to read that as a table with nothing in it:
@@ -2061,17 +2093,20 @@ async function checkLive(ctx) {
     await serveFakeSheet(lying, () => body);
     await lying.goto(ctx.base + '#season');
     await lying.waitForTimeout(6000);
+    /* The table, the performances and the race are all on the season's
+       own page now, and a season that will not load says so once, at the
+       top, rather than section by section. */
     const said = await lying.evaluate(() => {
-      const t = id => { const e = document.getElementById(id);
-        return e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
-      return { standings: t('standings'), scorers: t('scorers'), race: t('race-chart') };
+      const b = document.getElementById('sp-fail');
+      return { banner: (b && !b.hidden) ? (b.textContent || '').replace(/\s+/g, ' ').trim() : '',
+               open: [...document.querySelectorAll('#season-page section.wrap')]
+                 .filter(s => !s.hidden).length };
     });
     await lying.close();
     ok('a sheet that answers with ' + what + ' is a sheet that did not answer',
-       /Could not load the table/.test(said.standings) &&
-       /Could not load performances/.test(said.scorers) &&
-       !/appears once tournaments are played/.test(said.race),
-       JSON.stringify(said).slice(0, 110));
+       /could not load season/i.test(said.banner) && /try again/i.test(said.banner) &&
+       said.open === 0,
+       JSON.stringify(said).slice(0, 120));
   }
 
   /* And a body that is shaped like a sheet but has nothing readable in it:
@@ -2099,16 +2134,16 @@ async function checkLive(ctx) {
   await serveFakeSheet(rescued);
   await rescued.goto(ctx.base + '#season');
   await rescued.waitForTimeout(5500);
-  const before = await rescued.evaluate(() => document.querySelectorAll('#standings tbody tr, #standings tr').length);
+  const before = await rescued.evaluate(() => document.querySelectorAll('#sp-standings tr').length);
   await rescued.unroute('**/docs.google.com/**');
   await rescued.route('**/docs.google.com/**', r =>
     r.fulfill({ status: 200, contentType: 'text/html', body: '<html>Sign in</html>' }));
   await rescued.reload();
   await rescued.waitForTimeout(6000);
   const after = await rescued.evaluate(() => ({
-    rows: document.querySelectorAll('#standings tbody tr, #standings tr').length,
+    rows: document.querySelectorAll('#sp-standings tr').length,
     stale: !document.getElementById('stale-bar').hidden,
-    leader: (document.querySelector('#standings .nm') || {}).textContent }));
+    leader: (document.querySelector('#sp-standings .nm') || {}).textContent }));
   await rescued.close();
   ok('and the last good copy stands in for it, with the warning up',
      before > 2 && after.rows === before && after.stale && !!after.leader,
@@ -2307,12 +2342,15 @@ async function checkLive(ctx) {
   const ahead = await soon.evaluate(() => {
     const strip = s => (s || '').replace(/\s+/g, ' ').trim();
     return {
-      block: strip((document.getElementById('upcoming') || {}).textContent),
+      /* Still to Play, on the season's own page, and on the front page
+         under Coming up: both are fed the same list. */
+      block: strip((document.getElementById('sp-upcoming') || {}).textContent) +
+             ' ' + strip((document.getElementById('home-next') || {}).textContent),
       named: (typeof UPCOMING_TOURNAMENTS !== 'undefined')
         ? UPCOMING_TOURNAMENTS.map(t => t.name) : [],
       played: (typeof CUR_TOURNAMENTS !== 'undefined')
         ? CUR_TOURNAMENTS.map(t => t.name) : [],
-      cards: document.querySelectorAll('#p-tournaments .tourn').length,
+      cards: document.querySelectorAll('#season-page .tourn').length,
     };
   });
   await soon.evaluate(() => { location.hash = '#season'; });
@@ -2320,7 +2358,7 @@ async function checkLive(ctx) {
   const counted = await soon.evaluate(() => {
     const num = s => Number(String(s || '').replace(/[^\d.-]/g, '')) || 0;
     let pts = 0, played = 0;
-    document.querySelectorAll('#standings tr').forEach(tr => {
+    document.querySelectorAll('#sp-standings tr').forEach(tr => {
       const p = tr.querySelector('.pts'); if (p) pts += num(p.textContent);
       const cells = [...tr.children];
       if (cells[2]) played = Math.max(played, num(cells[2].textContent));
@@ -2398,7 +2436,7 @@ async function checkLive(ctx) {
   await cr.goto(ctx.base + '#tournaments');
   await cr.waitForTimeout(6500);
   const worn = await cr.evaluate(() => {
-    const rows = [...document.querySelectorAll('#p-tournaments .tr-club')];
+    const rows = [...document.querySelectorAll('#season-page .tr-club')];
     const bare = rows.filter(r => !r.querySelector('.crest'))
       .map(r => r.textContent.replace(/[\u2605\u2606].*/, '').trim());
     return { rows: rows.length, bare: [...new Set(bare)] };
@@ -2723,7 +2761,7 @@ async function checkLive(ctx) {
   await wide.goto(ctx.base + '#tournaments');
   await wide.waitForTimeout(6500);
   const cards = await wide.evaluate(() =>
-    [...document.querySelectorAll('#p-tournaments .tourn')].map(c => ({
+    [...document.querySelectorAll('#season-page .tourn')].map(c => ({
       n: ((c.querySelector('.tourn-name') || {}).textContent || '').trim(),
       rows: c.querySelectorAll('.tr').length,
       h: Math.round(c.getBoundingClientRect().height),
@@ -2818,11 +2856,11 @@ async function checkLive(ctx) {
     const out = [];
     /* The number used to be the circle's only child; it is in a tab of
        its own now, because the man's face fills the circle. */
-    document.querySelectorAll('#p-bestxi .xi-dot.has-rt').forEach(d => {
+    document.querySelectorAll('#season-page .xi-dot.has-rt').forEach(d => {
       const v = d.querySelector('.xi-val');
       out.push((v ? v.textContent : '').trim());
     });
-    document.querySelectorAll('#p-bestxi .xl-num').forEach(x => {
+    document.querySelectorAll('#season-page .xl-num').forEach(x => {
       const s = (x.textContent || '').trim();
       if (/rating$/.test(s)) out.push(s.replace(/rating$/, ''));
     });
@@ -2854,10 +2892,12 @@ async function checkLive(ctx) {
   });
   await edges.waitForTimeout(500);
   const atEnd = await edgeAt();
-  await edges.evaluate(() => { location.hash = '#tournaments'; });
+  /* The ad hoc table is on the front page now, under the board: it is the
+     month being played, which is what the front page is about. */
+  await edges.evaluate(() => { location.hash = ''; routeSeason(); });
   await edges.waitForTimeout(2500);
   const fits = await edges.evaluate(() => {
-    const w = document.getElementById('adhoc-table');
+    const w = document.getElementById('home-adhoc');
     const sx = w && w.parentElement;
     if (!sx || !sx.classList.contains('sx')) return null;
     const on = c => sx.querySelector('.sx-edge.' + c).classList.contains('on');
@@ -3011,7 +3051,7 @@ async function checkLive(ctx) {
   await sq.waitForTimeout(6500);
   const inTable = await sq.evaluate(() => {
     const o = {};
-    document.querySelectorAll('#standings tr').forEach(tr => {
+    document.querySelectorAll('#sp-standings tr').forEach(tr => {
       const n = (tr.querySelector('.nm') || {}).textContent;
       const p = tr.querySelector('.pts');
       if (n && p) o[n.trim()] = p.textContent.trim();
@@ -3052,8 +3092,8 @@ async function checkLive(ctx) {
   await bestXi.waitForTimeout(6500);
   const eleven = await bestXi.evaluate(() => {
     const strip = s => (s || '').replace(/\s+/g, ' ').trim();
-    const onPitch = [...document.querySelectorAll('#p-bestxi .xi-nm')].map(e => strip(e.textContent));
-    const listed = [...document.querySelectorAll('#p-bestxi .xl-who b')].map(e => {
+    const onPitch = [...document.querySelectorAll('#season-page .xi-nm')].map(e => strip(e.textContent));
+    const listed = [...document.querySelectorAll('#season-page .xl-who b')].map(e => {
       const em = e.querySelector('em');
       const c = em ? strip(em.textContent) : '';
       return strip(e.textContent).replace(new RegExp(c + '$'), '').trim();
@@ -3090,20 +3130,19 @@ async function checkLive(ctx) {
   await filt.goto(ctx.base + '#tournaments');
   await filt.waitForTimeout(6500);
   const listed = () => filt.evaluate(() => {
-    const cards = [...document.querySelectorAll('#p-tournaments .tourn')]
+    const cards = [...document.querySelectorAll('#season-page .tourn')]
       .filter(e => e.offsetParent !== null);
     return { n: cards.length,
              cats: [...new Set(cards.map(c => {
                const t = c.querySelector('.tourn-cat'); return t ? t.textContent.trim() : '?'; }))],
              texts: cards.map(c => c.textContent) };
   });
+  /* Both filters are menus on the season page now. They used to be a row
+     of chips and a menu on a page of their own. */
   const byKind = {};
-  for (const label of ['All', 'Monthly', 'Quarterly', 'Ad hoc', 'Annual']) {
-    await filt.evaluate(l => {
-      const b = [...document.querySelectorAll('#p-tournaments button')]
-        .find(e => e.textContent.trim() === l);
-      if (b) b.click();
-    }, label);
+  for (const [label, code] of [['All', 'all'], ['Monthly', 'M'], ['Quarterly', 'Q'],
+                               ['Ad hoc', 'D'], ['Annual', 'Y']]) {
+    await filt.selectOption('#sp-tf-cat', code);
     await filt.waitForTimeout(450);
     const r = await listed();
     byKind[label] = { n: r.n, cats: r.cats };
@@ -3117,18 +3156,14 @@ async function checkLive(ctx) {
 
   /* And by man. Two of the ten are short of somebody, which is the only
      reason this can be told apart from no filter at all. */
-  await filt.evaluate(() => {
-    const b = [...document.querySelectorAll('#p-tournaments button')]
-      .find(e => e.textContent.trim() === 'All');
-    if (b) b.click();
-  });
+  await filt.selectOption('#sp-tf-cat', 'all');
   await filt.waitForTimeout(400);
   const all = await listed();
   const byMan = {};
   const names = await filt.evaluate(() =>
-    [...document.querySelectorAll('#tf-player option')].map(o => o.value).filter(v => v !== 'all'));
+    [...document.querySelectorAll('#sp-tf-player option')].map(o => o.value).filter(v => v !== 'all'));
   for (const n of names) {
-    await filt.selectOption('#tf-player', n);
+    await filt.selectOption('#sp-tf-player', n);
     await filt.waitForTimeout(400);
     const r = await listed();
     byMan[n] = { n: r.n, missingHim: r.texts.filter(x => !x.includes(n)).length };
@@ -3154,12 +3189,12 @@ async function checkLive(ctx) {
   const chart = await race.evaluate(() => {
     const num = s => Number(String(s || '').replace(/[^\d.-]/g, '')) || 0;
     const order = [];
-    document.querySelectorAll('#standings tr').forEach(tr => {
+    document.querySelectorAll('#sp-standings tr').forEach(tr => {
       const nm = (tr.querySelector('.nm') || {}).textContent;
       const p = tr.querySelector('.pts');
       if (nm && p) order.push({ name: nm.trim(), pts: num(p.textContent) });
     });
-    const svg = document.querySelector('#race-chart svg');
+    const svg = document.querySelector('#sp-race svg');
     if (!svg) return { order, lines: [], labels: [] };
     const key = c => String(c || '').replace(/\s/g, '').toLowerCase();
     const lines = [...svg.querySelectorAll('polyline')].map(e => {
@@ -3189,7 +3224,7 @@ async function checkLive(ctx) {
     await pg.evaluate(() => { location.hash = '#season'; });
     await pg.waitForTimeout(1300);
     const box = await pg.evaluate(w => {
-      const a = [...document.querySelectorAll('#race-chart a')]
+      const a = [...document.querySelectorAll('#sp-race a')]
         .find(x => x.textContent.startsWith(w));
       if (!a) return null;
       a.scrollIntoView({ block: 'center' });
@@ -3198,7 +3233,7 @@ async function checkLive(ctx) {
     if (!box) { opens.push(who + ': no label'); continue; }
     await pg.waitForTimeout(400);
     const at = await pg.evaluate(w => {
-      const a = [...document.querySelectorAll('#race-chart a')]
+      const a = [...document.querySelectorAll('#sp-race a')]
         .find(x => x.textContent.startsWith(w));
       const r = a.getBoundingClientRect();
       return { x: Math.round(r.left + 6), y: Math.round(r.top + r.height / 2) };
@@ -3471,7 +3506,7 @@ async function checkLive(ctx) {
   await pg.goto(ctx.base + '#bestxi');
   await pg.waitForTimeout(3000);
   const xi = await pg.evaluate(() => ({
-    dots: document.querySelectorAll('#tots-pitch .xi-dot').length,
+    dots: document.querySelectorAll('#sp-tots .xi-dot').length,
     rows: document.querySelectorAll('.xl-row').length,
     caps: document.querySelectorAll('.xl-who b em').length,
     numbered: [...document.querySelectorAll('.xl-n')].map(e => +e.textContent).join(),
@@ -3484,15 +3519,15 @@ async function checkLive(ctx) {
 
   /* A tab that answers 404 used to return quietly here, leaving a heading
      with a rule under it and nothing else. */
-  await pg.goto(ctx.base + '#tournaments');
-  await pg.waitForTimeout(3000);
+  await pg.goto(ctx.base + '#season');
+  await pg.waitForTimeout(6000);   // the season page fetches its own tabs
   /* Counted across the whole document this found the season page's cards
      too, once anything in the run had opened a season. The page it is
      about is the one to count. */
   const tourn = await pg.evaluate(() => ({
-    cards: document.querySelectorAll('#p-tournaments .tourn').length,
-    cats: [...new Set([...document.querySelectorAll('#p-tournaments .tourn-cat')].map(e => e.textContent.trim()))].sort().join(),
-    adhoc: document.querySelectorAll('#adhoc-table tr').length,
+    cards: document.querySelectorAll('#season-page .tourn').length,
+    cats: [...new Set([...document.querySelectorAll('#season-page .tourn-cat')].map(e => e.textContent.trim()))].sort().join(),
+    adhoc: document.querySelectorAll('#sp-adhoc tr').length,
   }));
   ok('every tournament of the season is on its page, of every kind',
      tourn.cards === 10 && tourn.cats === 'Ad hoc,Annual,Monthly,Quarterly',
@@ -3507,7 +3542,7 @@ async function checkLive(ctx) {
      the fragment: the tab is asked for again on a reload */
   await pg.reload();
   await pg.waitForTimeout(3500);
-  const gone = await pg.evaluate(() => (document.getElementById('adhoc-table').textContent || '').trim());
+  const gone = await pg.evaluate(() => (document.getElementById('sp-adhoc').textContent || '').trim());
   ok('and when that tab does not answer, it says so instead of leaving a hole',
      /could not load/i.test(gone) && /try again/i.test(gone), gone.slice(0, 50));
   await pg.unroute('**/docs.google.com/**gid=279143934**');

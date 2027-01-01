@@ -136,6 +136,9 @@ def check_manifest(ok):
     man = json.load(io.open(os.path.join(D, '..', 'manifest.webmanifest'), encoding='utf-8'))
     t = io.open(os.path.join(D, '..', 'index.html'), encoding='utf-8').read()
     keys = set(re.findall(r'(\w+)\s*:\s*"(?:p-[\w-]+|[\w-]+-page)"', t[t.index('const PAGE_OF'):t.index('const PAGE_OF') + 400]))
+    # The season being played is a season page rather than a page of its
+    # own, so the router takes these three by hand rather than from PAGE_OF.
+    keys |= {'season', 'tournaments', 'bestxi'}
     bad = []
     for s in man.get('shortcuts', []):
         u = s.get('url', '')
