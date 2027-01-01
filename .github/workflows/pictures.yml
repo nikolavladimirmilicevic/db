@@ -26,8 +26,21 @@ jobs:
   pictures:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      TTNY_DIR: ${{ github.workspace }}/ttny
     steps:
       - uses: actions/checkout@v4
+
+      # The names and ids of every footballer live in the game's cached API
+      # data, in the other repository. Only two files of it are wanted, so
+      # only data/cache comes down, and without the history.
+      - uses: actions/checkout@v4
+        with:
+          repository: nikolavladimirmilicevic/ttny
+          path: ttny
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: data/cache
 
       - uses: actions/setup-python@v5
         with:

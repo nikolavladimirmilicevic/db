@@ -7,3 +7,6 @@ tools/__pycache__/
 tools/sheet_names.json
 tools/used.json
 tools/nationality.json
+
+# The other project, checked out beside this one by the Pictures job.
+ttny/

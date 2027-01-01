@@ -30,7 +30,10 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TTNY = "/home/claude/ttny"
+# The game's cached API data. Beside this repository when both are
+# cloned together, and wherever TTNY_DIR says on a machine that puts
+# it somewhere else, such as a GitHub runner.
+TTNY = os.environ.get("TTNY_DIR") or os.path.join(os.path.dirname(ROOT), "ttny")
 OUT = os.path.join(ROOT, "crests")
 
 # Words the site's own clubKeyShort drops, so a club matches whichever way

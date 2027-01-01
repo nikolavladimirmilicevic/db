@@ -1,24 +1,21 @@
-Abdoul Karim Cissé|Ivory Coast|0
-Alban Lafont|Ivory Coast|0
-Alfredo Aguilar|Paraguay|0
-Arturo Vidal|Chile|0
-Badra Ali Sangaré|Ivory Coast|0
-Carlos Zambrano|Peru|0
-Daniel Schmidt|Japan|0
-Derlis González|Paraguay|0
-Eduardo Vargas|Chile|0
-Gabriel Arias|Chile|0
-Giorgi Chakvetadze|Uzbekistan|0
-Jean-Kévin Duverne|Haiti|0
-Joel Campbell|Costa Rica|0
-Jorge Gutiérrez|Panama|0
-Jorginho|Italy|0
-João Félix|Portugal|0
-Luca Zidane|Algeria|0
-Mohamed Touré|Australia|0
-Niko Sigur|Canada|0
-Paolo Guerrero|Peru|0
-Riechedly Bazoer|Curaçao|0
-Roberto Fernández|Paraguay|0
-Ryan Thomas|New Zealand|0
-Tahith Chong|Curaçao|0
+Andrés Roa|Club Atlético Independiente|2020
+Clinton N'Jie|Dinamo Moscow|2020
+Fran Sol|Málaga CF|2027
+Gabi|Al Sadd Sports Club|2020
+Hai Yu|Shanghai Port|2021
+Ismail Köybasi|Granada CF|2020
+Junling Yan|Shanghai Port|2021
+Luis Chávez|TSG 1899 Hoffenheim|2026
+Léo Matos|PAOK Thessaloniki|2020
+Manera|Panama|2026
+Oscar|Shanghai Port|2021
+Przemyslaw Placheta|Birmingham City|2024
+Ricardo Álvarez|Atlas Guadalajara|2020
+Santos|CR Flamengo|2024
+Sly|Dinamo Moscow|2020
+Victor|Clube Atlético Mineiro|2020
+Walter Bou|Club Atlético Unión|2020
+Yaroslav Rakitskiy|Zenit St. Petersburg|2020
+Yazeed Abulaila|Jordan|2026
+Zanka|Fenerbahce SK|2021
+Zeca|FC Copenhagen|2020

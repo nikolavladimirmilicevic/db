@@ -32,7 +32,10 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TTNY = "/home/claude/ttny"
+# The game's cached API data. Beside this repository when both are
+# cloned together, and wherever TTNY_DIR says on a machine that puts
+# it somewhere else, such as a GitHub runner.
+TTNY = os.environ.get("TTNY_DIR") or os.path.join(os.path.dirname(ROOT), "ttny")
 # Not players/: that folder is the crew's own photographs and has been
 # since the site was built. Writing the shards there once deleted all
 # four of them.
@@ -183,7 +186,11 @@ def main():
                 people.setdefault(got["id"], {"n": got.get("name") or asked})
                 ids.add(got["id"])
 
-    for pid in ids:
+    # Sorted, because ids is a set and Python walks a set of strings in a
+    # different order in every process. Two runs over the same data wrote
+    # the same men in a different order and the nightly job committed
+    # sixty-six shards of pure churn.
+    for pid in sorted(ids):
         v = people.get(pid)
         if not v:
             continue
@@ -221,7 +228,9 @@ def main():
         elif len(ids) == 1:
             out[k] = ids[0]
         elif len(ids) <= 8:
-            ids = sorted(ids, key=weight, reverse=True)
+            # The id breaks a tie, for the same reason: two men with the
+            # same weight must come out in the same order every time.
+            ids = sorted(ids, key=lambda p: (weight(p), -int(p)), reverse=True)
             out[k] = ",".join("%s:%s" % (i, club.get(i, "")) for i in ids)
     for k, pid in pinned.items():
         out.setdefault(k, pid)

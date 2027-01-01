@@ -1,1 +1,1 @@
-lsane|644;lschone|546;lsepe|31008;lsigali|5910;lsiligardi|31034;lskorupski|2998;lspinazzola|862;lstindl|25639;lstulac|31028;lsuarez|47237:228,157:9568,47492:
+lsane|644;lschone|546;lsepe|31008;lsigali|5910;lsiligardi|31034;lskorupski|2998;lspinazzola|862;lstindl|25639;lstulac|31028;lsuarez|157:9568,47237:228,47492:

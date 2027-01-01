@@ -4100,3 +4100,25 @@ Two more things that run showed:
   wrong or spent. That is how the committed `nations.txt` came to be
   emptied once while testing, and why the check suite is run after this
   tool and not only before it.
+
+## What the first two real runs of the job taught
+
+`faces.py` reads the game's cached API data from the other repository, and
+a runner has only this one checked out, so it stopped at once:
+
+    the other project is not here, so there are no ids to read
+
+`ttny` is public, so the job now checks out `data/cache` from it, shallow
+and without blobs it does not need, and `TTNY_DIR` tells the tools where it
+landed. `crests.py`, `faces.py` and `flags.py` all read that variable and
+fall back to the sibling folder, which is where it is on a machine with
+both repositories cloned side by side.
+
+And one that would have been a nightly annoyance forever: every run
+rewrote sixty-six shards without changing a single face. The candidate
+list for a shared name is ordered by how much football each man has
+played, and men with the same weight kept the order of a Python set, which
+differs in every process. Sorted ids, and the id as the tie-break, make the
+shards byte for byte reproducible: run `faces.py --write` twice and nothing
+changes the second time. That ordering matters, by the way, since the page
+takes the first man when no club matches.

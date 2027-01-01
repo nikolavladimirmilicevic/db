@@ -38,7 +38,10 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TTNY = os.path.join(os.path.dirname(ROOT), "ttny")
+# The game's cached API data. Beside this repository when both are
+# cloned together, and wherever TTNY_DIR says on a machine that puts
+# it somewhere else, such as a GitHub runner.
+TTNY = os.environ.get("TTNY_DIR") or os.path.join(os.path.dirname(ROOT), "ttny")
 HOST = "https://v3.football.api-sports.io"
 
 # A flag is 4:3 everywhere it comes from, and keeping it 4:3 is what makes
