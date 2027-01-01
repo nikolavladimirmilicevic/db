@@ -4156,3 +4156,30 @@ to land on the next man down. It now waits until the label is found in
 the same place twice running, and clicks the middle of the word rather
 than the middle of the clear rectangle behind it, which on the longest
 line is forty pixels above the word.
+
+## All of it in English, and what the real sheet showed
+
+The stand-in sheet is tidier than the league's. `shot.mjs` takes
+`SHEET_DIR`, a folder of `<gid>.csv`, and `FACES=1`, and photographs the
+site with the real thing in it. Things only that showed:
+
+- Full Serbian months in the scoring and early-season tables, seven
+  tournaments with Serbian names, and dates written 11.07.2027. Months go
+  through `trMonth`, dates through `enDate`, names through `TR`.
+- The scoring table headed its first payout "Scoring", the heading over
+  three columns, where the column is the title.
+- The ad hoc table has five columns, not four, so "even" is asked for by
+  name and not guessed from the number of columns.
+
+The squad block is folded into the points race on the front page, which
+loses its race chart; the season pages lose their ad hoc table. History
+cards are one height with every line level, and carry `data-level` so the
+sweep for holes lets them end early.
+
+All-time gains the team of all time and six top tens, from every season
+that has its tournaments written down. They load when the page is opened.
+Goals and assists are counted from the performances tab, which lists the
+performances worth listing and not every goal.
+
+Tournament cards stay one size. They were packed like bricks for an hour
+and the check said no: Nikola asked for the even grid long ago.

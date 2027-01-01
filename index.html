@@ -86,7 +86,7 @@
   .wrap{max-width:none!important;padding:0!important}
   a{color:#111!important;text-decoration:none}
   main a[href^="#"]::after{content:""}
-  .table-card,.ov-block,.ov-tile,.ov-year,.ov-mate,.xi-list,.xl-row,.tourn,.year,
+  .table-card,.ov-block,.ov-tile,.ov-year,.xi-list,.xl-row,.tourn,.year,
 .card,.sp-known,.sk-row,.tc-card{
     background:#fff!important;box-shadow:none!important;border-color:#c9c9d4!important;
     break-inside:avoid;page-break-inside:avoid}
@@ -192,14 +192,14 @@ nav a:hover{color:var(--cyan-2)}
 /* Each cell names a man, so each cell shows him. The leader wears the gold
    ring the reigning champion wears, because they are the same kind of
    claim; the two footballers wear the plain one. */
-.sb-cell{padding:18px 22px;border-right:1px solid var(--line);display:flex;align-items:center;gap:13px}
+.sb-cell{padding:18px 22px;border-right:1px solid var(--line);display:flex;align-items:center;gap:22px}
 .sb-cell:last-child{border-right:none}
 .sb-txt{min-width:0}
-.sb-pic{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;display:none}
+.sb-pic{width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;display:none}
 .sb-pic.on{display:block}
 .sb-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;
  border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
-.sb-cell .face{width:42px;height:42px;flex:none}
+.sb-cell .face{width:72px;height:72px;flex:none}
 .sb-cell .face.on{box-shadow:0 0 0 2px var(--line)}
 .sb-cell .lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .sb-cell .val{font-family:'Nunito',sans-serif;font-weight:700;font-size:22px;margin-top:5px;display:flex;align-items:baseline;gap:8px}
@@ -306,7 +306,13 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 .card.pots::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(0,184,232,.18) 45%,rgba(255,255,255,.12) 50%,transparent 66%);background-size:250% 250%;animation:foil 5s linear infinite}
 @keyframes foil{0%{background-position:120% 0}100%{background-position:-40% 0}}
 
-.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start;gap:14px}
+/* One height across the row, and the same line at the same height in
+   every card: year, champion, player of the season. The early seasons
+   have nobody down as player of the season and leave that line out, so
+   their cards end early and are padded to the height of the row. The
+   cards say so with data-level, which is what stops the sweep for
+   unfinished-looking boxes from reporting the room underneath. */
+.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:1fr;gap:14px}
 .year{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);position:relative}
 .year.live{border-color:rgba(0,184,232,.4);background:linear-gradient(180deg,rgba(0,184,232,.07),var(--surface))}
 .year .yr{font-family:'Nunito',sans-serif;font-weight:900;font-size:34px;color:var(--muted)}
@@ -374,7 +380,7 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
    tournament three played has a row fewer, so its card runs out of
    results early and the room left over stays at the bottom, which is
    what Nikola asked for: a row is a row wherever you look at it. */
-.tourns{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tourns{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:1fr;gap:16px}
 .tourn{display:flex;flex-direction:column}
 .tourn .tourn-teams{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
 .tourn{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;box-shadow:var(--shadow)}
@@ -392,7 +398,12 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
    the line it sits in and nothing else in the row moved with it. Every
    part is given the badge's height and centred in it instead. */
 .tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid rgba(170,160,220,.11)}
-.tr-line{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-height:26px}
+/* One line where it fits. Where it does not, who played the club drops
+   under the club's name: the line starts a badge's width in, and the club
+   reaches back over it, so whatever wraps lands under the words and not
+   under the badge. */
+.tr-line{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-height:26px;padding-left:34px}
+.tr-line .tr-club{margin-left:-34px}
 .tr-place,.tr-pts{display:flex;align-items:center;min-height:26px}
 .tr-place{justify-content:center}
 .tr-pts{justify-content:flex-end}
@@ -464,10 +475,10 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 .alltime-key i{width:14px;height:14px;border-radius:50%;display:inline-block}
 .pts,.av,.tr-pts,.cell,.tt,.sb-cell .val,thead th,tbody td{font-variant-numeric:tabular-nums}
 @media (max-width:820px){}
-.squad-stats{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.squad-stats{margin-top:18px;display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:16px}
 .ss{text-align:center}
-.ss-n{font-family:'Nunito',sans-serif;font-weight:800;font-size:22px;color:var(--white);line-height:1;display:flex;align-items:center;justify-content:center;min-height:24px}
-.ss-l{font-family:'Nunito',sans-serif;font-size:9.5px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.ss-n{font-family:'Nunito',sans-serif;font-weight:800;font-size:19px;color:var(--white);line-height:1;display:flex;align-items:center;justify-content:center;min-height:24px}
+.ss-l{font-family:'Nunito',sans-serif;font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:5px;white-space:nowrap}
 .card.pots .ss-n{color:var(--cyan-2)}
 .season-hero{padding:60px 0 34px}
 /* A thumb wants twenty-four pixels and these were twenty. Padding out
@@ -485,7 +496,7 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 a.year{text-decoration:none;color:inherit;display:block}
 .year.clickable{cursor:pointer;transition:transform .2s ease,border-color .2s ease}
 .year.clickable:hover{transform:translateY(-3px);border-color:var(--cyan)}
-.tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
 /* The cards on the history page carry no photographs: a card is a year,
    a champion and a player of the season, and a face in each of eleven of
@@ -493,6 +504,10 @@ a.year{text-decoration:none;color:inherit;display:block}
 .raw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 table.raw{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 table.raw.slim{min-width:0}
+/* The month's table gives every column the same width, however many men
+   are in it, and the figures sit in the middle under their headings. */
+table.raw.even{min-width:0;table-layout:fixed}
+table.raw.even th,table.raw.even td{text-align:center;overflow:hidden;text-overflow:ellipsis}
 table.raw.slim td,table.raw.slim th{padding-left:8px;padding-right:8px}
 table.raw th{font-family:'Nunito',sans-serif;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.07em;color:var(--silver);text-align:center;padding:11px 12px;border-bottom:2px solid rgba(170,160,220,.28);background:rgba(14,10,32,.35);white-space:nowrap}
 table.raw td{padding:9px 12px;border-bottom:1px solid rgba(170,160,220,.11);white-space:nowrap;color:var(--white)}
@@ -690,7 +705,8 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
    four stop looking like the same result, and reading down the column gives
    the career its shape without a word of explanation. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#pp-career-card{max-width:760px}
+#pp-season>*+.sec-head{margin-top:56px}
+#pp-season .name-cell .nm{vertical-align:middle}
 .pp-ladder{padding:0 10px!important;width:100%}
 .pp-rung{display:flex;align-items:center;gap:3px;min-width:90px}
 .pp-rung i{flex:1 1 0;height:4px;border-radius:3px;background:rgba(170,160,220,.2)}
@@ -705,6 +721,27 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .pl-2{color:#dfe3ef;background:rgba(223,227,239,.10)}
 .pl-3{color:#d8a26a;background:rgba(216,162,106,.12)}
 .pl-x{color:var(--muted)}
+.tens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ten{border:1px solid var(--line);border-radius:14px;padding:18px 20px 10px;background:var(--surface);min-width:0}
+.ten h2{font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:var(--white)}
+.ten>p{font-size:12px;color:var(--muted);margin:2px 0 10px}
+.ten ol{list-style:none;margin:0;padding:0}
+.ten li{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;align-items:center;column-gap:11px;
+ min-height:44px;padding:5px 0;border-top:1px solid rgba(170,160,220,.11)}
+.ten li.lead{min-height:58px}
+.ten .tn-r{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:center}
+.ten .tn-p{display:flex;align-items:center;justify-content:center}
+.ten .tn-p .crest-slot{margin:0!important}
+.ten .tn-w{min-width:0}
+.ten .tn-w b,.ten .tn-w small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ten .tn-w b{font-size:13px;font-weight:600;color:var(--silver)}
+.ten .tn-w small{font-size:11px;color:var(--muted);margin-top:1px}
+.ten .tn-v{font-family:'Nunito',sans-serif;font-weight:800;font-size:13.5px;color:var(--silver);text-align:right}
+.ten .lead b{font-size:14.5px;font-weight:700;color:var(--white)}
+.ten .lead .tn-v{font-size:16px;color:var(--cyan-2)}
+.tens>.loading-cell{grid-column:1/-1}
+@media(max-width:1020px){.tens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tens{grid-template-columns:minmax(0,1fr)}}
 .records{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .rec-card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);text-decoration:none;color:inherit;display:block;transition:transform .2s,border-color .2s}
 .rec-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
@@ -946,7 +983,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
      the name still on it. Both were being lost, the label to a wrap and
      the number to the ellipsis. */
   .sb-cell{padding:14px 12px;min-width:0;gap:9px}
-  .sb-pic,.sb-cell .face{width:30px!important;height:30px!important}
+  .sb-pic,.sb-cell .face{width:44px!important;height:44px!important}
   .sb-cell .val{min-width:0;font-size:clamp(15px,4.8vw,20px)}
   .sb-cell .lab{font-size:9.5px;letter-spacing:.10em;white-space:nowrap}
   .sb-ic{width:10px;height:10px;margin-right:4px}
@@ -1117,7 +1154,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .b-now{grid-column:span 7}
 .b-xi{grid-column:span 5;grid-row:span 2}
 .b-years{grid-column:span 7}
-.b-crew{grid-column:span 5}
 /* The front page was a run of big headings down a long page, each one the
    size of a page title, with the board in the middle of them. It is one
    board: every part of it a box of the same kind, the only heading on the
@@ -1125,10 +1161,14 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
    three clubs side by side; the race is the widest because it is a chart. */
 .b-latest{grid-column:span 12}
 .b-next{grid-column:span 7}
-.b-race{grid-column:span 12}
-.b-adhoc{grid-column:span 7;align-self:start}
-.b-more{grid-column:span 12;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:12px}
-.b-more .ov-b-head{grid-column:1/-1}
+/* The ad hoc table is four rows and cannot grow; the crew beside it was
+   half as tall again and left the room under the table empty. The table
+   takes the whole width, where nothing stands beside it, and the tiles
+   move up next to the crew: a tile stretches, so whichever of the two is
+   shorter fills its side rather than ending in a hole. */
+.b-adhoc{grid-column:span 12}
+.b-more{grid-column:span 12;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto;grid-auto-rows:1fr;gap:12px}
+.b-more .ov-b-head{grid-column:1/-1;align-self:start}
 .ov-b-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding-bottom:12px;
  border-bottom:1px solid var(--line);font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;
  color:var(--white);letter-spacing:.01em}
@@ -1138,7 +1178,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-more-link:hover{color:var(--white)}
 /* A block holding what used to be a section of its own: the card inside it
    brings its own border and padding, which would be a box in a box. */
-.b-latest .latest-card,.b-next .up-card,.b-adhoc .raw-wrap,.b-race .race-wrap{
+.b-latest .latest-card,.b-next .up-card,.b-adhoc .raw-wrap{
  border:0;background:none;padding:0;margin:0}
 .b-adhoc .raw-wrap table{margin:0}
 
@@ -1146,7 +1186,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-ladder{display:grid;gap:10px;flex:1;align-content:space-between}
 /* The name column holds a photograph and a name now, and at 88px the
    photograph ate it: Golrančе came out as "Golra...". */
-.ov-row{display:grid;grid-template-columns:16px 126px 1fr auto 44px;align-items:center;gap:12px;
+.ov-row{display:grid;grid-template-columns:16px 168px 1fr auto 44px;align-items:center;gap:12px;
  padding:2px 6px;margin:0 -6px;border-radius:9px;transition:background .18s ease}
 a.ov-row:hover{background:rgba(255,255,255,.05)}
 a.ov-row:hover .ov-who b{color:var(--cyan-2)}
@@ -1161,7 +1201,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    to 1, which is a mark you cannot see. */
 .ov-form .fp-x{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .ov-rank{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
-.ov-who{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--silver);min-width:0}
+.ov-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto}
+.ov-links .ov-more-link{margin-top:0}
+/* The name, and under it what the man has behind him. */
+.ov-nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ov-nm small{font-size:11px;color:var(--muted);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-nm em{font-style:normal;color:var(--gold);letter-spacing:1px}
+.ov-who{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--silver);min-width:0}
 .ov-who i{width:8px;height:8px;border-radius:50%;flex:none}
 /* A circle holding a photograph, used wherever a competitor is named in
    passing. It sets its own size inline, so one rule serves every size. */
@@ -1169,7 +1215,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
  background:rgba(255,255,255,.05)}
 .crew-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .crew-plain{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.ov-who .crew-pic,.ov-mate .crew-pic,.ol-won .crew-pic{align-self:center}
+.ov-who .crew-pic,.ol-won .crew-pic{align-self:center}
 .ov-who b{font-weight:600;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ov-bar{height:8px;border-radius:4px;background:rgba(170,160,220,.14);overflow:hidden}
 .ov-bar i{display:block;height:100%;border-radius:4px}
@@ -1182,10 +1228,10 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    a hole underneath, which is what it did once the table's rows grew to
    hold a photograph. */
 .b-xi .ov-pitch{flex:1;display:flex;flex-direction:column;justify-content:center}
-.ov-pitch{margin:0 auto;width:100%;max-width:320px}
+.ov-pitch{margin:0 auto;width:100%;max-width:400px}
 .ov-pitch:not(:has(.xi-pitch)){max-width:none}
 .ov-pitch .xi-pitch{max-width:none}
-.ov-pitch .xi-player{width:54px}
+.ov-pitch .xi-player{width:68px}
 /* The formation is in the line over the block, so the pitch does not
    repeat it underneath: the board draws the eleven itself now, and what it
    draws carries its own caption. */
@@ -1195,8 +1241,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    bottom row has: on the board the keeper's name hung five pixels past the
    touchline and was cut. Every row lifts by that much. */
 .ov-pitch .xi-line{transform:translateY(-7px)}
-.ov-pitch .xi-nm{font-size:9px}
-.ov-pitch .xi-dot{width:28px;height:28px;font-size:10px}
+.ov-pitch .xi-nm{font-size:10px}
+.ov-pitch .xi-dot{width:34px;height:34px;font-size:11px}
 .ov-pitch .tots-form,.ov-pitch .xi-legend{display:none}
 
 /* every season on record, the one in play lit */
@@ -1204,7 +1250,12 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    to go, so it does not pretend to be a way in. */
 .ov-year.flat{cursor:default}
 .ov-year.flat:hover{border-color:var(--line);background:var(--surface);transform:none}
-.ov-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+/* Flex rather than a grid of fixed columns: eleven seasons in six
+   columns left an empty cell in the corner, and a twelfth season would
+   have filled it only until a thirteenth. The last row spreads itself
+   over the width instead, at any count and any screen. */
+.ov-years{display:flex;flex-wrap:wrap;gap:8px}
+.ov-year{flex:1 1 88px}
 /* Ten pixels, not twelve: at twelve the longest nickname was losing its
    last letter to the ellipsis in the narrowest tiles. */
 .ov-year{display:flex;flex-direction:column;gap:4px;padding:12px 10px;border:1px solid var(--line);border-radius:12px;
@@ -1299,16 +1350,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-year.live .yv{color:var(--gold)}
 
 /* the crew in their colours, each with what he has won */
-.ov-crew{display:grid;gap:8px;align-content:start}
-.ov-mate{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;
- padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);
- transition:border-color .18s ease,background .18s ease}
-.ov-mate:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
-.ov-mate i{width:10px;height:10px;border-radius:50%}
-.ov-mate b{font-size:13.5px;font-weight:600;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ov-mate em{font-style:normal;font-size:11px;color:var(--gold);letter-spacing:1px}
-.ov-mate .mt-best{font-size:11.5px;color:var(--muted)}
-.ov-mate small{font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted);min-width:68px;text-align:right}
 
 /* and the pages that are none of the above */
 /* The tiles are stretched so the blocks of the board line up, which is
@@ -1345,7 +1386,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-board>*:nth-child(7){animation-delay:.3s}
 .ov-board>*:nth-child(n+8){animation-delay:.35s}
 @media(max-width:900px){
-  .b-now,.b-xi,.b-crew,.b-more,.b-years,.b-next,.b-adhoc{grid-column:span 12}
+  .b-now,.b-xi,.b-more,.b-years,.b-next,.b-adhoc{grid-column:span 12}
   .b-xi{grid-row:auto}
   .ov-ladder{flex:0 1 auto;align-content:start}
   .b-more{grid-template-columns:repeat(3,1fr)}
@@ -1354,7 +1395,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   .ov-board{gap:12px}.ov-block{padding:16px}
   .ov-row{grid-template-columns:16px 116px 1fr 40px;gap:8px}
   .ov-form{display:none}
-  .ov-years{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
+  .ov-year{flex-basis:76px}
   .b-more{gap:8px}.ov-tile{padding:12px}
 }
 #tactics-page .page-top, .page-top{padding-top:26px;padding-bottom:0}
@@ -1546,7 +1587,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   .sb-cell{gap:11px;padding:13px 16px;border-right:none;
    border-bottom:1px solid var(--line)}
   .sb-cell:last-child{border-bottom:none}
-  .sb-pic,.sb-cell .face{width:36px!important;height:36px!important}
+  .sb-pic,.sb-cell .face{width:56px!important;height:56px!important}
   .sb-cell .val{font-size:19px}
 }
 
@@ -1565,13 +1606,29 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   .xl-txt b,.xl-txt small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
   /* Three pixels short of a name on the crew row, which is enough to turn
      Golranče into Golran... The gaps and the seasons column give them up. */
-  .ov-mate{gap:7px;padding:9px 10px}
-  .ov-mate small{min-width:60px}
   /* And two pixels short of the finishes column on a player's clubs, which
      the card clips because its head has to stay put when you scroll. */
   .table-card td,.table-card th{padding-left:8px;padding-right:8px}
 }
 
+/* The board on a narrow screen: five tiles fill two rows, three and then
+   two; a man's line under his name is worth more than the length of his
+   bar; and the month's table keeps every name whole. */
+@media(max-width:900px){
+  .b-more{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .b-more .ov-tile{grid-column:span 2}
+  .b-more .ov-tile:nth-child(n+5){grid-column:span 3}
+}
+@media(max-width:560px){
+  .ten .tn-w small{white-space:normal}
+  .ten li{column-gap:9px}
+  .ov-row{grid-template-columns:14px minmax(0,1fr) 54px 44px;gap:9px}
+  .ov-who{gap:10px}
+  .ov-nm small{font-size:10.5px;letter-spacing:0}
+  table.raw.even th{font-size:8.5px;letter-spacing:0}
+  table.raw.even th,table.raw.even td{padding-left:2px;padding-right:2px}
+}
+@media(max-width:360px){.ov-row{grid-template-columns:14px minmax(0,1fr) 44px}.ov-row .ov-bar{display:none}.ten{padding:16px 14px 8px}.ten .tn-w b,.ten .lead b{white-space:normal;font-size:12.5px}.ov-pitch .xi-player{width:52px}.ov-pitch .xi-nm{font-size:9px}}
 </style>
 </head>
 <body>
@@ -1590,7 +1647,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       <span class="nav-item"><a href="#history" data-page="p-history">History</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the seasons" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-history"></div></span>
       <a href="#alltime" data-page="p-alltime">All-Time</a>
       <a href="#gallery" data-page="p-gallery">Gallery</a>
-      <a href="#draw" data-page="draw-page">Draw</a>
+      <a href="#draw" data-page="draw-page">Draws</a>
       <a href="#tactics" data-page="tactics-page">Tactics</a>
     </nav>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1623,7 +1680,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 <section class="wrap ov reveal">
   <div class="sec-head">
     <div class="idx">OVERVIEW</div>
-    <div class="sec-title"><h2>The league at a glance</h2><p id="ov-sub">Where it stands, who is in it, and the seasons behind it.</p></div>
+    <div class="sec-title"><h2>The league at a glance</h2><p id="ov-sub">The race as it stands, and the seasons before it.</p></div>
   </div>
 
   <div class="ov-board">
@@ -1633,9 +1690,12 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     </div>
 
     <div class="ov-block b-now">
-      <div class="ov-b-head">Current Season <span>the points race as it stands</span></div>
+      <div class="ov-b-head">The Squad <span>the race as it stands, and what each of them has won</span></div>
       <div class="ov-ladder" id="ov-ladder"></div>
-      <a class="ov-more-link" href="#season">The whole table &rarr;</a>
+      <div class="ov-links">
+        <a class="ov-more-link" href="#season">The whole table &rarr;</a>
+        <a class="ov-more-link" href="#squad">Everybody&rsquo;s own page &rarr;</a>
+      </div>
     </div>
 
     <div class="ov-block b-xi">
@@ -1650,20 +1710,9 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       <a class="ov-more-link" href="#history">Every champion, year by year &rarr;</a>
     </div>
 
-    <div class="ov-block b-crew">
-      <div class="ov-b-head">The Squad <span>in all-time order, titles in gold</span></div>
-      <div class="ov-crew" id="ov-crew"></div>
-      <a class="ov-more-link" href="#squad">Everybody&rsquo;s own page &rarr;</a>
-    </div>
-
     <div class="ov-block b-next" id="home-next-sec" hidden>
       <div class="ov-b-head">Still to play <span>what is scheduled, and the teams on offer</span></div>
       <div id="home-next"></div>
-    </div>
-
-    <div class="ov-block b-race" id="home-race-sec" hidden>
-      <div class="ov-b-head">Season race <span>points as they were won</span></div>
-      <div class="race-wrap" id="home-race"></div>
     </div>
 
     <div class="ov-block b-adhoc" id="home-adhoc-sec" hidden>
@@ -1687,7 +1736,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="squad" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">SQUAD</div>
+    <div class="idx">THE CREW</div>
     <div class="sec-title"><h1>The Squad</h1><p>The active crew, ranked by all-time standing. Tap anyone for their full profile.</p></div>
   </div>
   <div class="squad" id="squad-grid"></div>
@@ -1697,7 +1746,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="alltime" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">ALL-TIME</div>
+    <div class="idx">SINCE 2017</div>
     <div class="sec-title"><h1>All-Time</h1><p>Final league placing for every competitor, every completed season since 2017. Champions highlighted.</p></div>
   </div>
   <div class="alltime-wrap"><table class="alltime" id="alltime-table"></table></div>
@@ -1709,12 +1758,17 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
   <div class="perf-head">Records <span>all-time superlatives</span></div>
   <div class="records" id="records"></div>
+  <div class="perf-head">Team of all time <span>the best eleven of every season put together</span></div>
+  <div id="at-xi"></div>
+  <div class="xi-list" id="at-xi-list"></div>
+  <div class="perf-head">Top tens <span id="tens-note">every tournament on record</span></div>
+  <div class="tens" id="tens"></div>
 </section>
 </div>
 <div id="p-h2h" class="page" hidden>
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="h2h" class="wrap reveal">
-  <div class="sec-head"><div class="idx">HEAD TO HEAD</div><div class="sec-title"><h1>Head to Head</h1><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
+  <div class="sec-head"><div class="idx">RIVALRIES</div><div class="sec-title"><h1>Head to Head</h1><p>Pick two competitors and see who finished ahead, season by season.</p></div></div>
   <div class="h2h-pick">
     <select id="h2h-a" class="h2h-sel" aria-label="Head to head, first player"></select>
     <span class="h2h-vs">vs</span>
@@ -1738,7 +1792,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
 <section id="gallery" class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">GALLERY</div>
+    <div class="idx">PHOTOS</div>
     <div class="sec-title"><h1>Gallery</h1><p>Moments from the crew, shuffled fresh on every visit.</p></div>
   </div>
   <div class="gallery-grid" id="gallery-grid"></div>
@@ -1776,14 +1830,14 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </section>
   <section class="wrap" id="sec-race" hidden>
     <div class="sec-head">
-    <div class="idx">RACE</div>
+    <div class="idx">POINTS</div>
     <div class="sec-title"><h2>Season Race</h2><p>Points as they were won, tournament by tournament.</p></div>
   </div>
     <div class="race-wrap" id="sp-race"></div>
   </section>
   <section class="wrap" id="sec-scorers">
     <div class="sec-head">
-    <div class="idx">PERFORMANCES</div>
+    <div class="idx">GOALS AND ASSISTS</div>
     <div class="sec-title"><h2>Top Performances</h2></div>
   </div>
     <div class="table-card" id="sp-scorers"></div>
@@ -1822,23 +1876,16 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     </div>
     <div class="tourns" id="sp-tourns"></div>
   </section>
-  <section class="wrap" id="sec-adhoc" hidden>
-    <div class="sec-head">
-    <div class="idx">AD HOC</div>
-    <div class="sec-title"><h2>Ad Hoc</h2><p id="sp-adhoc-month">The mini tournaments played on the side.</p></div>
-  </div>
-    <div class="raw-wrap" id="sp-adhoc"></div>
-  </section>
   <section class="wrap" id="sec-scoring">
     <div class="sec-head">
-    <div class="idx">SCORING</div>
+    <div class="idx">THE RULES</div>
     <div class="sec-title"><h2>Scoring &amp; Calendar</h2></div>
   </div>
     <div class="raw-wrap" id="sp-scoring"></div>
   </section>
   <section class="wrap" id="sec-legacy" hidden>
     <div class="sec-head">
-    <div class="idx">SEASON</div>
+    <div class="idx">MONTH BY MONTH</div>
     <div class="sec-title"><h2>Season Table</h2></div>
   </div>
     <div class="raw-wrap" id="sp-legacy"></div>
@@ -1863,7 +1910,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     </div>
   </div>
   <section class="wrap">
-    <div class="sec-head"><div class="idx">CAREER</div><div class="sec-title"><h2>Career</h2><p>Every season and where they finished.</p></div></div>
+    <div class="sec-head"><div class="idx">SEASON BY SEASON</div><div class="sec-title"><h2>Career</h2><p>Where every season ended.</p></div></div>
     <div class="table-card" id="pp-career-card">
       <table>
         <thead><tr><th class="name">Season</th><th class="pp-ladder"><span class="vh">Field</span></th><th>Finish</th></tr></thead>
@@ -1890,7 +1937,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
   <section class="wrap reveal">
   <div class="sec-head">
-    <div class="idx">DRAWS</div>
+    <div class="idx">LUCK</div>
     <div class="sec-title"><h1>Draws</h1><p>Random draws for the league, from pick order to the group stage.</p></div>
   </div>
   <div class="draw-tabs">
@@ -1941,7 +1988,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <section class="wrap reveal">
   <div class="sec-head">
     <div class="idx">GAME PLANS</div>
-    <div class="sec-title"><h1>Tactics</h1><p>Full game plans, ready to copy into PES 21.</p></div>
+    <div class="sec-title"><h1>Tactics</h1><p>Full game plans for PES 21: formations, where every player stands and every setting to enter.</p></div>
   </div>
 
   <div class="tc-top">
@@ -1954,7 +2001,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       </select>
     </div>
   </div>
-  <p class="tc-empty" id="tc-empty">Pick one to see its formations, where every player stands, and every setting to enter.</p>
+  <p class="tc-empty" id="tc-empty">Pick a plan to open it.</p>
   <div class="tc-index" id="tc-index"></div>
   <p class="tc-by" id="tc-by" hidden></p>
   <p class="tc-summary" id="tc-summary" hidden></p>
@@ -2271,6 +2318,13 @@ const TR = {
   "odigrano":"Played","odigranih":"Played","pobede":"Wins","pobeda":"Wins",
   "porazi":"Losses","poraz":"Loss","nereseno":"Drawn","izgubljeno":"Lost",
   "asistencije":"Assists","asistencija":"Assists","ukupno":"Total",
+  "septembar":"September","oktobar":"October","novembar":"November","decembar":"December",
+  "januar":"January","februar":"February","april":"April","avgust":"August",
+  /* The few tournaments that were named in Serbian. The leagues and cups
+     keep the names they go by, Segunda División and the rest. */
+  "zvezdini protivnici u ls":"Red Star's Champions League Opponents","svi moji sinovi":"All My Sons",
+  "bracala":"Brothers","4 zvezdice":"4 Stars","crno beli svet":"Black and White World","senf":"Mustard",
+  "englesko govorno porducje":"English-Speaking Countries","englesko govorno podrucje":"English-Speaking Countries",
   "sep":"Sep","okt":"Oct","nov":"Nov","dec":"Dec","jan":"Jan","feb":"Feb",
   "mart":"Mar","apr":"Apr","maj":"May","jun":"Jun","jul":"Jul","avg":"Aug",
   "mesecni":"Monthly","kvartalni":"Quarterly","godisnji":"Annual","ad hoc":"Ad hoc",
@@ -2296,14 +2350,26 @@ const TR_WORDS = {
   "takmicari":"competitors","takmicara":"competitors","reprezentacije":"national teams",
   "reprezentacija":"national team","pobednik":"winner","finalista":"finalist","polufinalista":"semi-finalist","broj":"Number","ucesnika":"participants","ucesnik":"participant","grupna":"group","faza":"stage","odigrano":"played","pobede":"wins","poeni":"points","mesecni":"Monthly","kvartalni":"Quarterly","godisnji":"Annual","ad":"Ad","hoc":"hoc","runda":"round","kolo":"round","sezona":"season","sezone":"season","nedelja":"week","mesec":"month"
 };
+/* March, May, June and July are spelt the same long and short in the sheet,
+   so a table that writes its months out in full has to say so, or it runs
+   September, October, Mar, Apr. */
+const LONG_MONTH = {mart:"March",maj:"May",jun:"June",jul:"July"};
+const MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function trMonth(w){ return LONG_MONTH[normTr(w)] || tr(w); }
+/* The sheet writes 11.07.2027. and the site is in English throughout. */
+function enDate(d){
+  const m = String(d||"").match(/^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\.?\s*$/);
+  const mon = m && ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[2]-1];
+  return mon ? `${+m[1]} ${mon} ${m[3]}` : (d||"");
+}
 function tr(text){
   if(text==null) return text;
   const raw = String(text);
   const whole = normTr(raw);
   if(!whole) return raw;
   if(TR[whole]) return TR[whole];
-  let hit=false;
-  const out = raw.split(/(\s+)/).map(p=>{
+  let hit=/broj u\u010desnika/i.test(raw);
+  const out = raw.replace(/broj u\u010desnika/i,"Participants").split(/(\s+)/).map(p=>{
     if(/^\s*$/.test(p)) return p;
     const core = p.replace(/[.,;:!?()"'\/]+$/,"").replace(/^[.,;:!?()"'\/]+/,"");
     const key = normTr(core);
@@ -2328,7 +2394,10 @@ function sbPic(id, src){
 function sbFace(id, name, club){
   const el = document.getElementById(id); if(!el) return;
   el.className = "sb-pic on";
-  el.innerHTML = (typeof faceSlot === "function") ? faceSlot(name, 42, club) : "";
+  /* 72, the same as the photograph beside it: a footballer's picture is
+     150 square at the source, so this is the largest circle still drawn
+     from the whole of it on a two times screen. */
+  el.innerHTML = (typeof faceSlot === "function") ? faceSlot(name, 72, club) : "";
   if(typeof paintFaces === "function") paintFaces(el);
 }
 function setLeader(s){
@@ -2423,7 +2492,7 @@ function renderScorers(list, target="scorers", opts={}){
   const body = list.map((s,i)=>`
     <tr class="${i<3?'perf-podium':''}">
       <td class="pos ${i<3?'p'+(i+1):''}">${rankMark(i+1)}</td>
-      ${d?`<td class="perf-date-c hide">${s.date||""}</td>`:""}
+      ${d?`<td class="perf-date-c hide">${enDate(s.date)}</td>`:""}
       <td class="perf-name">${i<3?faceSlot(s.player,44,s.club):""}<span class="perf-who"><span class="pn">${s.player}</span><span class="pc">${s.club}</span></span></td>
       <td class="perf-by hide">${plinkList(s.by)}</td>
       <td class="hide">${s.g}</td>
@@ -2594,8 +2663,8 @@ function renderSquad(){
         <div class="squad-stats">
           ${cell(st.seasons, "Seasons")}
           ${cell(st.titles, "Titles")}
-          ${cell(st.overall>=1&&st.overall<=3 ? `<span class="rk rk-${st.overall}">${st.overall}</span>` : (st.overall!=null ? ordinal(st.overall) : "-"), "All Time")}
-          ${cell(st.pts!=null ? nf(st.pts) : "-", "Current Pts")}
+          ${cell(st.overall>=1&&st.overall<=3 ? `<span class="rk rk-${st.overall}">${st.overall}</span>` : (st.overall!=null ? ordinal(st.overall) : "-"), "All-time")}
+          ${cell(st.pts!=null ? nf(st.pts) : "-", "Points")}
         </div>
       </div>
     </a>`;
@@ -3362,7 +3431,7 @@ function elevenOf(TOURS, SCORERS){
       .sort((a,b)=>captain.by[b]-captain.by[a])[0] || "";
     potsLine = who ? `${captain.name} (${who})` : captain.name;
   }
-  return { nn, xi, cmp, capKey, captain, potsLine };
+  return { nn, xi, cmp, capKey, captain, potsLine, all:Object.values(agg) };
 }
 function buildTOTS(TOURS, SCORERS, elId){
   const el=document.getElementById(elId); if(!el) return;
@@ -3479,7 +3548,7 @@ function renderUpcoming(from, target){
           + `<div class="up-lines">${lines}${tm.avg?`<span class="up-avg"><i>AVG</i> ${rate(tm.avg)}</span>`:""}</div>`
           + (best?`<div class="up-best">${best}</div>`:"") + taken + `</div>`;
       }).join("");
-      return `<div class="up-tourn"><div class="up-head"><span class="tourn-cat cat-${t.catCode}">${catName(t.catCode)}</span><span class="up-name">${tr(t.name)}</span><span class="up-date">${t.date||"Date TBD"}</span></div><div class="up-grid">${cards}</div></div>`;
+      return `<div class="up-tourn"><div class="up-head"><span class="tourn-cat cat-${t.catCode}">${catName(t.catCode)}</span><span class="up-name">${tr(t.name)}</span><span class="up-date">${enDate(t.date)||"Date TBD"}</span></div><div class="up-grid">${cards}</div></div>`;
     }).join("");
   paintFaces(el); paintCrests(el);
 }
@@ -3495,7 +3564,7 @@ function renderLatest(from, target){
     <div class="latest-head">
       <span class="latest-cat ${catCls}">${catName}</span>
       <span class="latest-name">${tr(t.name)}</span>
-      <span class="latest-date">${t.date}</span>
+      <span class="latest-date">${enDate(t.date)}</span>
     </div>
     <div class="latest-podium">${rows}</div>
   </div>`;
@@ -3589,7 +3658,7 @@ function raceTip(i,node){
   const lh=17, bw=196, headH=36, bh=headH+ranked.length*lh+8;
   let bx=xx+14; if(bx+bw>W-6) bx=xx-14-bw; if(bx<6) bx=6; const by=22;
   out+=`<rect x="${bx.toFixed(1)}" y="${by}" width="${bw}" height="${bh}" rx="9" fill="var(--ink-2)" stroke="var(--line)"/>`;
-  out+=`<text x="${(bx+12).toFixed(1)}" y="${by+16}" class="race-tip-h">${nmS}</text><text x="${(bx+12).toFixed(1)}" y="${by+30}" class="race-tip-d">${t.date}</text>`;
+  out+=`<text x="${(bx+12).toFixed(1)}" y="${by+16}" class="race-tip-h">${nmS}</text><text x="${(bx+12).toFixed(1)}" y="${by+30}" class="race-tip-d">${enDate(t.date)}</text>`;
   ranked.forEach((r,k)=>{ const ry=by+headH+14+k*lh;
     const d=delta[r.p][i]; const add=(part[r.p][i]&&d!=null)?`<text x="${(bx+bw-58).toFixed(1)}" y="${ry}" text-anchor="end" class="race-tip-add">+${nf(d)}</text>`:"";
     out+=`<circle cx="${(bx+15).toFixed(1)}" cy="${(ry-3.5).toFixed(1)}" r="4" fill="${kitColor(r.p)}"/><text x="${(bx+27).toFixed(1)}" y="${ry}" class="race-tip-r">${r.p}</text>${add}<text x="${(bx+bw-12).toFixed(1)}" y="${ry}" text-anchor="end" class="race-tip-v">${nf(r.v)}</text>`; });
@@ -3659,7 +3728,7 @@ function renderH2H(){
   const taw=duels.filter(d=>d.win===a).length, tbw=duels.filter(d=>d.win===b).length, tsh=duels.length;
   const sub = tsh ? `<div class="h2h-sub"><span class="lab">This season</span><span class="t"><span class="a">${taw}</span> <span class="sep">-</span> <span class="b">${tbw}</span></span><span class="lab">${tsh} event${tsh===1?'':'s'}</span></div>` : "";
   const duelsHtml = tsh ? `<div class="perf-head">This season's meetings <span>tournaments where they were on different teams</span></div>
-    <div class="h2h-duels">${duels.map(d=>`<div class="duel"><div class="dn">${tr(d.name)}<span class="dd">${d.date}</span></div><div class="dr"><span class="${d.win===a?'w-a':''}">${d.ca} ${(d.pa>=1&&d.pa<=3)?`<span class="rk rk-${d.pa}">${d.pa}</span>`:`<b class="pm pm-x">${ordinal(d.pa)}</b>`}</span><span class="dvs">vs</span><span class="${d.win===b?'w-b':''}">${d.cb} ${(d.pb>=1&&d.pb<=3)?`<span class="rk rk-${d.pb}">${d.pb}</span>`:`<b class="pm pm-x">${ordinal(d.pb)}</b>`}</span></div></div>`).join("")}</div>` : "";
+    <div class="h2h-duels">${duels.map(d=>`<div class="duel"><div class="dn">${tr(d.name)}<span class="dd">${enDate(d.date)}</span></div><div class="dr"><span class="${d.win===a?'w-a':''}">${d.ca} ${(d.pa>=1&&d.pa<=3)?`<span class="rk rk-${d.pa}">${d.pa}</span>`:`<b class="pm pm-x">${ordinal(d.pa)}</b>`}</span><span class="dvs">vs</span><span class="${d.win===b?'w-b':''}">${d.cb} ${(d.pb>=1&&d.pb<=3)?`<span class="rk rk-${d.pb}">${d.pb}</span>`:`<b class="pm pm-x">${ordinal(d.pb)}</b>`}</span></div></div>`).join("")}</div>` : "";
   el.innerHTML = `<div class="h2h-score">${team(a,'a')}<div class="h2h-tally"><span class="a">${aw}</span><span class="sep">-</span><span class="b">${bw}</span></div>${team(b,'b')}</div>
     <div class="h2h-note">Who finished ahead by final table, across ${shared.length} shared season${shared.length===1?'':'s'}</div>
     ${compare}${table}${sub}${duelsHtml}`;
@@ -3745,7 +3814,7 @@ function renderHonours(){
     const icon = h.current ? HOURGLASS : (h.yr===lastCompleted ? TROPHY : "");
     const yr = on ? `<a class="yr-link" href="#season-${h.yr}">${h.yr}</a>` : `${h.yr}`;
     return `
-    <div class="year ${h.current?'live':''} ${on?'clickable':''}">
+    <div class="year ${h.current?'live':''} ${on?'clickable':''}" data-level="row">
       ${icon}
       <div class="yr">${yr}</div>
       <div class="row"><div class="k">${champLabel}</div><div class="v">${plink(h.champ)}</div></div>
@@ -3781,6 +3850,77 @@ function renderAllTime(data){
   document.getElementById("alltime-table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
   edgeHints();
 }
+/* ---------- the tens ----------
+   The best of everything since tournaments were written down one by one,
+   which is 2020. Clubs, countries and footballers are ranked by the points
+   their finishes earned, the reading that picks the team of the season;
+   goals and assists are simply counted. Every season's tabs are needed, so
+   this waits until somebody opens the page. */
+let TENS_DONE = false, TENS_BUSY = false;
+async function loadTens(){
+  const el = document.getElementById("tens"); if(!el || TENS_DONE || TENS_BUSY) return;
+  TENS_BUSY = true;
+  const xi = document.getElementById("at-xi");
+  xi.innerHTML = `<div class="loading-cell">Picking from every season&hellip;</div>`;
+  el.innerHTML = `<div class="loading-cell">Adding up every season&hellip;</div>`;
+  const years = Object.keys(SEASON_GIDS).sort();
+  let lands = null;
+  const got = (await Promise.all([
+    fetch("crests/nations.txt").then(r=>r.ok?r.text():"").then(x=>{
+      if(x.trim()) lands = new Set(x.trim().split(";").map(p=>normTr(p.split("|")[0]))); }).catch(()=>{}),
+    ...years.map(y=>seasonData(y,true).catch(()=>null))
+  ])).slice(1).filter(d=>d && d.tournaments.length);
+  TENS_BUSY = false;
+  if(!got.length || !lands){
+    el.innerHTML = `<div class="loading-cell">Could not add up the seasons. ${RETRY}</div>`; xi.innerHTML = el.innerHTML; return; }
+  TENS_DONE = got.length === years.length;
+  const note = document.getElementById("tens-note");
+  if(note) note.textContent = TENS_DONE ? `every tournament since ${years[0]}`
+    : `${got.length} of ${years.length} seasons loaded`;
+  drawTens(el, [].concat(...got.map(d=>d.tournaments.filter(t=>!t.upcoming))),
+               [].concat(...got.map(d=>d.scorers)), lands);
+}
+function drawTens(el, tours, perf, lands){
+  const many = (n,w) => `${nf(n)} ${w}${n===1?"":"s"}`;
+  const byClub = {}, men = {};
+  tours.forEach(t=>t.teams.forEach(tm=>{
+    if(tm.place==null) return;
+    const k = clubKey(tm.club) || normTr(tm.club);
+    const c = byClub[k] = byClub[k] || {name:tm.club, club:tm.club, points:0, wins:0, apps:0};
+    c.points += tm.points||0; c.apps++; if(tm.place===1) c.wins++;
+  }));
+  perf.forEach(s=>{
+    const k = normTr(s.player);
+    const m = men[k] = men[k] || {name:s.player, g:0, a:0, tot:0, cl:{}};
+    m.g += s.g; m.a += s.a; m.tot += s.tot || s.g+s.a;
+    m.cl[s.club] = (m.cl[s.club]||0) + 1;
+  });
+  /* the club he did most of it with, which also parts two men of one name */
+  Object.values(men).forEach(m=>{ m.club = Object.keys(m.cl).sort((a,b)=>m.cl[b]-m.cl[a])[0]||""; });
+  const cups = (a,b)=> b.points-a.points || b.wins-a.wins || a.apps-b.apps || a.name.localeCompare(b.name);
+  const sides = Object.values(byClub).sort(cups);
+  const isLand = s => lands.has(normTr(s.name));
+  const ball = elevenOf(tours, perf);
+  const stars = ball.all.sort(ball.cmp).map(p=>({name:p.name, club:bestClubOf(p.cl), points:p.points, wins:p.g[0], apps:p.apps}));
+  const M = Object.values(men);
+  const most = k => M.filter(m=>m[k]>0).sort((a,b)=> b[k]-a[k] || b.tot-a.tot || a.name.localeCompare(b.name));
+  const won = s => `${many(s.wins,"title")} in ${many(s.apps,"tournament")}`;
+  const list = (head, sub, rows, face, val, line) => `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
+    rows.slice(0,10).map((r,i)=>`<li class="${i<3?"lead":""}"><span class="tn-r">${rankMark(i+1)}</span>`+
+      `<span class="tn-p">${face ? faceSlot(r.name, i<3?34:28, r.club)
+        : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:${i<3?32:26}px;height:${i<3?32:26}px"></span>`}</span>`+
+      `<span class="tn-w"><b>${r.name}</b><small>${line(r)}</small></span><span class="tn-v">${val(r)}</span></li>`).join("")}</ol></div>`;
+  buildTOTS(tours, perf, "at-xi");
+  el.innerHTML = [
+    list("Clubs", "by points won", sides.filter(s=>!isLand(s)), false, r=>nf(r.points), won),
+    list("National teams", "by points won", sides.filter(isLand), false, r=>nf(r.points), won),
+    list("Footballers", "by the points their teams won", stars, true, r=>nf(r.points), won),
+    list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.club),
+    list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.club),
+    list("Goals and assists", "the two together", most("tot"), true, r=>r.tot, r=>`${many(r.g,"goal")}, ${many(r.a,"assist")}`)
+  ].join("");
+  paintFaces(el); paintCrests(el);
+}
 function tournKey(d){ const p=(d||"").split(".").map(x=>parseInt(x,10)); return (p[2]||0)*10000+(p[1]||0)*100+(p[0]||0); }
 function renderTournaments(list, target="tourns", opts={}){
   const sorted = [...list].sort((a,b)=> tournKey(b.date)-tournKey(a.date) || b.idx-a.idx);
@@ -3789,7 +3929,7 @@ function renderTournaments(list, target="tourns", opts={}){
       <div class="tourn-top">
         <span class="tourn-cat cat-${t.catCode}">${t.cat}</span>
         <span class="tourn-name">${tr(t.name)}</span>
-        <span class="tourn-date">${t.date}</span>
+        <span class="tourn-date">${enDate(t.date)}</span>
       </div>
       <div class="tourn-teams">
       ${t.teams.map(tm=>{
@@ -3939,13 +4079,16 @@ function renderSheetTable(csvText, targetId, opts={}){
   const ncol = Math.max(...rows.map(r=>r.length));
   const h1 = rows[start], h2 = rows[start+1]||[];
   const looksSub = h2.length && h2.some((c,i)=>c && !h1[i]) && h2.filter(x=>x).length>=2;
-  const headers=[]; for(let i=0;i<ncol;i++) headers.push(looksSub ? (h1[i]||h2[i]||"") : (h1[i]||""));
+  const headers=[]; for(let i=0;i<ncol;i++) headers.push(looksSub ? (h2[i]||h1[i]||"") : (h1[i]||""));
   const body = rows.slice(looksSub ? start+2 : start+1);
-  el.innerHTML = `<table class="raw${headers.length<=4?" slim":""}"><thead><tr>${headers.map(h=>`<th>${tr(h)}</th>`).join("")}</tr></thead><tbody>${
+  /* Months are short across the top, where twelve of them stand side by
+     side, and written out down the side, where each has a row. */
+  const top = h => { const m = trMonth(h); return MONTHS_LONG.includes(m) ? m.slice(0,3) : m; };
+  el.innerHTML = `<table class="raw${headers.length<=4?" slim":""}${opts.even?" even":""}"><thead><tr>${headers.map(h=>`<th>${top(h)}</th>`).join("")}</tr></thead><tbody>${
     body.map((r,ri)=>{
       const total = opts.totalRow && ri===0;
       return `<tr class="${total?'sheet-total':''}">${headers.map((_,i)=>{
-        let v = tr(r[i]||"");
+        let v = trMonth(r[i]||"").replace(/^\.\+\s*/,"+ ");
         if(total && i===0 && !v) v = "Total";
         return `<td>${v}</td>`;
       }).join("")}</tr>`;
@@ -4369,12 +4512,12 @@ async function loadAdHoc(into, monthId, sectionId){
     const after=(title.split("-")[1]||"").trim();
     if(after && monthId!==false){
       const parts=after.split(/\s+/);
-      const label=[tr(parts[0]), parts.slice(1).join(" ")].filter(Boolean).join(" ");
+      const label=[trMonth(parts[0]), parts.slice(1).join(" ")].filter(Boolean).join(" ");
       const m=document.getElementById(monthId||"adhoc-month");
       if(m) m.textContent = label;
     }
     show(true);
-    renderSheetTable(text, into||"adhoc-table", {totalRow:true});
+    renderSheetTable(text, into||"adhoc-table", {totalRow:true, even:true});
     return;
   }catch(e){}
   /* left as a heading with a rule and nothing under it when the tab did not
@@ -4486,10 +4629,10 @@ const _seasonCache = {};
    to a season being played are in here too: they are shown by loadSeason
    when there is something to put in them. */
 const SP_SECTIONS = ["sec-latest","sec-standings","sec-race","sec-scorers","sec-tots",
-                     "sec-next","sec-tourns","sec-adhoc","sec-scoring"];
+                     "sec-next","sec-tourns","sec-scoring"];
 const SP_BODIES = ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-tots-list",
                    "sp-scoring","sp-breakdown","sp-legacy","sp-latest","sp-race",
-                   "sp-upcoming","sp-adhoc"];
+                   "sp-upcoming"];
 function seasonSections(show, year){
   const legacy = !!LEGACY_GID[year];
   SP_SECTIONS.forEach(id => { const e = document.getElementById(id); if(e) e.hidden = legacy || !show; });
@@ -4600,7 +4743,6 @@ async function loadSeason(year){
   if(playedTourns.length > 1) renderRace(playedTourns, who, "sp-race", true);
   has("sec-next", toCome.length > 0);
   if(toCome.length) renderUpcoming(toCome, "sp-upcoming");
-  if(year === CURRENT_YEAR) loadAdHoc("sp-adhoc", "sp-adhoc-month", "sec-adhoc");
   /* so the eleven can be drawn again if the position list lands after it */
   SEASON_REDRAW = () => { const e=document.getElementById("sp-tots");
     if(e && e.innerHTML) buildTOTS(playedTourns, data.scorers||[], "sp-tots"); };
@@ -4889,6 +5031,7 @@ function showPage(id){
   setTitle(PAGE_NAME[id] || "");
   document.querySelectorAll(".page").forEach(e=>{ e.hidden = (e !== want); });
   want.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+  if(id==="p-alltime") loadTens();
   document.querySelectorAll(".top nav a[data-page]").forEach(a=>{
     const on = a.dataset.page === id;
     a.classList.toggle("on", on);
@@ -4927,7 +5070,7 @@ function showSeason(year){
   setTitle(now ? "Current Season" : ("Season " + year));
   /* The kicker over the title is a category on every other page, and here
      it was the title again in longer words: "Season 2022" over "2022". */
-  document.getElementById("sp-year").textContent = now ? "Being played" : "Season";
+  document.getElementById("sp-year").textContent = now ? "In progress" : "Season";
   document.getElementById("sp-title").textContent = year;
   /* The season being played is reached from the menu, so the menu shows
      where the reader is; a season out of the history is not. */
@@ -4942,8 +5085,8 @@ function showSeason(year){
   if(champLab) champLab.textContent = now ? "Leader" : "Champion";
   seasonOK(year);
   ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring",
-   "sp-legacy","sp-latest","sp-race","sp-upcoming","sp-adhoc"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
-  ["sec-latest","sec-race","sec-next","sec-adhoc"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=true; });
+   "sp-legacy","sp-latest","sp-race","sp-upcoming"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
+  ["sec-latest","sec-race","sec-next"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=true; });
   SP_FILTER = { cat:"all", player:"all" };
   const h = HONOURS.find(x=>x.yr == year);
   document.getElementById("sp-champ").textContent = (h && h.champ && h.champ!=="?") ? h.champ : "-";
@@ -5021,8 +5164,8 @@ function fillHeroSeason(){
      Both are worked out now, from the same roll of honour. */
   const done = (HONOURS || []).filter(h => !h.current).length;
   const sub = document.getElementById("ov-sub");
-  if(sub && done) sub.textContent = "Where it stands, who is in it, and " +
-    word(done) + " season" + (done===1?"":"s") + " of it behind.";
+  if(sub && done) sub.textContent = "The race as it stands, and the " +
+    word(done) + " season" + (done===1?"":"s") + " before it.";
   const k = document.getElementById("hero-kicker");
   if(k && seasons && rivals){
     const lead = word(seasons).charAt(0).toUpperCase() + word(seasons).slice(1);
@@ -5061,6 +5204,21 @@ function fillOverview(){
       return (tm && tm.place!=null) ? {p:tm.place, t:tr(t.name)} : null;
     }).filter(Boolean).slice(0,5).reverse();
 
+  /* What a man has behind him, under his name in the table. The squad
+     had a block of its own beside this one saying the same four names
+     over again; one line each says it where the names already are. */
+  const cvSub = nick => {
+    const won = (HONOURS||[]).filter(h=>!h.current && h.champ===nick).length;
+    const row = (VECNA.rows||[]).find(r=>r.name===nick);
+    const played = row ? row.places.filter(v=>v!=null).length : 0;
+    const best = row ? Math.min(...row.places.filter(v=>v!=null).concat(99)) : 99;
+    const bits = [];
+    if(won) bits.push(`<em>${won > 3 ? "\u2605\u2009"+won : "\u2605".repeat(won)}</em>`);
+    else if(best < 99) bits.push(`best ${ordinal(best)}`);
+    if(played) bits.push(`${played} season${played===1?"":"s"}`);
+    return bits.length ? `<small>${bits.join(" \u00b7 ")}</small>` : "";
+  };
+
   const S = LAST_STANDINGS;
   if(S && S.length){
     const top = S.slice(0,6), max = Math.max(1, ...top.map(r=>+r.pts||0));
@@ -5069,7 +5227,8 @@ function fillOverview(){
         `<i class="fp fp-${f.p<=3?f.p:"x"}" title="${f.t}">${f.p}</i>`).join("");
       return `<a class="ov-row" href="#player-${encodeURIComponent(r.nick)}">`+
         `<span class="ov-rank">${i+1}</span>`+
-        `<span class="ov-who">${crewDot(r.nick, 26)}<b>${r.nick}</b></span>`+
+        `<span class="ov-who">${crewDot(r.nick, 36)}`+
+          `<span class="ov-nm"><b>${r.nick}</b>${cvSub(r.nick)}</span></span>`+
         `<span class="ov-bar"><i style="width:${Math.round((+r.pts||0)/max*100)}%;background:${kitColor(r.nick)}"></i></span>`+
         `<span class="ov-form">${form}</span>`+
         `<span class="ov-pts">${nf(r.pts)}</span></a>`;
@@ -5095,9 +5254,6 @@ function fillOverview(){
   else if(gone) put("home-latest", `<div class="loading-cell">Could not load the latest result. ${RETRY}</div>`);
   show("home-next-sec", toCome.length > 0);
   if(toCome.length) renderUpcoming(toCome, "home-next");
-  show("home-race-sec", done.length > 1 || gone);
-  if(done.length > 1) renderRace(done, null, "home-race", true);
-  else if(gone) put("home-race", `<div class="loading-cell">Could not load the race. ${RETRY}</div>`);
   /* The eleven is drawn straight into the board by computeTOTS, which runs
      whenever the tournaments or the performances change. All that is left
      here is the line over it, and a word for a season with nothing in it
@@ -5144,25 +5300,6 @@ function fillOverview(){
            `${live && named ? '<em>leading</em>' : ''}</span></${tag}>`;
   }).join(""));
   fitYears();
-
-  /* the crew, in the order the all-time table has them */
-  /* The chips said a man's place in the all-time order and nothing else,
-     which is the one thing the block's own heading already says. Each man
-     brings what he has: titles, best finish, and how many seasons he has
-     been in. All of it is in the file before anything loads. */
-  const crew = (typeof activeNicks === "function") ? activeNicks() : [];
-  const ord = n => { const i = (VECNA.rows||[]).findIndex(r => r.name === n); return i < 0 ? 99 : i; };
-  put("ov-crew", crew.slice().sort((a,b)=>ord(a)-ord(b)).map(n=>{
-    const won = (HONOURS||[]).filter(h=>!h.current && h.champ===n).length;
-    const row = (VECNA.rows||[]).find(r=>r.name===n);
-    const played = row ? row.places.filter(v=>v!=null).length : 0;
-    const best = row ? Math.min(...row.places.filter(v=>v!=null).concat(99)) : 99;
-    const mark = won ? `<em>${won > 3 ? "\u2605\u2009"+won : "\u2605".repeat(won)}</em>`
-               : best < 99 ? `<span class="mt-best">best ${ordinal(best)}</span>` : "";
-    return `<a class="ov-mate" href="#player-${encodeURIComponent(n)}">`+
-           `${crewDot(n, 26)}<b>${n}</b>${mark}`+
-           (played ? `<small>${played} season${played===1?"":"s"}</small>` : "")+`</a>`;
-  }).join(""));
 
   /* and the lines under the tiles that have something to say */
   /* The unplayed ones are a pool the draw picks from, not a calendar, so

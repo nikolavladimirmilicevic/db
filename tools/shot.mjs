@@ -36,6 +36,10 @@ const WHAT = {
   season:  { go: () => showSeason(CURRENT_YEAR) },
   squad:   { go: () => showPage('p-squad') },
   alltime: { go: () => showPage('p-alltime') },
+  h2h:     { go: () => showPage('p-h2h') },
+  gallery: { go: () => showPage('p-gallery') },
+  tactics: { go: () => { location.hash = '#tactics'; } },
+  old:     { go: () => showSeason(2019) },
   history: { go: () => showPage('p-history') },
   player:  { go: () => showPlayer('Mili') },
   year:    { go: () => showSeason(2026) },
@@ -72,6 +76,20 @@ const pg = await br.newPage({ viewport: { width, height: 1000 }, ignoreHTTPSErro
   serviceWorkers: 'block', deviceScaleFactor: 1 });
 pg.on('pageerror', e => console.log('page error: ' + e.message));
 await serveFakeSheet(pg);
+/* SHEET_DIR=folder of <gid>.csv photographs the page with the league's real
+   sheet in it. The stand-in is tidier than the truth: it had a four-column
+   ad hoc table where the real one has five, and English names where the
+   real ones are sometimes Serbian. FACES=1 fetches the real photographs. */
+if (process.env.SHEET_DIR) await pg.route('**/docs.google.com/**', r => {
+  const f = join(process.env.SHEET_DIR, (r.request().url().match(/[?&]gid=(\d+)/) || [])[1] + '.csv');
+  return existsSync(f) ? r.fulfill({ status: 200, contentType: 'text/csv', body: readFileSync(f, 'utf8') })
+                       : r.fulfill({ status: 404, body: 'no' });
+});
+if (process.env.FACES) await pg.route('**/media.api-sports.io/**', async r => {
+  try { const a = await fetch(r.request().url());
+        return r.fulfill({ status: a.status, contentType: 'image/png', body: Buffer.from(await a.arrayBuffer()) }); }
+  catch (e) { return r.abort(); }
+});
 await pg.goto('http://127.0.0.1:8131/index.html', { waitUntil: 'domcontentloaded' });
 await pg.waitForTimeout(5000);
 await pg.evaluate(WHAT[what].go);

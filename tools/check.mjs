@@ -196,7 +196,6 @@ async function checkPage(ctx) {
     shown: [...document.querySelectorAll('.page')].filter(e => !e.hidden).map(e => e.id),
     head: (document.querySelector('#home .ov h2') || {}).textContent || '',
     years: [...document.querySelectorAll('.ov-year')].length,
-    chips: [...document.querySelectorAll('.ov-mate')].length,
     champs: [...document.querySelectorAll('.ov-year .yc')].filter(e => e.textContent.trim()).length,
     tiles: [...document.querySelectorAll('.ov-tile span')].filter(e => e.textContent.trim()).length,
   }));
@@ -212,7 +211,6 @@ async function checkPage(ctx) {
   ok('which draws every season, each with its champion',
      first.years === subs.roll && first.champs === first.years,
      first.years + ' tiles of ' + subs.roll + ' seasons, ' + first.champs + ' named');
-  ok('and the whole squad in their colours', first.chips === subs.crew, first.chips + ' chips');
   /* Five, since the tournaments stopped being a page: they are part of
      the season page, which the table above links to. */
   ok('and says something under every tile', first.tiles === 5, first.tiles + ' tiles');
@@ -287,12 +285,17 @@ async function checkPage(ctx) {
      missed one has fewer pips, never a gap. */
   const pips = await pg.evaluate(() => [...document.querySelectorAll('.ov-row')].map(r => ({
     who: (r.querySelector('.ov-who b') || {}).textContent,
+    past: (r.querySelector('.ov-nm small') || {}).textContent || '',
     form: [...r.querySelectorAll('.fp')].map(f => f.textContent).join(''),
     to: r.getAttribute('href'),
   })));
   ok('each man carries his last finishes, newest on the right',
      pips.length === 4 && pips[0].form === '12' && pips[1].form === '21' && pips[3].form === '',
      JSON.stringify(pips.map(p => p.who + ':' + p.form)));
+  /* The squad had a block of its own beside the table, the same four men
+     twice over. What it said about each is under his name here. */
+  ok('and under each name, what he has won and how long he has played',
+     pips.every(p => /season/.test(p.past)), pips.map(p => p.past).join(' | '));
   ok('and every row opens the man it names',
      pips.every(p => p.to === '#player-' + encodeURIComponent(p.who)),
      pips.map(p => p.to).join(' '));
@@ -303,7 +306,7 @@ async function checkPage(ctx) {
      shows: the tournament, its kind, the podium and the date. */
   ok('and says what was played last, who was on the podium and when',
      /Zimski kup/.test(full.last) && /Nino/.test(full.last) && /Real Madrid/.test(full.last) &&
-     /14\.12\.2026/.test(full.last),
+     /14 Dec 2026/.test(full.last),
      full.last || '(nothing)');
   ok('and no block is left with a hole under its contents',
      full.voids.every(v => v.gap <= 60),
@@ -323,7 +326,7 @@ async function checkPage(ctx) {
   });
   await still.close();
   ok('with motion turned down every block is there from the start',
-     calm.n >= 8 && calm.faded === 0, calm.n + ' blocks, ' + calm.faded + ' faded');
+     calm.n >= 7 && calm.faded === 0, calm.n + ' blocks, ' + calm.faded + ' faded');
 
   /* The year tile has room for the champion and no more, so the rest of
      the podium rides on the tile itself. */
@@ -709,7 +712,7 @@ async function checkStates(ctx) {
     /* The table, the performances and the tournaments moved to the
        season's own page, which says so in its own banner. What is left on
        the front page has to say it here. */
-    const ids = ['home-latest', 'home-race', 'home-adhoc', 'ov-ladder'];
+    const ids = ['home-latest', 'home-adhoc', 'ov-ladder'];
     const o = {};
     ids.forEach(i => { const e = document.getElementById(i); o[i] = e ? e.innerText.trim() : ''; });
     return o;
@@ -1947,11 +1950,11 @@ async function checkLive(ctx) {
   ok('the leader in the strip opens the man it names',
      home.leaderTo === '#player-' + encodeURIComponent(home.leader.trim().split(/\s+/)[0]),
      home.leaderTo + ' for ' + home.leader.trim());
-  ok('and the race is drawn on the front page', home.race, 'no chart');
+  ok('and the race is on the season page and not here as well', !home.race, 'a second chart');
   ok('and the board draws it', home.bars === 4 && home.pitch && home.pips > 0,
      JSON.stringify({ bars: home.bars, pips: home.pips, pitch: home.pitch }));
   ok('and names the tournament last played',
-     /Prvenstvo 2027/.test(home.last) && /11\.07\.2027/.test(home.last), home.last.replace(/\s+/g, ' '));
+     /Prvenstvo 2027/.test(home.last) && /11 Jul 2027/.test(home.last), home.last.replace(/\s+/g, ' '));
 
   /* The live table writes the leader of the unfinished season into that
      year's champion, which the hall of fame prints under "Leader". The
@@ -2211,8 +2214,8 @@ async function checkLive(ctx) {
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const sub = await pg.evaluate(() => (document.getElementById('ov-sub') || {}).textContent);
   ok('and the overview counts the seasons behind rather than being told',
-     (sub || '').trim() === 'Where it stands, who is in it, and ' +
-       W[typed.seasons - 1] + ' seasons of it behind.',
+     (sub || '').trim() === 'The race as it stands, and the ' +
+       W[typed.seasons - 1] + ' seasons before it.',
      (sub || '') + ' | ' + typed.seasons + ' in the roll of honour');
   ok('and nothing over the logo is a number somebody typed',
      /^\d{4}\/\d{2} Season$/.test(typed.season || '') &&
@@ -3067,9 +3070,9 @@ async function checkLive(ctx) {
     document.querySelectorAll('#p-squad .card').forEach(c => {
       const nick = (c.querySelector('.nick') || {}).textContent;
       const cells = [...c.querySelectorAll('.squad-stats > *')];
-      const pts = cells.find(e => /current pts/i.test(e.textContent));
+      const pts = cells.find(e => /points/i.test(e.textContent));
       if (nick && pts) o[nick.trim()] =
-        pts.textContent.replace(/current pts/i, '').replace(/\s+/g, ' ').trim();
+        pts.textContent.replace(/points/i, '').replace(/\s+/g, ' ').trim();
     });
     return o;
   });
@@ -3531,9 +3534,9 @@ async function checkLive(ctx) {
   await pg.waitForTimeout(3000);
   const xi = await pg.evaluate(() => ({
     dots: document.querySelectorAll('#sp-tots .xi-dot').length,
-    rows: document.querySelectorAll('.xl-row').length,
-    caps: document.querySelectorAll('.xl-who b em').length,
-    numbered: [...document.querySelectorAll('.xl-n')].map(e => +e.textContent).join(),
+    rows: document.querySelectorAll('#sp-tots-list .xl-row').length,
+    caps: document.querySelectorAll('#sp-tots-list .xl-who b em').length,
+    numbered: [...document.querySelectorAll('#sp-tots-list .xl-n')].map(e => +e.textContent).join(),
   }));
   ok('the eleven is written out under the pitch, a row a man',
      xi.rows === xi.dots && xi.rows >= 10, xi.rows + ' rows, ' + xi.dots + ' on the pitch');
@@ -3551,12 +3554,35 @@ async function checkLive(ctx) {
   const tourn = await pg.evaluate(() => ({
     cards: document.querySelectorAll('#season-page .tourn').length,
     cats: [...new Set([...document.querySelectorAll('#season-page .tourn-cat')].map(e => e.textContent.trim()))].sort().join(),
-    adhoc: document.querySelectorAll('#sp-adhoc tr').length,
   }));
   ok('every tournament of the season is on its page, of every kind',
      tourn.cards === 10 && tourn.cats === 'Ad hoc,Annual,Monthly,Quarterly',
      tourn.cards + ' cards: ' + tourn.cats);
-  ok('and this month\u2019s mini tournaments under them', tourn.adhoc >= 5, tourn.adhoc + ' rows');
+/* The month's mini tournaments are on the front page and nowhere else. */
+  await pg.goto(ctx.base);
+  await pg.waitForTimeout(4500);
+  const mini = await pg.evaluate(() => {
+    const cells = [...document.querySelectorAll('#home-adhoc thead th')].map(e => e.getBoundingClientRect().width);
+    return { rows: document.querySelectorAll('#home-adhoc tr').length, onSeason: !!document.getElementById('sp-adhoc'),
+             spread: Math.max(...cells) - Math.min(...cells),
+             month: document.getElementById('home-adhoc-month').textContent };
+  });
+  ok('this month\u2019s mini tournaments are on the front page, in even columns',
+     mini.rows >= 5 && !mini.onSeason && mini.spread < 1.5, JSON.stringify(mini));
+  ok('and the month is named in English',
+     /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/.test(mini.month), mini.month);
+  await pg.goto(ctx.base + '#alltime');
+  await pg.waitForTimeout(6000);
+  const tens = await pg.evaluate(() => ({
+    cards: document.querySelectorAll('.ten').length,
+    rows: [...document.querySelectorAll('.ten')].filter(c => c.querySelector('h2').textContent !== 'National teams')
+      .map(c => c.querySelectorAll('li').length),
+    eleven: document.querySelectorAll('#at-xi .xi-dot').length,
+    serbian: normTr(document.body.innerText).match(/\b(septembar|oktobar|januar|februar|avgust|ucesnika|takmicar|poeni|bodovi)\b/),
+  }));
+  ok('all time has its tens, and an eleven picked from every season',
+     tens.cards === 6 && tens.rows.every(n => n >= 5) && tens.eleven === 11, JSON.stringify(tens));
+  await pg.goto(ctx.base);
 
   /* That section used to return quietly on a bad answer, leaving a heading
      with a rule under it and nothing else, which is the one shape this
@@ -3566,7 +3592,7 @@ async function checkLive(ctx) {
      the fragment: the tab is asked for again on a reload */
   await pg.reload();
   await pg.waitForTimeout(3500);
-  const gone = await pg.evaluate(() => (document.getElementById('sp-adhoc').textContent || '').trim());
+  const gone = await pg.evaluate(() => (document.getElementById('home-adhoc').textContent || '').trim());
   ok('and when that tab does not answer, it says so instead of leaving a hole',
      /could not load/i.test(gone) && /try again/i.test(gone), gone.slice(0, 50));
   await pg.unroute('**/docs.google.com/**gid=279143934**');

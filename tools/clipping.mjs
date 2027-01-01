@@ -128,7 +128,11 @@ export const SWEEP = () => {
        a box taller than it needs, which is how the board's tiles are
        built. It is only a hole when the space is all at the bottom. */
     if ((parseFloat(cs.borderBottomWidth) > 0 || cs.backgroundColor !== 'rgba(0, 0, 0, 0)')
-        && el.children.length >= 2 && r.height > 60) {
+        && el.children.length >= 2 && r.height > 60
+        /* A box that says it is held to the height of its row: the hall of
+           fame, where the same line has to sit at the same height in every
+           card, so a season with one line fewer ends early on purpose. */
+        && !el.hasAttribute('data-level')) {
       const first = el.children[0].getBoundingClientRect();
       const last = el.children[el.children.length - 1].getBoundingClientRect();
       const below = r.bottom - last.bottom - parseFloat(cs.paddingBottom || 0);
