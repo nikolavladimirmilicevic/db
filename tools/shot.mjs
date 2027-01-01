@@ -78,7 +78,39 @@ await pg.waitForTimeout(5000);
 await pg.evaluate(WHAT[what].go);
 await pg.waitForTimeout(5000);
 const out = `/tmp/shot-${what}-${width}.png`;
-await pg.screenshot({ path: out, fullPage: true });
+/* A third argument names one element to photograph, for looking closely at
+   a block that sits a long way down a tall page. */
+const only = process.argv[4];
+if (only) {
+  /* Scrolled to and photographed through the window rather than captured
+     as an element: a tall block times out on its own screenshot, and what
+     is wanted here is how it looks on screen anyway. */
+  const there = await pg.evaluate(sel => {
+    const el = document.querySelector(sel);
+    if (!el) return false;
+    el.scrollIntoView({ block: 'start' });
+    window.scrollBy(0, -80);
+    return true;
+  }, only);
+  if (!there) { console.log('nothing matches ' + only); await br.close(); srv.close(); process.exit(1); }
+  await pg.waitForTimeout(900);
+  /* Again: the page goes on filling itself in after the first scroll, and
+     what was at the top of the window is a long way down it by then. */
+  await pg.evaluate(sel => {
+    const el = document.querySelector(sel);
+    el.scrollIntoView({ block: 'start' });
+    window.scrollBy(0, -80);
+  }, only);
+  await pg.waitForTimeout(500);
+  /* Say where it ended up: a block inside something that scrolls on its own
+     does not come to the top of the window, and the picture then shows
+     whatever did. */
+  console.log('scrolled to ' + only + ', now at y=' + await pg.evaluate(
+    sel => Math.round(document.querySelector(sel).getBoundingClientRect().top), only));
+  await pg.screenshot({ path: out });
+} else {
+  await pg.screenshot({ path: out, fullPage: true });
+}
 console.log(out);
 await br.close();
 srv.close();

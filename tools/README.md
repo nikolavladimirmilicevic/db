@@ -3937,3 +3937,26 @@ Also: the live strip is one cell to a row below 430px, which is what lets
 all three keep both a face and a full name; and the space between a picture
 and the words beside it is a third of the picture everywhere, which
 `check.mjs pics` now measures along with the centring and the column edges.
+
+## Rows that know their place (January 1)
+
+A tournament row is a placing, a badge, a club, its stars, who played it and
+what it paid, and they were laid out on their baselines. A 26px badge moves
+the baseline of the line it sits in and nothing else in the row moves with
+it, so the six parts drifted apart. The row gives every part the badge's
+height and centres it: `.tr-line` for the club's line, and the placing and
+the points as flex boxes of the same height.
+
+The four men under a tournament's result are four lines now, one each, in
+three columns: position, name, rating. Run together they wrapped wherever
+the width happened to end, three and one in one card and two and two in the
+next. The position column is the width of the badge above it, so they hang
+under it.
+
+In Top Performances and in Clubs This Season, everything from fourth place
+down is the tail of the list and now reads as one: shorter rows, smaller
+type, quieter colour. Height alone had left the tail as loud as the top.
+
+And in Latest Result the badge stands on the middle of the club's name with
+room between them, rather than on its baseline 4px away, where an 18px
+badge and a 14px name read as one smudged word.

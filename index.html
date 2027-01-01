@@ -341,6 +341,13 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
    table a column of thumbnails in which the top did not look like the
    top. */
 .perf tbody tr.perf-podium td{padding-top:17px;padding-bottom:17px}
+/* Everything from fourth place down is the tail of the list: shorter rows
+   and quieter text, so the three at the top are the three at the top at a
+   glance and not merely the ones with photographs. */
+.perf tbody tr:not(.perf-podium) td{padding-top:6px;padding-bottom:6px}
+.perf tbody tr:not(.perf-podium) .pn{font-size:12.5px;font-weight:600;color:var(--silver)}
+.perf tbody tr:not(.perf-podium) .pc{font-size:10.5px}
+.perf tbody tr:not(.perf-podium) td{font-size:12.5px}
 /* and the rest of the table starts its names where those three start
    theirs, so the column still reads down one edge. As padding rather than
    a spacer in the cell: the words sit in a block of their own, so an
@@ -379,7 +386,16 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .cat-Y{color:#f5c518;border-color:rgba(245,197,24,.45);background:rgba(245,197,24,.10)}
 .tourn-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.01em;flex:1;min-width:110px}
 .tourn-date{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted)}
-.tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(170,160,220,.11)}
+/* The row is a badge, and everything in it stands on the badge's line:
+   the placing, the club, its stars, who played it and what it paid. On
+   baselines they drifted apart, because a 26px badge moves the baseline of
+   the line it sits in and nothing else in the row moved with it. Every
+   part is given the badge's height and centred in it instead. */
+.tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid rgba(170,160,220,.11)}
+.tr-line{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-height:26px}
+.tr-place,.tr-pts{display:flex;align-items:center;min-height:26px}
+.tr-place{justify-content:center}
+.tr-pts{justify-content:flex-end}
 .tr-main{min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .tr:first-of-type{border-top:none}
 .tr-place{font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:var(--muted);text-align:center}
@@ -387,7 +403,7 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .tr-place.p2{color:#dfe3ef}
 .tr-place.p3{color:#d8a26a}
 .tr-club{font-size:13px;font-weight:500}
-.tr-by{font-family:'Nunito',sans-serif;font-size:11px;color:var(--purple-2);margin-left:6px;white-space:nowrap}
+.tr-by{font-family:'Nunito',sans-serif;font-size:11px;color:var(--purple-2);white-space:nowrap}
 .tr-pts{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--cyan-2);min-width:36px;text-align:right}
 .tr-pts.zero{color:var(--muted);font-weight:400}
 .alltime-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
@@ -792,7 +808,12 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .lp-2{border-color:rgba(223,227,239,.28)}
 .lp-3{border-color:rgba(216,162,106,.3)}
 .lp-x .lp-pos{background:none;color:var(--muted)}
-.lp-club{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The badge stands on the middle of the club's name rather than on its
+   baseline, and there is room between the two: an 18px badge 4px from a
+   14px name read as one smudged word. */
+.lp-club{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ display:inline-flex;align-items:center;gap:6px;min-width:0}
+.lp-club .crest-slot{margin:0}
 .lp-by{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .club-fins,.club-fins-h{text-align:left!important}
 .club-fins{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);white-space:normal;line-height:1.4}
@@ -863,7 +884,16 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .rt.r-60,.rt.r-50,.rt.r-40,.rt.r-30{color:var(--muted)}
 .tr-club .up-stars{vertical-align:middle}
 .tr-club .st{width:11px;height:11px;font-size:11px;line-height:11px}
-.tr-best .tr-bp{display:inline-flex;align-items:baseline;gap:5px;margin-right:14px;white-space:nowrap}
+/* Four men, four lines. They are a team written out, a forward, a
+   midfielder, a defender and a keeper, and run together across the card
+   they wrapped wherever the width happened to run out: three on one line
+   and one below, or two and two, differently in every card. A line each
+   reads as the team it is. */
+.tr-best{display:grid;gap:2px}
+.tr-best .tr-bp{display:grid;grid-template-columns:26px minmax(0,1fr) auto;
+ align-items:center;gap:6px;white-space:nowrap}
+.tr-best .tr-bp em{text-align:center}
+.tr-best .bp-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tr-best .tr-bp em{font-style:normal;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.05em}
 .up-team.is-taken{border-width:2px;border-color:rgba(0,184,232,.6)}
 .up-team.is-duo{background-origin:border-box;background-clip:padding-box,border-box}
@@ -1189,6 +1219,9 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    them and 15px of padding left it crowded against the rule above. */
 #pp-season tr.club-podium td{padding-top:22px;padding-bottom:22px}
 #pp-season tr.club-podium .name-cell .nm{font-size:15px}
+/* and the same below the third club: shorter, quieter, a tail */
+#pp-season tr:not(.club-podium) td{padding-top:6px;padding-bottom:6px;font-size:12.5px}
+#pp-season tr:not(.club-podium) .name-cell .nm{font-size:12.5px;font-weight:500;color:var(--silver)}
 #pp-season tr:not(.club-podium) .name-cell .nm::before{content:"";display:inline-block;width:30px;flex:none}
 /* On the narrowest phone the badge and its spacer were enough to push the
    table past the screen, so both come down together and the column stays
@@ -3709,10 +3742,10 @@ function renderTournaments(list, target="tourns", opts={}){
            decoration rather than information. */
         const podium = tm.place>=1 && tm.place<=3;
         const best = (opts.detailed && tm.best && tm.best.length)
-          ? `<span class="tr-best">${tm.best.map(b=>`<span class="tr-bp"><em>${b.pos}</em> ${b.name}${b.rating?` ${rate(b.rating)}`:""}</span>`).join("")}</span>` : "";
+          ? `<span class="tr-best">${tm.best.map(b=>`<span class="tr-bp"><em>${b.pos}</em><span class="bp-n">${b.name}</span>${b.rating?rate(b.rating):""}</span>`).join("")}</span>` : "";
         return `<div class="tr">
           <span class="tr-place ${podium?'p'+tm.place:''}">${tm.place==null?'-':rankMark(tm.place)}</span>
-          <span class="tr-main"><span class="tr-club">${crestImg(tm.club,26)}${tm.club}${stars}</span><span class="tr-by">${plinkList(tm.by)}</span>${best}</span>
+          <span class="tr-main"><span class="tr-line"><span class="tr-club">${crestImg(tm.club,26)}${tm.club}${stars}</span><span class="tr-by">${plinkList(tm.by)}</span></span>${best}</span>
           <span class="tr-pts ${tm.points?'':'zero'}">${tm.points?tm.points.toLocaleString('en-US'):'-'}</span>
         </div>`;
       }).join("")}
