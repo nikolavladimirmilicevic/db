@@ -4075,3 +4075,28 @@ Four things the checks caught on the way and three that were real:
 `shot.mjs` lost its `season`, `tourns` and `bestxi` entries, which pointed
 at three pages that no longer exist; `season` now opens the current season
 through `showSeason`.
+
+## The nightly picture job, first run
+
+It fell over on the flags, and the log was worth keeping:
+
+    FileNotFoundError: [Errno 2] No such file or directory: 'rsvg-convert'
+
+A GitHub runner has no librsvg on it. The workflow installs `librsvg2-bin`
+now and `cairosvg` beside it, and `flags.py` tries one and then the other
+before it gives up with a message naming both.
+
+Two more things that run showed:
+
+- `flags.py --write` redrew all seventy flags every night: seventy
+  downloads and seventy conversions for countries that have not changed a
+  thing. A flag already on disk at 128x96 is left alone, and the index and
+  `nations.txt` are still rewritten from every country found, so the
+  lookups stay complete. `--force` draws them all again.
+- A key that has been regenerated still answers, with an error in the body
+  and an empty list of countries, and the tool printed "but no flag"
+  seventy times and finished as though all was well. Worse, it then wrote
+  an empty `nations.txt`. It now stops before the loop and says the key is
+  wrong or spent. That is how the committed `nations.txt` came to be
+  emptied once while testing, and why the check suite is run after this
+  tool and not only before it.

@@ -18,8 +18,9 @@ sheet names now has an entry of its own, which the lookup finds first.
     python3 -I tools/flags.py           # say what would change
     python3 -I tools/flags.py --write   # change it
 
-Needs rsvg-convert (the flags are SVG) and the API key for anything the
-cached squad data does not already name.
+Needs rsvg-convert or the cairosvg package (the flags are SVG) and the API
+key for anything the cached squad data does not already name. A flag already
+on disk at the right size is left alone; --force draws every one again.
 """
 
 import io
@@ -77,8 +78,36 @@ def ask(path, params, key):
         return json.loads(r.read().decode("utf-8"))
 
 
+def to_png(svg, png):
+    """The flag is SVG and has to be rasterised by something.
+
+    rsvg-convert is what this was written against, but a GitHub runner has
+    no librsvg on it and the nightly job died on the first country. cairosvg
+    is a pip install away and does the same job, so whichever is there is
+    used and the message says what to install when neither is."""
+    try:
+        subprocess.run(["rsvg-convert", "-w", str(FLAG_W * 2),
+                        "-h", str(FLAG_H * 2), svg, "-o", png], check=True)
+        return
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        pass
+    try:
+        import cairosvg
+    except ImportError:
+        raise SystemExit(
+            "no way to turn an SVG into a picture: install either "
+            "librsvg2-bin (rsvg-convert) or the cairosvg package")
+    cairosvg.svg2png(url=svg, write_to=png,
+                     output_width=FLAG_W * 2, output_height=FLAG_H * 2)
+
+
 def main():
     write = "--write" in sys.argv
+    # Every country is fetched and rendered again only when asked. The
+    # nightly job runs this with nothing new in the sheet most nights, and
+    # redrawing seventy flags that have not changed is seventy downloads
+    # and seventy conversions for no reason.
+    force = "--force" in sys.argv
     key = os.environ.get("APIFOOTBALL_KEY", "").strip()
     stash = os.path.expanduser("~/.apifootball_key")
     if not key and os.path.exists(stash):
@@ -96,6 +125,13 @@ def main():
     # club column is a country at all, and it carries the flag with it.
     countries = ask("/countries", {}, key).get("response") or []
     flags = {fold(c["name"]): c for c in countries if c.get("flag")}
+    # A key that has been regenerated still answers, with an error in the
+    # body and an empty list. Without this the tool printed "but no flag"
+    # seventy times and finished as though all was well.
+    if not flags:
+        print("the API returned no countries at all: the key is probably "
+              "wrong or spent. Nothing was changed.")
+        return 1
 
     # The ids: from the game's cache where it has them, since that costs
     # nothing, and from the API for the rest.
@@ -116,6 +152,7 @@ def main():
 
     done = skipped = asked = 0
     nations = {}
+    kept = 0
     for name, f, a in want:
         tid = cache.get(a) or cache.get(f) or rows.get(f)
         # An id already in the index may be a club the word fallback found,
@@ -162,26 +199,32 @@ def main():
                 was = "%dx%d" % im.size
             except Exception:
                 was = "?"
+        here = was == "%dx%d" % (FLAG_W, FLAG_H)
         if write:
+            # The name as the sheet writes it, and the folded one, both point
+            # here: an entry of its own is what keeps the word fallback from
+            # handing Chile to Universidad de Chile. That is written whether
+            # or not the picture itself had to be drawn again.
+            rows[f] = tid
+            nations[f] = tid
+        if write and (force or not here):
             raw = urllib.request.urlopen(fl["flag"], timeout=45).read()
             tmp = "/tmp/flag.svg"
             io.open(tmp, "wb").write(raw)
             png = "/tmp/flag.png"
-            subprocess.run(["rsvg-convert", "-w", str(FLAG_W * 2),
-                            "-h", str(FLAG_H * 2), tmp, "-o", png], check=True)
+            to_png(tmp, png)
             im = Image.open(png).convert("RGBA")
             im = im.resize((FLAG_W, FLAG_H), Image.LANCZOS)
             im.save(dest, "WEBP", quality=92, method=6)
-            # The name as the sheet writes it, and the folded one, both point
-            # here: an entry of its own is what keeps the word fallback from
-            # handing Chile to Universidad de Chile.
-            rows[f] = tid
-            nations[f] = tid
             done += 1
+            print("  %-34s %-7s %s -> flag %dx%d" % (name, tid, was or "new",
+                                                     FLAG_W, FLAG_H))
+        elif write:
+            kept += 1
         else:
             skipped += 1
-        print("  %-34s %-7s %s -> flag %dx%d" % (name, tid, was or "new",
-                                                 FLAG_W, FLAG_H))
+            print("  %-34s %-7s %s -> flag %dx%d" % (name, tid, was or "new",
+                                                     FLAG_W, FLAG_H))
 
     if write:
         # The countries and their ids, written down so a check can hold the
@@ -193,8 +236,8 @@ def main():
             ";".join("%s|%s" % (k, v) for k, v in sorted(nations.items())))
         io.open(index, "w", encoding="utf-8").write(
             ";".join("%s|%s" % (k, v) for k, v in sorted(rows.items())))
-        print("\n%d flags written, %d calls asked for, index holds %d names"
-              % (done, asked, len(rows)))
+        print("\n%d flags written, %d already there, %d calls asked for, "
+              "index holds %d names" % (done, kept, asked, len(rows)))
     else:
         print("\n%d would be written, %d calls asked for; pass --write"
               % (skipped, asked))

@@ -38,7 +38,13 @@ jobs:
 
       - name: What the tools need
         run: |
-          pip install --quiet pillow
+          # A flag is an SVG and something has to draw it. The runner has
+          # neither rsvg-convert nor cairosvg on it, and the first nightly
+          # run died on the first country; both are here now, and the tool
+          # falls back to the second if the first is ever missing again.
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          pip install --quiet pillow cairosvg
           npm install --prefix /tmp/pw --no-save --no-package-lock playwright@1.64.0
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
 
