@@ -3229,24 +3229,38 @@ async function checkLive(ctx) {
        earlier and opened whoever was there now. */
     await pg.waitForFunction(() => document.querySelectorAll('#sp-race a').length > 3,
       null, { timeout: 15000 }).catch(() => {});
-    /* And then it settles: the faces arrive, the rows they sit in grow,
-       and a label measured before that is eight pixels from where the
-       thumb lands, which is another man's name. */
-    await pg.waitForTimeout(1800);
     const box = await pg.evaluate(w => {
       const a = [...document.querySelectorAll('#sp-race a')]
         .find(x => x.textContent.startsWith(w));
       if (!a) return null;
       a.scrollIntoView({ block: 'center' });
+      window.__raceY = null;
       return true;
     }, who);
     if (!box) { opens.push(who + ': no label'); continue; }
-    await pg.waitForTimeout(400);
+    /* And then it has to settle. The faces below arrive, the rows they
+       sit in grow, the chart moves, and a label measured before that is
+       eight pixels from where the thumb lands: which is another man's
+       name, since the thinnest of these targets is eighteen pixels tall.
+       A fixed wait was enough here and not on a slower machine, so this
+       waits for the label to be found in the same place twice. */
+    await pg.waitForFunction(w => {
+      const a = [...document.querySelectorAll('#sp-race a')]
+        .find(x => x.textContent.startsWith(w));
+      if (!a) return false;
+      const y = Math.round(a.getBoundingClientRect().top);
+      const was = window.__raceY;
+      window.__raceY = y;
+      return was === y;
+    }, who, { timeout: 20000, polling: 400 }).catch(() => {});
     const at = await pg.evaluate(w => {
       const a = [...document.querySelectorAll('#sp-race a')]
         .find(x => x.textContent.startsWith(w));
-      const r = a.getBoundingClientRect();
-      return { x: Math.round(r.left + 6), y: Math.round(r.top + r.height / 2) };
+      /* Where a person aims: at the name, not at the middle of the clear
+         rectangle behind it, which on the longest line is forty pixels
+         above the word. */
+      const r = (a.querySelector('text') || a).getBoundingClientRect();
+      return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) };
     }, who);
     await pg.mouse.click(at.x, at.y);
     await pg.waitForTimeout(1400);

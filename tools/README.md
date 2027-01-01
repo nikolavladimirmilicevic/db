@@ -4145,3 +4145,14 @@ reads them from beside itself now. Several older one-off scripts
 (`audit_window.py`, `bands.py`, `build3.py`, `build4.py`,
 `extract_draw.py`) still carry absolute paths; nothing in the job runs
 them, and they are left as they are.
+
+The one that came back: "and tapping one of those names opens that man"
+failed on the runner with `Nino → #player-Peđa`. Nothing was wrong with
+the page. The check scrolled a name into view, measured it, and clicked,
+and on a slower machine the faces under the chart were still arriving, so
+the chart moved a few pixels between the measurement and the click. The
+thinnest of those targets is eighteen pixels tall, which is all it takes
+to land on the next man down. It now waits until the label is found in
+the same place twice running, and clicks the middle of the word rather
+than the middle of the clear rectangle behind it, which on the longest
+line is forty pixels above the word.
