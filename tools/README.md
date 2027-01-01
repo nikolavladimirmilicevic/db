@@ -4137,3 +4137,11 @@ where it is, the job npm installs it next to Playwright, and the old path
 stays as the fallback. The rule this job keeps teaching: anything the
 tools read from outside the repository needs a variable, because the
 runner has nothing but the repository.
+
+`verify_plan.py` was the last one: it opened `match_logs.json`,
+`<plan>_avg.json` and `kickoff.json` by absolute path, so on a runner all
+five plans failed to re-derive and `check_data.py` failed with them. It
+reads them from beside itself now. Several older one-off scripts
+(`audit_window.py`, `bands.py`, `build3.py`, `build4.py`,
+`extract_draw.py`) still carry absolute paths; nothing in the job runs
+them, and they are left as they are.

@@ -3,10 +3,15 @@
    so that agreeing with the published plan means something."""
 import json, re, io, collections
 
-import sys
+import os, sys
+# Beside this file, wherever it has been cloned: the three absolute paths
+# this began with were the machine it was written on, and on a GitHub
+# runner every one of them was a file that is not there.
+HERE=os.path.dirname(os.path.abspath(__file__))
+def beside(name): return os.path.join(HERE, name)
 PID=sys.argv[1] if len(sys.argv)>1 else 'riera-a'
-R=json.load(open('/home/claude/db/tools/match_logs.json'))[PID]
-AVG=json.load(open('/home/claude/db/tools/%s_avg.json'%PID))
+R=json.load(open(beside('match_logs.json')))[PID]
+AVG=json.load(open(beside('%s_avg.json'%PID)))
 BASE={int(k):v for k,v in R['squad'].items()}; MS=R['matches']
 # A club keeps its numbers all season; a national side hands them out again
 # every camp, so the man, not the number, is the identity. Where a match
@@ -62,7 +67,7 @@ assert len(used)==11
 
 # 3 kick-off
 nl=len(sizes)
-KK=json.load(open('/home/claude/db/tools/kickoff.json'))[PID]
+KK=json.load(open(beside('kickoff.json')))[PID]
 assert KK['shape']==shape, (KK['shape'], shape)
 R=KK['raw']
 # Every graphic of one shape is the same drawing, so one that could not be
