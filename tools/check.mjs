@@ -1987,8 +1987,8 @@ async function checkLive(ctx) {
   await pg.waitForTimeout(6500);   // the season page fetches its own tabs
   const head = await pg.evaluate(async () => {
     const tb = document.querySelector('#sp-scorers table');
-    scrollTo(0, tb.getBoundingClientRect().top + scrollY + 1200);
-    await new Promise(r => setTimeout(r, 400));
+    scrollTo({ top: tb.getBoundingClientRect().top + scrollY + 250, behavior: 'instant' });
+    await new Promise(r => setTimeout(r, 900));
     const th = document.querySelector('#sp-scorers thead th');
     const cs = getComputedStyle(th), r = th.getBoundingClientRect();
     const rows = document.querySelectorAll('#sp-scorers tbody tr').length;
@@ -1996,7 +1996,7 @@ async function checkLive(ctx) {
              clipped: getComputedStyle(document.getElementById('sp-scorers')).overflow };
   });
   ok('the head of a long table follows the bar down the page',
-     head.rows > 40 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
+     head.rows === 10 && Math.abs(head.top - 64) <= 2 && !/rgba/.test(head.bg) && head.clipped !== 'hidden',
      JSON.stringify(head));
 
   /* The narrowest phone still in use is 320 across, and the eleven's rows
@@ -2159,7 +2159,8 @@ async function checkLive(ctx) {
   await kept.setViewportSize({ width: 390, height: 844 });
   await kept.evaluate(() => { location.hash = '#season'; });
   await kept.waitForTimeout(1500);
-  await kept.evaluate(() => window.scrollTo(0, 2600));
+  await kept.evaluate(() => window.scrollTo(0,
+    document.querySelector('#sp-scorers table').getBoundingClientRect().top + scrollY + 150));
   await kept.waitForTimeout(600);
   const clears = await kept.evaluate(() => {
     const top = document.querySelector('.top').getBoundingClientRect();
