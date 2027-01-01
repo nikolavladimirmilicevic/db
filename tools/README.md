@@ -4183,3 +4183,7 @@ performances worth listing and not every goal.
 
 Tournament cards stay one size. They were packed like bricks for an hour
 and the check said no: Nikola asked for the even grid long ago.
+
+The player of the season is named alone: several competitors play the same
+footballer in a season. And the latest result is on the front page only;
+the season page has every tournament further down, newest first.

@@ -3577,11 +3577,12 @@ async function checkLive(ctx) {
     cards: document.querySelectorAll('.ten').length,
     rows: [...document.querySelectorAll('.ten')].filter(c => c.querySelector('h2').textContent !== 'National teams')
       .map(c => c.querySelectorAll('li').length),
+    pics: [...document.querySelectorAll('.ten')].every(c => c.querySelectorAll('li:nth-child(n+4) img').length === 0),
     eleven: document.querySelectorAll('#at-xi .xi-dot').length,
     serbian: normTr(document.body.innerText).match(/\b(septembar|oktobar|januar|februar|avgust|ucesnika|takmicar|poeni|bodovi)\b/),
   }));
   ok('all time has its tens, and an eleven picked from every season',
-     tens.cards === 6 && tens.rows.every(n => n >= 5) && tens.eleven === 11, JSON.stringify(tens));
+     tens.cards === 6 && tens.rows.every(n => n >= 5) && tens.pics && tens.eleven === 11, JSON.stringify(tens));
   await pg.goto(ctx.base);
 
   /* That section used to return quietly on a bad answer, leaving a heading

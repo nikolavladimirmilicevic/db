@@ -1813,7 +1813,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
   <div class="wrap"><div class="sp-fail" id="sp-fail" hidden></div></div>
   <div class="wrap"><div class="sp-known" id="sp-known" hidden></div></div>
-  <section class="wrap" id="sec-latest" hidden><div id="sp-latest"></div></section>
   <section class="wrap" id="sec-standings">
     <div class="sec-head">
     <div class="idx">TABLE</div>
@@ -2259,7 +2258,7 @@ let SCORER_SORT = {key:"tot", dir:-1};
 const HONOURS = [
   {yr:2027, champ:"?", pots:"?", current:true},
   {yr:2026, champ:"Nino", pots:"?"},
-  {yr:2025, champ:"Mili",  pots:"Erling Haaland (Golranče)"},
+  {yr:2025, champ:"Mili",  pots:"?"},
   {yr:2024, champ:"Mili",  pots:"?"},
   {yr:2023, champ:"Mili",  pots:"?"},
   {yr:2022, champ:"Mili",  pots:"?"},
@@ -3404,11 +3403,8 @@ function elevenOf(TOURS, SCORERS){
     (tm.best||[]).forEach(b=>{ if(b&&b.name&&b.pos) names.add(b.name); });
     (tm._perf||[]).forEach(n=>names.add(n));
     names.forEach(name=>{ const k=nn(name); const pos=POS[k]; if(!pos) return;
-      const a=agg[k]=agg[k]||{name, pos, points:0, g:[0,0,0,0,0,0,0,0], apps:0, rating:RAT[k]||0, tp:(tpRank[k]!=null?tpRank[k]:Infinity), cl:{}, by:{}};
+      const a=agg[k]=agg[k]||{name, pos, points:0, g:[0,0,0,0,0,0,0,0], apps:0, rating:RAT[k]||0, tp:(tpRank[k]!=null?tpRank[k]:Infinity), cl:{}};
       a.points+=(tm.points||0); a.apps++; if(tm.place>=1&&tm.place<=8) a.g[tm.place-1]++;
-      /* and who played him, so the card can say "Haaland (Mili)" the way
-         it always has */
-      if(tm.by) a.by[tm.by] = (a.by[tm.by]||0) + (tm.points||1);
       xiClubStat(a, tm.club, tm.points, tm.place); });
   }));
   const cmp=(a,b)=>{ if(b.points!==a.points) return b.points-a.points; for(let i=0;i<8;i++){ if(b.g[i]!==a.g[i]) return b.g[i]-a.g[i]; } if(b.apps!==a.apps) return b.apps-a.apps; if(a.tp!==b.tp) return a.tp-b.tp; return b.rating-a.rating; };
@@ -3425,12 +3421,9 @@ function elevenOf(TOURS, SCORERS){
   xi.forEach(p=>{ p.club = bestClubOf(p.cl); });
   const capKey = xi.length ? nn([...xi].sort(cmp)[0].name) : "";
   const captain = xi.length ? [...xi].sort(cmp)[0] : null;
-  let potsLine = "";
-  if(captain){
-    const who = Object.keys(captain.by||{})
-      .sort((a,b)=>captain.by[b]-captain.by[a])[0] || "";
-    potsLine = who ? `${captain.name} (${who})` : captain.name;
-  }
+  /* The man alone. Several competitors play the same footballer in a
+     season, so naming one of them beside him was never the whole story. */
+  const potsLine = captain ? captain.name : "";
   return { nn, xi, cmp, capKey, captain, potsLine, all:Object.values(agg) };
 }
 function buildTOTS(TOURS, SCORERS, elId){
@@ -3792,14 +3785,6 @@ function renderRecords(){
     card("Current Leader", leader, v=>(v!=null?nf(v):"-")+" pts", IC.leader)
   ].join("");
 }
-/* "Erling Haaland (Mili)": the footballer, then whoever played him. The
-   footballer gets his face the same as everywhere else. */
-/* The player of the season is named, not pictured: the card already has
-   one face on it, the man who won the season, and two small circles in a
-   card this size read as a pair of buttons rather than as two people. */
-function potsHtml(txt){ const m=String(txt||"").match(/^(.*)\s\((.+)\)$/);
-  if(!m) return txt;
-  return `<span>${m[1]} (${plinkList(m[2])})</span>`; }
 function renderHonours(){
   const lastCompleted = Math.max(...HONOURS.filter(x=>!x.current).map(x=>x.yr));
   const TROPHY = '<svg aria-hidden="true" class="trophy" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12v3a5 5 0 0 1-4 4.9V15h2v2h-8v-2h2v-3.1A5 5 0 0 1 6 7V4Z"/></svg>';
@@ -3819,10 +3804,7 @@ function renderHonours(){
       <div class="yr">${yr}</div>
       <div class="row"><div class="k">${champLabel}</div><div class="v">${plink(h.champ)}</div></div>
       ${(pots && pots!=="?")
-        /* The man, not the man and whoever played him: the card is a
-           season at a glance and the brackets were half its width. Who
-           played him is on the season's own page. */
-        ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${String(pots).replace(/\s*\(.*\)\s*$/,"")}</div></div>`
+        ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${pots}</div></div>`
         /* And where nobody was recorded the row goes altogether, label and
            all: a heading over the words "not recorded" is two lines spent
            saying nothing. */
@@ -3907,8 +3889,8 @@ function drawTens(el, tours, perf, lands){
   const won = s => `${many(s.wins,"title")} in ${many(s.apps,"tournament")}`;
   const list = (head, sub, rows, face, val, line) => `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
     rows.slice(0,10).map((r,i)=>`<li class="${i<3?"lead":""}"><span class="tn-r">${rankMark(i+1)}</span>`+
-      `<span class="tn-p">${face ? faceSlot(r.name, i<3?34:28, r.club)
-        : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:${i<3?32:26}px;height:${i<3?32:26}px"></span>`}</span>`+
+      `<span class="tn-p">${i>2 ? "" : face ? faceSlot(r.name, 34, r.club)
+        : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:32px;height:32px"></span>`}</span>`+
       `<span class="tn-w"><b>${r.name}</b><small>${line(r)}</small></span><span class="tn-v">${val(r)}</span></li>`).join("")}</ol></div>`;
   buildTOTS(tours, perf, "at-xi");
   el.innerHTML = [
@@ -4257,7 +4239,6 @@ async function tryLiveScorers(){
                  sbFace("sb-pic-scorer", topGoals.player, topGoals.club); }
   if(topAssists){document.getElementById("sb-assist").innerHTML = `${topAssists===topTotal?SB_STAR:""}<span class="v-n">${surname(topAssists)}</span> <small>${topAssists.a}</small>`;
                  sbFace("sb-pic-assist", topAssists.player, topAssists.club); }
-  const hC = HONOURS.find(x=>x.yr===CURRENT_YEAR); if(hC && list[0]){ hC.pots = list[0].by ? `${list[0].player} (${list[0].by})` : list[0].player; renderHonours(); }
 }
 
 /* ---------- LIVE: tournament archive from the tournaments feed ----------
@@ -4628,10 +4609,10 @@ const _seasonCache = {};
    honest banner rather than a row of empty headings. The four that belong
    to a season being played are in here too: they are shown by loadSeason
    when there is something to put in them. */
-const SP_SECTIONS = ["sec-latest","sec-standings","sec-race","sec-scorers","sec-tots",
+const SP_SECTIONS = ["sec-standings","sec-race","sec-scorers","sec-tots",
                      "sec-next","sec-tourns","sec-scoring"];
 const SP_BODIES = ["sp-standings","sp-scorers","sp-tourns","sp-tots","sp-tots-list",
-                   "sp-scoring","sp-breakdown","sp-legacy","sp-latest","sp-race",
+                   "sp-scoring","sp-breakdown","sp-legacy","sp-race",
                    "sp-upcoming"];
 function seasonSections(show, year){
   const legacy = !!LEGACY_GID[year];
@@ -4737,8 +4718,6 @@ async function loadSeason(year){
      is left out: a finished season has nothing still to play, and the ad
      hoc table is kept for the season it belongs to. */
   const has = (id, yes) => { const e=document.getElementById(id); if(e) e.hidden = !yes; };
-  has("sec-latest", playedTourns.length > 0);
-  if(playedTourns.length) renderLatest(playedTourns, "sp-latest");
   has("sec-race", playedTourns.length > 1);
   if(playedTourns.length > 1) renderRace(playedTourns, who, "sp-race", true);
   has("sec-next", toCome.length > 0);
@@ -5085,8 +5064,8 @@ function showSeason(year){
   if(champLab) champLab.textContent = now ? "Leader" : "Champion";
   seasonOK(year);
   ["sp-standings","sp-breakdown","sp-scorers","sp-tots","sp-tourns","sp-scoring",
-   "sp-legacy","sp-latest","sp-race","sp-upcoming"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
-  ["sec-latest","sec-race","sec-next"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=true; });
+   "sp-legacy","sp-race","sp-upcoming"].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=""; });
+  ["sec-race","sec-next"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=true; });
   SP_FILTER = { cat:"all", player:"all" };
   const h = HONOURS.find(x=>x.yr == year);
   document.getElementById("sp-champ").textContent = (h && h.champ && h.champ!=="?") ? h.champ : "-";
