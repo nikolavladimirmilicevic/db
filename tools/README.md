@@ -4187,3 +4187,7 @@ and the check said no: Nikola asked for the even grid long ago.
 The player of the season is named alone: several competitors play the same
 footballer in a season. And the latest result is on the front page only;
 the season page has every tournament further down, newest first.
+
+The crew's circles show a head cut for the purpose, `players/<name>-head.webp`,
+not the middle of the wide photograph. `tools/avatars.py` holds where each
+head is and makes them; a new man needs his line there.

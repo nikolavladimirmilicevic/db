@@ -167,7 +167,7 @@ nav a:hover{color:var(--cyan-2)}
  border:1px solid var(--line);border-radius:999px;background:rgba(10,8,26,.55);backdrop-filter:blur(8px);
  text-decoration:none;transition:border-color .2s ease,background .2s ease}
 .hero-champ:hover{border-color:var(--gold);background:rgba(10,8,26,.8)}
-.hero-champ img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none;
+.hero-champ img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 50%;flex:none;
  box-shadow:0 0 0 2px var(--gold)}
 .hero-champ .hc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hero-champ .hc-lab{font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;letter-spacing:.18em;
@@ -197,7 +197,7 @@ nav a:hover{color:var(--cyan-2)}
 .sb-txt{min-width:0}
 .sb-pic{width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;display:none}
 .sb-pic.on{display:block}
-.sb-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;
+.sb-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
  border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
 .sb-cell .face{width:72px;height:72px;flex:none}
 .sb-cell .face.on{box-shadow:0 0 0 2px var(--line)}
@@ -694,7 +694,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .pp-id .sp-title{margin-top:0}
 .pp-id .pp-role{margin-top:0}
 .pp-trophies{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--cyan-2)}
-.pp-trophies .none{color:var(--muted);font-style:italic;font-size:14px}
 .share-btn{background:transparent;border:1px solid var(--line);color:var(--silver);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;padding:9px 18px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s;margin-top:16px}
 .share-btn:hover{border-color:var(--cyan);color:var(--cyan-2)}
 /* The career table had two columns and the whole width of the page between
@@ -1213,7 +1212,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    passing. It sets its own size inline, so one rule serves every size. */
 .crew-pic{border-radius:50%;overflow:hidden;flex:none;display:inline-block;vertical-align:middle;
  background:rgba(255,255,255,.05)}
-.crew-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.crew-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .crew-plain{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .ov-who .crew-pic,.ol-won .crew-pic{align-self:center}
 .ov-who b{font-weight:600;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2239,6 +2238,9 @@ const IMG = {
   "Nino":      "players/nino.jpg",
   "Pe\u0111a":     "players/pedja.jpg"
 };
+/* His head alone, square and centred, for anywhere he is shown in a
+   circle. Cut from the photograph above by tools/avatars.py. */
+const headOf = nick => IMG[nick] ? IMG[nick].replace(/\.jpg$/, "-head.webp") : "";
 const SQUAD = [
   {nick:"Golranče", title:"The Venetian Merchant", kit:"var(--steel)"},
   {nick:"Mili",     title:"The Gaffer",            kit:"var(--silver)"},
@@ -2405,7 +2407,7 @@ function setLeader(s){
      prominent of them, did nothing when it was tapped. */
   document.getElementById("sb-leader").innerHTML =
     `<a class="v-n nm-link" href="#player-${encodeURIComponent(s[0].nick)}">${s[0].nick}</a> <small>${nf(s[0].pts)}</small>`;
-  sbPic("sb-pic-leader", (typeof IMG !== "undefined" && IMG[s[0].nick]) || "");
+  sbPic("sb-pic-leader", headOf(s[0].nick));
   /* The card for the season being played carried a question mark against
      Leader, authored into the data because nobody knew the answer when it
      was written. The table two sections above knows it, so the card asks the
@@ -2518,7 +2520,7 @@ function kitColor(nick){ return KIT_COLOR[nick] || KITS[nick] || "var(--steel)";
    the league's own and a new man will not have one on his first day. */
 function crewDot(nick, px){
   const s = px || 22, col = kitColor(nick);
-  const src = (typeof IMG !== "undefined" && IMG[nick]) || "";
+  const src = headOf(nick);
   /* A man with no photograph still gets a circle, in his colour. The
      retired crew have none, and leaving them as a four pixel dot while the
      others wore a face left the names in a card ragged down the left. */
@@ -3688,7 +3690,7 @@ function renderH2H(){
      squad card learned this already; the head to head had its own count. */
   const titles = nick => squadStats(nick).titles;
   const fin = p => p===1?"pl-1":p===2?"pl-2":p===3?"pl-3":"pl-x";
-  const team = (nick,cls) => `<div class="h2h-team">${IMG[nick]?`<img class="ph" src="${IMG[nick]}" alt="${nick}">`:""}<div class="nm2 ${cls}">${plink(nick)}</div><div class="sub">All-Time #${rank(nick)} \u00b7 ${titles(nick)} ${titles(nick)===1?'title':'titles'}</div></div>`;
+  const team = (nick,cls) => `<div class="h2h-team">${IMG[nick]?`<img class="ph" src="${headOf(nick)}" alt="${nick}">`:""}<div class="nm2 ${cls}">${plink(nick)}</div><div class="sub">All-Time #${rank(nick)} \u00b7 ${titles(nick)} ${titles(nick)===1?'title':'titles'}</div></div>`;
   const table = shared.length ? `<div class="table-card" style="margin-top:6px"><table>
       <thead><tr><th class="name">Season</th><th>${a}</th><th>${b}</th><th>Ahead</th></tr></thead>
       <tbody class="h2h-tbody">${shared.map(r=>`<tr>
@@ -4823,6 +4825,8 @@ function renderPlayer(nick){
   /* The cabinet's own empty line and the line under its heading were both
      saying "No league titles yet.", one under the other, since the heading
      grew a line of its own this morning. The heading says it. */
+  /* No cabinet for a man with nothing to put in it. */
+  document.getElementById("pp-trophies").closest("section").hidden = !titles;
   document.getElementById("pp-trophies").innerHTML = titles>0 ? T.repeat(titles) : "";
   document.getElementById("pp-trophy-sub").textContent = titles===1 ? "One league title." : (titles ? titles+" league titles." : "No league titles yet.");
   // this season: clubs used + footballers fielded (from current tournaments)
@@ -5160,7 +5164,7 @@ function fillHeroChamp(){
   if(!last){ el.hidden = true; return; }
   const nth = done.filter(h=>h.champ===last.champ && h.yr<=last.yr).length;
   const pic = (typeof IMG!=="undefined" && IMG[last.champ])
-    ? `<img src="${IMG[last.champ]}" alt="" onerror="this.remove()">` : "";
+    ? `<img src="${headOf(last.champ)}" alt="" onerror="this.remove()">` : "";
   el.href = "#player-" + encodeURIComponent(last.champ);
   el.innerHTML = pic + `<span class="hc-txt"><span class="hc-lab">Reigning champion</span>`+
     `<span class="hc-who">${last.champ}<em>${last.yr} \u00b7 ${ordinal(nth)} title</em></span></span>`;

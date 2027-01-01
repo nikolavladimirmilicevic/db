@@ -3519,6 +3519,17 @@ async function checkLive(ctx) {
       return m ? Number(m[1]) : null;
     });
   }
+  const shelf = {};
+  for (const who of ['Mili', 'Pe\u0111a']) {
+    await pg.evaluate(w => showPlayer(w), who);
+    await pg.waitForTimeout(300);
+    shelf[who] = await pg.evaluate(() => ({
+      shown: document.getElementById('pp-trophies').getClientRects().length > 0,
+      cups: document.querySelectorAll('#pp-trophies svg').length }));
+  }
+  ok('a man with no titles has no trophy cabinet, and a champion has his',
+     Object.values(shelf).every(b => b.shown === b.cups > 0) && shelf.Mili.shown && !shelf['Pe\u0111a'].shown,
+     JSON.stringify(shelf));
   const saidIn = s => {
     const m = (s || '').match(/(\d+)\s+titles?/);
     return m ? Number(m[1]) : null;
