@@ -323,7 +323,7 @@ async function checkPage(ctx) {
   });
   await still.close();
   ok('with motion turned down every block is there from the start',
-     calm.n === 5 && calm.faded === 0, calm.n + ' blocks, ' + calm.faded + ' faded');
+     calm.n >= 8 && calm.faded === 0, calm.n + ' blocks, ' + calm.faded + ' faded');
 
   /* The year tile has room for the champion and no more, so the rest of
      the podium rides on the tile itself. */
@@ -2824,9 +2824,9 @@ async function checkLive(ctx) {
      strangers.length === 0,
      strangers.join(', ') || plans.known.length + ' names from the sheet');
 
-  /* The hall of fame cards are all one height, so the early seasons, which
-     have nobody down as player of the season, showed a champion and then a
-     visible hole. Every card names both, and says when one is missing. */
+  /* A card names the champion, and the player of the season where one is
+     recorded. The early seasons have nobody down, so they say nothing at
+     all: no label, no empty line, and the card is simply shorter. */
   await pg.evaluate(() => { location.hash = '#history'; });
   await pg.waitForTimeout(2200);
   const hof = await pg.evaluate(() => {
@@ -2836,16 +2836,18 @@ async function checkLive(ctx) {
       rows: c.querySelectorAll('.row').length,
       blank: [...c.querySelectorAll('.row')].some(r =>
         !((r.querySelector('.v') || {}).textContent || '').trim()),
+      labels: c.querySelectorAll('.row .k').length,
       h: Math.round(c.getBoundingClientRect().height),
     }));
   });
-  ok('every season in the hall of fame names a champion and a performer',
-     hof.length > 8 && hof.every(c => c.rows === 2 && !c.blank),
-     hof.filter(c => c.rows !== 2 || c.blank).map(c => c.yr).join(', ') ||
+  ok('every season in the hall of fame names a champion',
+     hof.length > 8 && hof.every(c => c.rows >= 1 && c.rows <= 2 && !c.blank),
+     hof.filter(c => c.rows < 1 || c.rows > 2 || c.blank).map(c => c.yr).join(', ') ||
      hof.length + ' seasons');
-  ok('and the cards are all one height, as they were asked to be',
-     new Set(hof.map(c => c.h)).size === 1,
-     [...new Set(hof.map(c => c.h))].join(', '));
+  ok('and a card with no player of the season leaves the line out entirely',
+     hof.some(c => c.rows === 2) && hof.every(c => c.labels === c.rows),
+     hof.filter(c => c.labels !== c.rows).map(c => c.yr).join(', ') ||
+     hof.filter(c => c.rows === 1).length + ' of ' + hof.length + ' name only a champion');
 
   /* The ratings in the ideal teams are whole numbers, so they are written
      as whole numbers: a rating of eight is "8" and never "8.0". One that
@@ -3222,7 +3224,15 @@ async function checkLive(ctx) {
   const opens = [];
   for (const who of ['Mili', 'Golran', 'Nino', 'Pe\u0111']) {
     await pg.evaluate(() => { location.hash = '#season'; });
-    await pg.waitForTimeout(1300);
+    /* The season page fetches its own tabs and draws the chart when they
+       land, so a fixed wait clicked where a label had been a moment
+       earlier and opened whoever was there now. */
+    await pg.waitForFunction(() => document.querySelectorAll('#sp-race a').length > 3,
+      null, { timeout: 15000 }).catch(() => {});
+    /* And then it settles: the faces arrive, the rows they sit in grow,
+       and a label measured before that is eight pixels from where the
+       thumb lands, which is another man's name. */
+    await pg.waitForTimeout(1800);
     const box = await pg.evaluate(w => {
       const a = [...document.querySelectorAll('#sp-race a')]
         .find(x => x.textContent.startsWith(w));

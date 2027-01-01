@@ -4041,3 +4041,37 @@ for each filename mentioned somewhere else, and `tools/flick-433_avg.json`
 is named nowhere because the name is built from a plan's id. It was deleted
 and `check_data.py` stopped on the spot, which is the check earning its
 keep. Nothing here is deleted without running the checks after.
+
+## The front page as a board of blocks, and what the checks learned
+
+Everything on the front page is now one block in `.ov-board`: the last
+tournament, the table, the eleven, the seasons, the crew, the next
+tournament, the race, the ad hoc table and the rest of the league. One
+heading stands over all of them and the separate big headings are gone.
+The board packs dense, because a block with nothing to say hides itself,
+and an empty seventh of a row beside the crew is exactly the hole
+somebody notices. The checks now expect eight blocks or more rather than
+the five the page had when it was written.
+
+Four things the checks caught on the way and three that were real:
+
+- `.honours` no longer forces one height on every card. A season with
+  nobody down as player of the season leaves the line out altogether, so
+  its card is simply shorter; held at one height it showed a hole instead.
+  The check was rewritten to match: a card names a champion, and names a
+  player of the season with a label where there is one.
+- `.latest-cat` came after the `cat-` colours in the sheet and, naming one
+  class like them, painted every category pill grey. Spelling both classes
+  gives each pill its colour back and the gold one the contrast it wants.
+- The race is drawn twice over now, on the front page and on the season
+  page. Both charts carried `id="race-tip"`, so pointing at the season
+  chart drew its tooltip onto the front page's picture. Each chart keeps
+  its own numbers on the `<svg>` itself and its own `.race-tip` layer.
+- The fourth was the check's own timing: it measured a name at the end of
+  a line, the faces below finished loading, the chart moved eight pixels
+  and the click landed on the next man down. It waits for the chart and
+  then for the page to settle.
+
+`shot.mjs` lost its `season`, `tourns` and `bestxi` entries, which pointed
+at three pages that no longer exist; `season` now opens the current season
+through `showSeason`.

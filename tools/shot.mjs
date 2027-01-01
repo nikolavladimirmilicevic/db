@@ -33,14 +33,13 @@ const FACE_PNG = Buffer.from(
 
 const WHAT = {
   home:    { go: () => { location.hash = ''; if (typeof routeSeason === 'function') routeSeason(); } },
-  season:  { go: () => showPage('p-season') },
-  tourns:  { go: () => showPage('p-tournaments') },
-  bestxi:  { go: () => showPage('p-bestxi') },
+  season:  { go: () => showSeason(CURRENT_YEAR) },
   squad:   { go: () => showPage('p-squad') },
   alltime: { go: () => showPage('p-alltime') },
   history: { go: () => showPage('p-history') },
   player:  { go: () => showPlayer('Mili') },
   year:    { go: () => showSeason(2026) },
+  draws:   { go: () => showDraws() },
 };
 
 const what = process.argv[2] || 'home';

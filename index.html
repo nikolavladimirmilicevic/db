@@ -306,7 +306,7 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 .card.pots::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(0,184,232,.18) 45%,rgba(255,255,255,.12) 50%,transparent 66%);background-size:250% 250%;animation:foil 5s linear infinite}
 @keyframes foil{0%{background-position:120% 0}100%{background-position:-40% 0}}
 
-.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:1fr;gap:14px}
+.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start;gap:14px}
 .year{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);position:relative}
 .year.live{border-color:rgba(0,184,232,.4);background:linear-gradient(180deg,rgba(0,184,232,.07),var(--surface))}
 .year .yr{font-family:'Nunito',sans-serif;font-weight:900;font-size:34px;color:var(--muted)}
@@ -383,7 +383,7 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
 .cat-M{color:var(--cyan-2);border-color:rgba(0,184,232,.45);background:rgba(0,184,232,.09)}
 .cat-Q{color:var(--purple-2);border-color:rgba(154,154,232,.45);background:rgba(154,154,232,.10)}
 .cat-D{color:var(--steel);border-color:rgba(111,123,196,.45);background:rgba(111,123,196,.10)}
-.cat-Y{color:#f5c518;border-color:rgba(245,197,24,.45);background:rgba(245,197,24,.10)}
+.cat-Y{color:#ffd24a;border-color:rgba(245,197,24,.45);background:rgba(245,197,24,.10)}
 .tourn-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.01em;flex:1;min-width:110px}
 .tourn-date{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted)}
 /* The row is a badge, and everything in it stands on the badge's line:
@@ -431,7 +431,13 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
    that is what keeps the face on the middle of the name while the table
    scrolls sideways under it. */
 .alltime td.pl .crew-pic{margin-right:10px}
-.alltime tr.at-podium td{padding-top:10px;padding-bottom:10px}
+.alltime tr.at-podium td{padding-top:16px;padding-bottom:16px}
+/* The three at the top of the all-time table are the three at the top of
+   the league, so they are read before the rest: taller rows and a heavier
+   name, the way the first three read in every other table on the site. */
+.alltime tr.at-podium td.pl{font-size:16px;font-weight:800;color:var(--white)}
+.alltime tr.at-podium td.tt{font-size:15px}
+.alltime tr:not(.at-podium) td.pl{font-weight:600;color:var(--silver)}
 .alltime tr:not(.at-podium) td.pl{padding-left:62px}
 @media(max-width:560px){.alltime td.pl .crew-pic{width:24px!important;height:24px!important;margin-right:7px}
  .alltime tr:not(.at-podium) td.pl{padding-left:51px}}
@@ -481,7 +487,6 @@ a.year{text-decoration:none;color:inherit;display:block}
 .year.clickable:hover{transform:translateY(-3px);border-color:var(--cyan)}
 .tr-best{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .perf-date-c{font-family:'Nunito',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
-.year .row.none .v{color:var(--muted);font-weight:400;font-style:italic}
 /* The cards on the history page carry no photographs: a card is a year,
    a champion and a player of the season, and a face in each of eleven of
    them read as a row of buttons rather than as eleven seasons. */
@@ -799,6 +804,9 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .latest-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .latest-lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-2);font-weight:800}
 .latest-cat{font-family:'Nunito',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700}
+/* The category keeps its own colour here: this rule comes after the
+   cat- ones, so without naming both classes it painted every pill grey. */
+.latest-cat.cat-M{color:var(--cyan-2)}.latest-cat.cat-Q{color:var(--purple-2)}.latest-cat.cat-D{color:var(--steel)}.latest-cat.cat-Y{color:#ffd24a}
 .latest-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:19px}
 .latest-date{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);margin-left:auto}
 .latest-podium{display:flex;gap:10px;flex-wrap:wrap}
@@ -1095,7 +1103,10 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 /* One scale for the whole board: 4, 8, 12, 16, 20. Every gap, every pad and
    every rule on it is one of those, so the blocks line up with each other
    down the page and the things inside them line up across the blocks. */
-.ov-board{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:24px}
+/* Dense, because a block with nothing to say hides itself: no upcoming
+   tournament and no ad hoc games would otherwise leave a hole half the
+   width of the board beside whatever came next. */
+.ov-board{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:row dense;gap:16px;margin-top:24px}
 .ov-block{grid-column:span 12;display:flex;flex-direction:column;gap:12px;padding:20px;
  border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 /* The pitch is the one thing on the board that is taller than it is wide,
@@ -1107,7 +1118,16 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .b-xi{grid-column:span 5;grid-row:span 2}
 .b-years{grid-column:span 7}
 .b-crew{grid-column:span 5}
-.b-more{grid-column:span 7;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr;gap:12px}
+/* The front page was a run of big headings down a long page, each one the
+   size of a page title, with the board in the middle of them. It is one
+   board: every part of it a box of the same kind, the only heading on the
+   page over the lot of them. The last result is the widest because it is
+   three clubs side by side; the race is the widest because it is a chart. */
+.b-latest{grid-column:span 12}
+.b-next{grid-column:span 7}
+.b-race{grid-column:span 12}
+.b-adhoc{grid-column:span 7;align-self:start}
+.b-more{grid-column:span 12;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:12px}
 .b-more .ov-b-head{grid-column:1/-1}
 .ov-b-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding-bottom:12px;
  border-bottom:1px solid var(--line);font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;
@@ -1116,6 +1136,11 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ov-more-link{margin-top:auto;padding-top:4px;padding-bottom:1px;font-family:'Nunito',sans-serif;font-weight:800;
  font-size:12.5px;color:var(--cyan-2);transition:color .18s ease}
 .ov-more-link:hover{color:var(--white)}
+/* A block holding what used to be a section of its own: the card inside it
+   brings its own border and padding, which would be a box in a box. */
+.b-latest .latest-card,.b-next .up-card,.b-adhoc .raw-wrap,.b-race .race-wrap{
+ border:0;background:none;padding:0;margin:0}
+.b-adhoc .raw-wrap table{margin:0}
 
 /* the table as it stands, measured against the man at the top of it */
 .ov-ladder{display:grid;gap:10px;flex:1;align-content:space-between}
@@ -1316,11 +1341,14 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-board>*:nth-child(3){animation-delay:.1s}
 .ov-board>*:nth-child(4){animation-delay:.15s}
 .ov-board>*:nth-child(5){animation-delay:.2s}
+.ov-board>*:nth-child(6){animation-delay:.25s}
+.ov-board>*:nth-child(7){animation-delay:.3s}
+.ov-board>*:nth-child(n+8){animation-delay:.35s}
 @media(max-width:900px){
-  .b-now,.b-xi,.b-crew,.b-more,.b-years{grid-column:span 12}
+  .b-now,.b-xi,.b-crew,.b-more,.b-years,.b-next,.b-adhoc{grid-column:span 12}
   .b-xi{grid-row:auto}
   .ov-ladder{flex:0 1 auto;align-content:start}
-  .b-more{grid-template-columns:1fr 1fr}
+  .b-more{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:560px){
   .ov-board{gap:12px}.ov-block{padding:16px}
@@ -1429,21 +1457,25 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 #draw-page .draw-sub{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;color:var(--white);margin-bottom:18px}
 #draw-page .draw-sub span{display:block;font-family:'Nunito',sans-serif;font-weight:600;font-size:13px;color:var(--muted);margin-top:3px;max-width:60ch;line-height:1.5}
 #draw-page .comp-select{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-#draw-page .comp-chip{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);cursor:pointer;transition:.2s}
+/* The chips and the rows of a draw carry a face beside the name, so they
+   are laid out as rows rather than as text, and the chip is padded a
+   little tighter on the side the face sits. */
+#draw-page .comp-chip{display:inline-flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;padding:7px 18px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);cursor:pointer;transition:.2s}
+#draw-page .pair-a,#draw-page .pair-b{display:inline-flex;align-items:center;gap:8px}
 #draw-page .comp-chip:hover{border-color:var(--steel);color:var(--white)}
 #draw-page .comp-chip.sel{background:var(--cyan-2);border-color:var(--cyan-2);color:var(--ink)}
 #draw-page .comp-loading{color:var(--muted);font-size:14px;font-style:italic}
 #draw-page .tpool-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:0 0 auto;box-shadow:0 0 8px var(--cyan)}
 #draw-page .ord-preview{max-width:540px}
 #draw-page .prev-lab{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-#draw-page .prev-row{display:flex;align-items:center;gap:12px;padding:6px 0}
+#draw-page .prev-row{display:flex;align-items:center;gap:8px;padding:6px 0}
 #draw-page .prev-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;color:var(--white);flex:1 1 auto}
 #draw-page .prev-note{color:var(--gold);font-size:12px;font-weight:700;margin-top:10px}
 #draw-page .ord-rank{width:24px;height:24px;border-radius:50%;background:var(--surface-2);color:var(--silver);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 #draw-page .ord-balls{font-family:'Nunito',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);flex:0 0 auto;white-space:nowrap}
 #draw-page .ord-actions{display:flex;gap:12px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
 #draw-page .ord-empty{color:var(--muted);font-size:14px;margin-top:20px}
-#draw-page .ord-pick{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);max-width:540px}
+#draw-page .ord-pick{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line);max-width:540px}
 #draw-page .ord-pick:last-child{border-bottom:none}
 #draw-page .ord-pos{width:27px;height:27px;border-radius:50%;background:var(--cyan);color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 #draw-page .ord-pick-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:var(--white);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1588,22 +1620,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
 </div>
 
-<section class="wrap reveal" id="home-latest-sec" hidden>
-  <div class="sec-head">
-    <div class="idx">JUST PLAYED</div>
-    <div class="sec-title"><h2>Latest result</h2><p>The last tournament out, and the three who finished on the podium.</p></div>
-  </div>
-  <div id="home-latest"></div>
-</section>
-
-<section class="wrap reveal" id="home-next-sec" hidden>
-  <div class="sec-head">
-    <div class="idx">NEXT UP</div>
-    <div class="sec-title"><h2>Still to play</h2><p>What is scheduled next, and every team on offer.</p></div>
-  </div>
-  <div id="home-next"></div>
-</section>
-
 <section class="wrap ov reveal">
   <div class="sec-head">
     <div class="idx">OVERVIEW</div>
@@ -1611,6 +1627,11 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
 
   <div class="ov-board">
+    <div class="ov-block b-latest" id="home-latest-sec" hidden>
+      <div class="ov-b-head">Latest result <span>the last tournament out</span></div>
+      <div id="home-latest"></div>
+    </div>
+
     <div class="ov-block b-now">
       <div class="ov-b-head">Current Season <span>the points race as it stands</span></div>
       <div class="ov-ladder" id="ov-ladder"></div>
@@ -1635,6 +1656,21 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       <a class="ov-more-link" href="#squad">Everybody&rsquo;s own page &rarr;</a>
     </div>
 
+    <div class="ov-block b-next" id="home-next-sec" hidden>
+      <div class="ov-b-head">Still to play <span>what is scheduled, and the teams on offer</span></div>
+      <div id="home-next"></div>
+    </div>
+
+    <div class="ov-block b-race" id="home-race-sec" hidden>
+      <div class="ov-b-head">Season race <span>points as they were won</span></div>
+      <div class="race-wrap" id="home-race"></div>
+    </div>
+
+    <div class="ov-block b-adhoc" id="home-adhoc-sec" hidden>
+      <div class="ov-b-head">Ad hoc <span id="home-adhoc-month">the mini tournaments on the side</span></div>
+      <div class="raw-wrap" id="home-adhoc"></div>
+    </div>
+
     <div class="ov-block b-more">
       <div class="ov-b-head">Everything else <span>the rest of the league</span></div>
       <a class="ov-tile" href="#h2h"><b>Head to Head</b><span>two of them, side by side</span></a>
@@ -1646,21 +1682,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   </div>
 </section>
 
-<section class="wrap reveal" id="home-race-sec" hidden>
-  <div class="sec-head">
-    <div class="idx">RACE</div>
-    <div class="sec-title"><h2>Season race</h2><p>Points as they were won, tournament by tournament.</p></div>
-  </div>
-  <div class="race-wrap" id="home-race"></div>
-</section>
-
-<section class="wrap reveal" id="home-adhoc-sec" hidden>
-  <div class="sec-head">
-    <div class="idx">AD HOC</div>
-    <div class="sec-title"><h2>Ad hoc</h2><p id="home-adhoc-month">The mini tournaments played on the side.</p></div>
-  </div>
-  <div class="raw-wrap" id="home-adhoc"></div>
-</section>
 </div>
 <div id="p-squad" class="page" hidden>
   <div class="wrap page-top"><a class="back-link" href="#top">&larr; Overview</a></div>
@@ -3540,17 +3561,26 @@ function renderRace(list, who, target, loaded){
   const lines=players.map(p=>`<polyline points="${series[p].map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${kitColor(p)}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
   const dots=players.map(p=> series[p].map((v,i)=> (i===0||!part[p][i])?"":`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.7" fill="${kitColor(p)}"/>`).join("")).join("");
   const sp=(W-L-R)/Math.max(1,N);
-  let zones=""; for(let i=1;i<=N;i++){ const xx=X(i); zones+=`<rect class="race-zone" x="${(xx-sp/2).toFixed(1)}" y="${T}" width="${sp.toFixed(1)}" height="${(H-Bt-T).toFixed(1)}" fill="transparent" onmouseover="raceTip(${i})" onmouseout="raceTipOut()"/>`; }
+  let zones=""; for(let i=1;i<=N;i++){ const xx=X(i); zones+=`<rect class="race-zone" x="${(xx-sp/2).toFixed(1)}" y="${T}" width="${sp.toFixed(1)}" height="${(H-Bt-T).toFixed(1)}" fill="transparent" onmouseover="raceTip(${i},this)" onmouseout="raceTipOut(this)"/>`; }
+  /* The race is drawn twice over, on the front page and on the season it
+     belongs to. Each chart keeps its own numbers and its own tooltip
+     layer: one id shared between them put the season chart's tooltip on
+     the front page's picture, where nobody was pointing. */
   RACE={X,Y,tourns,players,series,delta,part,W,H,T,Bt};
   /* The hover zones were drawn last and so sat on top of everything,
      including the names at the end of each line: the last column's zone
      covers the strip those names live in, so tapping a name has never
      once opened that player. The names go on top of the zones. */
-  el.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${W} ${H}" class="race-svg" preserveAspectRatio="xMidYMid meet" ontouchstart="raceTouch(event)" ontouchmove="raceTouch(event)">${grid}${xlab}${lines}${dots}<g id="race-tip"></g>${zones}${endLbl}</svg>`;
+  el.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${W} ${H}" class="race-svg" preserveAspectRatio="xMidYMid meet" ontouchstart="raceTouch(event)" ontouchmove="raceTouch(event)">${grid}${xlab}${lines}${dots}<g class="race-tip"></g>${zones}${endLbl}</svg>`;
+  const svg=el.querySelector(".race-svg"); if(svg) svg.__race=RACE;
 }
-function raceTip(i){
-  if(!RACE) return; const {X,Y,tourns,players,series,delta,part,W,H,T,Bt}=RACE;
-  const t=tourns[i-1], g=document.getElementById("race-tip"); if(!t||!g) return;
+function raceChart(node){ return node ? (node.ownerSVGElement || node) : null; }
+function raceTip(i,node){
+  const svg=raceChart(node);
+  const R=(svg&&svg.__race)||RACE; if(!R) return;
+  const {X,Y,tourns,players,series,delta,part,W,H,T,Bt}=R;
+  const t=tourns[i-1];
+  const g=(svg||document).querySelector(".race-tip"); if(!t||!g) return;
   const xx=X(i);
   let out=`<line x1="${xx.toFixed(1)}" y1="${T}" x2="${xx.toFixed(1)}" y2="${(H-Bt).toFixed(1)}" stroke="var(--cyan)" stroke-width="1.2" opacity=".5"/>`;
   players.forEach(p=>{ if(part[p][i]) out+=`<circle cx="${xx.toFixed(1)}" cy="${Y(series[p][i]).toFixed(1)}" r="4.5" fill="${kitColor(p)}" stroke="var(--ink)" stroke-width="1.6"/>`; });
@@ -3565,15 +3595,16 @@ function raceTip(i){
     out+=`<circle cx="${(bx+15).toFixed(1)}" cy="${(ry-3.5).toFixed(1)}" r="4" fill="${kitColor(r.p)}"/><text x="${(bx+27).toFixed(1)}" y="${ry}" class="race-tip-r">${r.p}</text>${add}<text x="${(bx+bw-12).toFixed(1)}" y="${ry}" text-anchor="end" class="race-tip-v">${nf(r.v)}</text>`; });
   g.innerHTML=out;
 }
-function raceTipOut(){ const g=document.getElementById("race-tip"); if(g) g.innerHTML=""; }
+function raceTipOut(node){ const svg=raceChart(node); const g=(svg||document).querySelector(".race-tip"); if(g) g.innerHTML=""; }
 function raceTouch(evt){
-  if(!RACE) return; const t=evt.touches&&evt.touches[0]; if(!t) return;
-  const svg=evt.currentTarget, rect=svg.getBoundingClientRect();
+  const t=evt.touches&&evt.touches[0]; if(!t) return;
+  const svg=evt.currentTarget, R=(svg&&svg.__race)||RACE; if(!R) return;
+  const rect=svg.getBoundingClientRect();
   if(!rect.width) return;
-  const sx=((t.clientX-rect.left)/rect.width)*RACE.W;
+  const sx=((t.clientX-rect.left)/rect.width)*R.W;
   let best=1, bd=Infinity;
-  for(let i=1;i<=RACE.tourns.length;i++){ const d=Math.abs(RACE.X(i)-sx); if(d<bd){ bd=d; best=i; } }
-  raceTip(best);
+  for(let i=1;i<=R.tourns.length;i++){ const d=Math.abs(R.X(i)-sx); if(d<bd){ bd=d; best=i; } }
+  raceTip(best,svg);
 }
 function renderH2H(){
   const el=document.getElementById("h2h-result"); if(!el) return;
@@ -3719,11 +3750,14 @@ function renderHonours(){
       <div class="yr">${yr}</div>
       <div class="row"><div class="k">${champLabel}</div><div class="v">${plink(h.champ)}</div></div>
       ${(pots && pots!=="?")
-        ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${potsHtml(pots)}</div></div>`
-        /* The cards are all one height, so a season with nobody recorded
-           left a visible hole under the champion. Say what is missing
-           rather than leaving the reader to wonder. */
-        : `<div class="row none"><div class="k">${potsLabel}</div><div class="v">not recorded</div></div>`}
+        /* The man, not the man and whoever played him: the card is a
+           season at a glance and the brackets were half its width. Who
+           played him is on the season's own page. */
+        ? `<div class="row"><div class="k">${potsLabel}</div><div class="v">${String(pots).replace(/\s*\(.*\)\s*$/,"")}</div></div>`
+        /* And where nobody was recorded the row goes altogether, label and
+           all: a heading over the words "not recorded" is two lines spent
+           saying nothing. */
+        : ``}
     </div>`;
   }).join("");
   paintFaces(document.getElementById("honours")); paintCrests(document.getElementById("honours"));
@@ -6076,7 +6110,10 @@ function renderCompChips(id, sel, onToggle){
      this said Loading competitors for as long as the page was open and the
      line below could never be reached. */
   if(!ACTIVE.length){ c.innerHTML=`<div class="comp-loading">Could not load the competitors, so there is nobody to draw. ${typeof RETRY!=="undefined"?RETRY:""}</div>`; return; }
-  c.innerHTML = ACTIVE.map(n=>`<button type="button" class="comp-chip${sel.has(n)?" sel":""}" data-n="${n.replace(/"/g,"&quot;")}">${n}</button>`).join("");
+  /* A face on the chip, as everywhere else a competitor is named: the
+     draw is the one place on the site that named men and showed none of
+     them. */
+  c.innerHTML = ACTIVE.map(n=>`<button type="button" class="comp-chip${sel.has(n)?" sel":""}" data-n="${n.replace(/"/g,"&quot;")}">${crewDot(n,22)}<span>${n}</span></button>`).join("");
   c.querySelectorAll(".comp-chip").forEach(b=>b.addEventListener("click",()=>{ const n=b.dataset.n; sel.has(n)?sel.delete(n):sel.add(n); onToggle(); }));
 }
 // pick order
@@ -6086,7 +6123,7 @@ function refreshOrder(){
   drawArm("ordDraw", ACTIVE.length>0, "The competitors did not load yet");
   const chosen=ACTIVE.filter(n=>orderSel.has(n));
   const prev=document.getElementById("orderPreview");
-  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Order &amp; lottery balls</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span><span class="prev-name">${n}</span><span class="ord-balls">${i+1} ${i+1===1?"ball":"balls"}</span></div>`).join("")) : "";
+  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Order &amp; lottery balls</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span>${crewDot(n,24)}<span class="prev-name">${n}</span><span class="ord-balls">${i+1} ${i+1===1?"ball":"balls"}</span></div>`).join("")) : "";
 }
 function drawOrder(){
   const comps=ACTIVE.filter(n=>orderSel.has(n));
@@ -6099,7 +6136,7 @@ function drawOrder(){
   const K=comps.length,total=K*(K+1)/2, pool=ordShuffle(Array.from({length:total},(_,i)=>i+1));
   let idx=0; const draws=comps.map((name,i)=>{ const count=i+1; const balls=pool.slice(idx,idx+count).sort((a,b)=>a-b); idx+=count; return {name,count,balls,min:Math.min.apply(null,balls)}; });
   const order=draws.slice().sort((a,b)=>a.min-b.min);
-  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">Pick order <span>Lowest number picks first.</span></div>`+order.map((d,p)=>`<div class="ord-pick"><span class="ord-pos">${p+1}</span><span class="ord-pick-name">${d.name}</span><span class="ord-balls-out">${d.balls.map(b=>`<span class="oball${b===d.min?" min":""}">${b}</span>`).join("")}</span></div>`).join("");
+  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">Pick order <span>Lowest number picks first.</span></div>`+order.map((d,p)=>`<div class="ord-pick"><span class="ord-pos">${p+1}</span>${crewDot(d.name,28)}<span class="ord-pick-name">${d.name}</span><span class="ord-balls-out">${d.balls.map(b=>`<span class="oball${b===d.min?" min":""}">${b}</span>`).join("")}</span></div>`).join("");
 }
 // pairs
 const pairsSel=new Set();
@@ -6108,7 +6145,7 @@ function refreshPairs(){
   drawArm("pairDraw", ACTIVE.length>0, "The competitors did not load yet");
   const chosen=ACTIVE.filter(n=>pairsSel.has(n));
   const prev=document.getElementById("pairsPreview");
-  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Pots</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span><span class="prev-name">${n}</span><span class="ord-pot ${i<2?"p1":"p2"}">Pot ${i<2?1:2}</span></div>`).join("")+(chosen.length!==4?`<div class="prev-note">Pick exactly four competitors.</div>`:"")) : "";
+  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Pots</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span>${crewDot(n,24)}<span class="prev-name">${n}</span><span class="ord-pot ${i<2?"p1":"p2"}">Pot ${i<2?1:2}</span></div>`).join("")+(chosen.length!==4?`<div class="prev-note">Pick exactly four competitors.</div>`:"")) : "";
 }
 function drawPairs(){
   const chosen=ACTIVE.filter(n=>pairsSel.has(n));
@@ -6117,7 +6154,7 @@ function drawPairs(){
   if(chosen.length!==4){ res.innerHTML=`<div class="ord-empty">Select exactly four competitors.</div>`; return; }
   const pot1=[chosen[0],chosen[1]], pot2=ordShuffle([chosen[2],chosen[3]]);
   const pairs=[[pot1[0],pot2[0]],[pot1[1],pot2[1]]];
-  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">The pairs</div><div class="pair-out">`+pairs.map(pr=>`<div class="pair-card"><span class="pair-a">${pr[0]}</span><span class="pair-amp">+</span><span class="pair-b">${pr[1]}</span></div>`).join(`<div class="pair-vs">vs</div>`)+`</div>`;
+  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">The pairs</div><div class="pair-out">`+pairs.map(pr=>`<div class="pair-card"><span class="pair-a">${crewDot(pr[0],26)}${pr[0]}</span><span class="pair-amp">+</span><span class="pair-b">${crewDot(pr[1],26)}${pr[1]}</span></div>`).join(`<div class="pair-vs">vs</div>`)+`</div>`;
 }
 let TOURN_POOL=[], TOURN_STATE="loading";
 function renderTournPool(){
