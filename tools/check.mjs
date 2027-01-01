@@ -3429,7 +3429,7 @@ async function checkLive(ctx) {
   ok('a player page opened cold catches up when the season lands',
      !/Could not load his seasons/.test(pls.txt) && /Winning Eleven/.test(pls.txt), pls.txt.slice(0, 70));
   ok('every block of the player page is headed like every other page',
-     pls.heads.length === 5 && pls.perfHeads === 0, JSON.stringify(pls.heads) + ' perf:' + pls.perfHeads);
+     pls.heads.length === 4 && pls.perfHeads === 0, JSON.stringify(pls.heads) + ' perf:' + pls.perfHeads);
   ok('a player page points back at the squad it came from',
      pls.back === '#squad', String(pls.back));
 

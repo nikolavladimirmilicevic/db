@@ -4193,7 +4193,7 @@ not the middle of the wide photograph. `tools/avatars.py` holds where each
 head is and makes them; a new man needs his line there.
 
 A man's own page is about everything he has played, not this season: his
-eleven, his best clubs and his best men, by the same `tensOf` and
+eleven and the same six top tens, by the same `tensOf` and
 `buildTOTS` the all-time page uses, with only his teams in them. The menu
 runs seasons (this one, then history, then all-time), people, tools,
 pictures. Photographs in the top three performances are 72px and badges of
@@ -4201,6 +4201,8 @@ a man's top three clubs 64px, which is all the files hold.
 
 Every man shown as himself is one size, `--face`: 72px, 56 at 820 and
 under. That is the live strip, the reigning champion, the squad on the
-board, the two cards over a season and the season's table. A man with no
+board, the men to pick from in a draw (and only there, not in what is
+drawn), and the top three, the records and the top tens
+on the all-time page (badges stop at 64, which is all the files hold). The two cards over a season are words only. A man with no
 photograph wears his initial. Ranked lists of clubs or footballers stop at
 ten; only the elevens are longer.

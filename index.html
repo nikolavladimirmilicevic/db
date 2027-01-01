@@ -188,10 +188,11 @@ nav a:hover{color:var(--cyan-2)}
 .sb-ic-assist{color:var(--purple-2)}
 .hero-champ:not([hidden]) + .scoreboard{margin-top:39px}
 /* One size for every man shown as himself: the live strip, the reigning
-   champion, the squad, the two cards over a season and its table. */
+   champion, the squad, the men to pick from in a draw, and the top of
+   every list on the all-time page. */
 :root{--face:72px}
 @media(max-width:820px){:root{--face:56px}}
-#season-page .sp-pic .crew-pic,#season-page .sp-pic .face,#season-page .name-cell .crew-pic,.ov-who .crew-pic{
+#draw-page .comp-chip .crew-pic,.ov-who .crew-pic,.alltime td.pl .crew-pic,.rec-who .crew-pic,.ten .tn-p .face{
  width:var(--face)!important;height:var(--face)!important}
 .scoreboard{margin-top:52px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--surface),rgba(15,31,28,.4));box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr 1fr 1fr;overflow:hidden}
 .sb-tag{display:flex;align-items:center;gap:9px;padding:0 22px;background:rgba(0,184,232,.12);border-right:1px solid var(--line);font-family:'Nunito',sans-serif;font-size:12px;letter-spacing:.18em;color:var(--cyan-2);text-transform:uppercase}
@@ -262,7 +263,6 @@ tbody tr:hover{background:rgba(0,184,232,.05)}
 .dr .rk{width:21px;height:21px;font-size:11.5px;vertical-align:middle}
 /* A little air between the count and the medal it belongs to, which were
    printed hard against each other: "2x" and the circle read as one word. */
-.club-fins .rk{width:20px;height:20px;font-size:11px;vertical-align:middle;margin-left:3px}
 .tr-place .rk{width:22px;height:22px;font-size:11.5px;vertical-align:middle}
 .perf .rk,.table-card .rk{vertical-align:middle}
 .sp-card .val .rk{width:30px;height:30px;font-size:15px}
@@ -453,17 +453,18 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
    is laid out as a row rather than as text with an image dropped in it:
    that is what keeps the face on the middle of the name while the table
    scrolls sideways under it. */
-.alltime td.pl .crew-pic{margin-right:10px}
-.alltime tr.at-podium td{padding-top:16px;padding-bottom:16px}
+.alltime td.pl .crew-pic{margin-right:22px}
+.alltime tr.at-podium td{padding-top:11px;padding-bottom:11px}
 /* The three at the top of the all-time table are the three at the top of
    the league, so they are read before the rest: taller rows and a heavier
    name, the way the first three read in every other table on the site. */
-.alltime tr.at-podium td.pl{font-size:16px;font-weight:800;color:var(--white)}
+.alltime tr.at-podium td.pl{font-size:18px;font-weight:800;color:var(--white)}
 .alltime tr.at-podium td.tt{font-size:15px}
 .alltime tr:not(.at-podium) td.pl{font-weight:600;color:var(--silver)}
-.alltime tr:not(.at-podium) td.pl{padding-left:62px}
-@media(max-width:560px){.alltime td.pl .crew-pic{width:24px!important;height:24px!important;margin-right:7px}
- .alltime tr:not(.at-podium) td.pl{padding-left:51px}}
+.alltime tr:not(.at-podium) td.pl{padding-left:114px}
+@media(max-width:820px){.alltime td.pl .crew-pic{margin-right:16px}
+ .alltime tr:not(.at-podium) td.pl{padding-left:92px}}
+@media(max-width:560px){.alltime tr.at-podium td.pl{font-size:15px}}
 /* Ten seasons across and four hundred pixels of phone: scrolled right,
    the table was a grid of medals with no way of telling whose row was
    whose. The name stays at the left edge where it belongs, with a line
@@ -502,12 +503,7 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 .back-link:hover{color:var(--cyan-2)}
 .sp-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(44px,9vw,80px);line-height:.95;text-transform:uppercase;margin-top:6px;text-shadow:0 3px 18px rgba(6,4,20,.75)}
 .sp-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
-.sp-meta .sp-card{display:flex;align-items:center;gap:20px;padding:14px 26px 14px 16px}
-.sp-pic{display:flex}.sp-pic:empty{display:none}
-#season-page .name-inner{gap:25px}
-#season-page .name-inner .nm{font-size:16px}
-#sp-standings td{padding-top:11px;padding-bottom:11px}
-@media(max-width:560px){#season-page .name-inner{gap:20px}.sp-meta .sp-card{flex:1 1 100%;gap:16px}}
+
 .sp-card{border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--surface);min-width:150px}
 .sp-card .lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .sp-card .val{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;margin-top:5px;display:flex;align-items:center;gap:6px;min-height:30px}
@@ -723,7 +719,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
    the career its shape without a word of explanation. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #pp-season>*+.sec-head{margin-top:56px}
-#pp-season .name-cell .nm{vertical-align:middle}
 .pp-ladder{padding:0 10px!important;width:100%}
 .pp-rung{display:flex;align-items:center;gap:3px;min-width:90px}
 .pp-rung i{flex:1 1 0;height:4px;border-radius:3px;background:rgba(170,160,220,.2)}
@@ -743,18 +738,19 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .ten h2{font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:var(--white)}
 .ten>p{font-size:12px;color:var(--muted);margin:2px 0 10px}
 .ten ol{list-style:none;margin:0;padding:0}
-.ten li{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;align-items:center;column-gap:11px;
+.ten li{display:grid;grid-template-columns:26px var(--face) minmax(0,1fr) auto;align-items:center;column-gap:11px;
  min-height:44px;padding:5px 0;border-top:1px solid rgba(170,160,220,.11)}
-.ten li.lead{min-height:58px}
+.ten li.lead{padding:10px 0;min-height:calc(var(--face) + 21px)}
 .ten .tn-r{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:center}
 .ten .tn-p{display:flex;align-items:center;justify-content:center}
-.ten .tn-p .crest-slot{margin:0!important}
+/* A badge is a 64px file, so it stops there and a face goes on. */
+.ten .tn-p .crest-slot{margin:0!important;width:min(64px,var(--face))!important;height:min(64px,var(--face))!important}
 .ten .tn-w{min-width:0}
 .ten .tn-w b,.ten .tn-w small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ten .tn-w b{font-size:13px;font-weight:600;color:var(--silver)}
+.ten .tn-w b{white-space:normal;line-height:1.25;font-size:13px;font-weight:600;color:var(--silver)}
 .ten .tn-w small{font-size:11px;color:var(--muted);margin-top:1px}
 .ten .tn-v{font-family:'Nunito',sans-serif;font-weight:800;font-size:13.5px;color:var(--silver);text-align:right}
-.ten .lead b{font-size:14.5px;font-weight:700;color:var(--white)}
+.ten .lead b{white-space:normal;line-height:1.25;font-size:15px;font-weight:700;color:var(--white)}
 .ten .lead .tn-v{font-size:16px;color:var(--cyan-2)}
 .tens>.loading-cell{grid-column:1/-1}
 @media(max-width:1020px){.tens{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -763,7 +759,7 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 .rec-card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);text-decoration:none;color:inherit;display:block;transition:transform .2s,border-color .2s}
 .rec-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
 .rec-lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.rec-who{display:flex;align-items:center;gap:11px;margin-top:10px;min-width:0}
+.rec-who{display:flex;align-items:center;gap:22px;margin-top:14px;min-width:0}
 .rec-txt{min-width:0}
 .rec-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:22px}
 .rec-val{font-family:'Nunito',sans-serif;font-weight:800;color:var(--cyan-2);font-size:13px;margin-top:3px}
@@ -880,8 +876,6 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
  display:inline-flex;align-items:center;gap:6px;min-width:0}
 .lp-club .crest-slot{margin:0}
 .lp-by{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
-.club-fins,.club-fins-h{text-align:left!important}
-.club-fins{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);white-space:normal;line-height:1.4}
 .tots-form{text-align:center;font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .xi-pitch{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:80/100;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:repeating-linear-gradient(to bottom,var(--pitch-b) 0 9.0909%,var(--pitch-a) 9.0909% 18.1818%)}
 .xi-mk{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -1329,35 +1323,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .tr{padding:10px 0}
 .name-cell .nm{display:inline-flex;align-items:center;gap:9px}
 .name-cell .nm .crest-slot{margin-right:0}
-/* The three with a badge get the room to show it, and the rows below them
-   start where their names start rather than where their badges would. */
-/* The three with a badge sit in a taller row: the badge is the point of
-   them and 15px of padding left it crowded against the rule above. */
-#pp-season tr.club-podium td{padding-top:12px;padding-bottom:12px}
-#pp-season tr.club-podium .name-cell .nm{font-size:16px}
-#pp-season .name-cell .nm{gap:20px}
-#pp-season .tens{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
-/* and the same below the third club: shorter, quieter, a tail */
-#pp-season tr:not(.club-podium) td{padding-top:6px;padding-bottom:6px;font-size:12.5px}
-#pp-season tr:not(.club-podium) .name-cell .nm{font-size:12.5px;font-weight:500;color:var(--silver)}
-#pp-season tr:not(.club-podium) .name-cell .nm::before{content:"";display:inline-block;width:64px;flex:none}
-/* A phone gives the podium counts up and keeps the badge. */
-@media(max-width:560px){
-  #pp-season .club-fins,#pp-season .club-fins-h{display:none}
-  #pp-season .name-cell .crest-slot{width:44px!important;height:44px!important;margin-right:0}
-  #pp-season tr:not(.club-podium) .name-cell .nm::before{width:44px}
-  #pp-season .name-cell .nm{gap:14px}
-}
-/* The badge costs the club column twenty-two pixels, which the narrowest
-   phone does not have to spare in a table of four columns. */
-@media(max-width:430px){.name-cell .crest-slot{width:14px!important;height:14px!important;margin-right:3px}}
-/* On the narrowest phone there is no room for it at all: four columns and
-   a club name already fill the line, so the badge stands down there. */
-@media(max-width:360px){
-  #pp-season .name-cell .crest-slot{width:32px!important;height:32px!important}
-  #pp-season tr:not(.club-podium) .name-cell .nm::before{width:32px}
-  #pp-season .name-cell .nm{gap:10px}
-}
 #draw-page .row .badge.has-crest{background:transparent!important;padding:0;
  display:inline-flex;align-items:center;justify-content:center}
 #draw-page .row .badge.has-crest .crest-slot{width:24px;height:24px}
@@ -1520,22 +1485,21 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 /* The chips and the rows of a draw carry a face beside the name, so they
    are laid out as rows rather than as text, and the chip is padded a
    little tighter on the side the face sits. */
-#draw-page .comp-chip{display:inline-flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;padding:7px 18px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);cursor:pointer;transition:.2s}
-#draw-page .pair-a,#draw-page .pair-b{display:inline-flex;align-items:center;gap:8px}
+#draw-page .comp-chip{display:inline-flex;align-items:center;gap:20px;font-family:'Nunito',sans-serif;font-weight:700;font-size:17px;padding:8px 28px 8px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);cursor:pointer;transition:.2s}
 #draw-page .comp-chip:hover{border-color:var(--steel);color:var(--white)}
 #draw-page .comp-chip.sel{background:var(--cyan-2);border-color:var(--cyan-2);color:var(--ink)}
 #draw-page .comp-loading{color:var(--muted);font-size:14px;font-style:italic}
 #draw-page .tpool-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:0 0 auto;box-shadow:0 0 8px var(--cyan)}
 #draw-page .ord-preview{max-width:540px}
 #draw-page .prev-lab{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-#draw-page .prev-row{display:flex;align-items:center;gap:8px;padding:6px 0}
+#draw-page .prev-row{display:flex;align-items:center;gap:12px;padding:6px 0}
 #draw-page .prev-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;color:var(--white);flex:1 1 auto}
 #draw-page .prev-note{color:var(--gold);font-size:12px;font-weight:700;margin-top:10px}
 #draw-page .ord-rank{width:24px;height:24px;border-radius:50%;background:var(--surface-2);color:var(--silver);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 #draw-page .ord-balls{font-family:'Nunito',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);flex:0 0 auto;white-space:nowrap}
 #draw-page .ord-actions{display:flex;gap:12px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
 #draw-page .ord-empty{color:var(--muted);font-size:14px;margin-top:20px}
-#draw-page .ord-pick{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line);max-width:540px}
+#draw-page .ord-pick{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);max-width:540px}
 #draw-page .ord-pick:last-child{border-bottom:none}
 #draw-page .ord-pos{width:27px;height:27px;border-radius:50%;background:var(--cyan);color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 #draw-page .ord-pick-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:var(--white);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1639,7 +1603,6 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 }
 @media(max-width:560px){
   .ten .tn-w small{white-space:normal}
-  .ten li{column-gap:9px}
   .ov-row{grid-template-columns:12px minmax(0,1fr) 34px 44px;gap:8px}
   .ov-who{gap:15px}
   .ov-nm small{font-size:10.5px;letter-spacing:0}
@@ -1648,6 +1611,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 }
 @media(max-width:360px){.ov-row{grid-template-columns:14px minmax(0,1fr) 44px}.ov-row .ov-bar{display:none}.ov-nm small{white-space:normal}.ten{padding:16px 14px 8px}.ten .tn-w b,.ten .lead b{white-space:normal;font-size:12.5px}.ov-pitch .xi-player{width:52px}.ov-pitch .xi-nm{font-size:9px}}
 @media(max-width:560px){.perf-name .face{margin-right:16px}.perf-name:has(.face) .perf-who{max-width:calc(100% - 74px)}}
+@media(max-width:560px){#draw-page .comp-chip{gap:12px;font-size:15px;padding:6px 18px 6px 6px}}
+@media(max-width:360px){.ten .tn-w b,.ten .lead b{font-size:11.5px;overflow-wrap:anywhere}.ten li{column-gap:8px}}
 </style>
 </head>
 <body>
@@ -1825,8 +1790,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
       <div class="idx" id="sp-year">Season</div>
       <h1 class="sp-title" id="sp-title">Season</h1>
       <div class="sp-meta">
-        <div class="sp-card"><span class="sp-pic" id="sp-champ-pic"></span><div><div class="lab">Champion</div><div class="val" id="sp-champ">-</div></div></div>
-        <div class="sp-card" id="sp-pots-card"><span class="sp-pic" id="sp-pots-pic"></span><div><div class="lab">Player of the Season</div><div class="val" id="sp-pots">-</div></div></div>
+        <div class="sp-card"><div class="lab">Champion</div><div class="val" id="sp-champ">-</div></div>
+        <div class="sp-card" id="sp-pots-card"><div class="lab">Player of the Season</div><div class="val" id="sp-pots">-</div></div>
       </div>
     </div>
   </div>
@@ -2458,7 +2423,7 @@ function renderStandings(rows, target){
     }).join("");
     return `<tr>
       <td class="pos ${r.pos<=3?'p'+r.pos:''}">${rankMark(r.pos)}</td>
-      <td class="name-cell"><span class="name-inner">${crewDot(r.nick,72)}<a href="#player-${encodeURIComponent(r.nick)}" class="nm-link"><span class="nm">${r.nick}</span></a></span></td>
+      <td class="name-cell"><span class="name-inner"><span class="kit" style="background:${kitColor(r.nick)}"></span><a href="#player-${encodeURIComponent(r.nick)}" class="nm-link"><span class="nm">${r.nick}</span></a></span></td>
       <td class="hide">${r.pld!=null?r.pld:0}</td>
       <td class="hide"><span class="ttl-n">${r.ttl}</span></td>
       <td class="hide">${r.fin}</td>
@@ -3799,7 +3764,7 @@ function renderRecords(){
   /* Each card is about one man, so each card shows him. The little line
      drawing in the corner says which record it is; the photograph says who
      holds it. */
-  const card=(lab,rec,unit,ic)=> rec ? `<a class="rec-card" href="#player-${encodeURIComponent(rec.nick)}"><span class="rec-ic">${ic}</span><div class="rec-lab">${lab}</div><div class="rec-who">${crewDot(rec.nick,38)}<div class="rec-txt"><div class="rec-name">${rec.nick}</div><div class="rec-val">${unit(rec.v)}</div></div></div></a>` : "";
+  const card=(lab,rec,unit,ic)=> rec ? `<a class="rec-card" href="#player-${encodeURIComponent(rec.nick)}"><span class="rec-ic">${ic}</span><div class="rec-lab">${lab}</div><div class="rec-who">${crewDot(rec.nick,72)}<div class="rec-txt"><div class="rec-name">${rec.nick}</div><div class="rec-val">${unit(rec.v)}</div></div></div></a>` : "";
   el.innerHTML = [
     card("Most Titles", titles, v=>v+(v===1?" title":" titles"), IC.titles),
     card("Most Podiums", podiums, v=>v+" podiums", IC.podiums),
@@ -3848,7 +3813,7 @@ function renderAllTime(data){
       const cls = p===1?'c1':p===2?'c2':p===3?'c3':'cx';
       return `<td><span class="cell ${cls}">${p}</span></td>`;
     }).join("");
-    return `<tr class="${i<3?'at-podium':''}"><td class="pl">${i<3?crewDot(r.name,32):""}${plink(r.name)}</td>`+
+    return `<tr class="${i<3?'at-podium':''}"><td class="pl">${i<3?crewDot(r.name,72):""}${plink(r.name)}</td>`+
            `<td class="tt">${titles||''}</td>${cells}</tr>`;
   }).join("");
   document.getElementById("alltime-table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
@@ -3888,8 +3853,7 @@ async function loadTens(){
   TENS_DONE = all.whole;
   document.getElementById("tens-note").textContent = all.said;
   buildTOTS(all.tours, all.perf, "at-xi");
-  const T = tensOf(all.tours, all.perf);
-  el.innerHTML = T.clubsCard + T.landsCard + T.starsCard + T.goalsCard + T.assistsCard + T.bothCard;
+  el.innerHTML = tensOf(all.tours, all.perf);
   paintFaces(el); paintCrests(el);
 }
 function tensOf(tours, perf){
@@ -3916,20 +3880,19 @@ function tensOf(tours, perf){
   const stars = ball.all.sort(ball.cmp).map(p=>({name:p.name, club:bestClubOf(p.cl), points:p.points, wins:p.g[0], apps:p.apps}));
   const M = Object.values(men);
   const most = k => M.filter(m=>m[k]>0).sort((a,b)=> b[k]-a[k] || b.tot-a.tot || a.name.localeCompare(b.name));
-  const won = s => `${many(s.wins,"title")} in ${many(s.apps,"tournament")}`;
+  const won = s => `${many(s.wins,"title")} \u00b7 ${nf(s.apps)} played`;
   const list = (head, sub, rows, face, val, line) => !rows.length ? "" : `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
     rows.slice(0,10).map((r,i)=>`<li class="${i<3?"lead":""}"><span class="tn-r">${rankMark(i+1)}</span>`+
-      `<span class="tn-p">${i>2 ? "" : face ? faceSlot(r.name, 34, r.club)
-        : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:32px;height:32px"></span>`}</span>`+
+      `<span class="tn-p">${i>2 ? "" : face ? faceSlot(r.name, 72, r.club)
+        : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:64px;height:64px"></span>`}</span>`+
       `<span class="tn-w"><b>${r.name}</b><small>${line(r)}</small></span><span class="tn-v">${val(r)}</span></li>`).join("")}</ol></div>`;
-  const clubs = sides.filter(s=>!isLand(s));
-  return { clubs,
-    clubsCard: list("Clubs", "by points won", clubs, false, r=>nf(r.points), won),
-    landsCard: list("National teams", "by points won", sides.filter(isLand), false, r=>nf(r.points), won),
-    starsCard: list("Footballers", "by the points their teams won", stars, true, r=>nf(r.points), won),
-    goalsCard: list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.club),
-    assistsCard: list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.club),
-    bothCard: list("Goals and assists", "in the performances on record", most("tot"), true, r=>r.tot, r=>`${many(r.g,"goal")}, ${many(r.a,"assist")}`) };
+  return [
+    list("Clubs", "by points won", sides.filter(s=>!isLand(s)), false, r=>nf(r.points), won),
+    list("National teams", "by points won", sides.filter(isLand), false, r=>nf(r.points), won),
+    list("Footballers", "by the points their teams won", stars, true, r=>nf(r.points), won),
+    list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.club),
+    list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.club),
+    list("Goals and assists", "in the performances on record", most("tot"), true, r=>r.tot, r=>`${many(r.g,"goal")}, ${many(r.a,"assist")}`) ].join("");
 }
 function tournKey(d){ const p=(d||"").split(".").map(x=>parseInt(x,10)); return (p[2]||0)*10000+(p[1]||0)*100+(p[0]||0); }
 function renderTournaments(list, target="tourns", opts={}){
@@ -4756,8 +4719,7 @@ async function loadSeason(year){
   setSpChamp(rows[0] && rows[0].nick);
   /* the same man the history card names: the captain of this season's
      eleven, not whoever scored most */
-  const cap = elevenOf(playedTourns, data.scorers||[]).captain;
-  setSpPots(cap && cap.name, cap && bestClubOf(cap.cl));
+  setSpPots(elevenOf(playedTourns, data.scorers||[]).potsLine);
 }
 /* The tournaments of the season on show, and the two filters over them.
    They were a page of their own with their own globals; a season page can
@@ -4799,15 +4761,9 @@ function spDrawTourns(){
 function setSpChamp(nick){
   const ok = nick && nick!=="?";
   document.getElementById("sp-champ").textContent = ok ? nick : "-";
-  document.getElementById("sp-champ-pic").innerHTML = ok ? crewDot(nick, 72) : "";
 }
-/* The photograph waits for his club: two men can share a name, and the
-   club is what says which of them this is. */
-function setSpPots(val, club){
+function setSpPots(val){
   const ok = val && val!=="-" && val!=="?";
-  const pic = document.getElementById("sp-pots-pic");
-  pic.innerHTML = (ok && club) ? faceSlot(val, 72, club) : "";
-  paintFaces(pic);
   document.getElementById("sp-pots").textContent = ok ? val : "-";
   document.getElementById("sp-pots-card").hidden = !ok;
 }
@@ -4884,18 +4840,10 @@ async function drawCareer(nick){
   const tours = all.tours.map(t=>({...t, teams:t.teams.filter(tm=>his(tm.by))})).filter(t=>t.teams.length);
   const perf = all.perf.filter(s=>his(s.by));
   if(!tours.length){ plain(`${esc0(nick)} has played no tournament since ${all.since}, when they were first written down one by one.`); return; }
-  const T = tensOf(tours, perf);
-  const fins = c => c.g.slice(0,3).map((n,k)=> n?`${n}\u00d7<span class="rk rk-${k+1}">${k+1}</span>`:"").filter(Boolean).join(" \u00b7 ") || "\u2014";
   box.innerHTML = head("ALL SEASONS","Winning Eleven",`His best eleven from ${nf(tours.length)} tournament${tours.length===1?"":"s"} since ${all.since}.`)
     + `<div id="pp-xi"></div><div class="xi-list" id="pp-xi-list"></div>`
-    + (T.clubs.length ? head("ALL SEASONS","Best Clubs","The ten he has won most points with.")
-      + `<div class="table-card"><table><thead><tr><th class="name">Club</th><th>Pts</th><th>Played</th><th class="club-fins-h">Podiums</th></tr></thead><tbody>`
-      /* The three he won most with carry their badge at its full size, and
-         the rest are named in words. */
-      + T.clubs.slice(0,10).map((c,i)=>`<tr class="${i<3?'club-podium':''}"><td class="name-cell"><span class="nm">${i<3?crestImg(c.club,64,"inline"):""}${c.name}</span></td><td class="pts">${nf(c.points)}</td><td>${c.apps}</td><td class="club-fins">${fins(c)}</td></tr>`).join("")
-      + `</tbody></table></div>` : "")
-    + head("ALL SEASONS","Best Players","Who has done most for him, and for which country.")
-    + `<div class="tens">${T.starsCard}${T.bothCard}${T.landsCard}</div>`;
+    + head("ALL SEASONS","Top Tens","His best clubs, countries and footballers.")
+    + `<div class="tens">${tensOf(tours, perf)}</div>`;
   buildTOTS(tours, perf, "pp-xi");
   paintFaces(box); paintCrests(box);
 }
@@ -6234,7 +6182,7 @@ function renderCompChips(id, sel, onToggle){
   /* A face on the chip, as everywhere else a competitor is named: the
      draw is the one place on the site that named men and showed none of
      them. */
-  c.innerHTML = ACTIVE.map(n=>`<button type="button" class="comp-chip${sel.has(n)?" sel":""}" data-n="${n.replace(/"/g,"&quot;")}">${crewDot(n,22)}<span>${n}</span></button>`).join("");
+  c.innerHTML = ACTIVE.map(n=>`<button type="button" class="comp-chip${sel.has(n)?" sel":""}" data-level="row" data-n="${n.replace(/"/g,"&quot;")}">${crewDot(n,72)}<span>${n}</span></button>`).join("");
   c.querySelectorAll(".comp-chip").forEach(b=>b.addEventListener("click",()=>{ const n=b.dataset.n; sel.has(n)?sel.delete(n):sel.add(n); onToggle(); }));
 }
 // pick order
@@ -6244,7 +6192,7 @@ function refreshOrder(){
   drawArm("ordDraw", ACTIVE.length>0, "The competitors did not load yet");
   const chosen=ACTIVE.filter(n=>orderSel.has(n));
   const prev=document.getElementById("orderPreview");
-  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Order &amp; lottery balls</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span>${crewDot(n,24)}<span class="prev-name">${n}</span><span class="ord-balls">${i+1} ${i+1===1?"ball":"balls"}</span></div>`).join("")) : "";
+  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Order &amp; lottery balls</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span><span class="prev-name">${n}</span><span class="ord-balls">${i+1} ${i+1===1?"ball":"balls"}</span></div>`).join("")) : "";
 }
 function drawOrder(){
   const comps=ACTIVE.filter(n=>orderSel.has(n));
@@ -6257,7 +6205,7 @@ function drawOrder(){
   const K=comps.length,total=K*(K+1)/2, pool=ordShuffle(Array.from({length:total},(_,i)=>i+1));
   let idx=0; const draws=comps.map((name,i)=>{ const count=i+1; const balls=pool.slice(idx,idx+count).sort((a,b)=>a-b); idx+=count; return {name,count,balls,min:Math.min.apply(null,balls)}; });
   const order=draws.slice().sort((a,b)=>a.min-b.min);
-  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">Pick order <span>Lowest number picks first.</span></div>`+order.map((d,p)=>`<div class="ord-pick"><span class="ord-pos">${p+1}</span>${crewDot(d.name,28)}<span class="ord-pick-name">${d.name}</span><span class="ord-balls-out">${d.balls.map(b=>`<span class="oball${b===d.min?" min":""}">${b}</span>`).join("")}</span></div>`).join("");
+  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">Pick order <span>Lowest number picks first.</span></div>`+order.map((d,p)=>`<div class="ord-pick"><span class="ord-pos">${p+1}</span><span class="ord-pick-name">${d.name}</span><span class="ord-balls-out">${d.balls.map(b=>`<span class="oball${b===d.min?" min":""}">${b}</span>`).join("")}</span></div>`).join("");
 }
 // pairs
 const pairsSel=new Set();
@@ -6266,7 +6214,7 @@ function refreshPairs(){
   drawArm("pairDraw", ACTIVE.length>0, "The competitors did not load yet");
   const chosen=ACTIVE.filter(n=>pairsSel.has(n));
   const prev=document.getElementById("pairsPreview");
-  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Pots</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span>${crewDot(n,24)}<span class="prev-name">${n}</span><span class="ord-pot ${i<2?"p1":"p2"}">Pot ${i<2?1:2}</span></div>`).join("")+(chosen.length!==4?`<div class="prev-note">Pick exactly four competitors.</div>`:"")) : "";
+  if(prev) prev.innerHTML = chosen.length ? (`<div class="prev-lab">Pots</div>`+chosen.map((n,i)=>`<div class="prev-row"><span class="ord-rank">${i+1}</span><span class="prev-name">${n}</span><span class="ord-pot ${i<2?"p1":"p2"}">Pot ${i<2?1:2}</span></div>`).join("")+(chosen.length!==4?`<div class="prev-note">Pick exactly four competitors.</div>`:"")) : "";
 }
 function drawPairs(){
   const chosen=ACTIVE.filter(n=>pairsSel.has(n));
@@ -6275,7 +6223,7 @@ function drawPairs(){
   if(chosen.length!==4){ res.innerHTML=`<div class="ord-empty">Select exactly four competitors.</div>`; return; }
   const pot1=[chosen[0],chosen[1]], pot2=ordShuffle([chosen[2],chosen[3]]);
   const pairs=[[pot1[0],pot2[0]],[pot1[1],pot2[1]]];
-  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">The pairs</div><div class="pair-out">`+pairs.map(pr=>`<div class="pair-card"><span class="pair-a">${crewDot(pr[0],26)}${pr[0]}</span><span class="pair-amp">+</span><span class="pair-b">${crewDot(pr[1],26)}${pr[1]}</span></div>`).join(`<div class="pair-vs">vs</div>`)+`</div>`;
+  res.innerHTML=`<div class="draw-sub" style="margin:26px 0 14px">The pairs</div><div class="pair-out">`+pairs.map(pr=>`<div class="pair-card"><span class="pair-a">${pr[0]}</span><span class="pair-amp">+</span><span class="pair-b">${pr[1]}</span></div>`).join(`<div class="pair-vs">vs</div>`)+`</div>`;
 }
 let TOURN_POOL=[], TOURN_STATE="loading";
 function renderTournPool(){
