@@ -74,7 +74,10 @@ const srv = await new Promise(r => {
 const br = await chromium.launch({ args: ['--no-sandbox'] });
 const pg = await br.newPage();
 /* the parser the page loads from a CDN nothing here can reach */
-const PAPA = join(ROOT, '..', 'work', 'node_modules', 'papaparse', 'papaparse.min.js');
+/* As in fake-sheet.mjs: PAPA_PATH for a machine without the sibling
+   folder this was written beside. */
+const PAPA = process.env.PAPA_PATH ||
+  join(ROOT, '..', 'work', 'node_modules', 'papaparse', 'papaparse.min.js');
 await pg.route('**/cdnjs.cloudflare.com/**', route => route.fulfill({
   status: 200, contentType: 'application/javascript',
   body: existsSync(PAPA) ? readFileSync(PAPA, 'utf8') : '' }));

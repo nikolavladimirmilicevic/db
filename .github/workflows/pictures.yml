@@ -28,6 +28,10 @@ jobs:
     timeout-minutes: 45
     env:
       TTNY_DIR: ${{ github.workspace }}/ttny
+      # The checks serve this in place of the copy the page fetches from a
+      # CDN, and look for it in a folder that only exists on the machine
+      # they were written on.
+      PAPA_PATH: /tmp/pw/node_modules/papaparse/papaparse.min.js
     steps:
       - uses: actions/checkout@v4
 
@@ -58,7 +62,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq librsvg2-bin
           pip install --quiet pillow cairosvg
-          npm install --prefix /tmp/pw --no-save --no-package-lock playwright@1.64.0
+          npm install --prefix /tmp/pw --no-save --no-package-lock playwright@1.64.0 papaparse@5.4.1
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
 
       - name: Read the sheet

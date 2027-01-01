@@ -22,7 +22,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const PAPA = join(HERE, '..', '..', 'work', 'node_modules', 'papaparse', 'papaparse.min.js');
+/* Papaparse, to stand in for the copy the page fetches from a CDN. It
+   sits in a sibling folder on the machine this was written on and
+   wherever PAPA_PATH says on a machine that does not have that folder,
+   such as a GitHub runner, where the job npm installs it. */
+function papaPath(...fallback) {
+  return process.env.PAPA_PATH || join(...fallback);
+}
+const PAPA = papaPath(HERE, '..', '..', 'work', 'node_modules', 'papaparse', 'papaparse.min.js');
 
 export const CREW = ['Mili', 'Nino', 'Golranče', 'Peđa'];
 

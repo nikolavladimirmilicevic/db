@@ -4129,3 +4129,11 @@ was written on, while the checks themselves read `PLAYWRIGHT_PATH`. The job
 installs Playwright somewhere else, so `check.mjs` got as far as loading
 `clipping.mjs` and stopped. All of them read the variable now and keep the
 old path as the fallback.
+
+And the same shape of problem once more, one step later: the checks serve
+Papaparse to the page in place of the CDN copy, out of a `work/` folder
+beside this repository that exists on no other machine. `PAPA_PATH` says
+where it is, the job npm installs it next to Playwright, and the old path
+stays as the fallback. The rule this job keeps teaching: anything the
+tools read from outside the repository needs a variable, because the
+runner has nothing but the repository.
