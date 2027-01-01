@@ -346,7 +346,11 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
    dot, so their rows are taller to hold it. A face in every row made the
    table a column of thumbnails in which the top did not look like the
    top. */
-.perf tbody tr.perf-podium td{padding-top:17px;padding-bottom:17px}
+/* 72, as in the live strip: the whole of a 150px photograph on a phone
+   that draws two pixels for one. */
+.perf tbody tr.perf-podium td{padding-top:11px;padding-bottom:11px}
+.perf tbody tr.perf-podium .pn{font-size:16px}
+.perf tbody tr.perf-podium .pc{font-size:12px}
 /* Everything from fourth place down is the tail of the list: shorter rows
    and quieter text, so the three at the top are the three at the top at a
    glance and not merely the ones with photographs. */
@@ -358,19 +362,21 @@ footer .foot-id{display:flex;align-items:center;gap:14px;min-width:0}
    theirs, so the column still reads down one edge. As padding rather than
    a spacer in the cell: the words sit in a block of their own, so an
    inline spacer before it simply took a line to itself and moved nothing.
-   22 of padding, 44 of photograph and the 12 between them. */
-.perf tbody tr:not(.perf-podium) td.perf-name{padding-left:79px}
+   22 of padding, 72 of photograph and the 22 between them. */
+.perf tbody tr:not(.perf-podium) td.perf-name{padding-left:116px}
 /* On a phone the cell is most of the screen, so the photograph comes down
-   to 34 and the indent with it: 14 of padding, 34 of photograph, 9 between.
+   to 56 and the indent with it: 14 of padding, 56 of photograph, 16 between.
    The three at the top still carry one, which is the point of them. */
 @media(max-width:560px){
   .perf td.perf-name{padding-left:14px}
   .perf thead th.name{padding-left:14px}
-  .perf-name .face{width:34px!important;height:34px!important}
-  .perf-name:has(.face){gap:10px}
-  .perf tbody tr:not(.perf-podium) td.perf-name{padding-left:58px}
+  .perf-name .face{width:56px!important;height:56px!important}
+  .perf tbody tr:not(.perf-podium) td.perf-name{padding-left:86px}
 }
-.perf-name:has(.face){display:flex;align-items:center;gap:13px}
+/* Still a table cell, not a flex box: a cell that stops being one draws
+   its bottom rule a pixel off from the rest of the row. */
+.perf-name .face{margin-right:22px}
+.perf-name:has(.face) .perf-who{display:inline-block;vertical-align:middle;max-width:calc(100% - 96px)}
 .perf-name:has(.face) .pn{display:block}
 .perf-name .pn{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;display:block}
 .perf-name .pc{font-size:11px;color:var(--muted)}
@@ -1313,30 +1319,30 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    start where their names start rather than where their badges would. */
 /* The three with a badge sit in a taller row: the badge is the point of
    them and 15px of padding left it crowded against the rule above. */
-#pp-season tr.club-podium td{padding-top:22px;padding-bottom:22px}
-#pp-season tr.club-podium .name-cell .nm{font-size:15px}
+#pp-season tr.club-podium td{padding-top:12px;padding-bottom:12px}
+#pp-season tr.club-podium .name-cell .nm{font-size:16px}
+#pp-season .name-cell .nm{gap:20px}
+#pp-season .tens{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 /* and the same below the third club: shorter, quieter, a tail */
 #pp-season tr:not(.club-podium) td{padding-top:6px;padding-bottom:6px;font-size:12.5px}
 #pp-season tr:not(.club-podium) .name-cell .nm{font-size:12.5px;font-weight:500;color:var(--silver)}
-#pp-season tr:not(.club-podium) .name-cell .nm::before{content:"";display:inline-block;width:30px;flex:none}
-/* On the narrowest phone the badge and its spacer were enough to push the
-   table past the screen, so both come down together and the column stays
-   in line. */
-@media(max-width:430px){
-  #pp-season .name-cell .crest-slot{width:20px!important;height:20px!important}
-  #pp-season tr:not(.club-podium) .name-cell .nm::before{width:20px}
-  #pp-season .name-cell .nm{gap:6px}
+#pp-season tr:not(.club-podium) .name-cell .nm::before{content:"";display:inline-block;width:64px;flex:none}
+/* A phone gives the podium counts up and keeps the badge. */
+@media(max-width:560px){
+  #pp-season .club-fins,#pp-season .club-fins-h{display:none}
+  #pp-season .name-cell .crest-slot{width:44px!important;height:44px!important;margin-right:0}
+  #pp-season tr:not(.club-podium) .name-cell .nm::before{width:44px}
+  #pp-season .name-cell .nm{gap:14px}
 }
 /* The badge costs the club column twenty-two pixels, which the narrowest
    phone does not have to spare in a table of four columns. */
 @media(max-width:430px){.name-cell .crest-slot{width:14px!important;height:14px!important;margin-right:3px}}
 /* On the narrowest phone there is no room for it at all: four columns and
    a club name already fill the line, so the badge stands down there. */
-/* At 360 and under the badge and the space kept for it both go, or the
-   table cannot fit its own column names. */
 @media(max-width:360px){
-  #pp-season .name-cell .crest-slot{display:none}
-  #pp-season tr:not(.club-podium) .name-cell .nm::before{display:none}
+  #pp-season .name-cell .crest-slot{width:32px!important;height:32px!important}
+  #pp-season tr:not(.club-podium) .name-cell .nm::before{width:32px}
+  #pp-season .name-cell .nm{gap:10px}
 }
 #draw-page .row .badge.has-crest{background:transparent!important;padding:0;
  display:inline-flex;align-items:center;justify-content:center}
@@ -1628,6 +1634,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   table.raw.even th,table.raw.even td{padding-left:2px;padding-right:2px}
 }
 @media(max-width:360px){.ov-row{grid-template-columns:14px minmax(0,1fr) 44px}.ov-row .ov-bar{display:none}.ten{padding:16px 14px 8px}.ten .tn-w b,.ten .lead b{white-space:normal;font-size:12.5px}.ov-pitch .xi-player{width:52px}.ov-pitch .xi-nm{font-size:9px}}
+@media(max-width:560px){.perf-name .face{margin-right:16px}.perf-name:has(.face) .perf-who{max-width:calc(100% - 74px)}}
 </style>
 </head>
 <body>
@@ -1641,13 +1648,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
     <a class="brand" href="#top"><img class="brand-logo" src="logo.png" alt="Deaf Boys" fetchpriority="high"></a>
     <nav>
       <a href="#season" data-page="season-page">Current Season</a>
-      <span class="nav-item"><a href="#squad" data-page="p-squad">Squad</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the competitors" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-squad"></div></span>
-      <a href="#h2h" data-page="p-h2h">H2H</a>
       <span class="nav-item"><a href="#history" data-page="p-history">History</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the seasons" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-history"></div></span>
       <a href="#alltime" data-page="p-alltime">All-Time</a>
-      <a href="#gallery" data-page="p-gallery">Gallery</a>
+      <span class="nav-item"><a href="#squad" data-page="p-squad">Squad</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Show the competitors" onclick="toggleSub(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="submenu" id="sub-squad"></div></span>
+      <a href="#h2h" data-page="p-h2h">H2H</a>
       <a href="#draw" data-page="draw-page">Draws</a>
       <a href="#tactics" data-page="tactics-page">Tactics</a>
+      <a href="#gallery" data-page="p-gallery">Gallery</a>
     </nav>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="refresh-btn" id="refresh-btn" aria-label="Refresh data" title="Refresh data" onclick="hardRefresh(this)"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><polyline points="20 5 20 11 14 11"/></svg></button>
@@ -1721,11 +1728,11 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 
     <div class="ov-block b-more">
       <div class="ov-b-head">Everything else <span>the rest of the league</span></div>
-      <a class="ov-tile" href="#h2h"><b>Head to Head</b><span>two of them, side by side</span></a>
       <a class="ov-tile" href="#alltime"><b>All-Time</b><span id="ov-alltime">final placings since 2017</span></a>
-      <a class="ov-tile" href="#gallery"><b>Gallery</b><span id="ov-gallery">moments from the crew</span></a>
+      <a class="ov-tile" href="#h2h"><b>Head to Head</b><span>two of them, side by side</span></a>
       <a class="ov-tile" href="#draw"><b>Draws</b><span>order, pairs, groups</span></a>
       <a class="ov-tile" href="#tactics"><b>Tactics</b><span id="ov-tactics">PES 21 game plans</span></a>
+      <a class="ov-tile" href="#gallery"><b>Gallery</b><span id="ov-gallery">moments from the crew</span></a>
     </div>
   </div>
 </section>
@@ -2494,7 +2501,7 @@ function renderScorers(list, target="scorers", opts={}){
     <tr class="${i<3?'perf-podium':''}">
       <td class="pos ${i<3?'p'+(i+1):''}">${rankMark(i+1)}</td>
       ${d?`<td class="perf-date-c hide">${enDate(s.date)}</td>`:""}
-      <td class="perf-name">${i<3?faceSlot(s.player,44,s.club):""}<span class="perf-who"><span class="pn">${s.player}</span><span class="pc">${s.club}</span></span></td>
+      <td class="perf-name">${i<3?faceSlot(s.player,72,s.club):""}<span class="perf-who"><span class="pn">${s.player}</span><span class="pc">${s.club}</span></span></td>
       <td class="perf-by hide">${plinkList(s.by)}</td>
       <td class="hide">${s.g}</td>
       <td class="hide">${s.a}</td>
@@ -3840,38 +3847,46 @@ function renderAllTime(data){
    their finishes earned, the reading that picks the team of the season;
    goals and assists are simply counted. Every season's tabs are needed, so
    this waits until somebody opens the page. */
-let TENS_DONE = false, TENS_BUSY = false;
+let TENS_DONE = false, TENS_BUSY = false, LANDS = null;
+async function allSeasons(){
+  const years = Object.keys(SEASON_GIDS).sort();
+  const got = (await Promise.all([
+    LANDS || fetch("crests/nations.txt").then(r=>r.ok?r.text():"").then(x=>{
+      if(x.trim()) LANDS = new Set(x.trim().split(";").map(p=>normTr(p.split("|")[0]))); }).catch(()=>{}),
+    ...years.map(y=>seasonData(y,true).catch(()=>null))
+  ])).slice(1).filter(d=>d && d.tournaments.length);
+  if(!got.length || !LANDS) return null;
+  return { whole: got.length === years.length,
+    said: got.length === years.length ? `every tournament since ${years[0]}` : `${got.length} of ${years.length} seasons loaded`,
+    since: years[0],
+    tours: [].concat(...got.map(d=>d.tournaments.filter(t=>!t.upcoming))),
+    perf: [].concat(...got.map(d=>d.scorers)) };
+}
 async function loadTens(){
   const el = document.getElementById("tens"); if(!el || TENS_DONE || TENS_BUSY) return;
   TENS_BUSY = true;
   const xi = document.getElementById("at-xi");
   xi.innerHTML = `<div class="loading-cell">Picking from every season&hellip;</div>`;
   el.innerHTML = `<div class="loading-cell">Adding up every season&hellip;</div>`;
-  const years = Object.keys(SEASON_GIDS).sort();
-  let lands = null;
-  const got = (await Promise.all([
-    fetch("crests/nations.txt").then(r=>r.ok?r.text():"").then(x=>{
-      if(x.trim()) lands = new Set(x.trim().split(";").map(p=>normTr(p.split("|")[0]))); }).catch(()=>{}),
-    ...years.map(y=>seasonData(y,true).catch(()=>null))
-  ])).slice(1).filter(d=>d && d.tournaments.length);
+  const all = await allSeasons();
   TENS_BUSY = false;
-  if(!got.length || !lands){
+  if(!all){
     el.innerHTML = `<div class="loading-cell">Could not add up the seasons. ${RETRY}</div>`; xi.innerHTML = el.innerHTML; return; }
-  TENS_DONE = got.length === years.length;
-  const note = document.getElementById("tens-note");
-  if(note) note.textContent = TENS_DONE ? `every tournament since ${years[0]}`
-    : `${got.length} of ${years.length} seasons loaded`;
-  drawTens(el, [].concat(...got.map(d=>d.tournaments.filter(t=>!t.upcoming))),
-               [].concat(...got.map(d=>d.scorers)), lands);
+  TENS_DONE = all.whole;
+  document.getElementById("tens-note").textContent = all.said;
+  buildTOTS(all.tours, all.perf, "at-xi");
+  const T = tensOf(all.tours, all.perf);
+  el.innerHTML = T.clubsCard + T.landsCard + T.starsCard + T.goalsCard + T.assistsCard + T.bothCard;
+  paintFaces(el); paintCrests(el);
 }
-function drawTens(el, tours, perf, lands){
+function tensOf(tours, perf){
   const many = (n,w) => `${nf(n)} ${w}${n===1?"":"s"}`;
   const byClub = {}, men = {};
   tours.forEach(t=>t.teams.forEach(tm=>{
     if(tm.place==null) return;
     const k = clubKey(tm.club) || normTr(tm.club);
-    const c = byClub[k] = byClub[k] || {name:tm.club, club:tm.club, points:0, wins:0, apps:0};
-    c.points += tm.points||0; c.apps++; if(tm.place===1) c.wins++;
+    const c = byClub[k] = byClub[k] || {name:tm.club, club:tm.club, points:0, wins:0, apps:0, g:[0,0,0,0,0,0,0,0]};
+    c.points += tm.points||0; c.apps++; if(tm.place===1) c.wins++; if(tm.place<=8) c.g[tm.place-1]++;
   }));
   perf.forEach(s=>{
     const k = normTr(s.player);
@@ -3883,27 +3898,25 @@ function drawTens(el, tours, perf, lands){
   Object.values(men).forEach(m=>{ m.club = Object.keys(m.cl).sort((a,b)=>m.cl[b]-m.cl[a])[0]||""; });
   const cups = (a,b)=> b.points-a.points || b.wins-a.wins || a.apps-b.apps || a.name.localeCompare(b.name);
   const sides = Object.values(byClub).sort(cups);
-  const isLand = s => lands.has(normTr(s.name));
+  const isLand = s => LANDS.has(normTr(s.name));
   const ball = elevenOf(tours, perf);
   const stars = ball.all.sort(ball.cmp).map(p=>({name:p.name, club:bestClubOf(p.cl), points:p.points, wins:p.g[0], apps:p.apps}));
   const M = Object.values(men);
   const most = k => M.filter(m=>m[k]>0).sort((a,b)=> b[k]-a[k] || b.tot-a.tot || a.name.localeCompare(b.name));
   const won = s => `${many(s.wins,"title")} in ${many(s.apps,"tournament")}`;
-  const list = (head, sub, rows, face, val, line) => `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
+  const list = (head, sub, rows, face, val, line) => !rows.length ? "" : `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
     rows.slice(0,10).map((r,i)=>`<li class="${i<3?"lead":""}"><span class="tn-r">${rankMark(i+1)}</span>`+
       `<span class="tn-p">${i>2 ? "" : face ? faceSlot(r.name, 34, r.club)
         : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:32px;height:32px"></span>`}</span>`+
       `<span class="tn-w"><b>${r.name}</b><small>${line(r)}</small></span><span class="tn-v">${val(r)}</span></li>`).join("")}</ol></div>`;
-  buildTOTS(tours, perf, "at-xi");
-  el.innerHTML = [
-    list("Clubs", "by points won", sides.filter(s=>!isLand(s)), false, r=>nf(r.points), won),
-    list("National teams", "by points won", sides.filter(isLand), false, r=>nf(r.points), won),
-    list("Footballers", "by the points their teams won", stars, true, r=>nf(r.points), won),
-    list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.club),
-    list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.club),
-    list("Goals and assists", "the two together", most("tot"), true, r=>r.tot, r=>`${many(r.g,"goal")}, ${many(r.a,"assist")}`)
-  ].join("");
-  paintFaces(el); paintCrests(el);
+  const clubs = sides.filter(s=>!isLand(s));
+  return { clubs,
+    clubsCard: list("Clubs", "by points won", clubs, false, r=>nf(r.points), won),
+    landsCard: list("National teams", "by points won", sides.filter(isLand), false, r=>nf(r.points), won),
+    starsCard: list("Footballers", "by the points their teams won", stars, true, r=>nf(r.points), won),
+    goalsCard: list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.club),
+    assistsCard: list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.club),
+    bothCard: list("Goals and assists", "in the performances on record", most("tot"), true, r=>r.tot, r=>`${many(r.g,"goal")}, ${many(r.a,"assist")}`) };
 }
 function tournKey(d){ const p=(d||"").split(".").map(x=>parseInt(x,10)); return (p[2]||0)*10000+(p[1]||0)*100+(p[0]||0); }
 function renderTournaments(list, target="tourns", opts={}){
@@ -4829,74 +4842,39 @@ function renderPlayer(nick){
   document.getElementById("pp-trophies").closest("section").hidden = !titles;
   document.getElementById("pp-trophies").innerHTML = titles>0 ? T.repeat(titles) : "";
   document.getElementById("pp-trophy-sub").textContent = titles===1 ? "One league title." : (titles ? titles+" league titles." : "No league titles yet.");
-  // this season: clubs used + footballers fielded (from current tournaments)
-  const inTeam=(by,n)=>(by||"").split(" + ").map(x=>x.trim()).includes(n);
-  const myT=(CUR_TOURNAMENTS||[]).filter(t=>t.teams.some(tm=>inTeam(tm.by,nick)));
-  const clubs={};
-  myT.forEach(t=>{ const tm=t.teams.find(x=>inTeam(x.by,nick)); if(!tm) return; const pl=tm.place, pts=tm.points||0;
-    const c=tm.club||"?"; (clubs[c]=clubs[c]||{n:0,pts:0,g:[0,0,0,0,0,0,0,0]}); clubs[c].n++; clubs[c].pts+=pts; if(pl>=1&&pl<=8) clubs[c].g[pl-1]++; });
-  const clubArr=Object.entries(clubs).map(([c,v])=>({c,...v})).sort((a,b)=>{ if(b.pts!==a.pts) return b.pts-a.pts; for(let i=0;i<8;i++){ if(b.g[i]!==a.g[i]) return b.g[i]-a.g[i]; } return b.n-a.n; });
-  // ===== Winning Eleven =====
-  const nn = str => (str||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
-  const POS={}, RAT={};
-  (CUR_TOURNAMENTS||[]).forEach(t=>(t.allBest||[].concat(...t.teams.map(tm=>tm.best||[]))).forEach(b=>{ if(!b||!b.name||!b.pos) return; const k=nn(b.name); if(!POS[k]) POS[k]=b.pos; const rr=parseFloat(b.rating); if(!isNaN(rr)&&(RAT[k]==null||rr>RAT[k])) RAT[k]=rr; }));
-  const tpSorted=[...(SCORERS_LIST||[])].sort((a,b)=>b.tot-a.tot), tpRank={};
-  tpSorted.forEach((e,i)=>{ if(!inTeam(e.by,nick)) return; const k=nn(e.player); if(tpRank[k]==null) tpRank[k]=i+1; });
-  const mine=[];
-  (CUR_TOURNAMENTS||[]).forEach(t=>{ const tm=t.teams.find(x=>inTeam(x.by,nick)); if(!tm) return; mine.push({date:t.date, club:tm.club, place:tm.place, points:tm.points||0, best:tm.best||[], perf:[]}); });
-  tpSorted.forEach(e=>{ if(!inTeam(e.by,nick)) return; const club=nn(e.club), ed=tournKey(e.date);
-    let bt=null, bd=Infinity; mine.forEach(t=>{ if(nn(t.club)!==club) return; const d=Math.abs(tournKey(t.date)-ed); if(d<bd){ bd=d; bt=t; } });
-    if(bt) bt.perf.push(e.player); });
-  const agg={};
-  mine.forEach(t=>{
-    const names=new Set();
-    t.best.forEach(b=>{ if(b&&b.name&&b.pos) names.add(b.name); });
-    (t.perf||[]).forEach(n=>names.add(n));
-    names.forEach(name=>{ const k=nn(name); const pos=POS[k]; if(!pos) return;
-      const a=agg[k]=agg[k]||{name, pos, points:0, g:[0,0,0,0,0,0,0,0], apps:0, rating:RAT[k]||0, tp:(tpRank[k]!=null?tpRank[k]:Infinity), cl:{}};
-      a.points+=t.points; a.apps++; if(t.place>=1&&t.place<=8) a.g[t.place-1]++; xiClubStat(a, t.club, t.points, t.place); });
-  });
-  const cmp=(a,b)=>{ if(b.points!==a.points) return b.points-a.points; for(let i=0;i<8;i++){ if(b.g[i]!==a.g[i]) return b.g[i]-a.g[i]; } if(b.apps!==a.apps) return b.apps-a.apps; if(a.tp!==b.tp) return a.tp-b.tp; return b.rating-a.rating; };
-  const byPos={GK:[],DF:[],MF:[],FW:[]};
-  Object.values(agg).forEach(p=>{ if(byPos[p.pos]) byPos[p.pos].push(p); });
-  Object.values(byPos).forEach(l=>l.sort(cmp));
-  const xi=[]; const take=(pos,n)=>{ for(let i=0;i<n && byPos[pos].length;i++) xi.push({...byPos[pos].shift(), slot:pos}); };
-  take("GK",1); take("DF",3); take("MF",3); take("FW",1);
-  const maxP={DF:5,MF:5,FW:3};
-  while(xi.length<11){ const c={DF:0,MF:0,FW:0}; xi.forEach(p=>{ if(c[p.slot]!=null) c[p.slot]++; });
-    let cands=[]; ["DF","MF","FW"].forEach(pos=>{ if(byPos[pos].length && c[pos]<maxP[pos]) cands.push(byPos[pos][0]); });
-    if(!cands.length) break; cands.sort(cmp); const pick=cands[0]; xi.push({...byPos[pick.pos].shift(), slot:pick.pos}); }
-  const XR=xiRows(xi,cmp), formation=XR.formation;
-  const ordArr=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
-  const capKey = xi.length ? nn([...xi].sort(cmp)[0].name) : "";
-  const dot=(p)=>{ const fins=p.g.map((n,i)=> n?`${n}\u00d7${ordArr[i]}`:"").filter(Boolean).join(", ");
-    const isCap = nn(p.name)===capKey;
-    p.club=bestClubOf(p.cl);
-    const tip=`${isCap?"(C) ":""}${p.prim||PES_PLAIN[p.slot]||p.slot}${(p.pes&&p.prim&&p.pes!==p.prim)?" \u00b7 drawn at "+p.pes:""}${p.club?" \u00b7 "+p.club:""}${p.rating?" \u00b7 "+ratOne(p.rating):""} \u00b7 ${nf(p.points)} pts \u00b7 ${p.apps} app${p.apps===1?'':'s'}${fins?" \u00b7 "+fins:""}${p.tp<Infinity?" \u00b7 TP #"+p.tp:""}`;
-    return xiDotHtml(p, isCap, tip); };
-  let seasonHtml="";
-  if(xi.length) seasonHtml += `<div class="sec-head"><div class="idx">THIS SEASON</div><div class="sec-title"><h2>Winning Eleven</h2><p>Best XI by points won, finishes and performances \u00b7 ${formation}</p></div></div>`
-    + xiPitchHtml(XR, dot);
-  const clubOrd=["1st","2nd","3rd","4th","5th","6th","7th","8th"];
-  if(clubArr.length) seasonHtml += `<div class="sec-head"><div class="idx">CLUBS</div><div class="sec-title"><h2>Clubs This Season</h2><p>Points won, finishes and appearances.</p></div></div>`
-    + `<div class="table-card"><table><thead><tr><th class="name">Club</th><th>Pts</th><th>Used</th><th class="club-fins-h">Finishes</th></tr></thead><tbody>`
-    /* The three clubs a man won most with carry a badge, bigger, and the
-       rest are named in words. A badge on all twelve rows was a column of
-       thumbnails in which the top of the table did not stand out. */
-    + clubArr.map((c,i)=>{ const fins=c.g.map((n,k)=> n?(k<3?`${n}\u00d7<span class="rk rk-${k+1}">${k+1}</span>`:`${n}\u00d7${clubOrd[k]}`):"").filter(Boolean).join(" \u00b7 ")||"\u2014";
-        return `<tr class="${i<3?'club-podium':''}"><td class="name-cell"><span class="nm">${i<3?crestImg(c.c,30,"inline"):""}${c.c}</span></td><td class="pts">${nf(c.pts)}</td><td>${c.n}</td><td class="club-fins">${fins}</td></tr>`; }).join("")
-    + `</tbody></table></div>`;
-  /* Empty here had two causes and one silence: a player who has not turned
-     out this season, and a sheet that never answered. The block simply
-     vanished, leaving the page ending on the trophy cabinet. */
-  if(!seasonHtml){
-    const loaded = typeof LIVE_OK!=="undefined" && (LIVE_OK.scorers || LIVE_OK.tourns);
-    seasonHtml = `<div class="sec-head"><div class="idx">THIS SEASON</div><div class="sec-title"><h2>This Season</h2></div></div><div class="loading-cell">`
-      + (loaded ? `${esc0(nick)} has not played a tournament this season yet.`
-                : `Could not load this season. ${RETRY}`) + `</div>`;
-  }
-  document.getElementById("pp-season").innerHTML = seasonHtml;
-  paintFaces(document.getElementById("pp-season")); paintCrests(document.getElementById("pp-season"));
+  drawCareer(nick);
+}
+/* Everything he has played since the tournaments were written down one by
+   one: his own eleven, the clubs he won most with, and his best men. The
+   same reading as the all-time page, with only his teams in it. */
+async function drawCareer(nick){
+  const box = document.getElementById("pp-season");
+  const head = (idx,h,p) => `<div class="sec-head"><div class="idx">${idx}</div><div class="sec-title"><h2>${h}</h2><p>${p}</p></div></div>`;
+  const plain = txt => { box.innerHTML = head("ALL SEASONS","Winning Eleven","") + `<div class="loading-cell">${txt}</div>`; };
+  /* A redraw as more of the sheet lands keeps what is there until it has
+     something better; only another man starts again from nothing. */
+  if(box.dataset.who !== nick){ box.dataset.who = nick; plain("Adding up every season&hellip;"); }
+  const all = await allSeasons();
+  if(LAST_PLAYER !== nick) return;
+  if(!all){ if(!box.querySelector(".xi-pitch")) plain(`Could not load his seasons. ${RETRY}`); return; }
+  const his = by => String(by||"").split("+").map(x=>x.trim()).includes(nick);
+  const tours = all.tours.map(t=>({...t, teams:t.teams.filter(tm=>his(tm.by))})).filter(t=>t.teams.length);
+  const perf = all.perf.filter(s=>his(s.by));
+  if(!tours.length){ plain(`${esc0(nick)} has played no tournament since ${all.since}, when they were first written down one by one.`); return; }
+  const T = tensOf(tours, perf);
+  const fins = c => c.g.slice(0,3).map((n,k)=> n?`${n}\u00d7<span class="rk rk-${k+1}">${k+1}</span>`:"").filter(Boolean).join(" \u00b7 ") || "\u2014";
+  box.innerHTML = head("ALL SEASONS","Winning Eleven",`His best eleven from ${nf(tours.length)} tournament${tours.length===1?"":"s"} since ${all.since}.`)
+    + `<div id="pp-xi"></div><div class="xi-list" id="pp-xi-list"></div>`
+    + (T.clubs.length ? head("ALL SEASONS","Best Clubs","The ten he has won most points with.")
+      + `<div class="table-card"><table><thead><tr><th class="name">Club</th><th>Pts</th><th>Played</th><th class="club-fins-h">Podiums</th></tr></thead><tbody>`
+      /* The three he won most with carry their badge at its full size, and
+         the rest are named in words. */
+      + T.clubs.slice(0,10).map((c,i)=>`<tr class="${i<3?'club-podium':''}"><td class="name-cell"><span class="nm">${i<3?crestImg(c.club,64,"inline"):""}${c.name}</span></td><td class="pts">${nf(c.points)}</td><td>${c.apps}</td><td class="club-fins">${fins(c)}</td></tr>`).join("")
+      + `</tbody></table></div>` : "")
+    + head("ALL SEASONS","Best Players","Who has done most for him, and for which country.")
+    + `<div class="tens">${T.starsCard}${T.bothCard}${T.landsCard}</div>`;
+  buildTOTS(tours, perf, "pp-xi");
+  paintFaces(box); paintCrests(box);
 }
 function esc0(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 /* Share whatever page is open, by its own address: the phone's own sheet

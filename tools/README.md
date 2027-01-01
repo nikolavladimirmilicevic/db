@@ -4191,3 +4191,10 @@ the season page has every tournament further down, newest first.
 The crew's circles show a head cut for the purpose, `players/<name>-head.webp`,
 not the middle of the wide photograph. `tools/avatars.py` holds where each
 head is and makes them; a new man needs his line there.
+
+A man's own page is about everything he has played, not this season: his
+eleven, his best clubs and his best men, by the same `tensOf` and
+`buildTOTS` the all-time page uses, with only his teams in them. The menu
+runs seasons (this one, then history, then all-time), people, tools,
+pictures. Photographs in the top three performances are 72px and badges of
+a man's top three clubs 64px, which is all the files hold.
