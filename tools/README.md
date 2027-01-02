@@ -4207,8 +4207,7 @@ on the all-time page (badges stop at 64, which is all the files hold). The two c
 photograph wears his initial. Ranked lists of clubs or footballers stop at
 ten; only the elevens are longer.
 
-The club beside a footballer is always the one he won most points with in
-the tournaments being added up: `bestClubOf`, for the elevens and the tens
-alike, and on a competitor's page from that competitor's teams only. The
-goals and assists lists used the club with most performances written down
-until Nikola asked whether we were sure.
+The club beside a footballer is the one he did most of that very thing
+with: most points in the elevens and the footballers, most goals in the
+goals, most assists in the assists, most of both in the third list. On a
+competitor's page only that competitor's teams count.
