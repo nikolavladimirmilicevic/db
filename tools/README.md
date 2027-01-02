@@ -4224,3 +4224,15 @@ run `tools/crests.py --write` over that without checking them again.
 Two men of one name are kept apart by club in `NAMESAKES`, and one club
 under two spellings is joined by its badge in `clubOne`. A B side is not
 its club.
+
+### A season is not a calendar year
+
+Every tournament read for the all-time page carries `season`, the tab it
+came from. The first version of "Most Won in One Season" read the year off
+the date, and a season runs from September to September, so it was wrong.
+Ask `t.season`, never the date.
+
+On a phone the tournament cards are as tall as what is in them: equal
+height is for cards that stand beside each other. A season shows its last
+twelve and a button for the rest. `findBuild` holds the numbers behind
+"Look anyone up"; they were added up again from the sheet, team by team.

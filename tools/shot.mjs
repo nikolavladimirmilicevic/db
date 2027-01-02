@@ -43,6 +43,7 @@ const WHAT = {
   history: { go: () => showPage('p-history') },
   player:  { go: () => showPlayer('Mili') },
   year:    { go: () => showSeason(2026) },
+  find:    { go: () => { showPage("p-alltime"); setTimeout(() => { const i = document.getElementById("fd-in"); findShow("c:" + clubOne("AC Milan")); i.value = "mar"; findType(); }, 4500); } },
   draws:   { go: () => showDraws() },
 };
 

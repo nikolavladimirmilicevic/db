@@ -948,7 +948,7 @@ async function checkStates(ctx) {
     const found = await pg.evaluate(fills => {
       return fills.filter(id => {
         const e = document.getElementById(id);
-        if (!e) return false;
+        if (!e || e.tagName === 'INPUT') return false;   /* a box to type in starts empty */
         const r = e.getBoundingClientRect();
         const cs = getComputedStyle(e);
         if (e.hidden || cs.display === 'none' || cs.visibility === 'hidden') return false;
@@ -2766,7 +2766,7 @@ async function checkLive(ctx) {
   await wide.goto(ctx.base + '#tournaments');
   await wide.waitForTimeout(6500);
   const cards = await wide.evaluate(() =>
-    [...document.querySelectorAll('#season-page .tourn')].map(c => ({
+    [...document.querySelectorAll('#season-page .tourn:not([hidden])')].map(c => ({
       n: ((c.querySelector('.tourn-name') || {}).textContent || '').trim(),
       rows: c.querySelectorAll('.tr').length,
       h: Math.round(c.getBoundingClientRect().height),
@@ -3621,6 +3621,26 @@ async function checkLive(ctx) {
   }));
   ok('two men of one name stay two, and one club spelt two ways is one', twins.suarez && twins.willian && twins.one, JSON.stringify(twins));
   ok('the tournaments have their records beside the seasons', twins.cards === 4, String(twins.cards));
+  /* Look anyone up: typing finds, Enter opens, a row leads on, and the
+     numbers by team add up to the man's own. */
+  await pg.fill('#fd-in', 'zzzz'); const nobody = await pg.evaluate(() => document.getElementById('fd-sug').textContent);
+  const firstMan = await pg.evaluate(() => FIND.list.find(o => o.kind === 'footballer' && Object.keys(o.cl).length > 1).name);
+  await pg.fill('#fd-in', firstMan.slice(0, 4)); await pg.press('#fd-in', 'Enter');
+  const looked = await pg.evaluate(() => {
+    const bad = FIND.list.filter(o => { const over = o.kind === 'footballer' ? Object.values(o.cl) : null;
+      return over && ['apps', 'wins', 'pods'].some(k => over.reduce((t, x) => t + x[k], 0) !== o[k]); }).map(o => o.name);
+    const shown = (document.querySelector('.fd-name') || {}).textContent, go = document.querySelector('button.fd-row');
+    go.click();
+    return { bad, shown, next: document.querySelector('.fd-name').textContent, shut: document.getElementById('fd-sug').hidden };
+  });
+  ok('anybody can be looked up, and his teams add up to him',
+     !looked.bad.length && /Nobody/.test(nobody) && !!looked.shown && looked.next !== looked.shown && looked.shut, JSON.stringify(looked));
+  /* One name on the last line of a pitch, inside the pitch, on a phone. */
+  await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(400);
+  const keeper = await pg.evaluate(() => { const p = document.querySelector('#at-xi .xi-pitch').getBoundingClientRect();
+    return Math.min(...[...document.querySelectorAll('#at-xi .xi-nm')].map(n => p.bottom - n.getBoundingClientRect().bottom)); });
+  ok('the keeper keeps his name on a phone', keeper >= 4, keeper.toFixed(1) + 'px to spare');
+  await pg.setViewportSize({ width: 1280, height: 900 });
   const walked = [];
   for (const y of [2018, 2023, 2027]) {
     await pg.goto(ctx.base + '#season-' + y); await pg.waitForTimeout(600);
