@@ -3437,7 +3437,7 @@ async function checkLive(ctx) {
   ok('a player page opened cold catches up when the season lands',
      !/Could not load his seasons/.test(pls.txt) && /Winning Eleven/.test(pls.txt), pls.txt.slice(0, 70));
   ok('every block of the player page is headed like every other page',
-     pls.heads.length === 4 && pls.perfHeads === 0, JSON.stringify(pls.heads) + ' perf:' + pls.perfHeads);
+     pls.heads.length === 5 && pls.perfHeads === 0, JSON.stringify(pls.heads) + ' perf:' + pls.perfHeads);
   ok('a player page points back at the squad it came from',
      pls.back === '#squad', String(pls.back));
 
@@ -3658,6 +3658,17 @@ async function checkLive(ctx) {
     return !FIND.by[m[1] === 'who' ? 'm:' + manKey(n, c) : 'c:' + (clubOne(n) || normTr(n))]; }).map(a => a.textContent));
   ok('no name leads to nobody', !nowhere.length, nowhere.slice(0, 5).join(', '));
   const owned = await pg.evaluate(() => [...document.querySelectorAll('.cp-row')].map(r => (r.querySelector('.cp-n small').textContent.match(/\d+/g) || []).map(Number)));
+  const acc = await pg.evaluate(async () => { const all = await allSeasons(), nick = SQUAD[0].nick, other = SQUAD[1].nick;
+    const d = document.createElement('div'); d.innerHTML = rivalsOf(all, nick);
+    const e = document.createElement('div'); e.innerHTML = rivalsOf(all, other);
+    const read = (box, who) => { const a = [...box.querySelectorAll('.rv-box:first-child .cp-row')].find(x => x.querySelector('a').textContent === who);
+      return a ? a.querySelector('.cp-n b').textContent.split(' - ').map(Number) : null; };
+    const boxes = [...d.querySelectorAll('.rv-box')].map(b => b.querySelectorAll('.cp-row').length);
+    return { one: read(d, other), two: read(e, nick), boxes, pics: d.querySelectorAll('.crew-pic').length }; });
+  ok('two men keep the same account of each other, the other way round',
+     acc.one && acc.two && acc.one[0] === acc.two[1] && acc.one[1] === acc.two[0] && acc.boxes[0] === acc.boxes[1] && !acc.pics, JSON.stringify(acc));
+  ok('č, ć and đ come in the heading letters too', await pg.evaluate(async () =>
+     (await document.fonts.load('600 20px Fredoka', 'čćđ')).length > 0));
   ok('and no competitor is pictured there', await pg.evaluate(() => !document.querySelector('.comps .crew-pic')));
   ok('each competition has an owner who won no more than were played', owned.length > 0 && owned.every(c => c[0] >= 1 && c[0] <= c[1]), JSON.stringify(owned));
   /* One name on the last line of a pitch, inside the pitch, on a phone. */

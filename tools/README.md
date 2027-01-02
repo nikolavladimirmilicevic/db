@@ -4252,3 +4252,11 @@ workspace cannot reach Google. They are the real ones now.
 page reads the man's colour from it. `tools/avatars.py` makes it beside
 the head. The old seasons are asked for once however many parts want them,
 five seconds after the page or when the history is opened.
+
+Fredoka has no č, ć or đ, so every browser drew them in another letter.
+`tools/fredoka_sr.py` builds them out of the font's own parts into
+`fonts/fredoka-sr.woff2`.
+
+Look at 820 pixels as well as 390 and 1280. A tablet used to get a
+phone's tables with the columns gone and one squad card to a line; the
+columns now go at 680.

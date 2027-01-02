@@ -1,4 +1,5 @@
 The fonts in this folder: Inter, Nunito and Fredoka, cut to the letters the site uses.
+fredoka-sr.woff2 is č, ć and đ put together from Fredoka's own outlines, under the same licence.
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)

@@ -41,6 +41,9 @@
 @font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+/* Fredoka has no č, ć or đ. These are put together out of its own parts
+   by tools/fredoka_sr.py. */
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-sr.woff2) format('woff2');unicode-range:U+0106-0107,U+010C-010D,U+0110-0111}
 </style>
 <script src="vendor/papaparse.min.js"></script>
 <!-- The game plans, beside the page rather than in it. Deferred, so it runs
@@ -183,7 +186,7 @@ nav a:hover{color:var(--cyan-2)}
 .hero-champ .hc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hero-champ .hc-lab{font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;letter-spacing:.18em;
  text-transform:uppercase;color:var(--gold)}
-.hero-champ .hc-who{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:var(--white);line-height:1.1}
+.hero-champ .hc-who{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:22px;color:var(--white);line-height:1.1}
 .hero-champ .hc-who em{font-style:normal;font-size:13px;color:var(--muted);margin-left:8px}
 @media(max-width:820px){.hero-champ{display:flex;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}}
 @media(max-width:520px){.hero-champ{gap:11px;padding:8px 16px 8px 8px}
@@ -241,9 +244,9 @@ section.wrap{padding-top:22px;padding-bottom:22px}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px;font-family:'Nunito',sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
 .legend b{color:var(--silver);font-weight:700}
-.legend .tier{display:inline-flex;gap:8px;align-items:center}
-.legend .tier::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan)}
-.legend .tier.q::before{background:var(--silver)}
+
+
+
 
 .table-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
 /* Every list shows all of itself now, which is what was asked for, and a
@@ -532,7 +535,7 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 .sp-nav a:hover{border-color:var(--cyan);color:var(--white)}
 .sp-card{border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--surface);min-width:150px}
 .sp-card .lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.sp-card .val{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;margin-top:5px;display:flex;align-items:center;gap:6px;min-height:30px}
+.sp-card .val{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:20px;margin-top:5px;display:flex;align-items:center;gap:6px;min-height:30px}
 a.year{text-decoration:none;color:inherit;display:block}
 .year.clickable{cursor:pointer;transition:transform .2s ease,border-color .2s ease}
 .year.clickable:hover{transform:translateY(-3px);border-color:var(--cyan)}
@@ -589,7 +592,7 @@ table.raw tbody tr:hover td{background:rgba(0,184,232,.04)}
 /* The photo sits behind the hero at a twentieth of its strength, which is
    the right amount, but it ended on a hard horizontal line across the
    page where the picture simply stopped. It fades out instead. */
-.sb-star{color:var(--cyan-2);vertical-align:-1px;margin-right:5px}
+.sb-star{color:var(--cyan-2);flex:none;align-self:center}
 .loading-cell{padding:30px;text-align:center;color:var(--muted);font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.06em}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--cyan-2);color:#0d1030;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;padding:11px 18px;border-radius:0 0 10px 10px;text-decoration:none;transition:top .16s ease}
 .skip-link:focus{top:0;outline:2px solid #fff;outline-offset:2px}
@@ -760,13 +763,18 @@ svg a text{cursor:pointer}svg a:hover text{fill:var(--white) !important}
 @media(max-width:360px){#pp-stats .sp-card{padding-left:12px;padding-right:12px}#pp-stats .form{gap:2px}#pp-stats .form span{width:19px;height:19px;min-width:0}#pp-career-card th.name{padding-left:8px}
  #pp-career-card .pp-rung{min-width:34px}#pp-career-card .pp-ladder{padding:0 4px!important}#pp-career-card td.pp-won small{font-size:10.5px}#pp-career-card th{letter-spacing:.04em}}
 @media(max-width:560px){#pp-career-card .pp-lg{display:none}#pp-career-card .pp-won{padding-left:4px;padding-right:4px}#pp-career-card .pp-end{padding-right:14px}}
+#pp-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#pp-stats .sp-card{min-width:0}
+@media(max-width:960px){#pp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pp-cup{display:grid;justify-items:center;gap:6px;flex:1 1 84px;max-width:220px;padding:14px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
   color:var(--gold);text-decoration:none;transition:border-color .2s}
 .pp-cup svg{width:38px;height:38px}
 .pp-cup b{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--white)}
 a.pp-cup:hover{border-color:var(--gold)}
 @media(max-width:560px){.pp-cup{flex-basis:21%;max-width:none}.pp-cup:only-child{max-width:50%}
-  #pp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pp-stats .sp-card{min-width:0}}
+  #pp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pp-stats .sp-card{min-width:0}
+  #season-page .sp-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}#season-page .sp-meta .sp-card{min-width:0;padding-left:14px;padding-right:12px}
+  #season-page .sp-meta .lab{letter-spacing:.05em;white-space:nowrap}#season-page .sp-meta .val{font-size:17px;overflow-wrap:anywhere}}
 .fin-1{color:var(--cyan-2)}.fin-2{color:var(--purple-2)}
 .pl-1{color:#f5c518;background:rgba(245,197,24,.12)}
 .pl-2{color:#dfe3ef;background:rgba(223,227,239,.10)}
@@ -792,7 +800,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .fd-crest .crest-slot{margin:0!important}
 .fd-card{margin-top:20px}
 .fd-head{display:flex;align-items:center;gap:34px}
-.fd-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:30px;line-height:1.1;color:var(--white)}
+.fd-name{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:30px;line-height:1.1;color:var(--white)}
 .fd-about{margin-top:6px;font-size:13.5px;color:var(--muted)}
 .fd-nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
 .fd-nums div{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;background:rgba(10,8,26,.18)}
@@ -800,8 +808,8 @@ a.pp-cup:hover{border-color:var(--gold)}
 .fd-nums span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .fd-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
 .fd-row+h2{margin-top:22px}
-.fd-place,.fd-init{flex:0 0 38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--muted)}
-.fd-init{border-radius:50%;background:var(--surface-2);color:var(--silver);font-size:15px}
+.fd-place{flex:0 0 38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--muted)}
+
 .fd-cols h2{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--white);margin-bottom:8px}
 .fd-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 0;border:0;border-top:1px solid rgba(170,160,220,.11);background:none;color:inherit;font:inherit;text-align:left;text-decoration:none}
 .fd-w{flex:1 1 auto;min-width:0}
@@ -878,6 +886,14 @@ a.pp-cup:hover{border-color:var(--gold)}
 .comps[hidden]{display:none}
 .cp-row{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 0;border-top:1px solid rgba(170,160,220,.11)}
 .cp-row:nth-child(-n+2){border-top:0}
+.rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rv-box{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px 20px 8px}
+.rv-box h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--white);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rv-box h3+.cp-row{border-top:0}
+.rv-box .cp-row:nth-child(n+3){border-top:1px solid rgba(170,160,220,.11)}
+.rv-bar{display:block;height:4px;max-width:220px;margin-top:6px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+.rv-bar i{display:block;height:100%;background:var(--cyan)}
+@media(max-width:760px){.rv{grid-template-columns:minmax(0,1fr)}.rv-box{padding:14px 16px 6px}}
 .cp-who{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .cp-n{max-width:190px;text-align:right}.cp-n b,.cp-n small{display:block}
 .cp-n b{font-size:13.5px;font-weight:700;color:var(--white)}
@@ -887,15 +903,15 @@ a.pp-cup:hover{border-color:var(--gold)}
 .rec-ic svg{width:100%;height:100%;display:block}
 
 .h2h-pick{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
-.h2h-sel{appearance:none;-webkit-appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--white);font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;padding:12px 18px;border-radius:12px;cursor:pointer;min-width:170px}
+.h2h-sel{appearance:none;-webkit-appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--white);font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:17px;padding:12px 18px;border-radius:12px;cursor:pointer;min-width:170px}
 .h2h-sel:hover{border-color:var(--cyan)}
-.h2h-vs{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--muted);font-size:16px}
+.h2h-vs{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;color:var(--muted);font-size:16px}
 .h2h-score{display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 20px;flex-wrap:wrap}
 .h2h-team{text-align:center;flex:1 1 0;min-width:130px}
 .h2h-team .nm2{font-family:'Nunito',sans-serif;font-weight:800;font-size:32px;line-height:1.15}
 .h2h-team .nm2.a{color:var(--cyan-2)}.h2h-team .nm2.b{color:var(--purple-2)}
 .h2h-team .sub{color:var(--muted);font-size:12px;font-family:'Nunito',sans-serif;margin-top:2px}
-.h2h-tally{font-family:'Fredoka',sans-serif;font-weight:600;font-size:64px;white-space:nowrap;flex:0 0 auto}
+.h2h-tally{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:64px;white-space:nowrap;flex:0 0 auto}
 .h2h-tally .a{color:var(--cyan-2)}.h2h-tally .b{color:var(--purple-2)}.h2h-tally .sep{color:var(--muted);margin:0 8px}
 .h2h-note{text-align:center;color:var(--muted);font-size:13px;font-family:'Nunito',sans-serif;margin-bottom:16px}
 .h2h-sub{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:28px auto 20px;padding:12px 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -922,7 +938,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .h2h-compare>.cmp:last-child,#h2h-all .cmp:last-child{border-bottom:none}
 .h2h-compare .cmp-h .k{color:var(--silver);font-weight:800;padding:8px 0 2px}
 .h2h-compare .k{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:1;text-align:center}
-.h2h-compare .v{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;color:var(--silver);flex:0 0 64px;text-align:center}
+.h2h-compare .v{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:18px;color:var(--silver);flex:0 0 64px;text-align:center}
 .h2h-compare .va.win{color:var(--cyan-2)}
 .h2h-compare .vb.win{color:var(--purple-2)}
 .h2h-duels{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -941,28 +957,28 @@ a.pp-cup:hover{border-color:var(--gold)}
 .dr .w-a{color:var(--cyan-2);font-weight:700}
 .dr .w-b{color:var(--purple-2);font-weight:700}
 .race-zone{cursor:crosshair}
-.race-tip-h{fill:var(--white);font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px}
+.race-tip-h{fill:var(--white);font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:11px}
 .race-tip-d{fill:var(--muted);font-family:'Nunito',sans-serif;font-size:9.5px}
 .race-tip-r{fill:var(--silver);font-family:'Nunito',sans-serif;font-size:11px}
-.race-tip-v{fill:var(--white);font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px}
+.race-tip-v{fill:var(--white);font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:11px}
 .race-tip-add{fill:var(--cyan-2);font-family:'Nunito',sans-serif;font-weight:700;font-size:10px}
 .race-wrap{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px 14px;overflow-x:auto}
 .race-svg{width:100%;min-width:580px;height:auto;display:block}
 .race-ax{fill:var(--muted);font-family:'Nunito',sans-serif;font-size:10px}
 .race-lbl{font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px}
 .tourn-filter{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.tf-chips{display:flex;gap:8px;flex-wrap:wrap}
-.tf-chip{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.tf-chip:hover{border-color:var(--cyan)}
-.tf-chip.active{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
-.tf-chip[data-cat="M"]:hover{border-color:var(--cyan-2)}
-.tf-chip[data-cat="Q"]:hover{border-color:var(--purple-2)}
-.tf-chip[data-cat="D"]:hover{border-color:var(--steel)}
-.tf-chip[data-cat="Y"]:hover{border-color:#f5c518}
-.tf-chip[data-cat="M"].active{background:var(--cyan-2);border-color:var(--cyan-2);color:var(--ink)}
-.tf-chip[data-cat="Q"].active{background:var(--purple-2);border-color:var(--purple-2);color:var(--ink)}
-.tf-chip[data-cat="D"].active{background:var(--steel);border-color:var(--steel);color:#fff}
-.tf-chip[data-cat="Y"].active{background:#f5c518;border-color:#f5c518;color:#1a1533}
+
+
+
+
+
+
+
+
+
+
+
+
 /* Two of these now, side by side over the tournaments: the kind and the
    man. Both are big enough to hit with a thumb. */
 .tourn-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
@@ -970,7 +986,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .tf-player:hover,.tf-cat:hover{border-color:var(--cyan)}
 .latest-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--surface),var(--ink-2));padding:18px 22px;margin-bottom:20px;box-shadow:var(--shadow)}
 .latest-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.latest-lab{font-family:'Nunito',sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-2);font-weight:800}
+
 .latest-cat{font-family:'Nunito',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700}
 /* The category keeps its own colour here: this rule comes after the
    cat- ones, so without naming both classes it painted every pill grey. */
@@ -979,7 +995,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .latest-date{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);margin-left:auto}
 .latest-podium{display:flex;gap:10px;flex-wrap:wrap}
 .lp{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);flex:1 1 200px;min-width:0}
-.lp-pos{font-family:'Fredoka',sans-serif;font-weight:600;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto}
+.lp-pos{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto}
 .lp-1 .lp-pos{background:#f5c518;color:#33260a}
 .lp-2 .lp-pos{background:#dfe3ef;color:#2b2f3d}
 .lp-3 .lp-pos{background:#d8a26a;color:#33210f}
@@ -993,6 +1009,8 @@ a.pp-cup:hover{border-color:var(--gold)}
 .lp-club{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
  display:inline-flex;align-items:center;gap:6px;min-width:0}
 .lp-club .crest-slot{margin:0}
+/* three abreast a tablet cut the club short to fit whoever played it */
+@media(max-width:900px){.lp{flex-basis:100%}}
 .lp-by{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .tots-form{text-align:center;font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .xi-pitch{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:80/100;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:repeating-linear-gradient(to bottom,var(--pitch-b) 0 9.0909%,var(--pitch-a) 9.0909% 18.1818%)}
@@ -1012,10 +1030,10 @@ a.pp-cup:hover{border-color:var(--gold)}
    stands in the middle, and there is half a pitch either side of him. */
 .xi-pitch>.xi-line:last-child .xi-nm{white-space:nowrap}
 .xi-player{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;cursor:default;text-align:center}
-.xi-dot{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px;box-shadow:0 3px 12px rgba(6,4,20,.45)}
-.xi-by{display:flex;align-items:center;justify-content:center;gap:4px;font-family:'Nunito',sans-serif;font-size:9.5px;color:var(--muted);margin-top:3px}
-.xi-by-kit{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
-.xi-cap{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#f5c518;color:#1a1533;font-family:'Fredoka',sans-serif;font-weight:600;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.xi-dot{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:11px;box-shadow:0 3px 12px rgba(6,4,20,.45)}
+
+
+.xi-cap{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#f5c518;color:#1a1533;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .xi-nm{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-align:center;width:100%;white-space:normal;line-height:1.2;color:var(--white);text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .xi-dot.has-rt{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;letter-spacing:.2px}
 /* The face fills the circle; the kit colours stay as the ring the circle
@@ -1034,6 +1052,9 @@ a.pp-cup:hover{border-color:var(--gold)}
    It hangs lower and is smaller than it was: at 10.5px and 7px up it took
    a bite out of the chin of every man on the pitch. */
 .xi-player:has(.face.on) .xi-nm{margin-top:9px}
+
+
+
 .xi-GK .xi-dot{background:var(--silver);color:var(--ink)}
 .xi-DF .xi-dot{background:#2f66d6;color:#fff}
 .xi-MF .xi-dot{background:var(--cyan);color:var(--ink)}
@@ -1041,7 +1062,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 @media(max-width:620px){.xi-pitch>.xi-line:last-child,.ov-pitch .xi-pitch>.xi-line:last-child{transform:translateY(-24px)}.xi-pitch{aspect-ratio:70/100}.xi-player{width:58px}.xi-dot{width:34px;height:34px;font-size:10px}.xi-dot.has-rt{font-size:12px}.xi-nm{font-size:10px}}
 .up-tourn{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
 .up-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.up-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px}
+.up-name{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:19px}
 .up-date{font-family:'Nunito',sans-serif;font-size:12px;color:var(--muted);margin-left:auto}
 .up-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(max-width:760px){.up-grid{grid-template-columns:1fr}}
@@ -1119,13 +1140,18 @@ a.pp-cup:hover{border-color:var(--gold)}
      break across two lines in the middle of itself. */
   .sb-cell .val{font-size:clamp(17px,5.4vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sb-tag{grid-column:1/-1;justify-content:center;padding:12px;border-right:none;border-bottom:1px solid var(--line)}
-  thead th.hide,tbody td.hide{display:none}
-  .perf .hide{display:none}
-  .tourns,.squad{grid-template-columns:1fr}
+  .tourns{grid-template-columns:1fr}
+  .squad{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* one to a line there is no neighbour to be level with, so a card that
      ran out of results ends instead of standing empty */
   .tourns{grid-auto-rows:auto}
   section.wrap{padding-top:17px;padding-bottom:17px}
+}
+/* a tablet has room for every column and a phone has not */
+@media (max-width:680px){
+  thead th.hide,tbody td.hide{display:none}
+  .perf .hide{display:none}
+  .squad{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
@@ -1133,7 +1159,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .hero-h1{margin:0;font-size:0;line-height:0}
 .hero-logo{--lw:min(520px,74vw);width:var(--lw);height:auto;aspect-ratio:521/159;display:block;margin:2px 0 6px calc(var(--lw) * -.102);filter:drop-shadow(0 3px 16px rgba(6,4,20,.7))}
 .foot-pic{height:44px;aspect-ratio:1;opacity:.92;flex:none;margin-left:-8px}
-.sec-head h1,.sec-head h2,.year .yr,.pts,.pos,.sb-cell .val,.tt,.cell,.ttl-n,.eyebrow{font-family:'Fredoka',sans-serif}
+.sec-head h1,.sec-head h2,.year .yr,.pts,.pos,.sb-cell .val,.tt,.cell,.ttl-n,.eyebrow{font-family:'Fredoka','Nunito',sans-serif}
 /* Fredoka at its heaviest closes up at table size: 11,598 read as a smear.
    One step lighter and a hair apart, and it is a number again. */
 .pts,.pos,.cell,.ttl-n,.sb-cell .val{font-weight:600!important;letter-spacing:.015em}
@@ -1165,7 +1191,7 @@ a.pp-cup:hover{border-color:var(--gold)}
  font-size:11px;letter-spacing:.12em;color:var(--cyan-2)}
 #tactics-page .tcc-shape i{font-style:normal;font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
  color:var(--muted);padding:2px 6px;border:1px solid var(--line);border-radius:999px}
-#tactics-page .tc-card b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:var(--white);line-height:1.15}
+#tactics-page .tc-card b{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:19px;color:var(--white);line-height:1.15}
 #tactics-page .tc-card b em{font-style:normal;font-size:14px;color:var(--muted)}
 #tactics-page .tcc-stat{font-size:12.5px;color:var(--silver);line-height:1.45}
 #tactics-page .tcc-by{margin-top:auto;padding-top:4px;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted)}
@@ -1181,13 +1207,13 @@ a.pp-cup:hover{border-color:var(--gold)}
 #tactics-page .tc-stat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 #tactics-page .tc-stat b{display:block;font-weight:800;font-size:21px;color:var(--gold);line-height:1.15}
 #tactics-page .tc-stat span{font-size:12px;color:var(--muted)}
-#tactics-page .tc-h{font-family:'Fredoka',sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;color:var(--white);margin:34px 0 6px}
+#tactics-page .tc-h{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;color:var(--white);margin:34px 0 6px}
 #tactics-page .tc-sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:16px;max-width:82ch}
 #tactics-page .tc-pitches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #tactics-page .tc-pitches.tc-one{grid-template-columns:minmax(0,420px)}
 #tactics-page .tc-fig{margin:0;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:12px 10px 10px}
 #tactics-page .tc-cap{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px;padding:0 4px}
-#tactics-page .tc-cap b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+#tactics-page .tc-cap b{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
 #tactics-page .tc-cap span{font-size:11px;color:var(--muted);text-align:right}
 #tactics-page .tc-fig svg{display:block;width:100%;height:auto}
 #tactics-page .tc-pl{cursor:pointer}
@@ -1202,7 +1228,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 #tactics-page .tc-ranges ul{margin:8px 0 0 18px;line-height:1.65}
 #tactics-page .tc-detail{position:relative;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:14px 16px}
 #tactics-page .tc-detail-empty{border-left-color:var(--line);color:var(--muted);font-size:13.5px;line-height:1.6}
-  #tactics-page .tc-detail h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;margin-bottom:2px}
+  #tactics-page .tc-detail h4{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;margin-bottom:2px}
 #tactics-page .tc-detail .tc-style{font-size:13px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;text-transform:none}
 #tactics-page .tc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
 #tactics-page .tc-cols div{background:var(--ink-2);border-radius:12px;padding:10px 12px}
@@ -1314,7 +1340,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .ov-more-link:hover{color:var(--white)}
 /* A block holding what used to be a section of its own: the card inside it
    brings its own border and padding, which would be a box in a box. */
-.b-latest .latest-card,.b-next .up-card,.b-adhoc .raw-wrap{
+.b-latest .latest-card,.b-adhoc .raw-wrap{
  border:0;background:none;padding:0;margin:0}
 .b-adhoc .raw-wrap table{margin:0}
 .b-adhoc .raw-wrap,.b-adhoc .latest-card{box-shadow:none}
@@ -1331,12 +1357,16 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-form{display:flex;gap:3px}
 .ov-form .fp{width:17px;height:17px;border-radius:5px;display:flex;align-items:center;justify-content:center;
  font-family:'Nunito',sans-serif;font-weight:800;font-size:9.5px;font-style:normal;color:var(--ink)}
-.ov-form .fp-1{background:#f5c518}
-.ov-form .fp-2{background:#dfe3ef}
-.ov-form .fp-3{background:#d8a26a}
+
+
+
 /* One class could not beat the two in `.ov-form .fp`, so a fourth place
    kept the ink colour meant for a gold pip and came out ink on ink: 1.28
    to 1, which is a mark you cannot see. */
+
+.ov-form .fp-1{background:#f5c518}
+.ov-form .fp-2{background:#dfe3ef}
+.ov-form .fp-3{background:#d8a26a}
 .ov-form .fp-x{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .ov-rank{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);text-align:right}
 .ov-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto}
@@ -1356,7 +1386,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 /* No photograph, and big enough to look empty: his initial. */
 .crew-plain b{display:flex;align-items:center;justify-content:center;height:100%;font-family:'Nunito',sans-serif;
  font-style:normal;font-weight:800;font-size:26px;color:#17132e}
-.ov-who .crew-pic,.ol-won .crew-pic{align-self:center}
+.ov-who .crew-pic{align-self:center}
 .ov-who b{font-weight:600;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ov-bar{height:8px;border-radius:4px;background:rgba(170,160,220,.14);overflow:hidden}
 .ov-bar i{display:block;height:100%;border-radius:4px}
@@ -1385,7 +1415,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 @media(max-width:620px){.ov-pitch .xi-pitch>.xi-line:last-child{transform:translateY(-24px)}}
 .ov-pitch .xi-nm{font-size:10px}
 .ov-pitch .xi-dot{width:40px;height:40px;font-size:12px}
-.ov-pitch .tots-form,.ov-pitch .xi-legend{display:none}
+.ov-pitch .tots-form{display:none}
 
 /* every season on record, the one in play lit */
 /* A season with no sheet behind it is still a season; it just has nowhere
@@ -1476,16 +1506,14 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 .ov-tile span{font-size:12px;color:var(--muted);line-height:1.45}
 .ov-wait{font-size:13px;color:var(--muted);text-align:left}
 
-.ov-last{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding-top:12px;
- border-top:1px solid var(--line);font-size:12.5px;color:var(--silver)}
-.ov-last:empty{display:none}
-.ov-last .ol-lab{font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;letter-spacing:.14em;
- text-transform:uppercase;color:var(--muted)}
-.ov-last b{font-weight:600;color:var(--white)}
-.ov-last .ol-won{display:flex;align-items:center;gap:6px;color:var(--silver)}
-.ov-last .ol-won i{width:8px;height:8px;border-radius:50%;flex:none}
-.ov-last .ol-won em{font-style:normal;color:var(--muted)}
-.ov-last .ol-date{margin-left:auto;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--muted)}
+
+
+
+
+
+
+
+
 
 /* the blocks come in one after another, and stand still where motion is
    turned down, since the rule at the foot of the sheet takes animation off */
@@ -1518,7 +1546,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 #tactics-page .tc-btn:hover{color:var(--white);border-color:rgba(170,160,220,.34)}
 #tactics-page .tc-steps{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 #tactics-page .tc-step{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-#tactics-page .tc-step h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+#tactics-page .tc-step h4{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
 #tactics-page .tc-step h4 span{font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;text-transform:none;color:var(--muted);text-align:right}
 #tactics-page .tc-chk{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
 #tactics-page .tc-chk:first-of-type{border-top:0}
@@ -1608,7 +1636,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 #draw-page .draw-tab:hover{color:var(--silver)}
 #draw-page .draw-tab.active{color:var(--ink);background:var(--cyan-2);border-color:var(--cyan-2)}
 #draw-page .draw-panel[hidden]{display:none}
-#draw-page .draw-sub{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;color:var(--white);margin-bottom:18px}
+#draw-page .draw-sub{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:18px;color:var(--white);margin-bottom:18px}
 #draw-page .draw-sub span{display:block;font-family:'Nunito',sans-serif;font-weight:600;font-size:13px;color:var(--muted);margin-top:3px;max-width:60ch;line-height:1.5}
 #draw-page .comp-select{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 /* The chips and the rows of a draw carry a face beside the name, so they
@@ -1630,7 +1658,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 #draw-page .ord-empty{color:var(--muted);font-size:14px;margin-top:20px}
 #draw-page .ord-pick{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);max-width:540px}
 #draw-page .ord-pick:last-child{border-bottom:none}
-#draw-page .ord-pos{width:27px;height:27px;border-radius:50%;background:var(--cyan);color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+#draw-page .ord-pos{width:27px;height:27px;border-radius:50%;background:var(--cyan);color:var(--ink);font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 #draw-page .ord-pick-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:16px;color:var(--white);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #draw-page .ord-balls-out{display:flex;gap:5px;flex-wrap:wrap;flex:0 0 auto}
 #draw-page .oball{width:24px;height:24px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-family:'Nunito',sans-serif;font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}
@@ -1656,7 +1684,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 #draw-page .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 #draw-page .empty{grid-column:1 / -1;display:grid;place-items:center;text-align:center;border:1px dashed var(--line);border-radius:16px;padding:56px 24px;background:rgba(255,255,255,.02)}
 #draw-page .empty-ball{width:44px;height:44px;border-radius:50%;margin:0 auto 16px;background:radial-gradient(circle at 35% 30%,#fff 0 26%,#e7e7e7 27% 52%,#22303c 53%);box-shadow:0 8px 22px -8px rgba(0,0,0,.6)}
-#draw-page .empty-t{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:var(--white)}
+#draw-page .empty-t{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:22px;color:var(--white)}
 #draw-page .empty-s{margin:7px 0 0;color:var(--muted);font-size:15px}.empty-s b{color:var(--gold);font-weight:700}
 @media(max-width:900px){#draw-page .grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){#draw-page .grid{grid-template-columns:1fr}}
@@ -1664,13 +1692,13 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
 
 @keyframes rise{to{opacity:1;transform:none}}
 #draw-page .g-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px 9px;border-bottom:1px solid var(--line)}
-#draw-page .g-letter{font-family:'Fredoka',sans-serif;font-weight:700;color:var(--white);font-size:28px;line-height:1}
+#draw-page .g-letter{font-family:'Fredoka','Nunito',sans-serif;font-weight:700;color:var(--white);font-size:28px;line-height:1}
 #draw-page .g-letter small{font-family:'Nunito',sans-serif;font-weight:700;font-size:10px;letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:1px;text-transform:uppercase}
 #draw-page .g-mini{display:flex;gap:4px}.g-mini i{width:7px;height:7px;border-radius:2px;display:block}
 #draw-page .row{display:grid;grid-template-columns:26px 30px minmax(72px,1fr) auto;align-items:center;gap:9px;padding:8px 14px 8px 11px;border-left:4px solid transparent;border-bottom:1px solid var(--line)}
 #draw-page .row:last-child{border-bottom:none}
 #draw-page .row .pot{font-size:10.5px;font-weight:700;color:var(--muted)}
-#draw-page .badge{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:11px;border:1px solid rgba(0,0,0,.14);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#draw-page .badge{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-family:'Fredoka','Nunito',sans-serif;font-weight:700;font-size:11px;border:1px solid rgba(0,0,0,.14);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 #draw-page .row .name{font-weight:700;font-size:15px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #draw-page .nat{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800}
 #draw-page .natflag{width:18px;height:13px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.12);display:block}
@@ -3784,6 +3812,9 @@ function renderRace(list, who, target, loaded){
      once opened that player. The names go on top of the zones. */
   el.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${W} ${H}" class="race-svg" preserveAspectRatio="xMidYMid meet" ontouchstart="raceTouch(event)" ontouchmove="raceTouch(event)">${grid}${xlab}${lines}${dots}<g class="race-tip"></g>${zones}${endLbl}</svg>`;
   const svg=el.querySelector(".race-svg"); if(svg) svg.__race=RACE;
+  /* On a phone the chart is wider than the screen, and it opened on last
+     September. How it stands is at the other end. */
+  requestAnimationFrame(()=>{ el.scrollLeft = el.scrollWidth; });
 }
 function raceChart(node){ return node ? (node.ownerSVGElement || node) : null; }
 function raceTip(i,node){
@@ -3989,12 +4020,37 @@ const REC_IC={
 /* Who owns each competition. The volumes of one league are one
    competition: the sheet numbers them because a league does not fit into a
    single evening. */
+function compName(t){ return String(tr(t.name)||"").replace(/:\s*Volume\s*\d+$/i,"").trim(); }
+/* One man's own accounts: who he finishes ahead of, counted as the head to
+   head counts it, and what he wins. The two lists are cut to one length. */
+function rivalsOf(all, nick){
+  const men={}, comps={};
+  all.tours.forEach(t=>{ const me=bestOf(t,nick); if(me==null) return;
+    const others=new Set(); t.teams.forEach(tm=>{ if(tm.place!=null) String(tm.by||"").split("+").map(x=>x.trim()).filter(Boolean).forEach(n=>others.add(n)); });
+    others.forEach(n=>{ const it=bestOf(t,n); if(n===nick || it===me) return;
+      const m=men[n]=men[n]||{name:n, up:0, down:0}; if(me<it) m.up++; else m.down++; });
+    const name=compName(t); if(!name) return;
+    const c=comps[name]=comps[name]||{name, n:0, won:0, best:99, side:null, pts:-1}; c.n++; if(me===1) c.won++;
+    const tm=t.teams.find(x=>x.place===me && String(x.by||"").split("+").map(y=>y.trim()).includes(nick));
+    if(tm && (me<c.best || (me===c.best && (tm.points||0)>c.pts))){ c.best=me; c.side=tm.club; c.pts=tm.points||0; } });
+  const M=Object.values(men).filter(m=>m.up+m.down>2).sort((a,b)=>(b.up+b.down)-(a.up+a.down));
+  const C=Object.values(comps).sort((a,b)=>b.won-a.won || a.best-b.best || b.n-a.n);
+  const n=Math.min(8, M.length, C.length); if(n<2) return "";
+  const row=(pic,name,small,big,sub)=>`<div class="cp-row">${pic}<span class="fd-w"><b>${name}</b><small>${small}</small></span><span class="cp-n"><b>${big}</b><small>${sub}</small></span></div>`;
+  return `<div class="sec-head"><div class="idx">ALL SEASONS</div><div class="sec-title"><h2>Opponents and Competitions</h2><p>Who he finishes ahead of, and what he wins.</p></div></div>
+    <div class="rv"><div class="rv-box"><h3>Against the others</h3>${M.slice(0,n).map(m=>{ const k=m.up+m.down;
+        return row("", `<a class="to-who" href="#h2h/${encodeURIComponent(nick)}/${encodeURIComponent(m.name)}">${esc0(m.name)}</a>`,
+          `${nf(k)} shared tournaments<span class="rv-bar"><i style="width:${Math.round(m.up/k*100)}%"></i></span>`, `${nf(m.up)} - ${nf(m.down)}`, `ahead ${Math.round(m.up/k*100)}%`); }).join("")}</div>
+      <div class="rv-box"><h3>By competition</h3>${C.slice(0,n).map(c=>row(
+          `<span class="fd-crest" style="width:38px;height:38px">${crestImg(c.side||"",34)}</span>`, esc0(c.name),
+          c.side ? `best with ${tlink(c.side)}` : "", c.won ? `${nf(c.won)} won` : `best ${ordinal(c.best)}`, `of ${nf(c.n)} played`)).join("")}</div></div>`;
+}
 function renderComps(tours){
   const el=document.getElementById("records-c"); if(!el) return;
   const comps={};
   tours.forEach(t=>{
     const done=t.teams.filter(tm=>tm.place!=null); if(!done.length) return;
-    const name=String(tr(t.name)||"").replace(/:\s*Volume\s*\d+$/i,"").trim(); if(!name) return;
+    const name=compName(t); if(!name) return;
     const c=comps[name]=comps[name]||{name, n:0, men:{}, sides:{}}; c.n++;
     const winners=new Set();
     done.filter(tm=>tm.place===1).forEach(tm=>{
@@ -4721,18 +4777,6 @@ async function tryLiveVecna(){
 /* For each completed season, the scorers tab is one of two middle tabs
    (older seasons order them ta, tu, i, b; 2026 orders ta, i, tu, b).
    Try both candidate gids and use whichever actually parses as a scorers tab. */
-/* For each completed season the scorers tab is one of two candidate gids
-   (older seasons order tabs ta, tu, i, b; 2026 orders them ta, i, tu, b).
-   Try both and keep whichever actually parses as a scorers tab. */
-const POTS_GID = {
-  2026: ["1786756482","2032154872"],
-  2025: ["1951291892","158409025"],
-  2024: ["594423722","1748337977"],
-  2023: ["1833206681","267862956"],
-  2022: ["1395917262","934274190"],
-  2021: ["1005506799","1401607330"],
-  2020: ["176368166"]
-};
 async function tryLivePOTS(){
   /* The player of a season is the captain of that season's eleven: the man
      at the top of it by the same reading that picks the eleven, points
@@ -5258,6 +5302,7 @@ async function drawCareer(nick){
   if(!tours.length){ plain(`${esc0(nick)} has played no tournament since ${all.since}, when they were first written down one by one.`); return; }
   box.innerHTML = head("ALL SEASONS","Winning Eleven",`His best eleven from ${nf(tours.length)} tournament${tours.length===1?"":"s"} since ${all.since}.`)
     + `<div id="pp-xi"></div><div class="xi-list" id="pp-xi-list"></div>`
+    + rivalsOf(all, nick)
     + head("ALL SEASONS","Top Tens","His best clubs, countries and footballers.")
     + `<div class="tens">${tensOf(tours, perf)}</div>`;
   buildTOTS(tours, perf, "pp-xi");
@@ -6388,7 +6433,7 @@ function showDraws(){
 }
 function initDraws(){
 
-const FLAGDATA = {"Esp":"data:image/png;base64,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","Eng":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA8CAYAAADxJz2MAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAnklEQVR42u3XoQ2AQAwF0K6AxiIZgg3YnCDZ5kgH4E5gCnlNvqv4eaqNVmiubW/HtHSTO5UmAAIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBDgvwGzUJWc8zoEzJ1KnWNUWPoBCBAgQIACEOBXAR3SLw9pr5xfGCBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABPs8Nob4NWIbaEnQAAAAASUVORK5CYII=","Ita":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA8CAIAAAB+RarbAAAAa0lEQVR42u3PQQ0AIQwAwYIeFPA/MXjBCYrwgQA0kPR3swI2mRLzi9TOWLnD3XrircbPAgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGfusCSXYEkPjQUqMAAAAASUVORK5CYII=","Fra":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA8CAIAAAB+RarbAAAAaklEQVR42u3PQQ0AIQwAwYIVfkg4SfjBHRqwABpI+rtZAZtMiTYjtbNG7nD3L/FW42cBAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwO/dQFNHgTHUKInxAAAAABJRU5ErkJggg==","Ned":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA8CAIAAAB+RarbAAAAZElEQVR42u3RQRUAEBBAQSuHi5skyumi4sqB+Q3m/dhtlJ+q5bOAgYGBgYGBgYGBgYGBgYGB3ysy02FgYGBgYGBgYGBgYGBgYGBg4JuKPpfDwMDAwMDAwMDAwMDAwMDAwMA3dQD3jgVXvIjhXwAAAABJRU5ErkJggg=="};
+const FLAGDATA = {"Esp":"flags/Esp.png","Eng":"flags/Eng.png","Ita":"flags/Ita.png","Fra":"flags/Fra.png","Ned":"flags/Ned.png"};
 const CLUBS = [{"name":"Real Madrid","pot":1,"nat":"Esp","code":"RMA","bg":"#FFFFFF","fg":"#1B3B6F"},{"name":"FC Barcelona","pot":1,"nat":"Esp","code":"BAR","bg":"#A50044","fg":"#FFE400","disp":"Barcelona"},{"name":"Paris Saint-Germain","pot":1,"nat":"Fra","code":"PSG","bg":"#004170","fg":"#DA291C","disp":"PSG"},{"name":"Como 1907","pot":1,"nat":"Ita","code":"COM","bg":"#0B2C5E","fg":"#FFFFFF","disp":"Como"},{"name":"Real Betis","pot":1,"nat":"Esp","code":"BET","bg":"#00954C","fg":"#FFFFFF"},{"name":"Liverpool","pot":1,"nat":"Eng","code":"LIV","bg":"#C8102E","fg":"#FFFFFF"},{"name":"Arsenal","pot":1,"nat":"Eng","code":"ARS","bg":"#EF0107","fg":"#FFFFFF"},{"name":"Aston Villa","pot":1,"nat":"Eng","code":"AVL","bg":"#670E36","fg":"#95BFE5"},{"name":"Manchester City","pot":2,"nat":"Eng","code":"MCI","bg":"#6CABDD","fg":"#0A3A66","disp":"Man City"},{"name":"Internazionale","pot":2,"nat":"Ita","code":"INT","bg":"#0068A8","fg":"#111111","disp":"Inter"},{"name":"Villarreal","pot":2,"nat":"Esp","code":"VIL","bg":"#FFE667","fg":"#004B87"},{"name":"Atlético Madrid","pot":2,"nat":"Esp","code":"ATM","bg":"#CB3524","fg":"#FFFFFF"},{"name":"Manchester United","pot":2,"nat":"Eng","code":"MUN","bg":"#DA020E","fg":"#FBE122","disp":"Man United"},{"name":"Napoli","pot":2,"nat":"Ita","code":"NAP","bg":"#12A0D7","fg":"#FFFFFF"},{"name":"AS Roma","pot":2,"nat":"Ita","code":"ROM","bg":"#8E1F2F","fg":"#F0BC42","disp":"Roma"},{"name":"Juventus","pot":2,"nat":"Ita","code":"JUV","bg":"#FFFFFF","fg":"#111111"},{"name":"AFC Bournemouth","pot":3,"nat":"Eng","code":"BOU","bg":"#DA291C","fg":"#111111","disp":"Bournemouth"},{"name":"Crystal Palace","pot":3,"nat":"Eng","code":"CRY","bg":"#1B458F","fg":"#FFFFFF"},{"name":"AC Milan","pot":3,"nat":"Ita","code":"MIL","bg":"#FB090B","fg":"#111111","disp":"Milan"},{"name":"Real Sociedad","pot":3,"nat":"Esp","code":"RSO","bg":"#0067B1","fg":"#FFFFFF"},{"name":"Sunderland AFC","pot":3,"nat":"Eng","code":"SUN","bg":"#EB172B","fg":"#FFFFFF","disp":"Sunderland"},{"name":"Celta de Vigo","pot":3,"nat":"Esp","code":"CEL","bg":"#8AC3EE","fg":"#E5231F","disp":"Celta Vigo"},{"name":"Atalanta","pot":3,"nat":"Ita","code":"ATA","bg":"#1D1D1B","fg":"#2A6BB0"},{"name":"Brighton & Hove Albion","pot":3,"nat":"Eng","code":"BHA","bg":"#0057B8","fg":"#FFFFFF","disp":"Brighton"},{"name":"Ajax","pot":4,"nat":"Ned","code":"AJA","bg":"#FFFFFF","fg":"#D2122E"},{"name":"Getafe","pot":4,"nat":"Esp","code":"GET","bg":"#005999","fg":"#FFFFFF"},{"name":"Tottenham Hotspur","pot":4,"nat":"Eng","code":"TOT","bg":"#FFFFFF","fg":"#132257","disp":"Tottenham"},{"name":"Fiorentina","pot":4,"nat":"Ita","code":"FIO","bg":"#592C82","fg":"#FFFFFF"},{"name":"Chelsea","pot":4,"nat":"Eng","code":"CHE","bg":"#034694","fg":"#FFFFFF"},{"name":"Lazio","pot":4,"nat":"Ita","code":"LAZ","bg":"#87D8F7","fg":"#0B2240"},{"name":"West Ham United","pot":4,"nat":"Eng","code":"WHU","bg":"#7A263A","fg":"#1BB1E7","disp":"West Ham"},{"name":"Athletic Bilbao","pot":4,"nat":"Esp","code":"ATH","bg":"#EE2523","fg":"#FFFFFF"}];
 const NAT_NAME = {Esp:"Spain",Eng:"England",Ita:"Italy",Fra:"France",Ned:"Netherlands"};
 const NG = 8;
