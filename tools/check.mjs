@@ -3658,6 +3658,7 @@ async function checkLive(ctx) {
     return !FIND.by[m[1] === 'who' ? 'm:' + manKey(n, c) : 'c:' + (clubOne(n) || normTr(n))]; }).map(a => a.textContent));
   ok('no name leads to nobody', !nowhere.length, nowhere.slice(0, 5).join(', '));
   const owned = await pg.evaluate(() => [...document.querySelectorAll('.cp-row')].map(r => (r.querySelector('.cp-n small').textContent.match(/\d+/g) || []).map(Number)));
+  ok('and no competitor is pictured there', await pg.evaluate(() => !document.querySelector('.comps .crew-pic')));
   ok('each competition has an owner who won no more than were played', owned.length > 0 && owned.every(c => c[0] >= 1 && c[0] <= c[1]), JSON.stringify(owned));
   /* One name on the last line of a pitch, inside the pitch, on a phone. */
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(400);

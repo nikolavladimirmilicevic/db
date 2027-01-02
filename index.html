@@ -879,12 +879,11 @@ a.pp-cup:hover{border-color:var(--gold)}
 .cp-row{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 0;border-top:1px solid rgba(170,160,220,.11)}
 .cp-row:nth-child(-n+2){border-top:0}
 .cp-who{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.cp-pics{display:flex}.cp-pics>*+*{margin-left:-14px}
-.cp-n{width:96px}.cp-n b,.cp-n small{display:block}
+.cp-n{max-width:190px;text-align:right}.cp-n b,.cp-n small{display:block}
 .cp-n b{font-size:13.5px;font-weight:700;color:var(--white)}
 .cp-n small{font-size:11.5px;color:var(--cyan-2);font-weight:700;margin-top:1px}
 @media(max-width:860px){.comps{grid-template-columns:minmax(0,1fr);padding:4px 16px}.cp-row:nth-child(2){border-top:1px solid rgba(170,160,220,.11)}}
-@media(max-width:560px){.cp-n{width:76px}.cp-who,.cp-row{gap:10px}.cp-pics>*:nth-child(n+3){display:none}}
+@media(max-width:560px){.cp-n{max-width:118px}}
 .rec-ic svg{width:100%;height:100%;display:block}
 
 .h2h-pick{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
@@ -4010,8 +4009,8 @@ function renderComps(tours){
     const most=Math.max(...Object.values(c.men)), who=Object.keys(c.men).filter(n=>c.men[n]===most);
     return `<div class="cp-row"><span class="fd-crest" style="width:38px;height:38px">${crestImg(side.name,34)}</span>`+
       `<span class="fd-w"><b>${esc0(c.name)}</b><small>${twice ? `${tlink(side.name)} won ${side.v}` : `last won by ${tlink(side.name)}`}</small></span>`+
-      `<span class="cp-who"><span class="cp-pics">${who.slice(0,4).map(n=>headOf(n)?crewDot(n,38):`<span class="fd-init">${esc0(n.charAt(0))}</span>`).join("")}</span>`+
-      `<span class="cp-n"><b>${who.length>2 ? who.length+" level" : who.map(n=>plink(n,"to-who")).join(", ")}</b><small>${who.length>1?"each ":""}${most} of ${c.n}</small></span></span></div>`; }).join("");
+      `<span class="cp-who">`+
+      `<span class="cp-n"><b>${who.map(n=>plink(n,"to-who")).join(", ")}</b><small>${who.length>1?"each ":""}${most} of ${c.n}</small></span></span></div>`; }).join("");
   el.hidden = document.getElementById("comps-head").hidden = !top.length;
   paintCrests(el);
 }

@@ -4241,8 +4241,8 @@ twelve and a button for the rest. `findBuild` holds the numbers behind
 
 `#who-<name>` and `#team-<name>` open the finder on him or it; `flink` and
 `tlink` write them. A man who shares his name carries his club after a
-slash. The finder shows the competitors without their photographs, which
-was asked for.
+slash. The finder, the head to head and the owners of the competitions show
+the competitors without their photographs, which was asked for.
 
 The fonts are in `fonts/` and PapaParse is in `vendor/`. Until they were,
 the screenshots taken here were drawn in substitute letters, because this
