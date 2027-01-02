@@ -3182,6 +3182,8 @@ function bestClubOf(cl){
 }
 function xiClubStat(a, club, pts, place){
   if(!club) return;
+  /* one club spelt two ways is still one club */
+  const ck = clubKey(club); if(ck) club = Object.keys(a.cl).find(c=>clubKey(c)===ck) || club;
   const s=(a.cl[club]=a.cl[club]||{pts:0,g:[0,0,0,0,0,0,0,0],n:0});
   s.pts+=(pts||0); s.n++; if(place>=1&&place<=8) s.g[place-1]++;
 }
@@ -3384,12 +3386,14 @@ function elevenOf(TOURS, SCORERS){
   tpSorted.forEach(e=>{ const club=nn(e.club), ed=tournKey(e.date); let best=null,bd=Infinity;
     TOURS.forEach(t=>t.teams.forEach(tm=>{ if(nn(tm.club)!==club) return; const d=Math.abs(tournKey(t.date)-ed); if(d<bd){bd=d;best=tm;} }));
     if(best) best._perf.push(e.player); });
-  const agg={};
+  const agg={}, clubs={};
   TOURS.forEach(t=>t.teams.forEach(tm=>{
     const names=new Set();
     (tm.best||[]).forEach(b=>{ if(b&&b.name&&b.pos) names.add(b.name); });
     (tm._perf||[]).forEach(n=>names.add(n));
-    names.forEach(name=>{ const k=nn(name); const pos=POS[k]; if(!pos) return;
+    names.forEach(name=>{ const k=nn(name); const pos=POS[k];
+      xiClubStat(clubs[k]=clubs[k]||{cl:{}}, tm.club, tm.points, tm.place);
+      if(!pos) return;
       const a=agg[k]=agg[k]||{name, pos, points:0, g:[0,0,0,0,0,0,0,0], apps:0, rating:RAT[k]||0, tp:(tpRank[k]!=null?tpRank[k]:Infinity), cl:{}};
       a.points+=(tm.points||0); a.apps++; if(tm.place>=1&&tm.place<=8) a.g[tm.place-1]++;
       xiClubStat(a, tm.club, tm.points, tm.place); });
@@ -3411,7 +3415,8 @@ function elevenOf(TOURS, SCORERS){
   /* The man alone. Several competitors play the same footballer in a
      season, so naming one of them beside him was never the whole story. */
   const potsLine = captain ? captain.name : "";
-  return { nn, xi, cmp, capKey, captain, potsLine, all:Object.values(agg) };
+  return { nn, xi, cmp, capKey, captain, potsLine, all:Object.values(agg),
+    clubOf:name=>bestClubOf((clubs[nn(name)]||{}).cl) };
 }
 function buildTOTS(TOURS, SCORERS, elId){
   const el=document.getElementById(elId); if(!el) return;
@@ -3871,14 +3876,20 @@ function tensOf(tours, perf){
     m.g += s.g; m.a += s.a; m.tot += s.tot || s.g+s.a;
     m.cl[s.club] = (m.cl[s.club]||0) + 1;
   });
-  /* the club he did most of it with, which also parts two men of one name */
-  Object.values(men).forEach(m=>{ m.club = Object.keys(m.cl).sort((a,b)=>m.cl[b]-m.cl[a])[0]||""; });
   const cups = (a,b)=> b.points-a.points || b.wins-a.wins || a.apps-b.apps || a.name.localeCompare(b.name);
   const sides = Object.values(byClub).sort(cups);
   const isLand = s => LANDS.has(normTr(s.name));
   const ball = elevenOf(tours, perf);
   const stars = ball.all.sort(ball.cmp).map(p=>({name:p.name, club:bestClubOf(p.cl), points:p.points, wins:p.g[0], apps:p.apps}));
   const M = Object.values(men);
+  /* The club beside a man is the one he won most points with, read from
+     the same tournaments as everything else here: on a competitor's own
+     page, the one that competitor did best with him in. It used to be the
+     club he had most performances written down for, which is not the same.
+     Where no tournament says, his photograph still needs a club to tell
+     two men of one name apart, and nothing is printed. */
+  M.forEach(m=>{ m.best = ball.clubOf(m.name);
+    m.club = m.best || Object.keys(m.cl).sort((a,b)=>m.cl[b]-m.cl[a])[0] || ""; });
   const most = k => M.filter(m=>m[k]>0).sort((a,b)=> b[k]-a[k] || b.tot-a.tot || a.name.localeCompare(b.name));
   const won = s => `${many(s.wins,"title")} \u00b7 ${nf(s.apps)} played`;
   const list = (head, sub, rows, face, val, line) => !rows.length ? "" : `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
@@ -3890,8 +3901,8 @@ function tensOf(tours, perf){
     list("Clubs", "by points won", sides.filter(s=>!isLand(s)), false, r=>nf(r.points), won),
     list("National teams", "by points won", sides.filter(isLand), false, r=>nf(r.points), won),
     list("Footballers", "by the points their teams won", stars, true, r=>nf(r.points), won),
-    list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.club),
-    list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.club),
+    list("Goals", "most scored in the performances on record", most("g"), true, r=>r.g, r=>r.best),
+    list("Assists", "most made in the performances on record", most("a"), true, r=>r.a, r=>r.best),
     list("Goals and assists", "in the performances on record", most("tot"), true, r=>r.tot, r=>`${many(r.g,"goal")}, ${many(r.a,"assist")}`) ].join("");
 }
 function tournKey(d){ const p=(d||"").split(".").map(x=>parseInt(x,10)); return (p[2]||0)*10000+(p[1]||0)*100+(p[0]||0); }

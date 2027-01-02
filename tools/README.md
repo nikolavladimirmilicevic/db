@@ -4206,3 +4206,9 @@ drawn), and the top three, the records and the top tens
 on the all-time page (badges stop at 64, which is all the files hold). The two cards over a season are words only. A man with no
 photograph wears his initial. Ranked lists of clubs or footballers stop at
 ten; only the elevens are longer.
+
+The club beside a footballer is always the one he won most points with in
+the tournaments being added up: `bestClubOf`, for the elevens and the tens
+alike, and on a competitor's page from that competitor's teams only. The
+goals and assists lists used the club with most performances written down
+until Nikola asked whether we were sure.
