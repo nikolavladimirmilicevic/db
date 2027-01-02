@@ -9,7 +9,7 @@ by setting, from the readings up.
 Like check.mjs it writes nothing. verify_plan.py is a separate re-derivation
 of the same model and is run here rather than reimplemented.
 """
-import io, json, os, re, subprocess, sys
+import importlib.util, io, json, os, re, subprocess, sys
 
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
@@ -81,6 +81,35 @@ def check_pics(ok):
        f"{len(listed)} listed, {len(names)} on disk"
        + (f", missing {missing[:3]}" if missing else "")
        + (f", gone {extra[:3]}" if extra else ""))
+
+
+def check_pins(ok):
+    """faces/pins.json says who a man is at one club. tools/faces.py has to
+    have put every one of them where the page looks, or the night rebuilds
+    the lookup without them and a namesake's face comes back."""
+    root = os.path.join(D, '..')
+    read = lambda *p: io.open(os.path.join(root, *p), encoding='utf-8').read().strip()
+    spec = importlib.util.spec_from_file_location("faces_tool", os.path.join(D, "faces.py"))
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    crest = {}
+    for f in ("index.txt", "nations.txt"):
+        for row in read("crests", f).split(";"):
+            crest.setdefault(*row.split("|", 1))
+    bad, n = [], 0
+    for man, at in json.loads(read("faces", "pins.json")).items():
+        key = tool.page_keys(man)[0]
+        shard = os.path.join(root, "faces", key[:2] + ".txt")
+        rows = dict(r.split("|", 1) for r in read("faces", key[:2] + ".txt").split(";")) if os.path.exists(shard) else {}
+        pairs = rows.get(key, "").split(",")
+        for club, pid in at.items():
+            n += 1
+            cid = crest.get(tool.club_key(club))
+            first = next((p for p in pairs if p.endswith(":%s" % cid)), None)
+            if not cid or first != "%s:%s" % (pid, cid):
+                bad.append("%s, %s" % (man, club))
+    ok("every photograph settled by hand is the one the page finds", n > 0 and not bad,
+       "%d pinned%s" % (n, "" if not bad else ", lost: %s" % bad[:4]))
 
 
 def check_people(ok):
@@ -383,6 +412,7 @@ def main():
 
     print('\nwho the file names')
     check_people(ok)
+    check_pins(ok)
 
     print('\nthe gallery')
     check_pics(ok)

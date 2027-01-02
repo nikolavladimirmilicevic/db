@@ -59,6 +59,14 @@ def fold(s):
     return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
 
 
+def club_key(s):
+    """clubKey() in the page, so a club is found under the same spelling."""
+    s = unicodedata.normalize("NFD", str(s or "").lower())
+    s = "".join(c for c in s if not "\u0300" <= c <= "\u036f")
+    s = re.sub(r"[^a-z0-9 ]", " ", s.replace("&", " and "))
+    return " ".join(s.split())
+
+
 def page_keys(name):
     """The forms the page itself asks for, and only those.
 
@@ -234,6 +242,33 @@ def main():
             out[k] = ",".join("%s:%s" % (i, club.get(i, "")) for i in ids)
     for k, pid in pinned.items():
         out.setdefault(k, pid)
+    # A man settled by hand for one club: faces/pins.json, name to club to
+    # id. The sheet's Luis Suárez is the Uruguayan at Atlético and the
+    # Colombian at Almería, and its Mário Fernandes is nobody the cache has,
+    # so the first initial and the surname handed him another man's face.
+    # These win over anything worked out above, each at the club it is for.
+    crest = {}
+    for listing in ("index.txt", "nations.txt"):
+        path = os.path.join(ROOT, "crests", listing)
+        if os.path.exists(path):
+            for row in io.open(path, encoding="utf-8").read().strip().split(";"):
+                if "|" in row:
+                    crest.setdefault(*row.split("|", 1))
+    pins_path = os.path.join(ROOT, "faces", "pins.json")
+    if os.path.exists(pins_path):
+        for man, at in json.load(io.open(pins_path, encoding="utf-8")).items():
+            mine = {}
+            for where, pid in at.items():
+                cid = crest.get(club_key(where))
+                if cid:
+                    mine[cid] = pid
+                else:
+                    print("pinned at a club with no badge: %s, %s" % (man, where))
+            k = page_keys(man)[0]
+            rest = [(x + ":").split(":")[:2] for x in out.get(k, "").split(",") if x]
+            rest = [(i, "" if c in mine else c) for i, c in rest]
+            out[k] = ",".join("%s:%s" % p for p in
+                              rest + [(pid, cid) for cid, pid in mine.items()])
     keys = out
 
     # --only <sheet_names.json>: keep the keys the sheet can ask for. A

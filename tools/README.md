@@ -4211,3 +4211,16 @@ The club beside a footballer is the one he did most of that very thing
 with: most points in the elevens and the footballers, most goals in the
 goals, most assists in the assists, most of both in the third list. On a
 competitor's page only that competitor's teams count.
+
+`faces/pins.json` is who a man is at one club: name, club, API id. It is
+for namesakes and for men the cache never had, whom the first initial and
+surname used to hand somebody else's face. `tools/faces.py` lays it over
+everything it works out, so the nightly rebuild keeps it, and
+`check_data.py` fails if it does not. Badges were checked against the API
+too, all 376: eight were another club's (Botafogo wore Rio Ave, Red Star
+Belgrade the one from Paris), and are right in `crests/index.txt`. Do not
+run `tools/crests.py --write` over that without checking them again.
+
+Two men of one name are kept apart by club in `NAMESAKES`, and one club
+under two spellings is joined by its badge in `clubOne`. A B side is not
+its club.

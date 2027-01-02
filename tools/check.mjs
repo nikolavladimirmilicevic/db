@@ -3596,6 +3596,38 @@ async function checkLive(ctx) {
   }));
   ok('all time has its tens, and an eleven picked from every season',
      tens.cards >= 5 && tens.rows.every(n => n >= 5) && tens.pics && tens.eleven === 11, JSON.stringify(tens));
+  /* A man who did it with several clubs opens to show them, and what they
+     show has to add up to the number beside his name. */
+  const spreadOut = await pg.evaluate(() => {
+    const num = e => parseInt(e.textContent.replace(/\D/g, ''), 10), bad = []; let n = 0;
+    const high = [...document.querySelectorAll('.ten li:not(.lead)')].map(l => l.getBoundingClientRect().height);
+    document.querySelectorAll('.ten li').forEach(li => {
+      const b = li.querySelector('button'); if (!b) return;
+      n++; b.click();
+      const sum = [...li.querySelectorAll('.tn-more b')].reduce((t, e) => t + num(e), 0);
+      if (sum !== num(li.querySelector('.tn-v')) || b.getAttribute('aria-expanded') !== 'true' || !li.querySelector('.tn-more').offsetHeight) bad.push(b.textContent);
+      b.click();
+    });
+    return { n, bad, uneven: Math.max(...high) - Math.min(...high) };
+  });
+  ok('a row of a ten opens to the clubs behind it, and they add up', spreadOut.n > 5 && !spreadOut.bad.length, JSON.stringify(spreadOut));
+  ok('and every plain row of the tens is as high as the next', spreadOut.uneven < 2, JSON.stringify(spreadOut.uneven));
+  const twins = await pg.evaluate(() => ({
+    suarez: manKey('Luis Su\u00e1rez', 'UD Almer\u00eda') !== manKey('Luis Su\u00e1rez', 'Uruguay'),
+    willian: manKey('Willian', 'Sociedade Esportiva Palmeiras') !== manKey('Willian', 'Chelsea FC'),
+    one: clubOne('Atl\u00e9tico Madrid') === clubOne('Atl\u00e9tico de Madrid') && clubOne('Galatasaray') === clubOne('Galatasaray SK')
+      && clubOne('SCO Angers') === clubOne('Angers SCO') && clubOne('Real Sociedad') !== clubOne('Real Sociedad B'),
+    cards: document.querySelectorAll('#records-t .rec-card').length,
+  }));
+  ok('two men of one name stay two, and one club spelt two ways is one', twins.suarez && twins.willian && twins.one, JSON.stringify(twins));
+  ok('the tournaments have their records beside the seasons', twins.cards === 4, String(twins.cards));
+  const walked = [];
+  for (const y of [2018, 2023, 2027]) {
+    await pg.goto(ctx.base + '#season-' + y); await pg.waitForTimeout(600);
+    walked.push(await pg.evaluate(() => [...document.querySelectorAll('#sp-nav a')].map(a => a.getAttribute('href')).join(' ')));
+  }
+  ok('a season leads to the one before it and the one after',
+     walked.join('|') === '#season-2019|#season-2022 #season-2024|#season-2026', walked.join('|'));
   await pg.goto(ctx.base);
 
   /* That section used to return quietly on a bad answer, leaving a heading
