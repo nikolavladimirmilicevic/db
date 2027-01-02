@@ -28,10 +28,21 @@
 <meta name="twitter:description" content="Live standings, tournaments, all-time records and player profiles.">
 <meta name="twitter:image" content="https://nikolavladimirmilicevic.github.io/db/share.jpg">
 <link rel="icon" type="image/png" href="mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<!-- The letters and the sheet reader come from here. They used to be asked
+     of three other servers, each one a handshake before the page could be
+     drawn, and none of them any use to the installed app with no signal. -->
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+</style>
+<script src="vendor/papaparse.min.js"></script>
 <!-- The game plans, beside the page rather than in it. Deferred, so it runs
      after every inline script has been parsed and the helper it is written
      with exists. -->
@@ -509,6 +520,11 @@ table.alltime{border-collapse:collapse;width:100%;min-width:620px;font-size:14px
 .sp-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(44px,9vw,80px);line-height:.95;text-transform:uppercase;margin-top:6px;text-shadow:0 3px 18px rgba(6,4,20,.75)}
 .sp-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
 
+/* While a season is on its way only its table's place is shown, a screen
+   tall. The rest used to stand there empty and be thrown down the page. */
+#season-page.busy #sec-standings~section,#season-page.busy #sec-standings .perf-head,#season-page.busy #sp-breakdown{display:none}
+#season-page.busy #sec-standings{min-height:100vh}
+#alltime-table .loading-cell{min-height:560px}
 .sp-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sp-nav{display:flex;gap:8px}
 .sp-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
@@ -756,7 +772,7 @@ a.pp-cup:hover{border-color:var(--gold)}
 .pl-2{color:#dfe3ef;background:rgba(223,227,239,.10)}
 .pl-3{color:#d8a26a;background:rgba(216,162,106,.12)}
 .pl-x{color:var(--muted)}
-.finder{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px}
+.finder{scroll-margin-top:84px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px}
 .fd-bar{display:flex;gap:10px}
 .fd-bar input{flex:1 1 auto;min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--ink-2);color:var(--white);font:inherit;font-size:16px}
 .fd-bar input::placeholder{color:var(--muted);opacity:1}
@@ -788,7 +804,6 @@ a.pp-cup:hover{border-color:var(--gold)}
 .fd-init{border-radius:50%;background:var(--surface-2);color:var(--silver);font-size:15px}
 .fd-cols h2{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--white);margin-bottom:8px}
 .fd-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 0;border:0;border-top:1px solid rgba(170,160,220,.11);background:none;color:inherit;font:inherit;text-align:left;text-decoration:none}
-button.fd-row{cursor:pointer}
 .fd-w{flex:1 1 auto;min-width:0}
 .fd-w b,.fd-w small{display:block}
 .fd-w b{font-size:13.5px;font-weight:600;color:var(--silver);line-height:1.25}
@@ -831,6 +846,10 @@ button.fd-row{cursor:pointer}
 .ten .tn-more{grid-column:3/-1;padding:6px 0 4px}
 .ten .tn-more[hidden]{display:none}
 .ten .tn-more span{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.7;color:var(--muted)}
+/* padding on a line of text grows the target and moves nothing */
+.to-who{color:inherit;text-decoration:none;padding:5px 0}
+.to-who:hover{color:var(--cyan-2)}
+.ten .tn-more a{display:inline-block;padding:6px 0;font-size:12px;font-weight:700;color:var(--cyan-2)}
 .ten .tn-more b{color:var(--silver);font-weight:700}
 .tens>.loading-cell{grid-column:1/-1}
 @media(max-width:1020px){.tens{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -838,7 +857,9 @@ button.fd-row{cursor:pointer}
 /* four, two or one to a line, never three and a hole */
 .records{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1060px){.records{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.records{grid-template-columns:minmax(0,1fr)}}
+/* two to a line on a phone as well, the picture above the words */
+@media(max-width:560px){.records{gap:10px}.records .rec-card{padding:16px 10px;text-align:center}.records .rec-lab{padding:0;letter-spacing:.03em;font-size:10px;min-height:26px}
+  .records .rec-who{flex-direction:column;justify-content:flex-start;gap:8px;margin-top:8px}.records .rec-ic{display:none}}
 .records+.records{margin-top:14px}
 .records[hidden]{display:none}
 .rec-card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
@@ -853,6 +874,17 @@ button.fd-row{cursor:pointer}
 .rec-also{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
 .rec-card{position:relative}
 .rec-ic{position:absolute;top:16px;right:16px;width:22px;height:22px;color:var(--purple-2);opacity:.55}
+.comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:8px 20px}
+.comps[hidden]{display:none}
+.cp-row{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 0;border-top:1px solid rgba(170,160,220,.11)}
+.cp-row:nth-child(-n+2){border-top:0}
+.cp-who{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.cp-pics{display:flex}.cp-pics>*+*{margin-left:-14px}
+.cp-n{width:96px}.cp-n b,.cp-n small{display:block}
+.cp-n b{font-size:13.5px;font-weight:700;color:var(--white)}
+.cp-n small{font-size:11.5px;color:var(--cyan-2);font-weight:700;margin-top:1px}
+@media(max-width:860px){.comps{grid-template-columns:minmax(0,1fr);padding:4px 16px}.cp-row:nth-child(2){border-top:1px solid rgba(170,160,220,.11)}}
+@media(max-width:560px){.cp-n{width:76px}.cp-who,.cp-row{gap:10px}.cp-pics>*:nth-child(n+3){display:none}}
 .rec-ic svg{width:100%;height:100%;display:block}
 
 .h2h-pick{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
@@ -861,8 +893,7 @@ button.fd-row{cursor:pointer}
 .h2h-vs{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--muted);font-size:16px}
 .h2h-score{display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 20px;flex-wrap:wrap}
 .h2h-team{text-align:center;flex:1 1 0;min-width:130px}
-.h2h-team .ph{width:132px;height:132px;border-radius:50%;object-fit:cover;border:1px solid var(--line);margin:0 auto 10px;display:block}
-.h2h-team .nm2{font-family:'Nunito',sans-serif;font-weight:800;font-size:22px}
+.h2h-team .nm2{font-family:'Nunito',sans-serif;font-weight:800;font-size:32px;line-height:1.15}
 .h2h-team .nm2.a{color:var(--cyan-2)}.h2h-team .nm2.b{color:var(--purple-2)}
 .h2h-team .sub{color:var(--muted);font-size:12px;font-family:'Nunito',sans-serif;margin-top:2px}
 .h2h-tally{font-family:'Fredoka',sans-serif;font-weight:600;font-size:64px;white-space:nowrap;flex:0 0 auto}
@@ -878,10 +909,9 @@ button.fd-row{cursor:pointer}
   .h2h-vs{flex:0 0 auto}
   .h2h-score{flex-wrap:nowrap;gap:8px}
   .h2h-team{flex:1 1 0;min-width:0}
-  .h2h-team .ph{width:92px;height:92px}
-  .h2h-team .nm2{font-size:16px}
+  .h2h-team .nm2{font-size:21px}
   .h2h-team .sub{font-size:10px}
-  .h2h-tally{font-size:30px}
+  .h2h-tally{font-size:40px}
   .h2h-tally .sep{margin:0 3px}
   .h2h-sub{gap:10px;padding:10px 14px;max-width:none}
   .h2h-sub .t{font-size:20px}
@@ -1009,7 +1039,7 @@ button.fd-row{cursor:pointer}
 .xi-DF .xi-dot{background:#2f66d6;color:#fff}
 .xi-MF .xi-dot{background:var(--cyan);color:var(--ink)}
 .xi-FW .xi-dot{background:#d83040;color:#fff}  /* #f23e50 was 3.76 with white on it */
-@media(max-width:620px){.xi-pitch>.xi-line:last-child,.ov-pitch .xi-pitch>.xi-line:last-child{transform:translateY(-18px)}.xi-pitch{aspect-ratio:70/100}.xi-player{width:58px}.xi-dot{width:34px;height:34px;font-size:10px}.xi-dot.has-rt{font-size:12px}.xi-nm{font-size:10px}}
+@media(max-width:620px){.xi-pitch>.xi-line:last-child,.ov-pitch .xi-pitch>.xi-line:last-child{transform:translateY(-24px)}.xi-pitch{aspect-ratio:70/100}.xi-player{width:58px}.xi-dot{width:34px;height:34px;font-size:10px}.xi-dot.has-rt{font-size:12px}.xi-nm{font-size:10px}}
 .up-tourn{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
 .up-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .up-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px}
@@ -1105,6 +1135,9 @@ button.fd-row{cursor:pointer}
 .hero-logo{--lw:min(520px,74vw);width:var(--lw);height:auto;aspect-ratio:521/159;display:block;margin:2px 0 6px calc(var(--lw) * -.102);filter:drop-shadow(0 3px 16px rgba(6,4,20,.7))}
 .foot-pic{height:44px;aspect-ratio:1;opacity:.92;flex:none;margin-left:-8px}
 .sec-head h1,.sec-head h2,.year .yr,.pts,.pos,.sb-cell .val,.tt,.cell,.ttl-n,.eyebrow{font-family:'Fredoka',sans-serif}
+/* Fredoka at its heaviest closes up at table size: 11,598 read as a smear.
+   One step lighter and a hair apart, and it is a number again. */
+.pts,.pos,.cell,.ttl-n,.sb-cell .val{font-weight:600!important;letter-spacing:.015em}
 .sec-head h1,.sec-head h2,.year .yr{font-weight:600}
 .nick,.tourn-name,.perf .pn{font-family:'Nunito',sans-serif;font-weight:800}
 
@@ -1350,7 +1383,7 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
    bottom row has: on the board the keeper's name hung five pixels past the
    touchline and was cut. Every row lifts by that much. */
 .ov-pitch .xi-line{transform:translateY(-7px)}
-@media(max-width:620px){.ov-pitch .xi-pitch>.xi-line:last-child{transform:translateY(-18px)}}
+@media(max-width:620px){.ov-pitch .xi-pitch>.xi-line:last-child{transform:translateY(-24px)}}
 .ov-pitch .xi-nm{font-size:10px}
 .ov-pitch .xi-dot{width:40px;height:40px;font-size:12px}
 .ov-pitch .tots-form,.ov-pitch .xi-legend{display:none}
@@ -1839,6 +1872,8 @@ a.ov-row:hover .ov-who b{color:var(--cyan-2)}
   <div class="perf-head">Records <span>all-time superlatives</span></div>
   <div class="records" id="records"></div>
   <div class="records" id="records-t" hidden></div>
+  <div class="perf-head" id="comps-head" hidden>Owners of the competitions <span>who has won each one most, and the team that did</span></div>
+  <div class="comps" id="records-c" hidden></div>
   <div class="perf-head">Look anyone up <span id="fd-since">every footballer, club and country</span></div>
   <div class="finder" id="finder">
     <div class="fd-bar">
@@ -2586,7 +2621,7 @@ function renderScorers(list, target="scorers", opts={}){
     <tr class="${i<3?'perf-podium':''}">
       <td class="pos ${i<3?'p'+(i+1):''}">${rankMark(i+1)}</td>
       ${d?`<td class="perf-date-c hide">${enDate(s.date)}</td>`:""}
-      <td class="perf-name">${i<3?faceSlot(s.player,72,s.club):""}<span class="perf-who"><span class="pn">${s.player}</span><span class="pc">${s.club}</span></span></td>
+      <td class="perf-name">${i<3?faceSlot(s.player,72,s.club):""}<span class="perf-who"><span class="pn">${flink(s.player,s.club)}</span><span class="pc">${s.club}</span></span></td>
       <td class="perf-by hide">${plinkList(s.by)}</td>
       <td class="hide">${s.g}</td>
       <td class="hide">${s.a}</td>
@@ -2646,6 +2681,12 @@ function isCompetitor(n){ const k=(n||"").trim(); if(!k) return false;
   return false; }
 function plink(nick, cls){ const n=(nick||"").trim(); if(!n) return "";
   return isCompetitor(n) ? `<a href="#player-${encodeURIComponent(n)}" class="${cls||"nm-link inline-link"}">${n}</a>` : n; }
+/* A footballer, and a team, wherever one is named: the way to everything
+   the league has on him. The club goes along only where two men share the
+   name and it is the club that says which. */
+function whoHref(name, club){ return "#who-" + encodeURIComponent(name) + (club && / 2$/.test(manKey(name,club)) ? "/" + encodeURIComponent(club) : ""); }
+function flink(name, club){ return name ? `<a class="to-who" href="${whoHref(name,club)}">${name}</a>` : ""; }
+function tlink(club){ return club ? `<a class="to-who" href="#team-${encodeURIComponent(club)}">${club}</a>` : ""; }
 function plinkList(by, cls){ return (by||"").split(" + ").map(x=>x.trim()).filter(Boolean).map(n=>plink(n,cls)).join(" + "); }
 function slink(yr, label){ const y=parseInt(yr,10); const txt=label==null?yr:label;
   return (SEASON_GIDS[y]||LEGACY_GID[y]) ? `<a href="#season-${y}" class="nm-link inline-link">${txt}</a>` : `${txt}`; }
@@ -2735,7 +2776,10 @@ function computeKitColors(){
   active.slice(0, KIT_HUES.length).forEach((nick,i)=>{
     const photo = (typeof IMG!=="undefined") ? IMG[nick] : null;
     if(!photo) return;
-    shadeFromPhoto(photo, KIT_HUES[i]).then(shade=>{
+    /* The photograph itself was fetched for this, sixty kilobytes a man on
+       every page, and shrunk to fifty-six pixels to be read. The shrunken
+       one is a file of its own now; tools/avatars.py makes it. */
+    shadeFromPhoto(photo.replace(/\.jpg$/, "-tone.webp"), KIT_HUES[i]).then(shade=>{
       if(job!==KIT_JOB || !shade) return;
       KIT_COLOR[nick]=shade;
       paintKits();
@@ -3575,7 +3619,7 @@ function buildTOTS(TOURS, SCORERS, elId){
                pictures beside the numbers made it a second graphic rather
                than the plain reading of it. */
             `<span class="xl-who">`+
-            `<span class="xl-txt"><b>${p.name}${nn(p.name)===capKey?'<em>C</em>':''}</b>`+
+            `<span class="xl-txt"><b>${flink(p.name,p.club)}${nn(p.name)===capKey?'<em>C</em>':''}</b>`+
               `<small>${p.prim||PES_PLAIN[p.slot]||p.slot}${p.club?" \u00b7 "+p.club:""}</small></span></span>`+
             `<span class="xl-fin">${fins||"\u2014"}</span>`+
             `<span class="xl-num">${p.apps}<small>apps</small></span>`+
@@ -3794,7 +3838,7 @@ function renderH2H(){
      squad card learned this already; the head to head had its own count. */
   const titles = nick => squadStats(nick).titles;
   const fin = p => p===1?"pl-1":p===2?"pl-2":p===3?"pl-3":"pl-x";
-  const team = (nick,cls) => `<div class="h2h-team">${IMG[nick]?`<img class="ph" src="${headOf(nick)}" alt="${nick}">`:""}<div class="nm2 ${cls}">${plink(nick)}</div><div class="sub">All-Time #${rank(nick)} \u00b7 ${titles(nick)} ${titles(nick)===1?'title':'titles'}</div></div>`;
+  const team = (nick,cls) => `<div class="h2h-team"><div class="nm2 ${cls}">${plink(nick)}</div><div class="sub">All-Time #${rank(nick)} \u00b7 ${titles(nick)} ${titles(nick)===1?'title':'titles'}</div></div>`;
   const table = shared.length ? `<div class="table-card" style="margin-top:6px"><table>
       <thead><tr><th class="name">Season</th><th>${a}</th><th>${b}</th><th>Ahead</th></tr></thead>
       <tbody class="h2h-tbody">${shared.map(r=>`<tr>
@@ -3846,7 +3890,7 @@ async function h2hAllTime(a, b, cmp){
   if(!n) return;
   const num = v=>nf(v);
   el.hidden = false;
-  el.innerHTML = `<div class="cmp cmp-h"><span class="k">${nf(n)} tournaments against each other since ${all.since}</span></div>`
+  el.innerHTML = `<div class="cmp cmp-h"><span class="k">${nf(n)} shared tournaments since ${all.since}</span></div>`
     + cmp("Finished ahead", up, down, up>down, down>up, num)
     + cmp("Tournaments won", wa, wb, wa>wb, wb>wa, num)
     + cmp("Podiums", ta, tb, ta>tb, tb>ta, num);
@@ -3943,6 +3987,34 @@ const REC_IC={
   /* Each card is about one man, so each card shows him. The little line
      drawing in the corner says which record it is; the photograph says who
      holds it. */
+/* Who owns each competition. The volumes of one league are one
+   competition: the sheet numbers them because a league does not fit into a
+   single evening. */
+function renderComps(tours){
+  const el=document.getElementById("records-c"); if(!el) return;
+  const comps={};
+  tours.forEach(t=>{
+    const done=t.teams.filter(tm=>tm.place!=null); if(!done.length) return;
+    const name=String(tr(t.name)||"").replace(/:\s*Volume\s*\d+$/i,"").trim(); if(!name) return;
+    const c=comps[name]=comps[name]||{name, n:0, men:{}, sides:{}}; c.n++;
+    const winners=new Set();
+    done.filter(tm=>tm.place===1).forEach(tm=>{
+      String(tm.by||"").split("+").map(x=>x.trim()).filter(Boolean).forEach(n=>winners.add(n));
+      const k=clubOne(tm.club)||normTr(tm.club), s=c.sides[k]=c.sides[k]||{name:tm.club, v:0, pts:0, at:0}; s.v++; s.pts+=tm.points||0; s.at=Math.max(s.at, tournKey(t.date)); });
+    winners.forEach(n=>{ c.men[n]=(c.men[n]||0)+1; }); });
+  const top=Object.values(comps).filter(c=>c.n>2 && Object.keys(c.men).length).sort((a,b)=>b.n-a.n || a.name.localeCompare(b.name)).slice(0,12);
+  el.innerHTML = top.map(c=>{
+    /* nobody twice: then the one to name is whoever has it now */
+    const all=Object.values(c.sides), twice=all.some(x=>x.v>1);
+    const side=all.sort((a,b)=>b.v-a.v || (twice ? b.pts-a.pts : b.at-a.at))[0];
+    const most=Math.max(...Object.values(c.men)), who=Object.keys(c.men).filter(n=>c.men[n]===most);
+    return `<div class="cp-row"><span class="fd-crest" style="width:38px;height:38px">${crestImg(side.name,34)}</span>`+
+      `<span class="fd-w"><b>${esc0(c.name)}</b><small>${twice ? `${tlink(side.name)} won ${side.v}` : `last won by ${tlink(side.name)}`}</small></span>`+
+      `<span class="cp-who"><span class="cp-pics">${who.slice(0,4).map(n=>headOf(n)?crewDot(n,38):`<span class="fd-init">${esc0(n.charAt(0))}</span>`).join("")}</span>`+
+      `<span class="cp-n"><b>${who.length>2 ? who.length+" level" : who.map(n=>plink(n,"to-who")).join(", ")}</b><small>${who.length>1?"each ":""}${most} of ${c.n}</small></span></span></div>`; }).join("");
+  el.hidden = document.getElementById("comps-head").hidden = !top.length;
+  paintCrests(el);
+}
 function recCard(lab,rec,unit,ic,note){ return rec ? `<a class="rec-card" href="#player-${encodeURIComponent(rec.nick)}"><span class="rec-ic">${ic}</span><div class="rec-lab">${lab}</div><div class="rec-who">${crewDot(rec.nick,72)}<div class="rec-txt"><div class="rec-name">${rec.nick}</div><div class="rec-val">${unit(rec.v)}</div>${rec.also && rec.also.length ? `<div class="rec-also">level with ${rec.also.join(", ")}</div>` : note ? `<div class="rec-also">${note}</div>` : ""}</div></div></a>` : ""; }
 function renderHonours(){
   const lastCompleted = Math.max(...HONOURS.filter(x=>!x.current).map(x=>x.yr));
@@ -4031,6 +4103,7 @@ async function loadTens(){
   document.getElementById("tens-note").textContent = all.said;
   buildTOTS(all.tours, all.perf, "at-xi");
   renderTournRecords(all.tours, all.perf);
+  renderComps(all.tours);
   findBuild(all);
   el.innerHTML = tensOf(all.tours, all.perf);
   paintFaces(el); paintCrests(el);
@@ -4041,6 +4114,21 @@ async function loadTens(){
    four named men include him or a performance of his was written down, which
    is the count the team of all time is picked by. */
 let FIND = null;
+/* Whom an address asks for. It waits here until the seasons are in. */
+let FIND_WANT = null;
+function findWanted(){
+  const box = document.getElementById("finder");
+  const go = () => box.scrollIntoView({behavior:"instant", block:"start"});
+  if(!FIND || !FIND_WANT){ if(FIND_WANT) go(); return; }
+  const [kind, name, club] = FIND_WANT; FIND_WANT = null;
+  const id = kind==="who" ? "m:"+manKey(name,club) : "c:"+(clubOne(name)||normTr(name));
+  if(FIND.by[id]){ findShow(id); setTitle(FIND.by[id].name); }
+  else document.getElementById("fd-out").innerHTML = `<div class="fd-none">${esc0(name)} is in none of the tournaments written down one by one.</div>`;
+  go();
+}
+const findHref = o => o.kind==="footballer" ? whoHref(o.name, findClub(o)) : "#team-"+encodeURIComponent(o.name);
+function findGo(id){ const h = findHref(FIND.by[id]);
+  if(location.hash === h){ findShow(id); } else location.hash = h; }
 function findBuild(all){
   const E = elevenOf(all.tours, all.perf), by = {};
   const tally = () => ({apps:0, wins:0, pods:0, pts:0, g:0, a:0});
@@ -4076,7 +4164,8 @@ function findBuild(all){
   const list = Object.values(by).map(o=>({...o, key:normTr(o.name)})).sort((a,b)=>b.pts-a.pts || b.apps-a.apps);
   FIND = { by, list };
   document.getElementById("fd-since").textContent = `every footballer, club and country since ${all.since}`;
-  if(!document.querySelector("#fd-out .fd-card")) findShow(list.find(o=>o.kind==="footballer").id);
+  if(FIND_WANT) findWanted();
+  else if(!document.querySelector("#fd-out .fd-card")) findShow(list.find(o=>o.kind==="footballer").id);
 }
 function findType(){
   const box = document.getElementById("fd-sug"), q = normTr(document.getElementById("fd-in").value);
@@ -4085,7 +4174,7 @@ function findType(){
   const at = o => o.key.startsWith(q) ? 0 : (" "+o.key).includes(" "+q) ? 1 : o.key.includes(q) ? 2 : 9;
   const hit = FIND.list.map(o=>[at(o),o]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1]);
   box.hidden = false;
-  box.innerHTML = hit.length ? hit.map(o=>`<button type="button" onclick="findShow('${esc0(o.id).replace(/'/g,"\\'")}')">${findPic(o,34)}<b>${esc0(o.name)}</b><span>${o.kind==="footballer" ? esc0(findClub(o)) : o.kind}</span></button>`).join("")
+  box.innerHTML = hit.length ? hit.map(o=>`<button type="button" onclick="findGo('${esc0(o.id).replace(/'/g,"\\'")}')">${findPic(o,34)}<b>${esc0(o.name)}</b><span>${o.kind==="footballer" ? esc0(findClub(o)) : o.kind}</span></button>`).join("")
     : `<div class="fd-none">Nobody by that name has played in the league.</div>`;
   paintFaces(box); paintCrests(box);
 }
@@ -4093,7 +4182,7 @@ function findKey(e){
   if(e.key==="Enter"){ const b = document.querySelector("#fd-sug button"); if(b){ e.preventDefault(); b.click(); } }
   if(e.key==="Escape") document.getElementById("fd-sug").hidden = true; }
 /* Somebody with a story to tell, rather than a man who played once. */
-function findLuck(){ if(!FIND) return; const some = FIND.list.filter(o=>o.apps>2); findShow(some[Math.floor(Math.random()*some.length)].id); }
+function findLuck(){ if(!FIND) return; const some = FIND.list.filter(o=>o.apps>2); findGo(some[Math.floor(Math.random()*some.length)].id); }
 const findClub = o => { const c = Object.values(o.cl).sort((a,b)=>b.pts-a.pts || b.apps-a.apps)[0]; return c ? c.name : ""; };
 const findPic = (o,px) => o.kind==="footballer" ? faceSlot(o.name,px,findClub(o)) : `<span class="fd-crest" style="width:${px}px;height:${px}px">${crestImg(o.name,Math.min(px,64))}</span>`;
 function findShow(id){
@@ -4103,7 +4192,7 @@ function findShow(id){
   const line = x => `${x.wins ? many(x.wins,"title")+" \u00b7 " : ""}${nf(x.apps)} played${x.g||x.a ? ` \u00b7 ${x.g} + ${x.a}` : ""}`;
   const rows = (obj,pic,go) => Object.entries(obj).sort((A,B)=>B[1].pts-A[1].pts || B[1].wins-A[1].wins || B[1].apps-A[1].apps).slice(0,10).map(([k,x])=>{
     const inner = `${pic(x)}<span class="fd-w"><b>${esc0(x.name)}</b><small>${line(x)}</small></span><span class="fd-v">${nf(x.pts)}</span>`;
-    return go ? `<button type="button" class="fd-row" onclick="findShow('${esc0(k).replace(/'/g,"\\'")}')">${inner}</button>`
+    return go ? `<a class="fd-row" href="${findHref(FIND.by[k])}">${inner}</a>`
       : (VECNA.rows||[]).some(v=>v.name===x.name) ? `<a class="fd-row" href="#player-${encodeURIComponent(x.name)}">${inner}</a>` : `<div class="fd-row">${inner}</div>`; }).join("");
   const el = document.getElementById("fd-out");
   /* One column always has more to say than the other. The best tournaments
@@ -4111,8 +4200,6 @@ function findShow(id){
   const left = Math.min(10, Object.keys(man ? o.cl : o.men).length), right = Math.min(10, Object.keys(o.who).length);
   const best = [...o.days].sort((a,b)=>(b.tm.points||0)-(a.tm.points||0) || a.tm.place-b.tm.place || tournKey(b.t.date)-tournKey(a.t.date)).slice(0, Math.max(3, Math.abs(left-right)-1));
   const days = `<h2>Best tournaments</h2>` + best.map(({t,tm})=>`<a class="fd-row" href="#season-${t.season}"><span class="fd-place">${rankMark(tm.place)}</span><span class="fd-w"><b>${esc0(tr(t.name))}</b><small>${[man?tm.club:"", tm.by, enDate(t.date)].filter(Boolean).map(esc0).join(" \u00b7 ")}</small></span><span class="fd-v">${nf(tm.points||0)}</span></a>`).join("");
-  /* the retired crew have no photograph, so they get their initial */
-  const who = n => headOf(n) ? crewDot(n,38) : `<span class="fd-init">${esc0(n.charAt(0))}</span>`;
   const size = Object.keys(man ? o.cl : o.men).length;
   const POSN = {GK:"Goalkeeper",DF:"Defender",MF:"Midfielder",FW:"Forward"};
   const about = man ? [POSN[o.pos]||"", many(size,"team"), o.rating ? "best rating "+ratOne(o.rating) : ""].filter(Boolean).join(" \u00b7 ")
@@ -4121,7 +4208,7 @@ function findShow(id){
     <div class="fd-head">${findPic(o,man?104:72)}<div><div class="fd-name">${esc0(o.name)}</div><div class="fd-about">${about}</div></div></div>
     <div class="fd-nums">${box("Played",o.apps)}${box("Titles",o.wins)}${box("Podiums",o.pods)}${box("Points",o.pts)}${box("Goals",o.g)}${box("Assists",o.a)}</div>
     <div class="fd-cols"><div><h2>${man?"With which team":"With which footballers"}</h2>${man ? rows(o.cl, x=>`<span class="fd-crest" style="width:38px;height:38px">${crestImg(x.name,34)}</span>`, true) : rows(o.men, x=>faceSlot(x.name,38,o.name), true)}${left<=right?days:""}</div>
-      <div><h2>Played by</h2>${rows(o.who, x=>who(x.name), false)}${left>right?days:""}</div></div>
+      <div><h2>Played by</h2>${rows(o.who, ()=>"", false)}${left>right?days:""}</div></div>
     <p class="fd-note">Goals and assists are the ones written down among the performances.</p></div>`;
   paintFaces(el); paintCrests(el);
   const inp = document.getElementById("fd-in"); inp.value = ""; document.getElementById("fd-sug").hidden = true;
@@ -4158,12 +4245,12 @@ function tensOf(tours, perf){
   const won = s => `${many(s.wins,"title")} \u00b7 ${nf(s.apps)} played`;
   /* A man who did it with several clubs opens to show all of them. */
   const spread = (r,k) => { const cl = Object.entries(r.cl||{}).map(([c,v])=>[c,v[k]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
-    return cl.length < 2 ? "" : cl.map(([c,v])=>`<span>${c} <b>${nf(v)}</b></span>`).join(""); };
+    return cl.length < 2 ? "" : cl.map(([c,v])=>`<span>${c} <b>${nf(v)}</b></span>`).join("") + `<a class="to-who" href="${whoHref(r.name,r.club)}">Everything on him</a>`; };
   const list = (head, sub, rows, face, val, line, k) => !rows.length ? "" : `<div class="ten" data-level="row"><h2>${head}</h2><p>${sub}</p><ol>${
     rows.slice(0,10).map((r,i)=>`<li class="${i<3?"lead":""}"><span class="tn-r">${rankMark(i+1)}</span>`+
       `<span class="tn-p">${i>2 ? "" : face ? faceSlot(r.name, 72, r.club)
         : `<span class="crest-slot" data-club="${String(r.club).replace(/"/g,"&quot;")}" style="width:64px;height:64px"></span>`}</span>`+
-      (more => `<span class="tn-w">${more ? `<button type="button" aria-expanded="false" onclick="tenOpen(this)">${r.name}</button>` : `<b>${r.name}</b>`}<small>${line(r)}${more?"<i></i>":""}</small></span>`+
+      (more => `<span class="tn-w">${more ? `<button type="button" aria-expanded="false" onclick="tenOpen(this)">${r.name}</button>` : `<b>${face ? flink(r.name,r.club) : tlink(r.name)}</b>`}<small>${line(r)}${more?"<i></i>":""}</small></span>`+
         `<span class="tn-v">${val(r)}</span>${more ? `<span class="tn-more" hidden>${more}</span>` : ""}</li>`)(k ? spread(r,k) : "")).join("")}</ol></div>`;
   return [
     list("Clubs", "by points won", sides.filter(s=>!isLand(s)), false, r=>nf(r.points), won),
@@ -4195,10 +4282,10 @@ function renderTournaments(list, target="tourns", opts={}){
            decoration rather than information. */
         const podium = tm.place>=1 && tm.place<=3;
         const best = (opts.detailed && tm.best && tm.best.length)
-          ? `<span class="tr-best">${tm.best.map(b=>`<span class="tr-bp"><em>${b.pos}</em><span class="bp-n">${b.name}</span>${b.rating?rate(b.rating):""}</span>`).join("")}</span>` : "";
+          ? `<span class="tr-best">${tm.best.map(b=>`<span class="tr-bp"><em>${b.pos}</em><span class="bp-n">${flink(b.name,tm.club)}</span>${b.rating?rate(b.rating):""}</span>`).join("")}</span>` : "";
         return `<div class="tr">
           <span class="tr-place ${podium?'p'+tm.place:''}">${tm.place==null?'-':rankMark(tm.place)}</span>
-          <span class="tr-main"><span class="tr-line"><span class="tr-club">${crestImg(tm.club,26)}${tm.club}${stars}</span><span class="tr-by">${plinkList(tm.by)}</span></span>${best}</span>
+          <span class="tr-main"><span class="tr-line"><span class="tr-club">${crestImg(tm.club,26)}${tlink(tm.club)}${stars}</span><span class="tr-by">${plinkList(tm.by)}</span></span>${best}</span>
           <span class="tr-pts ${tm.points?'':'zero'}">${tm.points?tm.points.toLocaleString('en-US'):'-'}</span>
         </div>`;
       }).join("")}
@@ -4698,7 +4785,13 @@ tryLiveTable().catch(()=>console.info("Standings not loaded."));
 tryLiveTournaments().catch(()=>console.info("Tournaments not loaded."));
 tryLiveScorers().catch(()=>console.info("Performances not loaded."));
 tryLiveVecna().catch(()=>console.info("All-time not loaded."));
-setTimeout(()=>{ tryLivePOTS().catch(()=>console.info("Player of the Season not loaded.")); }, 400);
+/* Twenty-eight tabs of old seasons, and only the history cards read them.
+   They wait until the page somebody opened has what it needs, or until the
+   history is the page somebody opened. */
+let POTS_ASKED = false;
+function askPOTS(){ if(POTS_ASKED) return; POTS_ASKED = true; tryLivePOTS().catch(()=>console.info("Player of the Season not loaded.")); }
+setTimeout(askPOTS, 5000);
+if(/^#history/.test(location.hash)) setTimeout(askPOTS, 50);
 
 /* if the sheet still hasn't answered, say so - never show made-up data */
 function reportLiveFailures(){
@@ -4953,7 +5046,18 @@ function seasonOK(year){
    name its captain. quiet means nobody is looking at a season page, so a
    season that will not load should not be announced as one that failed to
    open. */
+const _seasonComing = {};
 async function seasonData(year, quiet){
+  /* Three parts of the site want the same old seasons at the same moment,
+     and each used to ask the sheet for itself. */
+  if(!_seasonCache[year]){
+    const mine = _seasonComing[year] = _seasonComing[year] || seasonFetch(year).finally(()=>{ delete _seasonComing[year]; });
+    await mine; }
+  const data = _seasonCache[year] || null;
+  if(!quiet && SEASON_GIDS[year]) (data ? seasonOK : seasonFailed)(year);
+  return data;
+}
+async function seasonFetch(year){
   const gids = SEASON_GIDS[year]; if(!gids) return null;
   let data = _seasonCache[year];
   if(!data){
@@ -4977,10 +5081,9 @@ async function seasonData(year, quiet){
        performances and a retry would have served the same emptiness back
        without asking again. Nothing loaded is not the same as nothing
        happened. */
-    if(!got){ if(!quiet) seasonFailed(year); return null; }
-    if(!quiet) seasonOK(year);
+    if(!got) return null;
     _seasonCache[year] = data;
-  } else if(!quiet) seasonOK(year);
+  }
   return data;
 }
 async function loadSeason(year){
@@ -4992,7 +5095,9 @@ async function loadSeason(year){
     seasonFailed(year);
     return;
   }
-  const data = await seasonData(year);
+  const page = document.getElementById("season-page");
+  page.classList.add("busy");
+  const data = await seasonData(year).finally(()=>page.classList.remove("busy"));
   if(!data) return;
   const playedTourns = (data.tournaments||[]).filter(t=>!t.upcoming);
   const toCome = (data.tournaments||[]).filter(t=>t.upcoming && t.date && String(t.date).trim());
@@ -5276,6 +5381,7 @@ function showPage(id){
   document.querySelectorAll(".page").forEach(e=>{ e.hidden = (e !== want); });
   want.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
   if(id==="p-alltime") loadTens();
+  if(id==="p-history" && typeof askPOTS === "function") setTimeout(()=>askPOTS(), 50);
   if(id==="p-h2h" && document.getElementById("h2h-a").value) renderH2H();
   document.querySelectorAll(".top nav a[data-page]").forEach(a=>{
     const on = a.dataset.page === id;
@@ -5574,7 +5680,10 @@ function routeSeason(){
   const pm = hash.match(/^#player-(.+)$/);
   const sm = hash.match(/season-(\d{4})/);
   const key = hash.replace(/^#/,"").split("/")[0];
+  const wm = hash.match(/^#(who|team)-([^/]+)(?:\/(.+))?$/);
   if(pm){ showPlayer(decodeURIComponent(pm[1])); }
+  else if(wm){ let n=wm[2], c=wm[3]||""; try{ n=decodeURIComponent(n); c=decodeURIComponent(c); }catch(e){}
+    FIND_WANT = [wm[1], n, c]; showPage("p-alltime"); findWanted(); }
   else if(sm && (SEASON_GIDS[sm[1]] || LEGACY_GID[sm[1]])){ showSeason(parseInt(sm[1],10)); }
   /* The season being played is a season page like any other, and these
      three addresses all led to parts of it when it had three pages of its

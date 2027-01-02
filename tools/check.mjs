@@ -1003,7 +1003,9 @@ async function checkOffline(ctx) {
   const again = Object.assign({}, ctx.counted);
   ctx.count = false;
   const bytes = o => Object.values(o).reduce((n, v) => n + v, 0);
-  const asked = Object.keys(again).filter(k => k !== '/index.html' && k !== '/sw.js');
+  const asked = Object.keys(again).filter(k => k !== '/index.html' && k !== '/sw.js' &&
+    /* asked for first on purpose: see sw.js, and Pascal Groß */
+    !/^\/(faces\/|crests\/(index|nations)\.txt)/.test(k));
   ok('a visit after the first asks for the page and nothing else',
      asked.length === 0,
      (asked.join(', ') || 'only the page') + ', ' + Math.round(bytes(again) / 1024) + 'KB');
@@ -1403,6 +1405,12 @@ async function checkEleven(ctx) {
     await pg.setViewportSize({ width: w, height: h });
     await pg.goto(ctx.base + '#bestxi');   // the pitch lives on its own page now
     await pg.waitForTimeout(w > 800 ? 1200 : 1200);
+    /* The pitch measured below is the first on the page, and the front page
+       draws one of its own, hidden here, as soon as the sheet is read. */
+    await pg.evaluate(() => { const e = document.getElementById('ov-pitch'); if (e) e.remove();
+      window.seasonSections = () => {};
+      document.getElementById('season-page').classList.remove('busy');
+      document.getElementById('sec-tots').hidden = false; });
     const r = await measure(XI_SHAPES, WIDE_L, WIDE_R);
     const all = Object.entries(r);
     ok(`${tag}: no two names on the eleven overlap`,
@@ -3626,15 +3634,31 @@ async function checkLive(ctx) {
   await pg.fill('#fd-in', 'zzzz'); const nobody = await pg.evaluate(() => document.getElementById('fd-sug').textContent);
   const firstMan = await pg.evaluate(() => FIND.list.find(o => o.kind === 'footballer' && Object.keys(o.cl).length > 1).name);
   await pg.fill('#fd-in', firstMan.slice(0, 4)); await pg.press('#fd-in', 'Enter');
+  await pg.waitForTimeout(300);
   const looked = await pg.evaluate(() => {
     const bad = FIND.list.filter(o => { const over = o.kind === 'footballer' ? Object.values(o.cl) : null;
       return over && ['apps', 'wins', 'pods'].some(k => over.reduce((t, x) => t + x[k], 0) !== o[k]); }).map(o => o.name);
-    const shown = (document.querySelector('.fd-name') || {}).textContent, go = document.querySelector('button.fd-row');
+    const shown = (document.querySelector('.fd-name') || {}).textContent, go = document.querySelector('.fd-row[href^="#team-"]');
+    const pics = document.querySelectorAll('#finder .crew-pic').length;
     go.click();
-    return { bad, shown, next: document.querySelector('.fd-name').textContent, shut: document.getElementById('fd-sug').hidden };
+    return { bad, shown, pics, shut: document.getElementById('fd-sug').hidden };
   });
+  await pg.waitForTimeout(400);
+  Object.assign(looked, await pg.evaluate(() => ({ next: document.querySelector('.fd-name').textContent,
+    at: Math.round(document.getElementById('finder').getBoundingClientRect().top), hash: location.hash })));
   ok('anybody can be looked up, and his teams add up to him',
      !looked.bad.length && /Nobody/.test(nobody) && !!looked.shown && looked.next !== looked.shown && looked.shut, JSON.stringify(looked));
+  ok('a row leads to an address of its own, and stays at the finder', /^#team-/.test(looked.hash) && looked.at > 0 && looked.at < 200, JSON.stringify(looked));
+  ok('the finder shows no competitor a picture', looked.pics === 0, String(looked.pics));
+  await pg.goBack(); await pg.waitForTimeout(400);
+  ok('and back is the man before', await pg.evaluate(n => document.querySelector('.fd-name').textContent === n, looked.shown));
+  /* Every name that is a link has to lead to somebody the finder knows. */
+  const nowhere = await pg.evaluate(() => [...document.querySelectorAll('#p-alltime a[href^="#who-"],#p-alltime a[href^="#team-"]')].filter(a => {
+    const m = a.getAttribute('href').match(/^#(who|team)-([^/]+)(?:\/(.+))?$/); const n = decodeURIComponent(m[2]), c = decodeURIComponent(m[3] || '');
+    return !FIND.by[m[1] === 'who' ? 'm:' + manKey(n, c) : 'c:' + (clubOne(n) || normTr(n))]; }).map(a => a.textContent));
+  ok('no name leads to nobody', !nowhere.length, nowhere.slice(0, 5).join(', '));
+  const owned = await pg.evaluate(() => [...document.querySelectorAll('.cp-row')].map(r => (r.querySelector('.cp-n small').textContent.match(/\d+/g) || []).map(Number)));
+  ok('each competition has an owner who won no more than were played', owned.length > 0 && owned.every(c => c[0] >= 1 && c[0] <= c[1]), JSON.stringify(owned));
   /* One name on the last line of a pitch, inside the pitch, on a phone. */
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(400);
   const keeper = await pg.evaluate(() => { const p = document.querySelector('#at-xi .xi-pitch').getBoundingClientRect();

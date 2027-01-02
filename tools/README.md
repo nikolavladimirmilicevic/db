@@ -4236,3 +4236,19 @@ On a phone the tournament cards are as tall as what is in them: equal
 height is for cards that stand beside each other. A season shows its last
 twelve and a button for the rest. `findBuild` holds the numbers behind
 "Look anyone up"; they were added up again from the sheet, team by team.
+
+### Names are addresses, and nothing is asked of anybody else
+
+`#who-<name>` and `#team-<name>` open the finder on him or it; `flink` and
+`tlink` write them. A man who shares his name carries his club after a
+slash. The finder shows the competitors without their photographs, which
+was asked for.
+
+The fonts are in `fonts/` and PapaParse is in `vendor/`. Until they were,
+the screenshots taken here were drawn in substitute letters, because this
+workspace cannot reach Google. They are the real ones now.
+
+`players/<name>-tone.webp` is the photograph at fifty-six pixels, and the
+page reads the man's colour from it. `tools/avatars.py` makes it beside
+the head. The old seasons are asked for once however many parts want them,
+five seconds after the page or when the history is opened.

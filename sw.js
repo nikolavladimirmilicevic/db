@@ -19,13 +19,15 @@
    without being told is worse off than one reading no table at all; a
    visitor reading last week's table and told so is better off than both. */
 
-const CACHE = 'db-shell-v8';
+const CACHE = 'db-shell-v9';
 /* './' used to be in here next to 'index.html'. They are the same half
    megabyte under two names, so a first visit fetched the page three times:
    once to open it and once for each of these. The fetch handler already
    answers a navigation with the cached index.html, so one name is enough. */
 const SHELL = [
-  'index.html', 'tactics.js', 'manifest.webmanifest',
+  'index.html', 'tactics.js', 'vendor/papaparse.min.js',
+  'fonts/inter.woff2', 'fonts/inter-ext.woff2', 'fonts/nunito.woff2', 'fonts/nunito-ext.woff2',
+  'fonts/fredoka.woff2', 'fonts/fredoka-ext.woff2', 'manifest.webmanifest',
   /* The masthead and the mark used to be inside the page, which cost their
      bytes on every visit; out here they cost them once. The photo behind
      the hero is out here too and deliberately not in this list: it is

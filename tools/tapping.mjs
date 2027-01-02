@@ -66,6 +66,7 @@ export const REACH = () => {
     const sm = h.match(/season-(\d{4})/);
     if (sm) return !!((typeof SEASON_GIDS !== 'undefined' && SEASON_GIDS[sm[1]])
       || (typeof LEGACY_GID !== 'undefined' && LEGACY_GID[sm[1]]));
+    if (/^(who|team)-./.test(h)) return true;            /* the finder, which says so if it knows nobody */
     const key = h.split('/')[0];
     if (key === 'draw' || key === 'tactics') return true;
     /* The season being played is a season page, not a page of its own, and

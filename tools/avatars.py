@@ -23,6 +23,8 @@ SIZE = 240
 
 for name, (l, t, r, b) in HEADS.items():
     im = Image.open(os.path.join(ROOT, "players", name + ".jpg")).convert("RGB")
+    # what the page reads each man's colour from
+    im.resize((56, 56), Image.BOX).save(os.path.join(ROOT, "players", name + "-tone.webp"), lossless=True)
     side = round((b - t) * ROOM)
     x, y = round((l + r) / 2 - side / 2), round((t + b) / 2 - side / 2)
     up = max(0, -y)
